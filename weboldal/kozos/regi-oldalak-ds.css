@@ -129,3 +129,23 @@ textarea.input_field{min-height:120px}
 @media (prefers-reduced-motion:reduce){
   section .button_main,section .button_sec,section .button_terc,form .button_main,.card_negyzet{transition:none}
 }
+
+/* Webshop-pénztár (2026-11-29, Kristóf döntése): a /checkout, /paypal-checkout és /order-confirmation Ecommerce-panelei
+   2 px fekete keretet kapnak (a Webflow beépített 1 px szürke kerete helyett). A választók csak ezeken az oldalakon létező
+   Ecommerce-burkolók, más oldalt nem érintenek. Nem kattintható doboz: keret van, árnyék nincs. */
+.w-commerce-commercecheckoutcustomerinfowrapper,
+.w-commerce-commercecheckoutshippingaddresswrapper,
+.w-commerce-commercecheckoutshippingmethodswrapper,
+.w-commerce-commercecheckoutorderitemswrapper,
+.w-commerce-commercecheckoutordersummarywrapper,
+.w-commerce-commercecheckoutpaymentinfowrapper,
+.w-commerce-commercecheckoutbillingaddresswrapper,
+.w-commerce-commercecheckoutadditionalinputscontainer,
+.w-commerce-commercecheckoutdiscounts,
+.w-commerce-commercecheckoutcustomerinfosummarywrapper,
+.w-commerce-commercecheckoutshippingsummarywrapper,
+.w-commerce-commercecheckoutpaymentsummarywrapper{
+  border:2px solid var(--_beeco-ds---bc-line,#000);
+  border-radius:var(--_beeco-ds---bc-r-s,4px);
+  box-shadow:none;
+}
