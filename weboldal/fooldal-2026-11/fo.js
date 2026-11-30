@@ -36,6 +36,13 @@
   $$('a[href*="apps.apple.com"]', oldal).forEach(function (a) {
     a.href = 'https://apps.apple.com/hu/app/beeco/id6478549279?l=hu&ct=fooldal-' + helyNev(a);
   });
+  // 2026-11-30 (Levi): the single mobile button goes straight to the store of the visitor's device;
+  // elsewhere (desktop, unknown device) it keeps /app/letoltes, where every platform is listed
+  var ua = navigator.userAgent || '';
+  $$('a.fo-egygomb', oldal).forEach(function (a) {
+    if (/iPhone|iPad|iPod/i.test(ua)) a.href = 'https://apps.apple.com/hu/app/beeco/id6478549279?l=hu&ct=fooldal-' + helyNev(a);
+    else if (/Android/i.test(ua)) a.href = 'https://play.google.com/store/apps/details?id=hu.beeco.app&referrer=' + encodeURIComponent('utm_source=beeco.hu&utm_medium=web&utm_campaign=fooldal&utm_content=' + helyNev(a));
+  });
 
   /* ---------- hero: három haszon váltakozik, a telefon képe és a fekete címke követi ---------- */
   var hero = $('.fo-hero', oldal);
