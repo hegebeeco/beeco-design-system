@@ -21,6 +21,16 @@
     $$(sel, oldal).forEach(function (a) { a.addEventListener('click', function () { mer(esemeny, ertek ? { ertek: ertek(a) } : {}); }); });
   }
 
+  // 2026-11-30 (Levi): the viewer opens the largest srcset candidate, not the small thumbnail the page picked
+  function legnagyobb(im) {
+    var best = im.getAttribute('src') || im.currentSrc || im.src, bw = 0;
+    (im.getAttribute('srcset') || '').split(',').forEach(function (c) {
+      var p = c.trim().split(/\s+/), wv = parseInt(p[1], 10) || 0;
+      if (p[0] && wv > bw) { bw = wv; best = p[0]; }
+    });
+    return best;
+  }
+
   /* ---------- gombszerep: a Webflow-ban <a href="#">, a felolvasónak és a billentyűzetnek gomb ---------- */
   $$('[data-fo-gomb]', oldal).forEach(function (a) {
     a.setAttribute('role', 'button');
@@ -159,7 +169,7 @@
     var mutat = function (k) {
       ix = (k + fotok.length) % fotok.length;
       var g = fotok[ix], im = $('img', g);
-      nk.src = im.currentSrc || im.src; nk.alt = im.alt;
+      nk.src = legnagyobb(im); nk.alt = im.alt;
       cim.textContent = ($('.fo-fc', g) || {}).textContent || '';
       hol.textContent = (ix + 1) + ' / ' + fotok.length;
     };
