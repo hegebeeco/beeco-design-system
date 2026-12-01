@@ -7,13 +7,15 @@
   var d = document, w = window;
   var oldal = d.querySelector('.fo');
   if (!oldal) return;
+  // 2026-12-01: the same script runs on other fo- pages (e.g. /app/letoltes); data-oldal on the .fo root names the page in events and UTM
+  var NEV = oldal.getAttribute('data-oldal') || 'fooldal';
   var rm = w.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var $ = function (s, r) { return (r || d).querySelector(s); };
   var $$ = function (s, r) { return [].slice.call((r || d).querySelectorAll(s)); };
 
   /* ---------- mérés: ugyanaz a dataLayer-forma, mint a régi főoldalon (beeco_* események) ---------- */
   w.dataLayer = w.dataLayer || [];
-  function mer(esemeny, adat) { w.dataLayer.push(Object.assign({ event: 'beeco_' + esemeny, oldal: 'fooldal' }, adat || {})); }
+  function mer(esemeny, adat) { w.dataLayer.push(Object.assign({ event: 'beeco_' + esemeny, oldal: NEV }, adat || {})); }
   // WCAG 2.2.2: either pause button stops every repeating motion on the page (CSS: .fo.fo-all-mind)
   var allok = {};
   function mindAll(kulcs, all) { allok[kulcs] = all; oldal.classList.toggle('fo-all-mind', Object.keys(allok).some(function (k) { return allok[k]; })); }
@@ -41,17 +43,17 @@
   /* ---------- áruházgombok: UTM a hely szerint (a régi főoldal szerint) ---------- */
   var helyNev = function (el) { var s = el.closest('section,aside,[id]'); return (s && s.id) || 'ismeretlen'; };
   $$('a[href*="play.google.com"]', oldal).forEach(function (a) {
-    a.href = 'https://play.google.com/store/apps/details?id=hu.beeco.app&referrer=' + encodeURIComponent('utm_source=beeco.hu&utm_medium=web&utm_campaign=fooldal&utm_content=' + helyNev(a));
+    a.href = 'https://play.google.com/store/apps/details?id=hu.beeco.app&referrer=' + encodeURIComponent('utm_source=beeco.hu&utm_medium=web&utm_campaign=' + NEV + '&utm_content=' + helyNev(a));
   });
   $$('a[href*="apps.apple.com"]', oldal).forEach(function (a) {
-    a.href = 'https://apps.apple.com/hu/app/beeco/id6478549279?l=hu&ct=fooldal-' + helyNev(a);
+    a.href = 'https://apps.apple.com/hu/app/beeco/id6478549279?l=hu&ct=' + NEV + '-' + helyNev(a);
   });
   // 2026-11-30 (Levi): the single mobile button goes straight to the store of the visitor's device;
   // elsewhere (desktop, unknown device) it keeps /app/letoltes, where every platform is listed
   var ua = navigator.userAgent || '';
   $$('a.fo-egygomb', oldal).forEach(function (a) {
-    if (/iPhone|iPad|iPod/i.test(ua)) a.href = 'https://apps.apple.com/hu/app/beeco/id6478549279?l=hu&ct=fooldal-' + helyNev(a);
-    else if (/Android/i.test(ua)) a.href = 'https://play.google.com/store/apps/details?id=hu.beeco.app&referrer=' + encodeURIComponent('utm_source=beeco.hu&utm_medium=web&utm_campaign=fooldal&utm_content=' + helyNev(a));
+    if (/iPhone|iPad|iPod/i.test(ua)) a.href = 'https://apps.apple.com/hu/app/beeco/id6478549279?l=hu&ct=' + NEV + '-' + helyNev(a);
+    else if (/Android/i.test(ua)) a.href = 'https://play.google.com/store/apps/details?id=hu.beeco.app&referrer=' + encodeURIComponent('utm_source=beeco.hu&utm_medium=web&utm_campaign=' + NEV + '&utm_content=' + helyNev(a));
   });
 
   /* ---------- hero: három haszon váltakozik, a telefon képe és a fekete címke követi ---------- */
