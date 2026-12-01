@@ -1,4 +1,4 @@
-// beecokapcsolatmeres 1.1.0 – kattintásmérés GA4-be (Webflow site-szintű regisztrált szkript, lábléc).
+// beecokapcsolatmeres 1.1.1 – kattintásmérés GA4-be (Webflow site-szintű regisztrált szkript, lábléc).
 // Csak azt méri, amit a site-kód többi része nem: a „beeco 3/5” (áruházgombok, app_store_click) és
 // a „beeco 5/5” (belső link, letöltés-gomb: internal_link_click, download_cta_click) mellett.
 //   contact_click  – tel: / mailto:
@@ -21,7 +21,7 @@
   }
   var SOCIAL = /(^|\.)(instagram|facebook|tiktok|linkedin|youtube)\.com$/i;
   var STORE = /(^|\.)(play\.google\.com|apps\.apple\.com)$/i;
-  var DOWNLOAD = /^\/letoltes\/?$/;
+  var DOWNLOAD = /^\/(app\/)?letoltes\/?$/; // 2026-12-01: a letöltés-oldal az /app mappában van
   var SKIP_BLOCK = '.hol_lista,.kapcsolodo_chipek,.gyumi_text_blokk,.w-richtext';
   var last = new WeakMap();
   // ugyanaz a menü/lábléc-felismerés, mint az 5/5-ben, különben egy link kétszer számolódna
