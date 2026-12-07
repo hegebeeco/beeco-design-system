@@ -58,6 +58,8 @@
   "web/modellek.html",
   "web/vilag.html",
   "docs/3d-vilag.md",
+  "docs/jatek-iranyelvek.md",
+  "docs/jatek-iranyelvek/",
   "tests/check-3d.js",
   "web/js/mech/",
   "web/css/mech.css",

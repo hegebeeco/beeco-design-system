@@ -20,6 +20,7 @@ A játékok külön tárolókban élnek (első: `~/CLAUDE/beeco-szelektalj`, él
   globális függvényt (DS, pic, artIcon, ART, MODEL, dsResultHTML, dsFeedback, DS.motion…) **ne nevezz át és ne törölj** –
   csak bővíts. Ha mégis kell, előbb nézd meg minden ismert projektben (`grep`), és frissítsd őket is.
 * **Minőség:** B szintű rajz (`docs/rajzolas.md`), csak tokenek; `node tests/check-arculat.js && node tests/check-art.js` zöld.
+* **3D játék kinézete (F stílus):** az irányelvek képekkel a `docs/jatek-iranyelvek.md`-ben vannak; a játékok arculatának gazdája ez a tároló.
 * **Új közös fájl:** vedd fel a `KIT-FILES.json`-ba („sync”: a kit a gazdája · „sablon”: csak új projektbe kerül).
 * **A sablon** (`sablon/`) mindig futó játék legyen: változás után `node tools/uj-jatek.js /tmp/proba "Próba"` és
   `node /tmp/proba/tools/smoke.js`.
