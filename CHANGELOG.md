@@ -11,7 +11,7 @@ A kit verziószáma a `VERSION` fájlban van, **szemantikus verziózással** (F�
 a játékokban `node ~/CLAUDE/beeco-jatek-kit/tools/kit-sync.js .` (ez beírja a projekt `KIT-VERZIO` fájljába az új verziót).
 Hol tart egy játék? `node ~/CLAUDE/beeco-jatek-kit/tools/kit-sync.js <projekt> --check` – kiírja a projekt és a kit verzióját.
 
-## Készül
+## 1.59.0 – 2026-12-07
 
 **Web DS szabályai a fő ágon (dokumentáció, nincs token- vagy API-változás).** A beeco.hu webes DS-e eddig csak a `web-tokenek-tipo` ágon élt:
 * `docs/web-ds.md` (v2-es szabálykönyv: atomok → molekulák → organizmusok → sablonok, Webflow-komponensek azonosítóval) és a frissített `docs/weboldal.md`.
