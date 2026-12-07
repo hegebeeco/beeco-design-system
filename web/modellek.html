@@ -127,6 +127,9 @@
 <script src="js/3d/f-stilus.js"></script>
 <script src="js/3d/f-modellek.js"></script>
 <script src="js/3d/f-haztartas.js"></script>
+<script src="js/3d/f-konyha.js"></script>
+<script src="js/3d/f-konyha-gepek.js"></script>
+<script src="js/3d/f-konyha-butor.js"></script>
 <script src="js/3d/katalogus.js"></script>
 <script src="js/3d/orbit.js"></script>
 <script src="js/pics.js"></script>
@@ -240,7 +243,7 @@
     `const g = ${/^(RZ_MODELS)/.test(call) ? '(m.body)' : 'm'}.toThree(THREE, { material: hex => new THREE.MeshToonMaterial({ color: hex, gradientMap: GRAD }) });`, 'scene.add(g);'].join('\n');
   const howToF = (call, native, built, household) => { const many = !(built && typeof built.groups === 'function');
     return ['<script src="js/art/art.js"><\/script>', '<script src="js/art/model-kit.js"><\/script>'].concat(native ? [] : ['<script src="js/ds.js"><\/script>', `<script src="${FILES[call.split('.')[0]] || '…'}"><\/script>`],
-      ['<script src="js/3d/f-stilus.js"><\/script>'], native ? ['<script src="js/3d/f-modellek.js"><\/script>'].concat(household ? ['<script src="js/3d/f-haztartas.js"><\/script>'] : []) : [], ['',
+      ['<script src="js/3d/f-stilus.js"><\/script>'], native ? ['<script src="js/3d/f-modellek.js"><\/script>'].concat(household ? ['<script src="js/3d/f-haztartas.js"><\/script>', '<script src="js/3d/f-konyha.js"><\/script>', '<script src="js/3d/f-konyha-gepek.js"><\/script>', '<script src="js/3d/f-konyha-butor.js"><\/script>'] : []) : [], ['',
       `const m = ${native ? call : 'F_STYLE.reskin(() => ' + call + ')'};`,
       many ? 'for(const [name, part] of Object.entries(m)) if(part.toThree){ const g = part.toThree(THREE' + (native ? '' : ', { material: F_STYLE.material(THREE), castShadow: true, receiveShadow: true }') + '); if(m.pivots && m.pivots[name]) g.position.set(...m.pivots[name]); scene.add(g); }'
            : 'scene.add(m.toThree(THREE' + (native ? '' : ', { material: F_STYLE.material(THREE), castShadow: true, receiveShadow: true }') + '));' + (native ? '   // F anyag, árnyékkal' : ''),

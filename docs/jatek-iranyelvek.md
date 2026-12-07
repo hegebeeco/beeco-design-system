@@ -86,6 +86,8 @@ A paletta neve **Méz és olíva**. A pontos értékek gazdája a kód: `F_STYLE
 - **Lapos árnyalás mindenen.** A doboz éle le van törve (a méret kb. 5%-a), ez kapja el a fényt.
 - **Szerves forma:** a lombtömböt és a sziklát elforgatjuk, lapítjuk vagy nyújtjuk. A pontjait nem mozgatjuk el véletlenszerűen.
 - **Elemszám méret szerint:** apró tárgy 1–3 elem, közepes (kuka, ágyás) 4–10, nagy (fa, ház, jármű) 10–25.
+  **Nyitható gép** (hűtő, sütő, mosógép): a belseje külön számít, kívül és belül is legfeljebb 25 elem; a háromszög-keret
+  változatlan (Kristóf, 2026-12-07).
 - **Háromszög-keret:** tárgyanként 8–2 000, a minta-jelenet legfeljebb 8 000 (a `tests/check-3d.js` méri). A B szint kerete
   (300–1 200) változatlan.
 - **Zömök arányok:** a legvékonyabb elem a tárgy magasságának legalább 4%-a.
@@ -128,6 +130,8 @@ A csempe-recept kültérre szól. Egy berendezett szobában szó szerint alkalma
   Ráfestett minta és fotós textúra nincs. (A régi „tapintható” blokk-szabály marad, F tónusokkal.)
 - **Elemszám a 3. pont szerint:** bútor és nagy gép 4–10 elem, apróság 1–3. A háromszög-keret tárgyanként 8–2 000, nézetenként
   legfeljebb 100 rajzolási hívás és 150 000 háromszög (10. pont).
+- **Hosszú díszletfelület modulokból:** a csempefal és a pultsor darabja legfeljebb kb. 2 egység (kb. 1 m) széles (mérve: 2,1 széles csempefal 892 háromszög, 20 lap); a hosszabb
+  falat a játék több darabból rakja össze. Így minden darab a tárgyankénti elem- és háromszög-keretben marad (Kristóf, 2026-12-07).
 - **Járhatóság:** a nagy bútor falhoz áll, nem a járás közepére; ajtó előtt és a jelölő előtt szabad hely marad.
 - **Évszak és napszak:** a ház F palettája ugyanúgy hangolható (`withSeason`). Az éjszaka, a hőkamera és a tél nézet szabálya
   **nyitott**: a mintaszelet után döntünk róla.
@@ -406,3 +410,5 @@ játékfelület, az állapot- és az évszak-képek a Mozgókönyv mintái; a pa
 | 2026-12-07 | Szoba: két réteg (nyugodt díszlet, színes játéktárgy, szobánként egy méz-kiemelés). Bejárható játékban a séta marad, egy F fénnyel, belső lámpafény nélkül. |
 | 2026-12-07 | A közös váz négy sarka marad; a játék többlete (alsó lap, saját menüsor) közös elemként kerül a készletbe. Az átállás kapcsoló mögött épül, és egyben megy élesre. |
 | 2026-12-07 | A szabályokat (4a., 5., 9b., 11a.) elfogadta. Mintaszelet: a konyha. A bejárható játék is csak fektetve fut telefonon (nincs kivétel a 10. szabály alól). |
+| 2026-12-07 | Az F hűtő (`F_MODELS.fridge`, `3d/f-konyha.js`) a nagy háztartási gépek mintája: TOVÁBB. Az Otthonban zöld. Nyitható gépnél a belső rész külön számít az elemszámban. |
+| 2026-12-07 | A konyha 15 F-tárgya (`3d/f-konyha*.js`): TOVÁBB. Csempefal és pultsor modulokból (4a.); az asztal és a szék a játék mostani méretével marad, a beépítéskor a jelenetben nézzük újra. |
