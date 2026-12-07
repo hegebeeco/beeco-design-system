@@ -40,7 +40,7 @@
 ```
 node tools/uj-jatek.js <célmappa> "<Játék neve>" "<egy mondat>" --3d
 ```
-`DS.hud.mount(host, { menu:{ onSettings(){ … } } })`: ha meg van adva, a Menüben megjelenik a „Beállítások” gomb.
+`DS.hud.mount(host, { menu:{ onSettings(){ … } } })`: ha meg van adva, a Menüben megjelenik a „Beállítások” gomb. `hud.refresh()`: a nyitott Menü újraolvassa a hang állapotát (a kezdőjáték a Beállítások bezárásakor hívja).
 
 ## 7. Hozzáférhetőség
 A felület a közös vázé (javaslat 46). A vászon neve leírja a jelenetet; a méh mondata élő régió. A beállítások ablaka párbeszédablak, Esc zárja.
