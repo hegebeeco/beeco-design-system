@@ -33,7 +33,7 @@ Nem B szint (csak külön kérésre): **A – Tiszta ikon** (4–8 alakzat, szem
 | Szempont | B szint |
 |---|---|
 | Háromszög | **300–1 200** (keret: `node tools/model-check.js`) |
-| Forma | fő test **letört élekkel** (`chamferBox`), körök **12–16 szegmensből**; a jellegzetes részletek **külön elemként** (ajtókeret, gomb, fiók, bordák, menet, lyukak) |
+| Forma | fő test **letört élekkel** (`chamferBox`), körök **12–16 szegmensből**; a jellegzetes részletek **külön elemként** (ajtókeret, gomb, fiók, bordák, menet, lyukak). Az F stílus (javaslat, `docs/3d-vilag.md` 9.) külön szabály: ott legfeljebb 8 oldal |
 | Színek | **4–6** lapos szín az `ART.MAT` palettából (`'steel:1'`), textúra nincs |
 | Méret, irány | valódi méret méterben · Y fel · +Z = eleje · talp y = 0 |
 | Eszközök | `web/js/art/model-kit.js` (box, chamferBox, hull, cylinder, lathe, sphere, torus, extrude) – **a játékban** `MODEL.model()…toThree(THREE, { material })` építi fel (GLB-betöltő nem kell); Node-ban `tools/modell-kit.js` → `.save('x.glb')`; megtekintés: `tools/modell-nezo.html`; kép: `node tools/art-render.js 3d` |

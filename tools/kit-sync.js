@@ -58,6 +58,7 @@ function writeVersion(){                                           // csak akkor
 const [FROM, TO] = mode === '--vissza' ? [PROJ, KIT] : [KIT, PROJ];
 const changes = [];
 for(const f of files()){
+  if(mode === '--vissza' && f === 'KIT-FILES.json') continue;      // a leltár gazdája a kit: projektből nem írjuk vissza (egy régi másolat fájlokat ejtene ki)
   const a = path.join(FROM, f), b = path.join(TO, f), ha = hash(a), hb = hash(b);
   if(!ha || ha === hb) continue;                                    // a forrásban nincs meg, vagy egyforma
   changes.push([f, hb ? 'módosul' : 'új']);

@@ -58,6 +58,9 @@
     <a class="ds-card is-interactive tile" href="mechanikak.html"><span class="ds-hex"><span id="t4"></span></span><span><b>Játék-mechanikák</b><small>húzós kártya, rács, vonalhúzás, kombinálás</small></span></a>
     <a class="ds-card is-interactive tile" href="hatterek.html"><span class="ds-hex"><span id="t6"></span></span><span><b>2D hátterek</b><small>város, konyha, kert, méhsejt + áramlás-mozgás</small></span></a>
     <a class="ds-card is-interactive tile" href="keret.html"><span class="ds-hex"><span id="t5"></span></span><span><b>Közös keret</b><small>kör vége, beállítások, profil, szereplők, kioszk</small></span></a>
+    <a class="ds-card is-interactive tile" href="jatekfelulet.html"><span class="ds-hex"><span id="t7"></span></span><span><b>Játékfelület</b><small>3D játékok váza: Menü, pont, idő, méh, fő gomb</small></span></a>
+    <a class="ds-card is-interactive tile" href="mozgas.html"><span class="ds-hex"><span id="t8"></span></span><span><b>Mozgáskészlet</b><small>mi hogyan mozog 3D-ben és a felületen</small></span></a>
+    <a class="ds-card is-interactive tile" href="meres.html"><span class="ds-hex"><span id="t9"></span></span><span><b>Mérőlap</b><small>képkocka, betöltés, arculat – telefonon és weben</small></span></a>
   </nav>
 
   <div class="search"><label class="ds-sr" for="q">Keresés a kitben</label>
@@ -81,7 +84,7 @@
 </script>
 <script>
   const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;' })[c]);
-  [['t6', 'haz'], ['t1', 'festopaletta'], ['t2', 'hutogep'], ['t3', 'szelturbina'], ['t4', 'jatekvezerlo'], ['t5', 'haz_kert']].forEach(([id, a]) => document.getElementById(id).outerHTML = artIcon(a));
+  [['t6', 'haz'], ['t1', 'festopaletta'], ['t2', 'hutogep'], ['t3', 'szelturbina'], ['t4', 'jatekvezerlo'], ['t5', 'haz_kert'], ['t7', 'okostelefon'], ['t8', 'pillango'], ['t9', 'stopper']].forEach(([id, a]) => document.getElementById(id).outerHTML = artIcon(a));
   let DATA = null, szuro = null;
   const LIMIT = 48;
   function rajz(){

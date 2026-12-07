@@ -17,6 +17,9 @@
 | `web/js/vilag/vilag-modellek.js` | `VILAG_MODELS` | felhő, lebegő méhsejt-sziget, szélkerék, házikó, madárraj, a sziget földrétegei, egyszerű fa és bokor |
 | `web/js/vilag/vilag-fold.js` | `VILAG_FOLD` | füves textúra (nyírás-csíkok, virágok, lóhere), füves sík, hatszögletű sziget, virágos rét |
 | `web/js/vilag/vilag.js` | `beecoVilag()` | az egész háttér egy hívással (lásd 3.) |
+| `web/js/3d/f-stilus.js` | `F_STYLE` | **F stílus (javaslat):** low poly készlet, „Méz és olíva” paletta, anyag, fény, meglévő tárgy átöltöztetése (lásd 9.) |
+| `web/js/3d/f-modellek.js` | `F_MODELS` | az F saját tárgyai: csempe, lombos fa, fenyő, bokor, apróságok, szikla, farönk, felhő, magaságyás, kanna, komposztáló, kuka, minta-sziget |
+| `web/js/3d/f-haztartas.js` | `F_MODELS` (bővíti) | 15 háztartási gép F-ben, 1 egység ≈ 0,5 m: porszívó, robotporszívó, vasaló, hajszárító, hősugárzó, páramentesítő, kenyérpirító, turmixgép, forrólevegős sütő, szódagép, asztali gép monitorral, nyomtató, játékkonzol, kapcsolós elosztó, okoskonnektor; `{ on:true }` = bekapcsolva |
 | `web/js/3d/katalogus.js` | `MODEL_CATALOG` | minden modell listája alap méretekkel és a **másolható hívással** – ebből dolgozik a galéria és a teszt |
 | `web/js/3d/orbit.js` | `beecoOrbit()` | kis körbeforgató kamera (egér, ujj, görgő, billentyű), külső könyvtár nélkül |
 
@@ -87,6 +90,7 @@ bushes, tufts, flowers, free(x, z) }` – a `free` a játéktér szabadon hagyan
 * Valódi méret, **Y fel, +Z = eleje, talp y = 0** (a Hűtő-mester tárgyai kivételek: az elejük −Z, a fal síkja z = 0).
 * Fény-tanulság: a tiszta fehér a cel-fényben kiég → test `white:2`, kiemelés `white:1`, világos tárgyon sötét keret.
 * A világban csak `DS.world`, `DS.light`, `ART.MAT` szín – a teszt a nyers hex színt kiszűri.
+* Az **F stílus** (9. pont) külön, választható megjelenés: ott a kör legfeljebb 8 oldalú, és a paletta más. A B szint szabályai nem változtak.
 
 ## 5. Új modell felvétele
 
@@ -144,3 +148,43 @@ csak a lista jelenjen meg.
 **Termék-projektben (Vite):** a fájlok a csomagban vannak (`@beeco/design-system/web/js/...`). A `three` r128-at a projekt
 adja (`npm i three@0.128.0`, `window.THREE`), a szkripteket `?url` importtal, sorban töltse be (saját domainről – a CSP így
 nem kell lazítani). Példa: a Kaptár `src/components/kaptar3d/`.
+
+
+## 9. F stílus – low poly, „Méz és olíva” (JAVASLAT, `docs/javaslatok/44-f-stilus-3d.md`)
+
+Választható megjelenés a B szint mellé: kevés, nagy, szabályos lap, egyetlen fénybeállítás, kis paletta. **Aki nem hívja,
+nem kapja** – a `MODEL`, az `ART.MAT`, a `DS.world` és a meglévő játékok változatlanok. Nézd meg: `web/modellek.html#f-sample`,
+a „Stílus” váltóval bármelyik régi tárgy is megnézhető F-ben. **Az irányelvek képekkel** (szín, forma, csempe, fény, állapot,
+mozgás, játékfelület, és hogyan frissíts egy játékot F-re): `docs/jatek-iranyelvek.md`.
+
+```html
+<!-- three r128 · art · model-kit · (ds – csak az átöltöztetéshez) · 3d/f-stilus · 3d/f-modellek · (3d/f-haztartas – a háztartási gépekhez) -->
+```
+```js
+const K = F_STYLE.K;                                       // ugyanaz az API, mint a MODEL, F szabályokkal
+scene.add(F_MODELS.tile(K).toThree(THREE));                // a toThree alapból az F anyagot adja, árnyékkal
+scene.add(F_MODELS.tree(K, { mood:2 }).toThree(THREE));    // mood: 0 szomjas · 1 rendben · 2 jól van
+const rig = F_STYLE.lights(THREE, scene, { radius:10, cameraAz:41 });   // egyszer; rig.aim(közép, sugár, kameraIrány°) újraigazít
+F_STYLE.reskin(() => SZ_MODELS.bin(MODEL, 'papir', MODEL.hexOf('blue:1')));   // meglévő tárgy F-ben (előnézet)
+F_STYLE.withSeason('osz')                                  // készlet őszi lombbal ('tel' is van); vagy tárgyanként { season:'osz' }
+```
+
+| Szabály | Érték (`F_STYLE.RULES`, `F_STYLE.LIGHT`) |
+|---|---|
+| Henger, forgástest | legfeljebb **8 oldal**; kúp **7**; tórusz csöve 5 |
+| Gömb | szabályos ikoszaéder: **80 lap**, apróságnál 20 – elforgatva és lapítva, soha nem gyűrve |
+| Paletta | 21 színszerep (`F_STYLE.BASE`); az Ősz és a Tél csak a füvet és a lombot hangolja, a fenyő olíva marad |
+| Tónus | `'szerep:0…3'`: 0 világos (krém felé), 1 alap, 2 árnyék, 3 mély (az árnyék lilás tinta felé megy, nem fekete felé) |
+| Fény | meleg nap 0,76 a kamerától 75°-kal balra, 43° magasan; ég–talaj visszfény 0,24; derítés 0,1 |
+| Anyag | `MeshStandardMaterial`, matt, lapos árnyalás, 8% saját szín |
+| Csempe | 1 főszereplő · 2 kísérő · 3 apróság · szórás (`F_MODELS.sampleTile`) |
+| Keret | tárgy 8–2 000 △, minta-jelenet ≤ 8 000 △ (a teszt méri; az apróság is lehet tárgy) |
+
+**Állapot a tárgyon:** a fa lombja és a kuka szintcsíkja mutatja az állapotot. Mozgatáshoz kérd a részeket:
+`F_MODELS.bin(K, { fill:0.5, parts:true })` → `{ body, lid, level, over, pivots }`. A részek a saját forgáspontjukhoz mérve
+épülnek: tedd a csoportot a `pivots[név]` helyre, és ott forgasd (fedél: X körül) vagy méretezd (szintcsík: Y mentén).
+
+**Új F tárgy:** builder a `3d/f-modellek.js`-be (`function nev(K, o)`), a színek a `pal(K, o)` szerepeiből; a katalógusban
+`style:'F'` (jelenetnél `scene:true`). Ha a fájl betelt (≤ 200 sor), új fájl bővítse az `F_MODELS`-t, mint a `3d/f-haztartas.js`
+(a közös segédek: `F_MODELS.shape`; a `f-modellek.js` után töltsd be). Kapcsolható tárgynál `opts.on` mutassa az állapotot a tárgyon. **Nyitott:** a mozgás szabálya az irányelvekben eldőlt (2026-12-07: pattan/billen/ugrik jelentéssel, rugós állapotváltás, a növény kinő, a tárgy lehuppan, csak a főszereplő lélegzik), de a készletben még nincs kódja; Ági jóváhagyása; mérés valódi telefonon.
+

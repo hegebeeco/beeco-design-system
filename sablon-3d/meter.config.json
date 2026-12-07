@@ -1,0 +1,5 @@
+{ "cpu": 4, "dpr": 2, "touch": true,
+  "pages": [ { "name": "{{NEV}}", "url": "/index.html?meter=0", "viewports": [[812,375],[667,375]],
+      "ready": "typeof jatekStart === 'function' && !!window.gameDebug",
+      "start": "jatekStart()", "renderer": "gameDebug.renderer()",
+      "steps": [ {"wait": 600} ], "seconds": 10 } ] }
