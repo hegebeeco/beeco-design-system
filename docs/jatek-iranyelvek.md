@@ -293,6 +293,10 @@ menet: **`docs/jatek-meres.md`** (javaslat 48).
 
 ## 11. Így frissíts egy játékot F-re
 
+**Új játék 3D-ben:** `node ~/CLAUDE/beeco-jatek-kit/tools/uj-jatek.js <mappa> "<név>" "<egy mondat>" --3d`. A projekt egy működő
+kezdőjátékkal indul („Keresd meg!”): F stílusú sziget, közös váz, mozgás, bekötött mérő. Ezt írd át a saját játékodra
+(`docs/javaslatok/49-3d-kezdojatek.md`). A névben ne legyen számjegy.
+
 Egy meglévő játék csak külön döntés után vált stílust. Ha megvan a döntés:
 
 1. Hozd be a közös fájlokat: `node ~/CLAUDE/beeco-jatek-kit/tools/kit-sync.js .` (a `web/js/3d/` mappa része a készletnek).

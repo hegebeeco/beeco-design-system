@@ -61,5 +61,6 @@ mindig a **fájlnevet** írd, ne csak a számot. Új lap mindig egyedi számot k
 | 46 | [`46-jatekfelulet-3d.md`](46-jatekfelulet-3d.md) | Játékfelület 3D játékokhoz: közös váz és „Lapolt” bőr (`DS.hud`, `ds-ghud-`, `ds-cut`) | javaslat |
 | 47 | [`47-mozgas-3d.md`](47-mozgas-3d.md) | Mozgáskészlet 3D-ben: pattan, billen, ugrik, rugós váltás, kinő, lehuppan, lélegzik (`F_MOTION`) | javaslat |
 | 48 | [`48-jatek-meres.md`](48-jatek-meres.md) | Játékok mérése telefonon és weben: arculat-megfelelés és teljesítmény (`DS.meter`, `tools/game-audit.js`) | javaslat |
+| 49 | [`49-3d-kezdojatek.md`](49-3d-kezdojatek.md) | 3D kezdőjáték a sablonban (`tools/uj-jatek.js --3d`, `sablon-3d/`) és „Beállítások” a játék menüjében (`menu.onSettings`) | javaslat |
 
-Új lap: másold a `_sablon.md`-t `49-<rovid-nev>.md` néven, és vedd fel ebbe a táblázatba.
+Új lap: másold a `_sablon.md`-t `50-<rovid-nev>.md` néven, és vedd fel ebbe a táblázatba.

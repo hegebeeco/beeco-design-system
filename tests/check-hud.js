@@ -31,10 +31,10 @@ t('a játék szövege nem kerülhet jelölésként a lapra', () => { const f = H
 // ---- 3. panelek és visszajelzés ----
 const intro = H.html.intro({ title:'Válogass!', goal:'Cél.', rules:[['hand', 'a'], ['timer', 'b'], ['star', 'c'], ['info', 'd']] });
 const end = H.html.end({ stars:2, title:'Szép munka!', line:'Egy mondat.', stats:[['star', '1'], ['timer', '2'], ['check', '3'], ['info', '4']], learned:'Megtanultad.' });
-const menu = H.html.menu({ sound:true, help:true, restart:true, exit:true });
+const menu = H.html.menu({ sound:true, help:true, settings:true, restart:true, exit:true });
 t('bevezető: legfeljebb három szabály, egy fő gomb', () => { assert.strictEqual(count(intro, /ds-ghud-chip is-small/g), 3); assert.strictEqual(count(intro, /ds-ghud-btn/g), 1); });
 t('kör vége: legfeljebb három szám, egy fő gomb, csillagok felirattal, „mit tanultál”', () => { assert.strictEqual(count(end, /ds-ghud-chip is-small/g), 3); assert.strictEqual(count(end, /ds-ghud-btn/g), 1); assert(end.includes('aria-label="3-ból 2 csillag"')); assert(end.includes('ds-ghud-learn')); });
-t('menü: egy fő gomb (Folytatás), benne hang, súgó, újra, kilépés', () => { assert.strictEqual(count(menu, /ds-ghud-btn/g), 1); ['resume', 'sound', 'help', 'restart', 'exit'].forEach(a => assert(menu.includes(`data-hud-act="${a}"`), a)); });
+t('menü: egy fő gomb (Folytatás), benne hang, súgó, újra, kilépés', () => { assert.strictEqual(count(menu, /ds-ghud-btn/g), 1); ['resume', 'sound', 'help', 'settings', 'restart', 'exit'].forEach(a => assert(menu.includes(`data-hud-act="${a}"`), a)); });
 t('menü: ami nincs bekötve, nem jelenik meg', () => assert.strictEqual(count(H.html.menu({ sound:null }), /ds-ghud-sm/g), 0));
 t('panelek: párbeszédablak névvel', () => [intro, end, menu].forEach(p => assert(/role="dialog" aria-modal="true" aria-label="[^"]+"/.test(p))));
 t('„Majdnem!”: külön változat, nem a hiba (piros) színe', () => { assert(H.html.feedback('Majdnem!', true).includes('is-retry')); assert(!H.html.feedback('Szép! +10', false).includes('is-retry')); assert(!/is-bad|ds-anim-shake/.test(js)); });

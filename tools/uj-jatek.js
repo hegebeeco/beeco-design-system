@@ -1,10 +1,13 @@
 // ============================================================
 //  ÚJ JÁTÉK — új beeco játék-projekt létrehozása a kit sablonjából
 //
-//  node ~/CLAUDE/beeco-jatek-kit/tools/uj-jatek.js <célmappa> "<Játék neve>" ["egy mondatos leírás"] [azonosító]
+//  node ~/CLAUDE/beeco-jatek-kit/tools/uj-jatek.js <célmappa> "<Játék neve>" ["egy mondatos leírás"] [azonosító] [--3d]
 //  pl.: node ~/CLAUDE/beeco-jatek-kit/tools/uj-jatek.js ~/CLAUDE/beeco-polgarmester "Polgármester egy napra" "Gyors városi döntések…"
 //  Az azonosító ({{AZONOSITO}}, pl. mentési kulcsokban) alapból a célmappa nevéből készül: kisbetű, ékezet nélkül,
 //  a „beeco-” előtag nélkül (~/CLAUDE/beeco-polgarmester → polgarmester); a 4. paraméterrel felülírható.
+//
+//  --3d: a 2D döntéskártyás minta helyett a 3D kezdőjáték kerül a projektbe (sablon-3d/: F stílusú sziget, DS.hud keret, F_MOTION mozgás,
+//  mérő bekötve, meter.config.json) – docs/jatek-iranyelvek.md 11. A névben és a leírásban ne legyen számjegy (a forrás-ellenőr megfogná).
 //
 //  Mit csinál: 1) átmásolja a sablont (sablon/) a névvel és leírással kitöltve; 2) átmásolja a kit közös fájljait
 //  (KIT-FILES.json „sync” + „sablon”); 3) elkészíti az offline fájllistát; 4) beírja a KIT-VERZIO fájlt (melyik kit-verzióból
@@ -13,8 +16,11 @@
 // ============================================================
 const fs = require('fs'), path = require('path'), { execFileSync } = require('child_process');
 const KIT = path.join(__dirname, '..');
-const [dest, name, desc, idArg] = process.argv.slice(2);
-if(!dest || !name){ console.log('Használat: node tools/uj-jatek.js <célmappa> "<Játék neve>" ["leírás"] [azonosító]'); process.exit(1); }
+const argv = process.argv.slice(2), IS_3D = argv.includes('--3d');
+const [dest, name, desc, idArg] = argv.filter(a => a !== '--3d');
+if(!dest || !name){ console.log('Használat: node tools/uj-jatek.js <célmappa> "<Játék neve>" ["leírás"] [azonosító] [--3d]'); process.exit(1); }
+// a név és a leírás a tartalomba kerül, ahol szám csak forrással állhat (tests/check-forras.js): jobb itt megállni, mint félkész mappát hagyni
+if(/\d/.test(name + (desc || ''))){ console.log('A névben és a leírásban ne legyen számjegy (pl. „3D”): a forrás-ellenőr megállítaná a létrehozást. Írd ki betűvel, vagy hagyd el.'); process.exit(1); }
 const DEST = path.resolve(dest.replace(/^~/, process.env.HOME));
 // Azonosító (slug): kisbetű, ékezet nélkül, [a-z0-9] és kötőjel, „beeco-” előtag nélkül
 const slug = s => String(s).toLowerCase().replace(/[áàâä]/g, 'a').replace(/[éèêë]/g, 'e').replace(/[íìîï]/g, 'i')
@@ -34,6 +40,12 @@ function copy(from, to, fillIt){
   if(fillIt && TEXT.test(path.basename(from))) fs.writeFileSync(to, fill(fs.readFileSync(from, 'utf8'))); else fs.copyFileSync(from, to);
 }
 copy(path.join(KIT, 'sablon'), DEST, true);                                      // 1) sablon
+if(IS_3D){                                                                       // 1b) a 3D kezdőjáték a 2D minta helyére; a jegyzete a CLAUDE.md végére
+  copy(path.join(KIT, 'sablon-3d'), DEST, true);
+  const note = path.join(DEST, 'CLAUDE-3d.md'), md = path.join(DEST, 'CLAUDE.md');
+  fs.writeFileSync(md, fs.readFileSync(md, 'utf8').replace('(mintajáték: döntés-kártyák + rendszerértékek + profil)', '(3D kezdőjáték: „Keresd meg!”)').trimEnd() + '\n\n' + fs.readFileSync(note, 'utf8'));
+  fs.unlinkSync(note);
+}
 for(const p of M.sync.concat(M.sablon)){                                        // 2) a kit közös fájljai
   const src = path.join(KIT, p); if(fs.existsSync(src)) copy(src, path.join(DEST, p), false);
 }

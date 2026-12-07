@@ -26,6 +26,14 @@ Hol tart egy játék? `node ~/CLAUDE/beeco-jatek-kit/tools/kit-sync.js <projekt>
 * **Irányelvek:** a `docs/jatek-iranyelvek.md` 0., 8., 9., 11., 12., 13. pontja frissült, új 9a. pont a mérésről; a kalauz (`web/kit.html`) három új csempét kapott. Mind a `KIT-FILES.json` „sync” listáján.
 * **Nyitott:** Ági jóváhagyása (Lapolt formák, mozgás); egyik sem futott még valódi játékban és valódi telefonon; a referencia-telefonok és a javasolt keretek jóváhagyása HIÁNYZIK.
 
+**3D kezdőjáték a sablonban (Javaslat 49, állapot: javaslat).** MELLÉK, csak bővítés: a 2D sablon és a meglévő hívások nem változnak.
+
+* **Új játék 3D-ben:** `node tools/uj-jatek.js <mappa> "<név>" "<leírás>" --3d` – a `sablon-3d/` réteg kerül a projektbe: „Keresd meg!” mintajáték F stílusú szigeten, `DS.hud` kerettel, `F_MOTION` mozgással, bekötött telefonos mérővel (`?meter=1`) és `meter.config.json`-nal.
+* **`DS.hud`:** a Menüben választható „Beállítások” gomb (`menu.onSettings`); a váz a rajta kívüli ablak fókuszát nem viszi el.
+* **`tools/uj-jatek.js`:** ha a névben vagy a leírásban számjegy van, előre megáll (eddig félúton állt meg a forrás-ellenőrnél).
+* **`KIT-FILES.json`** a közös fájlok között: a projektbe is átkerül, így a `tools/game-audit.js` ott is meg tudja különböztetni a készlet és a játék saját fájljait.
+* **Teszt:** `tests/check-starter3d.js`; a `tests/check-hud.js` a „Beállítások” gombot is nézi.
+
 ## 1.58.0 – 2026-12-07
 
 **F stílus: low poly, „Méz és olíva” – választható 3D-megjelenés a B szint mellé (Javaslat 44, `docs/javaslatok/44-f-stilus-3d.md`, állapot: javaslat).** MELLÉK, csak bővítés: a `MODEL`, az `ART.MAT`, a `DS.world` és a meglévő modellek változatlanok; név nem tűnt el.
