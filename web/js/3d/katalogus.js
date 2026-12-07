@@ -2,7 +2,8 @@
 //  3D MODELL-KATALÓGUS – a kit összes kódból épített modellje egy listában, alapértelmezett méretekkel
 //
 //  Ebből dolgozik a galéria (web/modellek.html) és a teszt (tests/check-3d.js). Egy tétel:
-//    { id, group, name, desc, front?, variants:[ { label, call, build } ] }   (front:'-z' = az eleje −Z felé néz, pl. a Hűtő-mester tárgyai)
+//    { id, group, name, desc, front?, style?, scene?, variants:[ { label, call, build } ] }   (front:'-z' = az eleje −Z felé néz, pl. a Hűtő-mester tárgyai;
+//      style:'F' = F stílusú tárgy (3d/f-modellek.js – saját keret: F_STYLE.RULES.tris), scene:true = több tárgyból álló minta-jelenet)
 //  • call  = a másolható hívás, pontosan így írd a játékba (a teszt ellenőrzi, hogy ugyanazt építi, mint a build)
 //  • build = () => modell, vagy RÉSZEK objektuma ({ body, heat, … }) – a részeket a galéria külön kapcsolja
 //  Új modell: a builder a 3d/ (vagy vilag/) fájlba, ide egy tétel – a galéria és a teszt magától felveszi.
@@ -12,9 +13,10 @@
   const g = n => root[n];                                              // a builder-globálisok (böngészőben window, Node-ban globalThis)
   const hex = c => g('MODEL').hexOf(c);                                // tartalom-szín a palettából (pl. a kuka színe)
   const v = (label, call, build) => ({ label, call, build });
-  const GROUPS = ['Szelektálj!', 'Hűtő-mester', 'Ökos-rejtély ház', 'Matricaház', 'Közös növényzet és kert', 'Égbolt és sziget', 'Élő kert', 'Élő birtok', 'Méhesd', 'Méhpilóta', 'Közösségi Kaptár'];
+  const GROUPS = ['Szelektálj!', 'Hűtő-mester', 'Ökos-rejtély ház', 'Matricaház', 'Közös növényzet és kert', 'Égbolt és sziget', 'Élő kert', 'Élő birtok', 'Méhesd', 'Méhpilóta', 'Közösségi Kaptár', 'F low poly (Méz és olíva)', 'F háztartás (Méz és olíva)'];
 
   const SZ = () => g('SZ_MODELS'), HU = () => g('HUTO_MODELS'), RZ = () => g('RZ_MODELS'), OT = () => g('OT_MODELS'), VM = () => g('VILAG_MODELS'), EK = () => g('EK_MODELS'), VA = () => g('VAROS_MODELS'), KP = () => g('KP_MODELS'), BT = () => g('BT_MODELS'), KZ = () => g('KZ_MODELS'), K = () => g('MODEL');
+  const FM = () => g('F_MODELS'), FK = () => g('F_STYLE').K, fv = (label, name, args) => v(label, 'F_MODELS.' + name + '(F_STYLE.K' + (args ? ', ' + args : '') + ')', () => FM()[name](FK(), args ? new Function('return ' + args)() : undefined));
   const LIST = [
     // ---------------- Szelektálj! ----------------
     { id:'sz-bin', group:'Szelektálj!', name:'Szelektív kuka', desc:'4 valódi forma: kerekes kuka, gyűjtődoboz, olajos hordó, üveggyűjtő harang. Tábla-oszlop hátul, ikon-hely: m.icon.',
@@ -202,6 +204,36 @@
         v('Köszönőfal', "KZ_MODELS.fal(MODEL, { tipus:'koszono', db:9 })", () => KZ().fal(K(), { tipus:'koszono', db:9 })) ] },
     { id:'kz-kikoto', group:'Közösségi Kaptár', name:'Kikötő vitorlással', desc:'Stég és vitorlás (a havi retró jelképe). Részek: molo, hajo – a hajó külön ringatható.', variants:[ v('Alap', 'KZ_MODELS.kikoto(MODEL)', () => KZ().kikoto(K())) ] },
     { id:'kz-kapu', group:'Közösségi Kaptár', name:'Kapu', desc:'Két hatszög-oszlop, gerenda, fölötte hatszög-keret – a nyilvános belépő (beeco.hu).', variants:[ v('Alap', 'KZ_MODELS.kapu(MODEL)', () => KZ().kapu(K())) ] },
+    // ---------------- F low poly (3d/f-modellek.js; JAVASLAT – docs/javaslatok/44-f-stilus-3d.md; szabályok: docs/3d-vilag.md 9.) ----------------
+    { id:'f-tile', group:'F low poly (Méz és olíva)', style:'F', name:'Hatszög-csempe', desc:'Fű két közeli zöldben, néhány nagy foltban; két földréteg; alatta lógó szikla. Sugár 3,1.', variants:[ fv('Alap', 'tile'), fv('Ősz', 'tile', "{ season:'osz' }"), fv('Tél', 'tile', "{ season:'tel' }") ] },
+    { id:'f-tree', group:'F low poly (Méz és olíva)', style:'F', name:'Lombos fa (állapot a tárgyon)', desc:'Ágas törzs, hat külön lombtömb. Az állapot a lombon látszik: szomjas, rendben, jól van. { parts:true } → trunk + crown (a lomb külön mozgatható).',
+      variants:[ fv('Rendben', 'tree'), fv('Szomjas', 'tree', '{ mood:0, patch:true }'), fv('Jól van', 'tree', '{ mood:2, patch:true }'), fv('Ősz', 'tree', "{ season:'osz' }"), fv('Tél', 'tree', "{ season:'tel' }"), fv('Részek', 'tree', '{ parts:true }') ] },
+    { id:'f-pine', group:'F low poly (Méz és olíva)', style:'F', name:'Fenyő', desc:'Négy egymásra tett, hétoldalú kúp; minden évszakban olíva marad.', variants:[ fv('Alap', 'pine') ] },
+    { id:'f-bush', group:'F low poly (Méz és olíva)', style:'F', name:'Bokor', desc:'Négy lombtömb három zöldben, négy bogyó.', variants:[ fv('Alap', 'bush'), fv('Ősz', 'bush', "{ season:'osz' }") ] },
+    { id:'f-small', group:'F low poly (Méz és olíva)', style:'F', name:'Apróságok', desc:'Palánta, fűcsomó, virág, gomba – a csempén ezek a szórás és az apróság (a keretük ezért kisebb).',
+      variants:[ fv('Palánta', 'seedling'), fv('Fűcsomó', 'tuft'), fv('Virág', 'flower'), fv('Mézszín virág', 'flower', "{ color:'honey' }"), fv('Gomba', 'mushroom') ] },
+    { id:'f-land', group:'F low poly (Méz és olíva)', style:'F', name:'Táj-elemek', desc:'Szikla (tizenkét lapú tömbök), farönk, felhő.', variants:[ fv('Szikla', 'rock'), fv('Farönk', 'log'), fv('Felhő', 'cloud') ] },
+    { id:'f-garden', group:'F low poly (Méz és olíva)', style:'F', name:'Kert', desc:'Magaságyás, locsolókanna, komposztáló nyitott tetővel.', variants:[ fv('Magaságyás', 'bed'), fv('Locsolókanna', 'can'), fv('Komposztáló', 'compost') ] },
+    { id:'f-bin', group:'F low poly (Méz és olíva)', style:'F', name:'Kuka (állapot a tárgyon)', desc:'A telítettség a kukán látszik: szintcsík az elején, tele állapotban nyitva marad a fedél és kilóg a tartalom. { parts:true } → body, lid, level, over + pivots (a „Részek” nézet minden részt teljes méretben mutat; a játék méretezi és forgatja őket).',
+      variants:[ fv('Sárga', 'bin'), fv('Kék', 'bin', "{ color:'binBlue' }"), fv('Üres', 'bin', '{ fill:0 }'), fv('Félig', 'bin', '{ fill:0.5 }'), fv('Tele', 'bin', '{ fill:1 }'), fv('Részek', 'bin', '{ fill:0.5, parts:true }') ] },
+    { id:'f-sample', group:'F low poly (Méz és olíva)', style:'F', scene:true, name:'Minta-sziget', desc:'A csempe-szabály egy képen: 1 főszereplő (komposztáló), 2 kísérő (fa, fenyő), 3 apróság (bokor, palánták, kanna), szórás. Részek: tile, hero, companions, small, scatter.',
+      variants:[ fv('Alap', 'sampleTile'), fv('Ősz', 'sampleTile', "{ season:'osz' }"), fv('Tél', 'sampleTile', "{ season:'tel' }") ] },
+    // ---------------- F háztartás (3d/f-haztartas.js; 1 egység ≈ 0,5 m; JAVASLAT – docs/javaslatok/44-f-stilus-3d.md) ----------------
+    { id:'f-vacuum', group:'F háztartás (Méz és olíva)', style:'F', name:'Porszívó', desc:'Szánkós porszívó: test két nagy kerékkel, gégecső, szívócső, szívófej.', variants:[ fv('Mézszín', 'vacuum'), fv('Piros', 'vacuum', "{ color:'red' }") ] },
+    { id:'f-robot', group:'F háztartás (Méz és olíva)', style:'F', name:'Robotporszívó', desc:'Lapos korong ütközőperemmel és lézeres toronnyal. Bekapcsolva zöld a jelzőfénye.', variants:[ fv('Kikapcsolva', 'robotVacuum'), fv('Bekapcsolva', 'robotVacuum', '{ on:true }') ] },
+    { id:'f-iron', group:'F háztartás (Méz és olíva)', style:'F', name:'Vasaló', desc:'Hegyes orrú talp, színes ház, ívelt fogantyú, hőfokszabályzó.', variants:[ fv('Kék', 'iron'), fv('Narancs', 'iron', "{ color:'orange' }") ] },
+    { id:'f-hairdryer', group:'F háztartás (Méz és olíva)', style:'F', name:'Hajszárító', desc:'Fektetve: szűkülő fúvóka, hátul rács, a nyelén kapcsoló.', variants:[ fv('Narancs', 'hairDryer'), fv('Kék', 'hairDryer', "{ color:'binBlue' }") ] },
+    { id:'f-heater', group:'F háztartás (Méz és olíva)', style:'F', name:'Hősugárzó (állapot a tárgyon)', desc:'Krémszínű ház három fűtőszállal. Bekapcsolva a szálak izzanak, a kapcsoló piros.', variants:[ fv('Kikapcsolva', 'heater'), fv('Bekapcsolva', 'heater', '{ on:true }') ] },
+    { id:'f-dehumidifier', group:'F háztartás (Méz és olíva)', style:'F', name:'Páramentesítő', desc:'Álló fehér doboz: elöl légrács és víztartály vízszinttel, fönt kezelőpanel.', variants:[ fv('Kikapcsolva', 'dehumidifier'), fv('Bekapcsolva', 'dehumidifier', '{ on:true }') ] },
+    { id:'f-toaster', group:'F háztartás (Méz és olíva)', style:'F', name:'Kenyérpirító', desc:'Színes ház két nyílással, oldalt lenyomó kar és forgatógomb.', variants:[ fv('Pirítóssal', 'toaster'), fv('Üresen', 'toaster', '{ toast:false }'), fv('Mézszín', 'toaster', "{ color:'honey' }") ] },
+    { id:'f-blender', group:'F háztartás (Méz és olíva)', style:'F', name:'Turmixgép', desc:'Motoros talp, fölfelé szélesedő kehely, fedél, fül. A turmix színe állítható.', variants:[ fv('Zöld turmix', 'blender'), fv('Epres turmix', 'blender', "{ color:'red' }") ] },
+    { id:'f-airfryer', group:'F háztartás (Méz és olíva)', style:'F', name:'Forrólevegős sütő', desc:'Nyolcszögű, fölül szűkülő test, elöl kihúzható kosár, forgatógomb és kijelző.', variants:[ fv('Kikapcsolva', 'airFryer'), fv('Bekapcsolva', 'airFryer', '{ on:true }') ] },
+    { id:'f-soda', group:'F háztartás (Méz és olíva)', style:'F', name:'Szódagép', desc:'Talp, torony, előrenyúló fej nyomógombbal, alatta palack vízzel.', variants:[ fv('Fehér', 'sodaMaker'), fv('Grafit', 'sodaMaker', "{ color:'graphite' }") ] },
+    { id:'f-pc', group:'F háztartás (Méz és olíva)', style:'F', name:'Asztali gép monitorral (állapot a tárgyon)', desc:'Gépház, monitor, billentyűzet, egér. Bekapcsolva világít a képernyő és a jelzőfény.', variants:[ fv('Kikapcsolva', 'desktopPc'), fv('Bekapcsolva', 'desktopPc', '{ on:true }') ] },
+    { id:'f-printer', group:'F háztartás (Méz és olíva)', style:'F', name:'Nyomtató', desc:'Fehér ház, hátul papíradagoló, elöl kiadótálca egy lappal, kezelőpanel.', variants:[ fv('Kikapcsolva', 'printer'), fv('Bekapcsolva', 'printer', '{ on:true }') ] },
+    { id:'f-console', group:'F háztartás (Méz és olíva)', style:'F', name:'Játékkonzol', desc:'Lapos doboz sötét sávval, előtte kontroller. Bekapcsolva kék a jelzőfénye.', variants:[ fv('Kikapcsolva', 'gameConsole'), fv('Bekapcsolva', 'gameConsole', '{ on:true }') ] },
+    { id:'f-powerstrip', group:'F háztartás (Méz és olíva)', style:'F', name:'Kapcsolós elosztó (állapot a tárgyon)', desc:'Négy aljzat, billenőkapcsoló, kábel. Bekapcsolva a kapcsoló piros és átbillen.', variants:[ fv('Kikapcsolva', 'powerStrip'), fv('Bekapcsolva', 'powerStrip', '{ on:true }'), fv('Három dugóval', 'powerStrip', '{ on:true, plugs:3 }') ] },
+    { id:'f-smartplug', group:'F háztartás (Méz és olíva)', style:'F', name:'Okoskonnektor', desc:'Fehér kocka: elöl aljzat és jelzőfény, hátul csatlakozótüskék.', variants:[ fv('Kikapcsolva', 'smartPlug'), fv('Bekapcsolva', 'smartPlug', '{ on:true }') ] },
   ];
 
   // segéd: modell vagy részek → [[részNév, modell], …]

@@ -11,6 +11,16 @@ A kit verziószáma a `VERSION` fájlban van, **szemantikus verziózással** (F�
 a játékokban `node ~/CLAUDE/beeco-jatek-kit/tools/kit-sync.js .` (ez beírja a projekt `KIT-VERZIO` fájljába az új verziót).
 Hol tart egy játék? `node ~/CLAUDE/beeco-jatek-kit/tools/kit-sync.js <projekt> --check` – kiírja a projekt és a kit verzióját.
 
+## Készül
+
+**F stílus: low poly, „Méz és olíva” – választható 3D-megjelenés a B szint mellé (Javaslat 44, `docs/javaslatok/44-f-stilus-3d.md`, állapot: javaslat).** MELLÉK, csak bővítés: a `MODEL`, az `ART.MAT`, a `DS.world` és a meglévő modellek változatlanok; név nem tűnt el.
+
+* **Új fájlok:** `web/js/3d/f-stilus.js` (`F_STYLE`: paletta évszakokkal, szabály-számok, anyag, fény, F készlet `F_STYLE.K`, meglévő tárgy átöltöztetése `F_STYLE.reskin`) és `web/js/3d/f-modellek.js` (`F_MODELS`: csempe, lombos fa három állapottal, fenyő, bokor, palánta, fűcsomó, virág, gomba, szikla, farönk, felhő, magaságyás, locsolókanna, komposztáló, kuka szintcsíkkal és nyitható fedéllel, minta-sziget).
+* **F háztartás:** `web/js/3d/f-haztartas.js` 15 háztartási géppel bővíti az `F_MODELS`-t (lépték: 1 egység ≈ 0,5 m): porszívó, robotporszívó, vasaló, hajszárító, hősugárzó, páramentesítő, kenyérpirító, turmixgép, forrólevegős sütő, szódagép, asztali gép monitorral, nyomtató, játékkonzol, kapcsolós elosztó, okoskonnektor. Az állapot a tárgyon látszik: `{ on:true }` → izzó fűtőszál, világító képernyő, jelzőfény, átbillent kapcsoló. A közös segédek az `F_MODELS.shape` alatt érhetők el (nem builder).
+* **Katalógus és galéria:** két új csoport: „F low poly (Méz és olíva)” (9 tétel, 32 változat) és „F háztartás (Méz és olíva)” (15 tétel, 32 változat); a `web/modellek.html` „Stílus” váltóval bármelyik meglévő tárgyat megmutatja F-ben (`#id/változat/F`).
+* **Teszt:** a `tests/check-3d.js` az F tételeket az F kerettel méri (8–2 000 △, minta-jelenet ≤ 8 000 △); a B tételek kerete változatlan.
+* **Dokumentáció:** `docs/3d-vilag.md` 9. pont, `docs/javaslatok/44-f-stilus-3d.md`. Nyitott: Ági jóváhagyása, a mozgás szabálya, mérés valódi telefonon.
+
 ## 1.57.0 – 2026-10-16
 
 **DataTable: a „Kényelmes / Sűrű” kapcsoló alapból nincs, az alapsűrűség „sűrű”** (Kristóf kérése 2026-10-16: sehol nincs sűrűség-kapcsoló, a táblák mindig sűrűek). MELLÉK a Kristóf-féle döntés szerint, de **alapérték-változás** – a fogyasztóknál ezt kell tudni:
