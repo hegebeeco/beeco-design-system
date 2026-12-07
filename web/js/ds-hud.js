@@ -11,7 +11,7 @@
 //  hud.score(50) · hud.time(12) → napszak 1|2|3 · hud.say(szöveg, hangulat) · hud.main(felirat, fn) · hud.main(null)
 //  hud.good('Szép! +10')  – legfeljebb három szó, magától eltűnik · hud.retry()  – „Majdnem!”, NEM lép tovább magától → hud.clear()
 //  hud.intro({ title, goal, rules:[[ikon, szöveg]], start, onStart }) · hud.end({ stars, title, line, stats:[[ikon, szöveg]], learned, next, onNext })
-//  hud.openMenu() · hud.closeMenu() · hud.close() (panel be) · hud.paused · hud.blocked · hud.panel ('intro'|'end'|'menu'|null) · hud.el · hud.destroy()
+//  hud.openMenu() · hud.closeMenu() · hud.close() (panel be) · hud.refresh() (a nyitott Menü újraolvassa a hang állapotát) · hud.paused · hud.blocked · hud.panel ('intro'|'end'|'menu'|null) · hud.el · hud.destroy()
 //  további beállítás: lowAt (hány mp-nél vajszínű az idő; 0 = soha), silent:true (nincs hang és rezgés), onBlock(igaz|hamis) (álló telefon)
 //  Szünet: onPause, ha nyílik a Menü vagy futó kör közben álló helyzetbe fordul a telefon; onResume, ha mindkettő megszűnt. hud.paused: áll-e a játék.
 //  Bevezető és kör vége alatt a váz nem szól a játéknak, és az addigi szünet onResume nélkül ér véget: állapotot állíts vele, ne számlálót.
@@ -89,7 +89,7 @@
       intro(p){ show('intro', html.intro(p), { start:p.onStart }); sync(); }, end(p){ api.clear(); show('end', html.end(p), { next:p.onNext }); sync(); },   // nyitott menü fölé is jöhet: a szünet ilyenkor véget ér, onResume nélkül
       openMenu(){ if(panel) return; show('menu', menuMarkup()); sync(); },
       closeMenu(){ if(panel !== 'menu') return; hide(); menuBtn.focus({ preventScroll:true }); sync(); },
-      close(){ hide(); sync(); refocus(); }, destroy(){ destroyed = true; clearTimeout(timer); el.removeEventListener('click', onClick); document.removeEventListener('keydown', onKey); if(mq){ if(mq.removeEventListener) mq.removeEventListener('change', onTurn); else mq.removeListener(onTurn); } el.remove(); },
+      close(){ hide(); sync(); refocus(); }, refresh(){ if(panel === 'menu') $('center').innerHTML = menuMarkup(); }, destroy(){ destroyed = true; clearTimeout(timer); el.removeEventListener('click', onClick); document.removeEventListener('keydown', onKey); if(mq){ if(mq.removeEventListener) mq.removeEventListener('change', onTurn); else mq.removeListener(onTurn); } el.remove(); },
     };
     function onClick(e){
       const b = e.target.closest('[data-hud-act]'); if(!b || !el.contains(b)) return; const a = b.dataset.hudAct;

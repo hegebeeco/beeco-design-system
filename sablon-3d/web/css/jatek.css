@@ -9,4 +9,5 @@ body { margin:0; background:var(--bg); color:var(--ink); font-family:var(--body)
 /* beállítások: a Menüből nyílik (hang, zene, rezgés, kevesebb mozgás, nagyobb betűk) */
 #beallPanel { position:fixed; inset:0; z-index:var(--z-popup); display:flex; align-items:center; justify-content:center; padding:var(--sp-4); background:var(--scrim); }
 #beallPanel.hidden { display:none; }
+.jtNoGl { position:absolute; left:50%; top:50%; transform:translate(-50%, -50%); width:min(440px, calc(100% - 2 * var(--sp-4))); text-align:left; }
 .jtBeallBox { position:relative; width:min(520px, 100%); max-height:92vh; overflow-y:auto; } .jtBeallX { position:absolute; top:12px; right:12px; }

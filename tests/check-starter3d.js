@@ -25,7 +25,10 @@ t('rossz koppintás: „Majdnem!”, a cél marad (nem lép tovább magától)',
 t('a találati kör legalább 22 képpont sugarú (44 képpont átmérő)', () => { const m = scene.match(/MIN_HIT_PX = (\d+)/); assert(m && Number(m[1]) >= 22); });
 t('nincs nyers szín a réteg CSS- és JS-fájljaiban', () => { for(const [f, s] of [['jatek.css', css], ['jatek.js', game], ['scene.js', scene]]) assert.deepStrictEqual(s.replace(/&#\d+;/g, '').match(/#[0-9a-f]{3,8}\b|rgba?\(|hsla?\(/gi) || [], [], f); });
 t('a mérés két fektetett méreten fut (állva a játék szünetben áll)', () => { const c = JSON.parse(read('meter.config.json').replace(/\{\{NEV\}\}/g, 'x')); for(const p of c.pages) for(const [w, h] of p.viewports) assert(w > h, `${w}×${h}`); });
-t('a játékindító ismeri a --3d kapcsolót, és a számjegyes nevet előre megállítja', () => { const u = fs.readFileSync(path.join(ROOT, 'tools/uj-jatek.js'), 'utf8'); assert(u.includes("'--3d'")); assert(u.includes("'sablon-3d'")); assert(/\\d\/\.test\(name/.test(u)); });
+t('a játékindító ismeri a --3d kapcsolót, és a számjegyes nevet előre megállítja', () => { const u = fs.readFileSync(path.join(ROOT, 'tools/uj-jatek.js'), 'utf8'); assert(u.includes("'--3d'")); assert(u.includes("'sablon-3d'")); assert(/\[\\d%\]\/\.test\(name\)/.test(u));
+  assert(fs.readFileSync(path.join(ROOT, 'sablon/CLAUDE.md'), 'utf8').includes('(mintajáték: döntés-kártyák + rendszerértékek + profil)'), 'a sablon CLAUDE.md állapot-sora megváltozott: az uj-jatek.js cseréje nem találna'); });
+t('3D nélkül (nincs WebGL) üzenet jelenik meg, nem üres lap; a Beállítások Esc-je és Tab-ja a saját ablakában marad', () => { assert(/try\{ view = GameScene\.create/.test(game)); assert(/role="alert"/.test(game)); assert(/addEventListener\('keydown'[\s\S]{0,900}\}, true\)/.test(game)); });
+t('a leltár csak a kit felől megy a projektbe (--vissza kihagyja)', () => assert(/mode === '--vissza' && f === 'KIT-FILES\.json'/.test(fs.readFileSync(path.join(ROOT, 'tools/kit-sync.js'), 'utf8'))));
 
 console.log(`3D kezdőjáték: ${n} próba, ${n - fails.length} rendben`);
 if(fails.length){ console.log(fails.map(f => '✗ ' + f).join('\n')); process.exit(1); }

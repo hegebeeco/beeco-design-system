@@ -41,6 +41,7 @@ function showIntro(){
 }
 // Indítás (a tools/smoke.js és a meter.config.json is ezt hívja) – a bevezető nélkül, azonnal indul a kör
 function jatekStart(){
+  if(!view) return;                                                                    // a 3D nem indult el: nincs mit indítani
   if(beecoBridge.fut()) beecoBridge.meres('quit');
   resetRound(); beecoHang.zeneStart(); beecoBridge.meres('start');
   round.running = true; nextTarget(); if(!hud.paused) view.run();   // álló telefonon a váz szünetet kér: a kör majd az onResume-ra indul
@@ -73,28 +74,40 @@ function onFrame(dt){                                                           
 
 // beállítások (a közös keretből): hang, zene, rezgés, kevesebb mozgás, nagyobb betűk – a Menü „Beállítások” gombja nyitja
 const settingsPanel = document.getElementById('beallPanel'), settingsRows = settingsPanel.querySelector('.jtBeallSorok');
-settingsPanel.querySelector('.jtBeallX').innerHTML = pic('close'); keretBeallitasok.bekot(settingsRows);
+const settingsOpen = () => !settingsPanel.classList.contains('hidden');
 function openSettings(){ settingsRows.innerHTML = keretBeallitasok.panelHTML(); settingsPanel.classList.remove('hidden'); settingsPanel.querySelector('button').focus(); }
-const closeSettings = () => { settingsPanel.classList.add('hidden'); const b = host.querySelector('[data-hud-act="settings"]'); if(b) b.focus(); };
+function closeSettings(){ if(!settingsOpen()) return; settingsPanel.classList.add('hidden'); hud.refresh(); const b = host.querySelector('[data-hud-act="settings"]'); if(b) b.focus(); }
 settingsPanel.addEventListener('click', e => { if(e.target === settingsPanel || e.target.closest('[data-ds-close]')) closeSettings(); });
-settingsPanel.addEventListener('keydown', e => { if(e.key === 'Escape'){ e.stopPropagation(); closeSettings(); } });   // az Esc előbb ezt zárja, nem a Menüt
+document.addEventListener('keydown', e => {                                            // amíg nyitva van: az Esc ezt zárja (nem a Menüt), a Tab benne marad – akkor is, ha a fókusz épp elveszett
+  if(!settingsOpen() || (e.key !== 'Escape' && e.key !== 'Tab')) return; e.stopPropagation();
+  if(e.key === 'Escape'){ closeSettings(); return; }
+  const f = [...settingsPanel.querySelectorAll('button, input, select, [tabindex]')], i = f.indexOf(document.activeElement);
+  e.preventDefault(); if(f.length) f[e.shiftKey ? (i <= 0 ? f.length - 1 : i - 1) : (i < 0 || i === f.length - 1 ? 0 : i + 1)].focus();
+}, true);
+function leaveRound(){ if(beecoBridge.fut()) beecoBridge.meres('quit'); round.running = false; closeSettings(); view.pause(); }   // kilépés és a kioszk tétlenségi alaphelyzete
 
-view = GameScene.create(host, { onFrame });
-hud = DS.hud.mount(host, { score:0, time:ROUND_SECONDS, total:ROUND_SECONDS, say:'', sky:document.getElementById('sky'), landscape:true,
-  onPhase:p => view.setPhase(p),                                                       // ahogy fogy az idő, lemegy a nap, melegebb a fény
-  menu:{ onPause:() => view.pause(),                                                   // a váz többször is szólhat: csak állapotot állítunk, számlálót nem
-    onResume:() => { if(round.running) view.run(); },
-    onRestart:() => jatekStart(),
-    onSettings:openSettings,                                                           // Menü → Beállítások (a játék közben áll)
-    onExit:() => { if(beecoBridge.fut()) beecoBridge.meres('quit'); round.running = false; view.pause(); if(keretKioszk.aktiv) keretKioszk.kezdolap(); else showIntro(); } } });
-host.addEventListener('pointerdown', e => {                                            // koppintás a szigeten (a gombok és panelek saját kezelést kapnak)
-  if(!round.running || hud.paused || hud.panel || e.target.closest('button')) return;
-  const id = view.pick(e.clientX, e.clientY); if(id) answer(id);
-});
-window.gameDebug = { target:() => round.target && round.target.id, screenOf:id => view.screenOf(id), renderer:() => view.renderer, state:() => ({ ...round, panel:hud.panel, mode:view.mode }),   // csak a tools/jatek-foto.js próbákhoz
-  setLeft:s => { round.left = s; } };
-// kioszk-mód (?kioszk=1): kezdőképernyő, tétlenségi alaphelyzet, képernyővédő, QR – különben a bevezető
-keretKioszk.indit({ cim:'{{NEV}}', alcim:'{{LEIRAS}}', kep:'assets/brand/roles/kacsint.webp',
-  kartyak:[{ id:'start', cim:'Indulhat a játék', alcim:'{{LEIRAS}}', ikon:'lombfa', kiemelt:true, cimke:'Rövid' }],
-  inditas:() => jatekStart(), alaphelyzet:() => showIntro() });
-showIntro();
+function boot(){
+  settingsPanel.querySelector('.jtBeallX').innerHTML = pic('close'); keretBeallitasok.bekot(settingsRows);
+  hud = DS.hud.mount(host, { score:0, time:ROUND_SECONDS, total:ROUND_SECONDS, say:'', sky:document.getElementById('sky'), landscape:true,
+    onPhase:p => view.setPhase(p),                                                     // ahogy fogy az idő, lemegy a nap, melegebb a fény
+    menu:{ onPause:() => view.pause(),                                                 // a váz többször is szólhat: csak állapotot állítunk, számlálót nem
+      onResume:() => { if(round.running) view.run(); },
+      onRestart:() => jatekStart(),
+      onSettings:openSettings,                                                         // Menü → Beállítások (a játék közben áll)
+      onExit:() => { leaveRound(); if(keretKioszk.aktiv) keretKioszk.kezdolap(); else showIntro(); } } });
+  host.addEventListener('pointerdown', e => {                                          // koppintás a szigeten (a gombok és panelek saját kezelést kapnak)
+    if(!round.running || hud.paused || hud.panel || e.target.closest('button')) return;
+    const id = view.pick(e.clientX, e.clientY); if(id) answer(id);
+  });
+  window.gameDebug = { target:() => round.target && round.target.id, screenOf:id => view.screenOf(id), renderer:() => view.renderer, state:() => ({ ...round, panel:hud.panel, mode:view.mode }),   // csak a tools/jatek-foto.js próbákhoz
+    setLeft:s => { round.left = s; } };
+  // kioszk-mód (?kioszk=1): kezdőképernyő, tétlenségi alaphelyzet, képernyővédő, QR – különben a bevezető
+  keretKioszk.indit({ cim:'{{NEV}}', alcim:'{{LEIRAS}}', kep:'assets/brand/roles/kacsint.webp',
+    kartyak:[{ id:'start', cim:'Indulhat a játék', alcim:'{{LEIRAS}}', ikon:'lombfa', kiemelt:true, cimke:'Rövid' }],
+    inditas:() => jatekStart(), alaphelyzet:() => { leaveRound(); showIntro(); } });
+  showIntro();
+}
+// ha a 3D nem tud elindulni (nincs WebGL, vagy nem töltött be a three.js), üres lap helyett egy mondat jelenik meg
+try{ view = GameScene.create(host, { onFrame }); }catch(e){ view = null; if(window.console) console.warn('{{NEV}}: a 3D jelenet nem indult el – ' + e.message); }
+if(view) boot();
+else host.insertAdjacentHTML('beforeend', `<div class="ds-panel jtNoGl" role="alert"><h1 class="ds-title">${esc('{{NEV}}')}</h1><p>Ez a játék 3D-ben fut, és ezen az eszközön most nem tud elindulni. Próbáld meg másik böngészőben vagy telefonon!</p></div>`);

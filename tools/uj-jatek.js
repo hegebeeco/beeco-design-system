@@ -7,7 +7,7 @@
 //  a „beeco-” előtag nélkül (~/CLAUDE/beeco-polgarmester → polgarmester); a 4. paraméterrel felülírható.
 //
 //  --3d: a 2D döntéskártyás minta helyett a 3D kezdőjáték kerül a projektbe (sablon-3d/: F stílusú sziget, DS.hud keret, F_MOTION mozgás,
-//  mérő bekötve, meter.config.json) – docs/jatek-iranyelvek.md 11. A névben és a leírásban ne legyen számjegy (a forrás-ellenőr megfogná).
+//  mérő bekötve, meter.config.json) – docs/jatek-iranyelvek.md 11. A névben ne legyen számjegy (a forrás-ellenőr megfogná).
 //
 //  Mit csinál: 1) átmásolja a sablont (sablon/) a névvel és leírással kitöltve; 2) átmásolja a kit közös fájljait
 //  (KIT-FILES.json „sync” + „sablon”); 3) elkészíti az offline fájllistát; 4) beírja a KIT-VERZIO fájlt (melyik kit-verzióból
@@ -19,8 +19,8 @@ const KIT = path.join(__dirname, '..');
 const argv = process.argv.slice(2), IS_3D = argv.includes('--3d');
 const [dest, name, desc, idArg] = argv.filter(a => a !== '--3d');
 if(!dest || !name){ console.log('Használat: node tools/uj-jatek.js <célmappa> "<Játék neve>" ["leírás"] [azonosító] [--3d]'); process.exit(1); }
-// a név és a leírás a tartalomba kerül, ahol szám csak forrással állhat (tests/check-forras.js): jobb itt megállni, mint félkész mappát hagyni
-if(/\d/.test(name + (desc || ''))){ console.log('A névben és a leírásban ne legyen számjegy (pl. „3D”): a forrás-ellenőr megállítaná a létrehozást. Írd ki betűvel, vagy hagyd el.'); process.exit(1); }
+// a név a tartalomba kerül (web/data/tartalom.json), ahol szám csak forrással állhat (tests/check-forras.js): jobb itt megállni, mint félkész mappát hagyni
+if(/[\d%]/.test(name)){ console.log('A játék nevében ne legyen számjegy vagy % (pl. „3D”): a forrás-ellenőr megállítaná a létrehozást. Írd ki betűvel, vagy hagyd el.'); process.exit(1); }
 const DEST = path.resolve(dest.replace(/^~/, process.env.HOME));
 // Azonosító (slug): kisbetű, ékezet nélkül, [a-z0-9] és kötőjel, „beeco-” előtag nélkül
 const slug = s => String(s).toLowerCase().replace(/[áàâä]/g, 'a').replace(/[éèêë]/g, 'e').replace(/[íìîï]/g, 'i')

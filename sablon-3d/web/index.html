@@ -23,7 +23,7 @@
 <body>
   <!-- a jelenet: ég (a nap lemegy), vászon; a keretet (DS.hud) a js/jatek.js teszi rá -->
   <main id="jatek" class="jtGame" aria-label="{{NEV}}"><div class="ds-ghud-sky" id="sky" data-time="1"><i class="ds-ghud-sun"></i></div><canvas role="img" aria-label="Sziget kukákkal, fákkal és virággal: koppints arra, amit a méh kér"></canvas></main>
-  <div id="beallPanel" class="hidden" role="dialog" aria-modal="true"><div class="ds-panel jtBeallBox"><button class="ds-icon-btn jtBeallX" data-ds-close aria-label="Bezárás"></button><h2 class="ds-title">Beállítások</h2><div class="jtBeallSorok"></div></div></div>
+  <div id="beallPanel" class="hidden" role="dialog" aria-modal="true" aria-labelledby="beallCim"><div class="ds-panel jtBeallBox"><button class="ds-icon-btn jtBeallX" data-ds-close aria-label="Bezárás"></button><h2 class="ds-title" id="beallCim">Beállítások</h2><div class="jtBeallSorok"></div></div></div>
   <!-- három.js r128 (cdnjs, ugyanaz, mint a web/jatekfelulet.html-ben) -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
   <script src="js/i18n.js"></script><script src="js/i18n/en-kit.js"></script>   <!-- nyelv: docs/nyelvek.md -->

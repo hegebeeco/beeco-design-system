@@ -41,7 +41,7 @@ const GameScene = (function(){
     }
 
     // ---- a ciklus: 'run' = fut · 'pause' = áll · 'settle' = a kör vége után csak addig, amíg valami mozog ----
-    let mode = 'pause', raf = 0, last = 0;
+    let mode = 'pause', raf = 0, last = 0, phase = 0;
     const frame = now => {
       raf = 0; const dt = last ? Math.min((now - last) / 1000, 0.25) : 0; last = now;
       if(opts.onFrame && mode === 'run') opts.onFrame(dt);
@@ -74,7 +74,7 @@ const GameScene = (function(){
       run:() => setMode('run'), pause:() => setMode('pause'), settle:() => setMode('settle'), get mode(){ return mode; },
       hop:id => { mo.hop(objects[id]); if(mode !== 'pause') kick(); }, tilt:id => { mo.tilt(objects[id]); if(mode !== 'pause') kick(); },   // szünetben a mozdulat áll (az update-et a ciklus hívja)
       reset:() => { mo.clear(); still(); },
-      setPhase:p => { rig.sun.color.copy(SUN).lerp(WARM, [0, 0.18, 0.42][p - 1]); rig.sun.intensity = FS.LIGHT.sun * [1, 0.95, 0.85][p - 1]; still(); } };
+      setPhase:p => { if(p === phase) return; phase = p; rig.sun.color.copy(SUN).lerp(WARM, [0, 0.18, 0.42][p - 1]); rig.sun.intensity = FS.LIGHT.sun * [1, 0.95, 0.85][p - 1]; still(); } };
   }
   return { create, ITEMS };
 })();
