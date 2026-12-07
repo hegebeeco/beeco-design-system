@@ -13,6 +13,8 @@ Hol tart egy játék? `node ~/CLAUDE/beeco-jatek-kit/tools/kit-sync.js <projekt>
 
 ## 1.59.0 – 2026-12-07
 
+**Játéktervezési folyamat: új `beeco-jatektervezes` skill (dokumentáció, nincs token- vagy API-változás).** Kilenc fázis kapukkal (brief → koncepció → játékterv → prototípus → vertical slice → gyártás → játékteszt → kiadás → utóélet), szigorúsági szintek és sablonok (`.claude/skills/beeco-jatektervezes/`). A `beeco-jatek` skill és a `docs/jatektervezes.md` erre mutat; a sablon `docs/jatekterv.md`-je és új `docs/dontesek.md`-je a kapudöntéseket rögzíti.
+
 **Web DS szabályai a fő ágon (dokumentáció, nincs token- vagy API-változás).** A beeco.hu webes DS-e eddig csak a `web-tokenek-tipo` ágon élt:
 * `docs/web-ds.md` (v2-es szabálykönyv: atomok → molekulák → organizmusok → sablonok, Webflow-komponensek azonosítóval) és a frissített `docs/weboldal.md`.
 * Javaslatlapok: 29, 30, 32–43 és az új 45 (`45-szolgaltatas-sor.md`; a munkaágon 44-es volt, de a 44-es szám a fő ágon már a 3D F stílusé). A `docs/javaslatok/README.md` táblázata és a következő szabad szám (46) frissítve.
