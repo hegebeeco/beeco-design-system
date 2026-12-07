@@ -2,6 +2,7 @@
 
 *Állapot: **javaslat** · készítette: Kristóf + Claude · dátum: 2026-12-05*
 *(Jóváhagyás után: **jóváhagyva** – lent a Döntés részben.)*
+*Az irányelvek képekkel, a játékok frissítéséhez: `docs/jatek-iranyelvek.md`.*
 
 ## 1. Igény
 - Hol kell: az új játékok és a mozgóképek 3D világa (a beeco Mozgókönyv „Irányelvek” fülén eldöntött irány, 2026-12-05).

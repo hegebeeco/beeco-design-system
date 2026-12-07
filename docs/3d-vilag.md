@@ -154,7 +154,8 @@ nem kell lazítani). Példa: a Kaptár `src/components/kaptar3d/`.
 
 Választható megjelenés a B szint mellé: kevés, nagy, szabályos lap, egyetlen fénybeállítás, kis paletta. **Aki nem hívja,
 nem kapja** – a `MODEL`, az `ART.MAT`, a `DS.world` és a meglévő játékok változatlanok. Nézd meg: `web/modellek.html#f-sample`,
-a „Stílus” váltóval bármelyik régi tárgy is megnézhető F-ben.
+a „Stílus” váltóval bármelyik régi tárgy is megnézhető F-ben. **Az irányelvek képekkel** (szín, forma, csempe, fény, állapot,
+mozgás, játékfelület, és hogyan frissíts egy játékot F-re): `docs/jatek-iranyelvek.md`.
 
 ```html
 <!-- three r128 · art · model-kit · (ds – csak az átöltöztetéshez) · 3d/f-stilus · 3d/f-modellek · (3d/f-haztartas – a háztartási gépekhez) -->

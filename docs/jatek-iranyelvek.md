@@ -1,0 +1,299 @@
+# Játék-irányelvek – F low poly, „Méz és olíva”
+
+*Állapot: **Kristóf döntései** (2026-12-01, 12-05, 12-07) · a formákhoz Ági jóváhagyása még kell · készítette: Kristóf + Claude*
+
+**A játékok arculatának a gazdája ez a tároló** (Kristóf döntése, 2026-12-07). A beeco Mozgókönyv
+(https://claude.ai/artifact/8z2Bgk27dop6BuAndgfouH, „Irányelvek” fül) a műhely: ott próbálunk és ott születik a döntés,
+a döntés pedig ide kerül. Ha a kettő eltér, a játékokra ez a fájl az irányadó, és az eltérést jelezd.
+
+Ez a lap azt írja le, **hogyan nézzen ki és hogyan viselkedjen egy beeco 3D játék** az új, F stílusban. A kód és a pontos
+számok helye: `docs/3d-vilag.md` 9. pont, `web/js/3d/f-stilus.js` (`F_STYLE`). A javaslatlap: `docs/javaslatok/44-f-stilus-3d.md`.
+
+## 0. Mi van kész, és mi nincs
+
+| Rész | Állapot | Hol van |
+|---|---|---|
+| 3D stílus: forma, paletta, fény, csempe | eldöntve; a formákhoz Ági jóváhagyása kell | kód: `F_STYLE`, `F_MODELS`; ez a lap 1–6. |
+| Tárgykészlet | 16 természeti és kerti tárgy, 15 háztartási gép; a régi tárgyak F-ben is megnézhetők | `web/js/3d/f-modellek.js`, `f-haztartas.js`, `web/modellek.html` |
+| Állapot a tárgyon | szabály eldöntve; a kuka és a fa próbadarab, Ági jóváhagyása kell | ez a lap 7.; `F_MODELS.bin`, `F_MODELS.tree` |
+| Mozgás 3D-ben | eldöntve (2026-12-07); **kód nincs hozzá**, játékban nem próbáltuk ki | ez a lap 8. |
+| Játékfelület | elrendezés és bőr eldöntve (2026-12-07); **a váz nincs a készletben** | ez a lap 9. |
+| Meglévő játékok | változatlanok: a B szint (`docs/rajzolas.md`) marad, amíg egy játékról külön döntés nincs | – |
+| Mérés valódi telefonon | HIÁNYZIK | – |
+
+![A 15 háztartási gép F stílusban, névvel](jatek-iranyelvek/gepek-15.webp)
+*A 15 háztartási gép (`f-haztartas.js`). A természeti és kerti tárgyak az 1. pont képén vannak.*
+
+## 1. Röviden: hét pont
+
+1. **A zaj a baj, a low poly marad.** A régi tárgyak véletlenül gyűrt gömbök; az újakon a lapok nagyok és szabályosak.
+2. **Nagy, szabályos lapok.** A henger 6–8 oldalú, a gömb 80 lapból áll, a kúp 7 oldalú. Ami sík, sík marad.
+3. **Részekből épülő fa.** Hajló törzs, két-három ág, nagy lombtömbök három zöldben. Apró levélcsomó nincs.
+4. **Méz és olíva, kevés színnel.** Ez az alappaletta mindenhez. Jelenetenként négy-öt színcsalád, átmenet és textúra nélkül.
+5. **Az árnyalatot a fény adja.** Erős, meleg nap alacsonyabbról, hosszú, lilás árnyék. Ettől válnak szét a lapok.
+6. **Egy csempe, egy gondolat.** Egy főszereplő, két kísérő, három apróság. A fű két közeli zöld, nagy foltokban.
+7. **Az állapot a tárgyon látszik.** A teli kuka és a szomjas fa magán mutatja, mi van vele. Szám csak mellé kerül, matricán.
+
+![Az F készlete: fenyő, lombos fa, szikla, bokor, farönk, fűcsomó, gomba, virág](jatek-iranyelvek/f-keszlet.webp)
+*Az F készlet természeti tárgyai: nagy, szabályos lapok, kevés szín, erős fény.*
+
+![Régi és új egymás mellett: kuka és mosógép B szinten, F-ben nézve, és az új F kuka](jatek-iranyelvek/regi-uj.webp)
+*Régi és új. A régi tárgy F színekkel és fénnyel is megnézhető (`F_STYLE.reskin`), de az új tárgy kevesebb, nagyobb lapból áll.*
+
+## 2. Színek
+
+A paletta neve **Méz és olíva**. A pontos értékek gazdája a kód: `F_STYLE.BASE` (21 színszerep). A legfontosabbak:
+
+| Szerep | Szín | Mire |
+|---|---|---|
+| Méz (`honey`) | `#FECF39` | kiemelés, gomb, virág |
+| Krém (`cream`) | `#FFF8E7` | háttér; a világos tónust is ez adja |
+| Fű (`grass`) | `#A8C64A` | talaj |
+| Levél (`leaf`, `leafLight`) | `#7E9A3A`, `#C8D645` | lomb |
+| Erdő, fenyő (`forest`, `pine`) | `#4A6426` | sötét lomb, fenyő |
+| Törzs, föld, fa (`trunk`, `soil`, `wood`) | `#5D300F`, `#7A4A1F`, `#E0A53C` | fa, ágyás, deszka |
+| Kő (`stone`) | `#EDE3C8` | szikla |
+| Víz, ég (`water`, `sky`) | `#92DDEA`, `#D2FAFC` | víz, üveg, égbolt |
+| Grafit (`graphite`) | `#4A4A4A` | út, fém, kerék |
+| Piros, narancs (`red`, `orange`) | `#D9482B`, `#F58A1F` | ritka kiemelés |
+
+![A Méz és olíva paletta szerepenként három tónusban, és a 60–30–10 arány](jatek-iranyelvek/szinek.webp)
+
+- **Három tónus minden színből:** a fény a szín 40% krémmel, az árnyék a szín 35% árnyéktintával (`#3F3A5C`, kékeslila).
+  Fekete vagy szürke árnyék nincs. Kódban: `'szerep:0…3'`.
+- **Arány:** a kép 60%-a nyugodt alap (fű, krém, ég), 30%-a tárgyszín, 10%-a méz. A méz arra való, amire figyelni kell.
+- **Egy tárgyon** legfeljebb három színcsalád, plusz a méz. Tárgyanként 4–6 lapos szín, textúra nélkül.
+- **Évszak:** ősszel és télen ugyanez a paletta megy áthangolva. Csak a fű és a lomb színe változik, a fenyő olíva marad
+  (`F_STYLE.withSeason('osz')`, `'tel'`).
+- **Bekapcsolt tárgy** jelzőszíne az alappalettából jön, évszaktól függetlenül.
+
+| Alap | Ősz | Tél |
+|---|---|---|
+| ![Erdei csempe az alappalettával](jatek-iranyelvek/f-csempe-erdo.webp) | ![Erdei csempe őszi színekkel](jatek-iranyelvek/evszak-osz.webp) | ![Erdei csempe téli színekkel](jatek-iranyelvek/evszak-tel.webp) |
+
+*Ugyanaz a csempe három hangolásban: csak a fű és a lomb változik.*
+
+## 3. Forma és háló
+
+- **Alapformákból rakjuk össze:** hasáb, henger, kúp, lapolt gömb, tizenkét lapú tömb, hatszög-lap, esztergált forma.
+  Egy elem egy alapforma.
+- **Rögzített oldalszám:** henger 6–8, kúp 7, gömb 80 lap (apróságnál 20), esztergált forma 8 oldal. Így minden tárgy
+  lapjai egyforma léptékűek.
+
+  ![Oldalszámok: henger 8, kúp 7, gömb 80 lap, apró gömb 20 lap; a 40 oldalú henger és az 1 280 lapú gömb túl sima](jatek-iranyelvek/oldalszam.webp)
+- **Lapos árnyalás mindenen.** A doboz éle le van törve (a méret kb. 5%-a), ez kapja el a fényt.
+- **Szerves forma:** a lombtömböt és a sziklát elforgatjuk, lapítjuk vagy nyújtjuk. A pontjait nem mozgatjuk el véletlenszerűen.
+- **Elemszám méret szerint:** apró tárgy 1–3 elem, közepes (kuka, ágyás) 4–10, nagy (fa, ház, jármű) 10–25.
+- **Háromszög-keret:** tárgyanként 8–2 000, a minta-jelenet legfeljebb 8 000 (a `tests/check-3d.js` méri). A B szint kerete
+  (300–1 200) változatlan.
+- **Zömök arányok:** a legvékonyabb elem a tárgy magasságának legalább 4%-a.
+- **Sziluett-próba:** 64 képponton, egy színnel kitöltve is felismerhető legyen.
+- **A részlet megépített geometria:** deszka, fogantyú, kerék külön elem. Ráfestett minta nincs.
+
+![Fa, fenyő és szikla tömören és hálóban](jatek-iranyelvek/halo.webp)
+*Három tárgy és a hálója: kevés, nagy, egyforma léptékű lap.*
+
+![A minta-jelenet tömören és hálóban, és az alaplap](jatek-iranyelvek/jelenet-halo.webp)
+*A minta-jelenet belefér a keretbe. Jobbra az alaplap, amire a csempe épül (4. pont).*
+
+## 4. Csempe
+
+- Egy főszereplő, két kísérő, legfeljebb három apróság. Ami ennél több, külön csempére kerül.
+- Szórás: legfeljebb öt fűcsomó, kavics, gomba vagy virág. Ezek nem számítanak tárgynak.
+- A felület legalább fele szabad. A fű két közeli zöldből áll, néhány nagy, lapos foltban. Háromszögekre tört, zajos fű nincs.
+- A legmagasabb tárgy hátul áll, a főszereplő a középponttól kicsit előrébb.
+- Az alaplap vastag, letört élű hatszög, alatta két földréteg és a lógó szikla: néhány nagy lapú, lefelé keskenyedő tömb.
+
+![A csempe receptje felülről: 1 főszereplő, 2 kísérő, 3 apróság; ellenpélda nyolc tárggyal; és egy megépített csempe](jatek-iranyelvek/csempe-recept.webp)
+*Balra a recept, középen az, amit kerülünk, jobbra egy megépített csempe.*
+
+![Erdő-csempe: főszereplő a fa, kísérő a fenyő és a szikla](jatek-iranyelvek/f-csempe-erdo.webp)
+*Erdő-csempe: a főszereplő a fa, a kísérő a fenyő és a szikla.*
+
+## 5. Fény és kamera
+
+- **Nap:** erős, meleg fehér, a kamera bal oldaláról, alacsonyabbról. Ettől hosszú a vetett árnyék.
+- **Visszfény:** hűvös, lilás. Az árnyékos lap is színes marad.
+- **Egy fénybeállítás van:** `F_STYLE.lights(THREE, scene, …)`. Minden jelenet ezt használja.
+- **Kamera:** izometrikus, 41° elfordítva, 34° magasról; állóképen mindig ugyanaz.
+- **Háttér:** egyszínű, a jelenet színeihez illő (krém, zsálya, sötét olíva). A háttér soha nem erősebb a jelenetnél.
+
+![Fény és kamera felülről és oldalról, mellette az eredmény](jatek-iranyelvek/feny-kamera.webp)
+*A számok a kódból: a nap a kamerától 75°-kal balra, 43° magasan áll (`F_STYLE`, `LIGHT`); a kamera 41° elfordítva, 34° magasról néz.*
+
+## 6. Mit hova
+
+| Elem | Mire való | Szabály |
+|---|---|---|
+| Szín | hangulat és anyag | A fenti paletta. A méz csak kiemelés. |
+| Forma | felismerhetőség | Alapformák. A hatszög a beeco jele: csempe, tábla, jelvény. |
+| Piktogram | helyek és kategóriák | A közös készletből. 3D tárgyra csak a hatszög-jel kerül. |
+| Matrica | méh, cím, szám, jutalom | 2D, a 3D jelenet fölött. |
+| Játék-UI | gomb, kártya, pontszám | A `ds-` elemek, mindig 2D-ben a jelenet fölött (9. pont). |
+| Méh | házigazda | Csak a meglévő képekből, 2D matricaként. 3D méh nincs; a méhet nem rajzoljuk újra, mérges méh nincs. |
+| Állapot | telítettség, szomjasság, fogyó készlet | A tárgyon látszik: szint, szín vagy forma mutatja (7. pont). |
+
+![Egy játékképernyő betűkkel jelölve: mi melyik rétegbe tartozik](jatek-iranyelvek/mit-hova.webp)
+*Egy képernyőn: mi 3D, mi 2D matrica, és mi a kezelőfelület. A kép minta, a számok rajta mintaadatok.*
+
+### Go / No-go
+
+![Négy fa: gyűrt gömb és sima gombóc (NO-GO), ágas fa és kúpokból rakott fenyő (GO)](jatek-iranyelvek/go-nogo-forma.webp)
+
+| GO | NO-GO |
+|---|---|
+| Nagy, szabályos lapok; rögzített oldalszám. | Véletlenül gyűrt felület, apró, zajos lapok. |
+| Ágas fa nagy lombtömbökkel; fenyő egymásra tett kúpokból. | Egyetlen gombóc lombkorona; sok apró levélcsomó. |
+| Méz és olíva, jelenetenként négy-öt színcsalád. | Fakó, kimosott szín; sáros, szürkés árnyék. |
+| Erős, meleg nap, hosszú, lilás árnyék; ugyanaz a fény mindenhol. | Háromszögekre tört, zajos fű. |
+| Megépített részlet: deszka, fogantyú, kerék. | Sima, fényes „gyurma” felület. |
+| Egy főszereplő csempénként, legfeljebb öt apróság szórásnak. | Hat-nyolc tárgy egy csempén. |
+| Az állapot a tárgyon látszik; a méh lehet huncut. | Fotós textúra és tusvonal a 3D-n; új, átrajzolt vagy mérges méh. |
+| A méh, a cím és a szám 2D matrica a 3D fölött. | Csupasz felirat a 3D jelenet fölött. |
+
+## 7. Állapot a tárgyon
+
+Az állapot a tárgyon látszik, nem külön sávon. Szám csak mellé kerül, matricán. Csak a paletta színeiből; új szín nincs hozzá.
+
+- **Kuka:** szintcsík az elején. A tele kuka fedele nem csukódik le, és ami nem fér bele, mellé kerül
+  (`F_MODELS.bin(K, { fill:0…1 })`).
+- **Fa:** szomjasan kevesebb, kisebb, sárguló lomb, világos, száraz föld, lehullott levelek. Rendben: teljes lomb.
+  Jól van: nagyobb lomb, termés, virág, sötét, nedves föld (`F_MODELS.tree(K, { mood:0…2 })`).
+- **Kapcsolható gép:** `{ on:true }` a tárgyon mutatja, hogy megy (jelzőfény, kijelző).
+
+![Kuka: üres, félig, tele](jatek-iranyelvek/allapot-kuka.webp)
+*Kuka: üres, félig, tele.*
+
+![Fa: szomjas, rendben, jól van](jatek-iranyelvek/allapot-fa.webp)
+*Fa: szomjas, rendben, jól van.*
+
+![Hősugárzó, asztali gép és elosztó kikapcsolva és bekapcsolva](jatek-iranyelvek/allapot-gep.webp)
+*Kapcsolható gépek: a bekapcsolt állapotot a tárgy mutatja.*
+
+## 8. Mozgás 3D-ben
+
+Eldöntve 2026-12-07. **A készletben még nincs hozzá kód, és játékban nem próbáltuk ki**; a számok kiindulópontok.
+
+| Helyzet | Szabály | Kiinduló érték |
+|---|---|---|
+| Koppintás | A tárgy válaszol, és a mozdulat jelent valamit: **pattan** = „értettem”, **billen** = „ez nem ide való”, **ugrik** = siker. | pattan: legfeljebb 16% összenyomódás, 8% szélesedés · billen: kb. 11° kilengés · ugrik: 0,42 s a levegőben, érkezéskor 10% |
+| Állapotváltás (megtelik, kinyílik) | **Rugósan** vált, kis túllendüléssel. Léptetett váltás 3D-ben nincs. | 0,5 s lépésenként, kb. 7% túllendülés |
+| Új tárgy megjelenése | **A növény kinő, a letett tárgy lehuppan.** Darabonként csak nagy pillanatnál épül fel valami. | kinő: 0,5 s · lehuppan: 0,32 s esés, érkezéskor 14% |
+| Nyugalom | **Csak a főszereplő lélegzik,** a többi tárgy áll. | a lombtömbök 4%-ot nőnek és húzódnak vissza, kb. 3,2 s-onként |
+
+![A négy mozgásszabály rajzon: koppintás, állapotváltás, megjelenés, nyugalom](jatek-iranyelvek/mozgas.webp)
+*Vázlat, nem képkocka a játékból. Élőben a Mozgókönyv „Irányelvek” fülén, a „Mozgás 3D-ben” résznél próbálható ki.*
+
+- A lapok nem gyűrődnek: az egész tárgy nyúlik.
+- **Csökkentett mozgásnál minden áll**, a nyugalmi helyzet az alaphelyzet, és az állapot így is látszik a tárgyon.
+- Végtelen hurok csak a főszereplőn. Minden más egyszer játszik le, és megáll.
+- A méh lehet huncut: ha hibázol, körberepül, aztán a jó megoldáshoz száll.
+- Nincs benne: a méh mozgása (2D matrica, a `DS.motion` szerint), a kamera és a hang.
+
+## 9. Játékfelület a 3D játékokhoz
+
+Az elrendezés és a bőr eldöntve 2026-12-07. A bőr az **A · Matrica**: a kezelőfelület a mai készlet lekerekített `ds-`
+elemeiből épül. **A közös váz még nincs a készletben**; a képek minták, a számok rajtuk mintaadatok.
+
+![A játékfelület kiosztása számokkal jelölve](jatek-iranyelvek/felulet-kiosztas.webp)
+
+| Hely | Mi van ott |
+|---|---|
+| bal fent | Menü gomb |
+| jobb fent | pont és idő, külön pasztillában |
+| bal lent | a méh, buborékkal |
+| jobb lent | a fő gomb |
+| fent középen | visszajelzés |
+| közép | a jelenet, szabadon |
+
+A tíz szabály:
+
+1. **Fent az állapot, lent a kéz.** Jobb fent a pont és az idő. Lent, a hüvelykujjnál a fő gomb. Középen a jelenet szabad.
+2. **Egy Menü gomb, bal fent.** Szünet, hang, súgó, kilépés mind benne van. A nyitott menü megállítja a játékot; külön szünet gomb nincs.
+3. **A szám pasztillában él** (`ds-chip`), piktogrammal. Egy piktogram egy dolgot jelent. A teli sáv mindig a jó irány.
+4. **Az állapot a tárgyon látszik, az idő is:** a nap lemegy, a fény melegszik. Fentre csak a pont és az idő száma kerül.
+5. **Szöveg csak lapkán.** A 3D fölé világos lapka kerül sötét kerettel; csupasz felirat nincs. A legkisebb betű 12 képpont.
+6. **Egy képernyő, egy mondat.** Ezt a méh mondja bal lent, buborékban. A visszajelzés legfeljebb három szó.
+7. **Egy fő gomb képernyőnként.** Legalább 44 képpont, nagy érintőkijelzőn 52. Minden húzásnak van gombos párja.
+8. **A visszajelzés csomag:** hang, rezgés, méh, ikon és szín együtt. Hibánál „Majdnem!”: nincs piros, nincs mérges méh, és nem lép tovább magától.
+9. **Elején és végén panel, fektetve két oszlopban.** Bevezető egyszer: a cél egy mondatban, legfeljebb három szabály. Kör vége: méh, csillag, egy mondat, legfeljebb három szám, egy nagy gomb, és hogy mit tanultál.
+10. **Minden a kivágáson belül.** A legkeskenyebb próbaképernyő 375 képpont. A 3D játék telefonon fektetve fut.
+
+![A hat állapot: bevezető, játék közben, jó válasz, Majdnem!, Menü, kör vége](jatek-iranyelvek/felulet-allapotok.webp)
+*A hat állapot fektetett telefonon (812 × 375 képpont), az A · Matrica bőrrel.*
+
+Miből épül:
+
+| Elem | A készletben | Méret a mintán |
+|---|---|---|
+| Menü gomb | `ds-btn-sm` piktogrammal (a készletben 36 képpont magas) | 44 képpont |
+| Pont, idő | `ds-chip` | 20 képpontos szám, 22 képpontos piktogram |
+| Fő gomb | `ds-btn` | 50 képpont |
+| Méh és buborék | `ds-say`, `ds-bubble` | 64 képpontos méh, 14 képpontos szöveg |
+| Visszajelzés | `ds-feedback`, jó és „próbáld újra” változat | 24 képpontos felirat |
+| Bevezető, Menü, Kör vége | `ds-panel`, eredmény-minta | legfeljebb 343 képpont magas |
+
+- **Ami új, és a készletben még nincs:** a sarkok kiosztása mint közös váz, a lemenő nap mint időjelző, a fektetett,
+  kétoszlopos panel és a 44 képpontos kis gomb. Ezekhez külön javaslatlap kell.
+- **Javaslat, nem szabály:** ha van mozgató, a méh fölé kerül; az utolsó öt másodpercben vajszínű az idő pasztillája.
+- **Teljesítmény:** a képpontsűrűség felső határa 2; 40 képkocka alatt a minőség automatikusan visszavesz.
+- A méretek forrása a készlet és a meglévő játékok kódja (felmérés: 2026-12-05). A fő számokat (44 és 52 képpont,
+  12 képpont, 375 képpont, „Majdnem!”, három szó) a kódban ellenőriztük, a többit nem.
+
+## 10. Jó gyakorlatok
+
+**three.js jelenet**
+- Egy fény vet árnyékot, az árnyékdoboza szorosan a jelenet körül.
+- Kevés rajzolási hívás: az azonos anyagú részeket összevonjuk, az ismétlődő tárgy példányosítva megy. Keret nézetenként:
+  legfeljebb 100 hívás és 150 000 háromszög.
+- Csak akkor rajzolunk, ha változik valami. Álló jelenetnél nem fut a képkocka-hurok.
+- Ami lekerül a képről, annak a geometriáját és az anyagát is elengedjük.
+- A tiszta fehér kiég a fényben, helyette tört fehér kell.
+- A lépték tárgycsoportonként a `docs/3d-vilag.md` szerint; a háztartási gépeknél 1 egység ≈ 0,5 m. A talp y = 0.
+
+**Játéktervezés** (részletek: `docs/jatektervezes.md`)
+- 30 másodperc alatt érthető; a játékos az első fél percben már csinál valamit.
+- A rendszer tanítson: a játékos belenyúl, és látja, mi változott.
+- Mobilos mozdulatok: koppintás, húzás, lerakás. A mérce a 375 képpont széles telefon.
+- Szám csak hiteles forrással. Ahol nincs igazolt szám, ott ne legyen szám.
+
+## 11. Így frissíts egy játékot F-re
+
+Egy meglévő játék csak külön döntés után vált stílust. Ha megvan a döntés:
+
+1. Hozd be a közös fájlokat: `node ~/CLAUDE/beeco-jatek-kit/tools/kit-sync.js .` (a `web/js/3d/` mappa része a készletnek).
+2. Töltsd be sorban: `art.js`, `model-kit.js`, `3d/f-stilus.js`, `3d/f-modellek.js`, és ha kell, `3d/f-haztartas.js`.
+3. A tárgyakat az `F_STYLE.K` készlettel építsd (`F_MODELS.<név>(F_STYLE.K, opts)`); a régi tárgy előnézete F-ben:
+   `F_STYLE.reskin(…)`. Új tárgy: `docs/3d-vilag.md` 9. pont.
+4. A fényt egyszer állítsd be: `F_STYLE.lights(THREE, scene, …)`. Saját fényt ne tegyél mellé.
+5. Csempénként tartsd az 1 + 2 + 3 arányt, és nézd át a Go / No-go listát.
+6. Az állapotot a tárgyon mutasd (7. pont); a mozgást a 8. pont szerint add hozzá, csökkentett mozgásnál álljon minden.
+7. A kezelőfelületet a 9. pont kiosztása szerint rendezd, a meglévő `ds-` elemekből.
+8. Ellenőrzés: `node tests/check-3d.js`, képernyőképek 375 képpont szélesen és fektetve, és próba valódi telefonon.
+
+Nézd meg élőben: `web/modellek.html` („Stílus” váltó, F minta-jelenet).
+
+![A modell-galéria az F minta-jelenettel és a Stílus váltóval](jatek-iranyelvek/galeria.webp)
+
+**A képek forrása:** a tárgyak és a háló a készlet galériájából készült képernyőképek (`web/modellek.html`, F stílus); a
+játékfelület, az állapot- és az évszak-képek a Mozgókönyv mintái; a paletta, az oldalszám, a csempe, a fény és a mozgás
+ábrája ehhez a laphoz rajzolt vázlat a kód számaiból. Ha a kód változik, a képet is frissíteni kell.
+
+## 12. Ami még nyitott
+
+- **Ágira vár:** a formák jóváhagyása (fa, szintcsík, hervadt lomb), és a tizenkét közös design-alapkő (2D és 3D együtt;
+  a Mozgókönyvben van, jóváhagyás után kerül ide).
+- **Kód:** a mozgás-szabályok és a játékfelület váza nincs a készletben.
+- **Mérés:** valódi telefonon még nem futott.
+- **Rendrakás:** a mai játékokban kétféle végpanel, értesítő és „nagyobb betűk” kapcsoló él, és több stíluslapon van
+  12 képpontnál kisebb betű. Külön feladat, csak kérésre.
+
+## 13. Döntésnapló
+
+| Dátum | Döntés (Kristóf) |
+|---|---|
+| 2026-12-01 | A low poly marad, de rendezetten: nagy, szabályos lapok, ágas fa, telített szín, erős fény (F változat). |
+| 2026-12-05 | F finomítva: fű két közeli zöldben, a csempe alatt marad a szikla, nagy lombtömbök; 1 főszereplő, 2 kísérő, 3 apróság. Méz és olíva az alap mindenhez; Ősz és Tél ebből áthangolva. Elsőnek az „állapot a tárgyon” szabály. A méh lehet huncut, mérges méh nincs. |
+| 2026-12-07 | Játékfelület: pont és idő jobb fent; a Menü állítja meg a játékot; az időt a jelenet is mutatja; a méh bal lent, buborékkal; a bőr az A · Matrica. |
+| 2026-12-07 | Mozgás: pattan, billen, ugrik jelentéssel; rugós állapotváltás; a növény kinő, a tárgy lehuppan; csak a főszereplő lélegzik. |
+| 2026-12-07 | A játékok arculatának a gazdája ez a tároló. |
