@@ -22,9 +22,9 @@ Hol tart egy játék? `node ~/CLAUDE/beeco-jatek-kit/tools/kit-sync.js <projekt>
 * **`KIT-FILES.json`** a közös fájlok között: a projektbe is átkerül, így a `tools/game-audit.js` ott is meg tudja különböztetni a készlet és a játék saját fájljait. A `kit-sync.js --vissza` ezt a fájlt nem írja vissza a kitbe.
 * **Teszt:** `tests/check-starter3d.js`; a `tests/check-hud.js` a „Beállítások” gombot is nézi.
 
-## 1.59.0 – 2026-12-07
-
 **Játéktervezési folyamat: új `beeco-jatektervezes` skill (dokumentáció, nincs token- vagy API-változás).** Kilenc fázis kapukkal (brief → koncepció → játékterv → prototípus → vertical slice → gyártás → játékteszt → kiadás → utóélet), szigorúsági szintek és sablonok (`.claude/skills/beeco-jatektervezes/`). A `beeco-jatek` skill és a `docs/jatektervezes.md` erre mutat; a sablon `docs/jatekterv.md`-je és új `docs/dontesek.md`-je a kapudöntéseket rögzíti.
+
+## 1.59.0 – 2026-12-07
 
 **Web DS szabályai a fő ágon (dokumentáció, nincs token- vagy API-változás).** A beeco.hu webes DS-e eddig csak a `web-tokenek-tipo` ágon élt:
 * `docs/web-ds.md` (v2-es szabálykönyv: atomok → molekulák → organizmusok → sablonok, Webflow-komponensek azonosítóval) és a frissített `docs/weboldal.md`.
