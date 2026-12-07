@@ -17,7 +17,7 @@ számok helye: `docs/3d-vilag.md` 9. pont, `web/js/3d/f-stilus.js` (`F_STYLE`). 
 | Tárgykészlet | 16 természeti és kerti tárgy, 15 háztartási gép; a régi tárgyak F-ben is megnézhetők | `web/js/3d/f-modellek.js`, `f-haztartas.js`, `web/modellek.html` |
 | Állapot a tárgyon | szabály eldöntve; a kuka és a fa próbadarab, Ági jóváhagyása kell | ez a lap 7.; `F_MODELS.bin`, `F_MODELS.tree` |
 | Mozgás 3D-ben | eldöntve (2026-12-07); **kód nincs hozzá**, játékban nem próbáltuk ki | ez a lap 8. |
-| Játékfelület | elrendezés és bőr eldöntve (2026-12-07); **a váz nincs a készletben** | ez a lap 9. |
+| Játékfelület | elrendezés és bőr (B · Lapolt) eldöntve (2026-12-07); **a váz és a Lapolt formái nincsenek a készletben** | ez a lap 9. |
 | Meglévő játékok | változatlanok: a B szint (`docs/rajzolas.md`) marad, amíg egy játékról külön döntés nincs | – |
 | Mérés valódi telefonon | HIÁNYZIK | – |
 
@@ -129,7 +129,7 @@ A paletta neve **Méz és olíva**. A pontos értékek gazdája a kód: `F_STYLE
 | Forma | felismerhetőség | Alapformák. A hatszög a beeco jele: csempe, tábla, jelvény. |
 | Piktogram | helyek és kategóriák | A közös készletből. 3D tárgyra csak a hatszög-jel kerül. |
 | Matrica | méh, cím, szám, jutalom | 2D, a 3D jelenet fölött. |
-| Játék-UI | gomb, kártya, pontszám | A `ds-` elemek, mindig 2D-ben a jelenet fölött (9. pont). |
+| Játék-UI | gomb, kártya, pontszám | Mindig 2D-ben a jelenet fölött, a B · Lapolt bőrben (9. pont). |
 | Méh | házigazda | Csak a meglévő képekből, 2D matricaként. 3D méh nincs; a méhet nem rajzoljuk újra, mérges méh nincs. |
 | Állapot | telítettség, szomjasság, fogyó készlet | A tárgyon látszik: szint, szín vagy forma mutatja (7. pont). |
 
@@ -192,8 +192,10 @@ Eldöntve 2026-12-07. **A készletben még nincs hozzá kód, és játékban nem
 
 ## 9. Játékfelület a 3D játékokhoz
 
-Az elrendezés és a bőr eldöntve 2026-12-07. A bőr az **A · Matrica**: a kezelőfelület a mai készlet lekerekített `ds-`
-elemeiből épül. **A közös váz még nincs a készletben**; a képek minták, a számok rajtuk mintaadatok.
+Az elrendezés és a bőr eldöntve 2026-12-07. A bőr a **B · Lapolt**: letört sarkok, hatszög a piktogram mögött.
+**Ami koppintható** (Menü, fő gomb, a menü kis gombjai), vastag olíva körvonalat kap; **ami nem** (pont és idő, buborék,
+visszajelzés, panel), vékonyat és halványat. **A közös váz és a Lapolt formái még nincsenek a készletben**; a képek minták,
+a számok rajtuk mintaadatok. (A korábbi A · Matrica választást Kristóf ugyanaznap felülírta.)
 
 ![A játékfelület kiosztása számokkal jelölve](jatek-iranyelvek/felulet-kiosztas.webp)
 
@@ -212,17 +214,18 @@ A tíz szabály:
 2. **Egy Menü gomb, bal fent.** Szünet, hang, súgó, kilépés mind benne van. A nyitott menü megállítja a játékot; külön szünet gomb nincs.
 3. **A szám pasztillában él** (`ds-chip`), piktogrammal. Egy piktogram egy dolgot jelent. A teli sáv mindig a jó irány.
 4. **Az állapot a tárgyon látszik, az idő is:** a nap lemegy, a fény melegszik. Fentre csak a pont és az idő száma kerül.
-5. **Szöveg csak lapkán.** A 3D fölé világos lapka kerül sötét kerettel; csupasz felirat nincs. A legkisebb betű 12 képpont.
+5. **Szöveg csak lapkán.** A 3D fölé világos lapka kerül; csupasz felirat nincs. A legkisebb betű 12 képpont.
 6. **Egy képernyő, egy mondat.** Ezt a méh mondja bal lent, buborékban. A visszajelzés legfeljebb három szó.
 7. **Egy fő gomb képernyőnként.** Legalább 44 képpont, nagy érintőkijelzőn 52. Minden húzásnak van gombos párja.
+   Ami koppintható, vastag olíva körvonalat kap; ami nem, vékonyat és halványat.
 8. **A visszajelzés csomag:** hang, rezgés, méh, ikon és szín együtt. Hibánál „Majdnem!”: nincs piros, nincs mérges méh, és nem lép tovább magától.
 9. **Elején és végén panel, fektetve két oszlopban.** Bevezető egyszer: a cél egy mondatban, legfeljebb három szabály. Kör vége: méh, csillag, egy mondat, legfeljebb három szám, egy nagy gomb, és hogy mit tanultál.
 10. **Minden a kivágáson belül.** A legkeskenyebb próbaképernyő 375 képpont. A 3D játék telefonon fektetve fut.
 
 ![A hat állapot: bevezető, játék közben, jó válasz, Majdnem!, Menü, kör vége](jatek-iranyelvek/felulet-allapotok.webp)
-*A hat állapot fektetett telefonon (812 × 375 képpont), az A · Matrica bőrrel.*
+*A hat állapot fektetett telefonon (812 × 375 képpont), a B · Lapolt bőrrel.*
 
-Miből épül:
+Miből épül (a méretek a készlet mai elemeiből jönnek; a Lapolt forma ezekre kerül rá):
 
 | Elem | A készletben | Méret a mintán |
 |---|---|---|
@@ -234,7 +237,9 @@ Miből épül:
 | Bevezető, Menü, Kör vége | `ds-panel`, eredmény-minta | legfeljebb 343 képpont magas |
 
 - **Ami új, és a készletben még nincs:** a sarkok kiosztása mint közös váz, a lemenő nap mint időjelző, a fektetett,
-  kétoszlopos panel és a 44 képpontos kis gomb. Ezekhez külön javaslatlap kell.
+  kétoszlopos panel, a 44 képpontos kis gomb, és a Lapolt bőr formái: a letört sarok, a hatszög a piktogram mögött és a
+  vékony, halvány körvonal (a mintán 1,5 képpont, `#B6B8AA`; a koppintható elemen 3 képpont, olíva). Ezekhez külön
+  javaslatlap kell, és a Lapolt új formáit Ágival is egyeztetni kell.
 - **Javaslat, nem szabály:** ha van mozgató, a méh fölé kerül; az utolsó öt másodpercben vajszínű az idő pasztillája.
 - **Teljesítmény:** a képpontsűrűség felső határa 2; 40 képkocka alatt a minőség automatikusan visszavesz.
 - A méretek forrása a készlet és a meglévő játékok kódja (felmérés: 2026-12-05). A fő számokat (44 és 52 képpont,
@@ -268,7 +273,8 @@ Egy meglévő játék csak külön döntés után vált stílust. Ha megvan a d�
 4. A fényt egyszer állítsd be: `F_STYLE.lights(THREE, scene, …)`. Saját fényt ne tegyél mellé.
 5. Csempénként tartsd az 1 + 2 + 3 arányt, és nézd át a Go / No-go listát.
 6. Az állapotot a tárgyon mutasd (7. pont); a mozgást a 8. pont szerint add hozzá, csökkentett mozgásnál álljon minden.
-7. A kezelőfelületet a 9. pont kiosztása szerint rendezd, a meglévő `ds-` elemekből.
+7. A kezelőfelületet a 9. pont kiosztása szerint rendezd. A Lapolt bőr formái még nincsenek a készletben: amíg nincsenek,
+   a meglévő `ds-` elemekkel dolgozz, és ne építs saját másolatot.
 8. Ellenőrzés: `node tests/check-3d.js`, képernyőképek 375 képpont szélesen és fektetve, és próba valódi telefonon.
 
 Nézd meg élőben: `web/modellek.html` („Stílus” váltó, F minta-jelenet).
@@ -283,7 +289,7 @@ játékfelület, az állapot- és az évszak-képek a Mozgókönyv mintái; a pa
 
 - **Ágira vár:** a formák jóváhagyása (fa, szintcsík, hervadt lomb), és a tizenkét közös design-alapkő (2D és 3D együtt;
   a Mozgókönyvben van, jóváhagyás után kerül ide).
-- **Kód:** a mozgás-szabályok és a játékfelület váza nincs a készletben.
+- **Kód:** a mozgás-szabályok, a játékfelület váza és a Lapolt bőr formái nincsenek a készletben.
 - **Mérés:** valódi telefonon még nem futott.
 - **Rendrakás:** a mai játékokban kétféle végpanel, értesítő és „nagyobb betűk” kapcsoló él, és több stíluslapon van
   12 képpontnál kisebb betű. Külön feladat, csak kérésre.
@@ -294,6 +300,7 @@ játékfelület, az állapot- és az évszak-képek a Mozgókönyv mintái; a pa
 |---|---|
 | 2026-12-01 | A low poly marad, de rendezetten: nagy, szabályos lapok, ágas fa, telített szín, erős fény (F változat). |
 | 2026-12-05 | F finomítva: fű két közeli zöldben, a csempe alatt marad a szikla, nagy lombtömbök; 1 főszereplő, 2 kísérő, 3 apróság. Méz és olíva az alap mindenhez; Ősz és Tél ebből áthangolva. Elsőnek az „állapot a tárgyon” szabály. A méh lehet huncut, mérges méh nincs. |
-| 2026-12-07 | Játékfelület: pont és idő jobb fent; a Menü állítja meg a játékot; az időt a jelenet is mutatja; a méh bal lent, buborékkal; a bőr az A · Matrica. |
+| 2026-12-07 | Játékfelület: pont és idő jobb fent; a Menü állítja meg a játékot; az időt a jelenet is mutatja; a méh bal lent, buborékkal. |
+| 2026-12-07 | A bőr a B · Lapolt (felülírja az aznapi A · Matrica választást); ami nem koppintható, vékony, halvány körvonalat kap. |
 | 2026-12-07 | Mozgás: pattan, billen, ugrik jelentéssel; rugós állapotváltás; a növény kinő, a tárgy lehuppan; csak a főszereplő lélegzik. |
 | 2026-12-07 | A játékok arculatának a gazdája ez a tároló. |
