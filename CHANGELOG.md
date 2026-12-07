@@ -11,6 +11,13 @@ A kit verziószáma a `VERSION` fájlban van, **szemantikus verziózással** (F�
 a játékokban `node ~/CLAUDE/beeco-jatek-kit/tools/kit-sync.js .` (ez beírja a projekt `KIT-VERZIO` fájljába az új verziót).
 Hol tart egy játék? `node ~/CLAUDE/beeco-jatek-kit/tools/kit-sync.js <projekt> --check` – kiírja a projekt és a kit verzióját.
 
+## Készül
+
+**Web DS szabályai a fő ágon (dokumentáció, nincs token- vagy API-változás).** A beeco.hu webes DS-e eddig csak a `web-tokenek-tipo` ágon élt:
+* `docs/web-ds.md` (v2-es szabálykönyv: atomok → molekulák → organizmusok → sablonok, Webflow-komponensek azonosítóval) és a frissített `docs/weboldal.md`.
+* Javaslatlapok: 29, 30, 32–43 és az új 45 (`45-szolgaltatas-sor.md`; a munkaágon 44-es volt, de a 44-es szám a fő ágon már a 3D F stílusé). A `docs/javaslatok/README.md` táblázata és a következő szabad szám (46) frissítve.
+* `weboldal/web-ds/` (`ds-lint.cjs` R1–R12, `organisms.py`, katalógus, migrációs tervek, fehér piktogramok) és a közös webes fájlok: `weboldal/kozos/regi-oldalak-ds.css`, `csuszka-potty.js`, `kepnezo/`, `logosor/`.
+
 ## 1.58.0 – 2026-12-07
 
 **F stílus: low poly, „Méz és olíva” – választható 3D-megjelenés a B szint mellé (Javaslat 44, `docs/javaslatok/44-f-stilus-3d.md`, állapot: javaslat).** MELLÉK, csak bővítés: a `MODEL`, az `ART.MAT`, a `DS.world` és a meglévő modellek változatlanok; név nem tűnt el.
