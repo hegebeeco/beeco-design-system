@@ -11,7 +11,7 @@ A kit verziószáma a `VERSION` fájlban van, **szemantikus verziózással** (F�
 a játékokban `node ~/CLAUDE/beeco-jatek-kit/tools/kit-sync.js .` (ez beírja a projekt `KIT-VERZIO` fájljába az új verziót).
 Hol tart egy játék? `node ~/CLAUDE/beeco-jatek-kit/tools/kit-sync.js <projekt> --check` – kiírja a projekt és a kit verzióját.
 
-## Készül
+## 1.60.0 – 2026-12-07
 
 **3D kezdőjáték a sablonban (Javaslat 49, állapot: javaslat).** MELLÉK, csak bővítés: a 2D sablon és a meglévő hívások nem változnak.
 
