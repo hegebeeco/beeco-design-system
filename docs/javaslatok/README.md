@@ -7,7 +7,7 @@ Sablon: [`_sablon.md`](_sablon.md).
 (CHANGELOG, tokenek, tesztek) rájuk mutatnak. A **10, 11 és 12 kétszer szerepel** (⚠ alább): ezeknél hivatkozáskor
 mindig a **fájlnevet** írd, ne csak a számot. Új lap mindig egyedi számot kap.
 
-**A következő szabad szám: 46.**
+**A következő szabad szám: 51.**
 
 | Szám | Fájl | Tárgy | Állapot (a lap fejléce szerint) |
 |---|---|---|---|
@@ -62,5 +62,6 @@ mindig a **fájlnevet** írd, ne csak a számot. Új lap mindig egyedi számot k
 | 47 | [`47-mozgas-3d.md`](47-mozgas-3d.md) | Mozgáskészlet 3D-ben: pattan, billen, ugrik, rugós váltás, kinő, lehuppan, lélegzik (`F_MOTION`) | javaslat |
 | 48 | [`48-jatek-meres.md`](48-jatek-meres.md) | Játékok mérése telefonon és weben: arculat-megfelelés és teljesítmény (`DS.meter`, `tools/game-audit.js`) | javaslat |
 | 49 | [`49-3d-kezdojatek.md`](49-3d-kezdojatek.md) | 3D kezdőjáték a sablonban (`tools/uj-jatek.js --3d`, `sablon-3d/`) és „Beállítások” a játék menüjében (`menu.onSettings`) | javaslat |
+| 50 | [`50-jatek-lap-menusor.md`](50-jatek-lap-menusor.md) | Alsó lap és saját menüsor a 3D játékfelülethez (`hud.sheet`, `menu.items`, `ds-ghud-sheet`); első használó: Fenntartható otthonom | javaslat |
 
 Új lap: másold a `_sablon.md`-t `50-<rovid-nev>.md` néven, és vedd fel ebbe a táblázatba.

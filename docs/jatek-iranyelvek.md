@@ -19,7 +19,8 @@ számok helye: `docs/3d-vilag.md` 9. pont, `web/js/3d/f-stilus.js` (`F_STYLE`). 
 | Állapot a tárgyon | szabály eldöntve; a kuka és a fa próbadarab, Ági jóváhagyása kell | ez a lap 7.; `F_MODELS.bin`, `F_MODELS.tree` |
 | Mozgás 3D-ben | eldöntve (2026-12-07); a kód a készletben van, **javaslat** (47); játékban nem próbáltuk ki | ez a lap 8.; `F_MOTION` (`web/js/3d/f-motion.js`), `docs/mozgas.md`, `web/mozgas.html` |
 | Játékfelület | elrendezés és bőr (B · Lapolt) eldöntve (2026-12-07); a váz és a Lapolt formái a készletben vannak, **javaslat** (46); Ági jóváhagyása kell | ez a lap 9.; `DS.hud` (`web/js/ds-hud.js`, `web/css/ds-hud.css`), `web/jatekfelulet.html` |
-| Meglévő játékok | változatlanok: a B szint (`docs/rajzolas.md`) marad, amíg egy játékról külön döntés nincs | – |
+| Meglévő játékok | változatlanok: a B szint (`docs/rajzolas.md`) marad, amíg egy játékról külön döntés nincs. **Az első átálló: a Fenntartható otthonom** (Kristóf, 2026-12-07), kapcsoló mögött, egy mintaszelettel kezdve | ez a lap 11a. |
+| Szoba és házbelső | elv eldöntve (2026-12-07): két réteg, séta marad F fénnyel; a számok **javaslatok**, a mintaszeleten mérjük | ez a lap 4a., 5. |
 | Mérés | a módszer és az eszközök megvannak, **javaslat** (48); **valódi telefonon még nem futott**, referencia-telefon: HIÁNYZIK | `docs/jatek-meres.md`; `DS.meter` (`web/js/ds-meter.js`), `tools/game-audit.js`, `web/meres.html` |
 
 ![A 15 háztartási gép F stílusban, névvel](jatek-iranyelvek/gepek-15.webp)
@@ -111,6 +112,26 @@ A paletta neve **Méz és olíva**. A pontos értékek gazdája a kód: `F_STYLE
 ![Erdő-csempe: főszereplő a fa, kísérő a fenyő és a szikla](jatek-iranyelvek/f-csempe-erdo.webp)
 *Erdő-csempe: a főszereplő a fa, a kísérő a fenyő és a szikla.*
 
+## 4a. Szoba és házbelső
+
+A csempe-recept kültérre szól. Egy berendezett szobában szó szerint alkalmazva üres szoba lenne, ezért a szoba **két rétegből** áll
+(Kristóf döntése, 2026-12-07). Az elv eldöntött; a számok **javaslatok**, a mintaszeleten mérjük őket.
+
+| Réteg | Mi tartozik bele | Szín | Szabály |
+|---|---|---|---|
+| **Díszlet** | fal, padló, ajtó, ablak, beépített bútor (pult, szekrény, ágy, asztal) | nyugodt alap: krém, kő, fa, zsálya, a saját tónusaikkal; **méz nincs rajta** | ez adja a kép kb. 60%-át; szobánként legfeljebb 3 színcsalád; nagy, sima lapok |
+| **Játéktárgy** | ami kapcsolható vagy amivel a játékos dolgozik (hűtő, radiátor, csap) | tárgyszín (a 30%) | az állapota a tárgyon látszik (7. pont: `on`, szint, szín) |
+| **Kiemelés** | amire épp figyelni kell (a küldetés tárgya vagy a legközelebbi jelölő) | méz (a 10%) | **egy szobában egyszerre egy** |
+| **Apróság** | bögre, cserepes virág, kép, könyv: nem kapcsolható | a paletta színei | szobánként legfeljebb 3 |
+
+- **Az anyagot a forma adja itt is:** a csempe és a parketta egyenként lerakott, nagy lapú blokk, fugával, két közeli tónusban.
+  Ráfestett minta és fotós textúra nincs. (A régi „tapintható” blokk-szabály marad, F tónusokkal.)
+- **Elemszám a 3. pont szerint:** bútor és nagy gép 4–10 elem, apróság 1–3. A háromszög-keret tárgyanként 8–2 000, nézetenként
+  legfeljebb 100 rajzolási hívás és 150 000 háromszög (10. pont).
+- **Járhatóság:** a nagy bútor falhoz áll, nem a járás közepére; ajtó előtt és a jelölő előtt szabad hely marad.
+- **Évszak és napszak:** a ház F palettája ugyanúgy hangolható (`withSeason`). Az éjszaka, a hőkamera és a tél nézet szabálya
+  **nyitott**: a mintaszelet után döntünk róla.
+
 ## 5. Fény és kamera
 
 - **Nap:** erős, meleg fehér, a kamera bal oldaláról, alacsonyabbról. Ettől hosszú a vetett árnyék.
@@ -118,6 +139,10 @@ A paletta neve **Méz és olíva**. A pontos értékek gazdája a kód: `F_STYLE
 - **Egy fénybeállítás van:** `F_STYLE.lights(THREE, scene, …)`. Minden jelenet ezt használja.
 - **Kamera:** izometrikus, 41° elfordítva, 34° magasról; állóképen mindig ugyanaz.
 - **Háttér:** egyszínű, a jelenet színeihez illő (krém, zsálya, sötét olíva). A háttér soha nem erősebb a jelenetnél.
+- **Bejárható játékban** (ahol a játékos sétál, pl. a házban) a séta kamerája a játéké, és marad (Kristóf döntése, 2026-12-07).
+  A fény ott is egyetlen `F_STYLE.lights` az egész világra. **Belül nincs külön lámpafény:** a bekapcsolt lámpát a tárgy maga
+  mutatja (világító bura, színes jelzőfény). Ha a szoba így túl sötét, a közös fénybeállítás derítését emeljük, nem teszünk
+  mellé pontfényt (javaslat, a mintaszeleten mérjük). A felülnézet (makett) és minden állókép az izometrikus kamerával készül.
 
 ![Fény és kamera felülről és oldalról, mellette az eredmény](jatek-iranyelvek/feny-kamera.webp)
 *A számok a kódból: a nap a kamerától 75°-kal balra, 43° magasan áll (`F_STYLE`, `LIGHT`); a kamera 41° elfordítva, 34° magasról néz.*
@@ -258,6 +283,19 @@ A játék nem a jelölést írja, hanem a vázat hívja: `DS.hud.mount(host, { �
 - A méretek forrása a készlet és a meglévő játékok kódja (felmérés: 2026-12-05). A fő számokat (44 és 52 képpont,
   12 képpont, 375 képpont, „Majdnem!”, három szó) a kódban ellenőriztük, a többit nem.
 
+### 9b. Ha egy játéknak több kell, mint az öt hely
+
+Kristóf döntése (2026-12-07): a négy sarok mindig a közös váz szerint marad. Ami ezen felül kell, az **közös elemként** kerül a
+készletbe, nem a játék saját másolataként, hogy a következő játék is használhassa (javaslat 50).
+
+| Igény | Hova | Példa (Fenntartható otthonom) |
+|---|---|---|
+| Nézetváltás, katalógus, beállítás | a Menübe, saját sorként | Makett és katalógus, Ökossági szint |
+| Több adat egyszerre (grafikon, lista, sorrend) | **alsó lap**: lentről felcsúszó, Lapolt panel; nyitva a játék áll | Mérők, Sorrend, Lista |
+| Állandó szám | jobb fent, pasztillában (pont helyett a játék saját száma) | ökossági szint |
+| Tipp, útmutatás | bal lent, a méh buborékában | „Koppints egy jelölőre” |
+| Helyzetfüggő teendő | jobb lent, a fő gomb | „Kikapcsolom” |
+
 ## 9a. Mérés: megfelel-e az arculatnak, és elég gyors-e
 
 Minden játékot ugyanúgy mérünk, két számmal: **arculat-megfelelés** és **teljesítmény**. A módszer, a keretek és a telefonos
@@ -314,6 +352,26 @@ Egy meglévő játék csak külön döntés után vált stílust. Ha megvan a d�
 
 Nézd meg élőben: `web/modellek.html` („Stílus” váltó, F minta-jelenet).
 
+### 11a. Nagy, élő játék átállítása (menetrend)
+
+Kristóf döntései (2026-12-07), először a Fenntartható otthonomnál. A lépések a `beeco-jatektervezes` kapuit követik.
+
+1. **Kapcsoló mögött épül:** az új stílus a `?stilus=f` címen látszik. Élesben a régi marad, amíg az egész játék át nem állt,
+   és Kristóf ki nem mondja, hogy mehet. Vegyes stílusú élő játék nincs.
+2. **Előbb a szabály, aztán az építés.** Ha egy helyzetre nincs szabály (pl. szoba, belső fény), előbb egy rövid szabály kerül
+   ide, javaslatként, és Kristóf jóváhagyja.
+3. **Mintaszelet:** először egyetlen hely (egy szoba vagy egy kertrész) épül meg kész minőségben, a közös felülettel, a
+   mozgással és a méréssel. Ez a vertical slice kapuja: Kristóf `TOVÁBB` / `FORDULAT` / `ELENGEDJÜK` ítélete nélkül nincs folytatás.
+4. **Helyenként haladunk.** Minden helynél: régi és új képpár ugyanabból a nézőpontból, mérés (`game-audit`, háromszög,
+   rajzolási hívás), majd Kristóf jóváhagyása. A döntés a játék döntésnaplójába kerül.
+5. **Ami hiányzik a készletből, a készletbe kerül:** új F tárgy a `3d/f-*.js` fájlokba (nem a játékba), új felületi elem
+   javaslatlappal. A játék csak hívja őket.
+6. **A régi őr cseréje:** a játék saját arculat-őre (az Otthonban a `check-okoshaz-arculat.js` a Mozgókönyv régi, pasztell
+   szabályaival) átáll a készlet ellenőrzéseire (`check-3d`, `game-audit`). A régi őr a régi stílust védi, amíg az él.
+7. **Kidolgozottság:** a játék A/B/C szintezője (ha van) a 3. pont elemszámaihoz igazodik: apróság 1–3, közepes 4–10,
+   nagy 10–25 elem.
+8. **Élesítés egyben**, a teljes ellenőrzés után (8. lépés fent), Kristóf kifejezett engedélyével.
+
 ![A modell-galéria az F minta-jelenettel és a Stílus váltóval](jatek-iranyelvek/galeria.webp)
 
 **A képek forrása:** a tárgyak és a háló a készlet galériájából készült képernyőképek (`web/modellek.html`, F stílus); a
@@ -328,6 +386,8 @@ játékfelület, az állapot- és az évszak-képek a Mozgókönyv mintái; a pa
   Kód van, de valódi játékban egyik sem futott még.
 - **Mérés:** valódi telefonon még nem futott; a referencia-telefonok és a javasolt keretek jóváhagyása hiányzik.
 - **Nyitott kérdés:** a 2D játékok maradnak-e a lekerekített formánál (most igen, a `ds-` elemek változatlanok).
+- **Otthon-átállás:** a szoba-recept számai (4a.), a belső derítés (5.) és az alsó lap (50) a mintaszeleten dől el; az éjszaka-,
+  hőkamera- és tél-nézet szabálya nincs meg.
 - **Rendrakás:** a mai játékokban kétféle végpanel, értesítő és „nagyobb betűk” kapcsoló él, és több stíluslapon van
   12 képpontnál kisebb betű. Külön feladat, csak kérésre.
 
@@ -342,3 +402,7 @@ játékfelület, az állapot- és az évszak-képek a Mozgókönyv mintái; a pa
 | 2026-12-07 | Mozgás: pattan, billen, ugrik jelentéssel; rugós állapotváltás; a növény kinő, a tárgy lehuppan; csak a főszereplő lélegzik. |
 | 2026-12-07 | A játékok arculatának a gazdája ez a tároló. |
 | 2026-12-07 | Kód kell a játékfelülethez és a mozgáshoz, hogy egységes legyen; mérési módszer telefonra és webre, hogy minden játék arculat-megfelelése és teljesítménye mérve legyen. Ági később hagyja jóvá. |
+| 2026-12-07 | Elsőnek a Fenntartható otthonom áll át F-re, egy mintaszelettel kezdve; előbb a szabály, aztán az építés. |
+| 2026-12-07 | Szoba: két réteg (nyugodt díszlet, színes játéktárgy, szobánként egy méz-kiemelés). Bejárható játékban a séta marad, egy F fénnyel, belső lámpafény nélkül. |
+| 2026-12-07 | A közös váz négy sarka marad; a játék többlete (alsó lap, saját menüsor) közös elemként kerül a készletbe. Az átállás kapcsoló mögött épül, és egyben megy élesre. |
+| 2026-12-07 | A szabályokat (4a., 5., 9b., 11a.) elfogadta. Mintaszelet: a konyha. A bejárható játék is csak fektetve fut telefonon (nincs kivétel a 10. szabály alól). |

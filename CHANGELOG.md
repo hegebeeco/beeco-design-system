@@ -11,6 +11,13 @@ A kit verziószáma a `VERSION` fájlban van, **szemantikus verziózással** (F�
 a játékokban `node ~/CLAUDE/beeco-jatek-kit/tools/kit-sync.js .` (ez beírja a projekt `KIT-VERZIO` fájljába az új verziót).
 Hol tart egy játék? `node ~/CLAUDE/beeco-jatek-kit/tools/kit-sync.js <projekt> --check` – kiírja a projekt és a kit verzióját.
 
+## Készül
+
+**Szoba-szabály és átállási menetrend a 3D játékokhoz (dokumentáció; Javaslat 50, állapot: javaslat).** Csak szabálykönyv, kód nem változik.
+
+* **`docs/jatek-iranyelvek.md`:** 4a. Szoba és házbelső (két réteg: nyugodt díszlet, színes játéktárgy, szobánként egy méz-kiemelés, legfeljebb 3 apróság); 5. bejárható játékban a séta marad, egy F fénnyel, belső lámpafény nélkül; 9b. ami nem fér a közös váz öt helyére; 11a. nagy, élő játék átállítása (kapcsoló mögött, mintaszelettel, helyenként képpárral, egyben élesre). Kristóf döntései 2026-12-07; első átálló a Fenntartható otthonom, mintaszelet a konyha.
+* **Javaslat 50:** alsó lap (`hud.sheet`, `ds-ghud-sheet`) és a játék saját menüsorai (`menu.items`) a `DS.hud`-hoz – terv, kód még nincs.
+
 ## 1.60.0 – 2026-12-07
 
 **3D kezdőjáték a sablonban (Javaslat 49, állapot: javaslat).** MELLÉK, csak bővítés: a 2D sablon és a meglévő hívások nem változnak.
