@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="hu">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="robots" content="noindex" />
+  <title>Mérőlap – beeco játék-kit</title>
+  <link rel="icon" href="assets/brand/ikon-32.png" sizes="32x32" />
+  <!--
+    MÉRŐLAP: egy rögzített F stílusú jelenet, amin minden eszköz alapmérést kap, MIELŐTT egy játékot mérünk rajta.
+    A jelenet: F_MODELS.sampleTile szigetek hatszög-gyűrűkben – 1, 7, majd 19 sziget (árnyékkal), végül 19 sziget árnyék nélkül.
+    Minden lépésnél 20 képkocka bemelegítés, utána 2,5 mp forgás; lépésenként: háromszög, rajzolási hívás, medián és lassú képkocka/s.
+    A számolást és az eredmény-panelt (Másolás / Megosztás / QR) a DS.meter adja (js/ds-meter.js). A lap nem hív hálózatot a Three.js
+    betöltésén kívül (ugyanaz a cdnjs-fájl, mint a modellek.html-ben), és az eredmény az eszközön marad. Módszertan: docs/jatek-meres.md
+  -->
+  <link rel="stylesheet" href="css/fonts.css">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/ds.css">
+  <link rel="stylesheet" href="css/ds-game.css">
+  <link rel="stylesheet" href="css/ds-motion.css">
+  <style>
+    /* a bemutató oldal elrendezése – csak tokenekkel */
+    *, *::before, *::after { box-sizing:border-box; }
+    body { margin:0; background:var(--bg); color:var(--ink); font-family:var(--body); }
+    .wrap { max-width:960px; margin:0 auto; padding:max(20px, env(safe-area-inset-top)) max(var(--sp-4), env(safe-area-inset-right)) 96px max(var(--sp-4), env(safe-area-inset-left)); }
+    h1 { font:400 clamp(30px, 4.5vw, 48px)/1 var(--display); margin:var(--sp-2) 0 var(--sp-1); }
+    section { margin-top:var(--sp-5); } h2 { font:400 var(--fs-xl)/1.1 var(--display); margin:0 0 var(--sp-2); }
+    .row { display:flex; gap:var(--sp-2); flex-wrap:wrap; align-items:center; }
+    .viewer { position:relative; padding:0; overflow:hidden; background:var(--sky-bg); height:clamp(200px, 46vh, 420px); }
+    .viewer canvas { display:block; width:100%; height:100%; }
+    .viewer .step { position:absolute; left:var(--sp-3); top:var(--sp-3); } .viewer .step[hidden] { display:none; }
+    .row .ds-chip { max-width:100%; white-space:normal; overflow-wrap:anywhere; }
+    #back { margin-bottom:var(--sp-2); }
+    .controls { display:grid; gap:var(--sp-3); max-width:420px; }
+    .controls label { display:grid; gap:var(--sp-1); font:600 var(--fs-s)/1.3 var(--body); }
+    table { width:100%; border-collapse:collapse; background:var(--surface); border:var(--line-w) solid var(--line); border-radius:var(--r-m); overflow:hidden; font-size:var(--fs-s); }
+    th, td { padding:var(--sp-2) var(--sp-2); text-align:right; border-bottom:2px solid var(--sage); }
+    th:first-child, td:first-child { text-align:left; } th { font-weight:700; color:var(--ink-soft); background:var(--sage-bg); }
+    tr:last-child td { border-bottom:0; }
+    .say { max-width:62ch; }
+    @media (orientation:landscape) and (max-height:520px) { .viewer { height:clamp(160px, 52vh, 300px); } }
+  </style>
+</head>
+<body class="ds-page">
+<div class="wrap">
+  <a href="kit.html" class="ds-btn is-small is-secondary" id="back">Vissza a kalauzhoz</a>
+  <h1>Mérőlap</h1>
+  <p class="ds-lead">Először ezt mérd le a telefonon, utána a játékot: így tudjuk, mennyit tud maga a készülék.</p>
+
+  <section aria-labelledby="eszkoz"><h2 id="eszkoz">Az eszközöd</h2>
+    <div class="row" id="device" aria-live="polite"></div></section>
+
+  <section aria-labelledby="jelenet"><h2 id="jelenet">A jelenet</h2>
+    <div class="viewer ds-card"><canvas id="view" aria-label="A mérőjelenet: forgó méhsejt-szigetek hatszög-gyűrűkben"></canvas><span class="step ds-chip is-honey" id="step" hidden></span></div>
+    <p class="ds-muted" id="islandNote">A szigetek a mérés alatt forognak – ez a próba része.</p></section>
+
+  <section aria-labelledby="meres"><h2 id="meres">Mérés</h2>
+    <div class="controls">
+      <label>Telefon típusa (nem kötelező)<input class="ds-input" id="dev" type="text" autocomplete="off" placeholder="pl. iPhone 13"></label>
+      <div class="row"><button type="button" class="ds-btn" id="go">Mérés indítása</button><button type="button" class="ds-btn is-secondary" id="open" disabled>Eredmény megnyitása</button></div>
+      <p class="ds-muted" style="margin:0" id="how">Tedd fektetve, töltöttség 50% felett, nem energiatakarékos módban. A mérés kb. 15 másodperc, ne érj hozzá közben.</p>
+    </div></section>
+
+  <section id="out" aria-labelledby="eredmeny" aria-live="polite" hidden><h2 id="eredmeny">Eredmény</h2>
+    <p class="ds-lead say" id="verdict"></p>
+    <table id="tbl" style="margin-top:var(--sp-3)"><caption class="ds-sr">A négy mérési lépés eredménye</caption>
+      <thead><tr><th scope="col">Lépés</th><th scope="col">Háromszög</th><th scope="col">Hívás</th><th scope="col">fps</th><th scope="col">Lassú</th></tr></thead><tbody></tbody></table>
+    <p class="ds-muted" id="legend">fps = a medián képkocka/s. Lassú = a leglassabb 5% képkocka szerinti fps. A háromszög és a hívás a fő rajzolási menetet számolja; az árnyéktérkép menete nincs benne (a 19 sziget árnyékkal és nélküle ugyanannyit mutat).</p>
+  </section>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="js/ds.js"></script>
+<script src="js/art/art.js"></script>
+<script src="js/art/model-kit.js"></script>
+<script src="js/3d/f-stilus.js"></script>
+<script src="js/3d/f-modellek.js"></script>
+<script src="js/pics.js"></script>
+<script>const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;' })[c]);   // a qr.js a lap esc()-ét várja (mint a kit.html-ben)</script>
+<script src="js/qr.js"></script>
+<script src="js/ds-meter.js"></script>
+<script>
+(function(){
+  const $ = s => document.querySelector(s), M = DS.meter, B = M.BUDGET, FS = F_STYLE;
+  $('#back').innerHTML = pic('back') + ' Vissza a kalauzhoz';
+
+  // ---- a terv: lépés = hány sziget, árnyékkal-e ----
+  const PLAN = [{ n:1, shadow:true, name:'1 sziget' }, { n:7, shadow:true, name:'7 sziget' }, { n:19, shadow:true, name:'19 sziget' }, { n:19, shadow:false, name:'19, árnyék nélkül' }];
+  const WARM = 20, SECONDS = 2.5;
+
+  // ---- 3D: a modellek.html beállításai (sRGB kimenet, a képpontsűrűség felső határa 2), F fény és anyag ----
+  const canvas = $('#view'), renderer = new THREE.WebGLRenderer({ canvas, antialias:true });
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 2)); renderer.outputEncoding = THREE.sRGBEncoding;
+  renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(38, 1, 0.1, 200), rig = FS.lights(THREE, scene), pal = FS.palette();
+  scene.background = new THREE.Color(pal.sky);
+  const fmat = FS.material(THREE);
+  M.watch(renderer);
+
+  // egy sziget (csempe + főszereplő + kísérők + apróságok + szórás) egyszer épül, a másolatok osztoznak a hálón
+  const st = F_MODELS.sampleTile(FS.K, {}), template = new THREE.Group();
+  [st.tile, st.hero, st.companions, st.small, st.scatter].forEach(m => template.add(m.toThree(THREE, { material:fmat })));
+  let islandTris = 0; template.traverse(o => { if(o.isMesh){ const g = o.geometry; islandTris += (g.index ? g.index.count : g.attributes.position.count) / 3; } });
+  islandTris = Math.round(islandTris);
+
+  // hatszög-gyűrűk: a csempe 6 oldalú, a szomszédok √3·R távolságra vannak (kis réssel)
+  const R = 3.1, D = Math.sqrt(3) * R * 1.04, ring = (i, j) => Math.max(Math.abs(i), Math.abs(j), Math.abs(i + j));
+  const spots = []; for(let i = -2; i <= 2; i++) for(let j = -2; j <= 2; j++) if(ring(i, j) <= 2) spots.push({ ring:ring(i, j), x:i * D + j * D / 2, z:j * D * Math.sqrt(3) / 2 });
+  spots.sort((a, b) => a.ring - b.ring || Math.atan2(a.z, a.x) - Math.atan2(b.z, b.x));
+  const holder = new THREE.Group(); scene.add(holder);
+  let islands = [], curRing = 0, shadowOn = true, spinning = false, last = 0;
+
+  function size(){
+    const w = canvas.clientWidth, h = canvas.clientHeight; if(!w || !h) return;
+    renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix(); fit();
+  }
+  function fit(){   // a kamera 41° elfordítva, 34° magasról néz (docs/jatek-iranyelvek.md 5.), a gyűrűhöz illesztve
+    const rad = curRing * D + R * 1.1, vf = camera.fov * Math.PI / 180, hf = 2 * Math.atan(Math.tan(vf / 2) * camera.aspect), dist = rad / Math.sin(Math.min(vf, hf) / 2) * 1.08;
+    const az = 41 * Math.PI / 180, el = 34 * Math.PI / 180;
+    camera.position.set(Math.sin(az) * Math.cos(el) * dist, Math.sin(el) * dist, Math.cos(az) * Math.cos(el) * dist); camera.lookAt(0, 0, 0);
+    rig.aim([0, 0, 0], rad + 2, 41);
+  }
+  function setShadows(on){
+    shadowOn = on; renderer.shadowMap.enabled = on; rig.sun.castShadow = on;
+    holder.traverse(o => { if(o.isMesh){ o.castShadow = on; o.receiveShadow = on; } });
+    holder.traverse(o => { if(o.isMesh && o.material) o.material.needsUpdate = true; });
+  }
+  function build(n, shadow){
+    islands.forEach(g => holder.remove(g)); islands = [];
+    spots.slice(0, n).forEach((p, k) => { const g = template.clone(); g.position.set(p.x, 0, p.z); g.userData.spin = 0.5 + (k % 3) * 0.1; holder.add(g); islands.push(g); });
+    curRing = Math.max(...spots.slice(0, n).map(p => p.ring)); setShadows(shadow); fit();
+  }
+  function frame(t){
+    const dt = Math.min(0.1, (t - last) / 1000 || 0); last = t;
+    if(spinning) islands.forEach(g => { g.rotation.y += dt * g.userData.spin; });
+    renderer.render(scene, camera);
+    if(spinning) requestAnimationFrame(frame);
+  }
+  const still = () => { last = performance.now(); renderer.render(scene, camera); };
+  addEventListener('resize', () => { size(); if(!spinning) still(); });
+
+  // ---- az eszköz sora ----
+  const gpu = (() => { try{ const gl = renderer.getContext(), e = gl.getExtension('WEBGL_debug_renderer_info'); return e ? gl.getParameter(e.UNMASKED_RENDERER_WEBGL) : null; }catch(e){ return null; } })();
+  const dv = M.deviceInfo(navigator, screen, window);
+  $('#device').innerHTML = [dv.summary, `${screen.width}×${screen.height} képpont · ${devicePixelRatio}×`, `renderer ${Math.min(devicePixelRatio, 2)}×`, gpu ? 'GPU: ' + gpu : 'GPU: nem olvasható']
+    .map(t => `<span class="ds-chip is-small">${String(t).replace(/[&<>]/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;' })[c])}</span>`).join('');
+
+  // ---- a mérés: a panel runner-e; minden lépés a DS.meter.run-nal méri a képkockákat ----
+  const nextFrames = k => new Promise(res => { let i = 0; (function f(){ if(++i >= k) res(); else requestAnimationFrame(f); })(); });
+  let readyMs = null;
+  async function runner(ro){
+    const steps = [], results = []; spinning = true; last = performance.now(); requestAnimationFrame(frame);
+    $('#step').hidden = false;
+    for(let i = 0; i < PLAN.length; i++){
+      if(ro.signal && ro.signal.aborted) break;
+      const p = PLAN[i]; $('#step').textContent = `Lépés ${i + 1} / ${PLAN.length}: ${p.name}`; ro.onTick && ro.onTick((PLAN.length - i) * 3);
+      build(p.n, p.shadow); await nextFrames(WARM);
+      const r = await M.run({ seconds:SECONDS, warmup:0, device:ro.device }); results.push(r);
+      steps.push({ islands:p.n, shadows:p.shadow, triangles:r.render && r.render.triangles ? r.render.triangles.median : null, calls:r.render && r.render.calls ? r.render.calls.median : null,
+        fps:r.frame.fps, low:r.frame.low, p95:r.frame.p95, long:r.frame.long, frames:r.frame.frames });
+    }
+    spinning = false; $('#step').hidden = true; build(7, true); still();
+    const main = results[2] || results[results.length - 1];
+    return Object.assign({}, main, { load:Object.assign({}, main.load, { readyMs }), steps, benchmark:{ name:'meres.html', v:1, warmupFrames:WARM, stepSeconds:SECONDS, islandTris, plan:PLAN.map(p => ({ islands:p.n, shadows:p.shadow })) } });
+  }
+  const panel = M.panel({ runner, seconds:SECONDS * PLAN.length, warmup:0, intro:'Ez a Mérőlap: nyomd meg a gombot, és ne érj a telefonhoz.' });
+
+  // ---- az eredmény a lapon, érthetően ----
+  function say(r){
+    const f = r.steps[2] ? r.steps[2].fps : null; if(f == null) return 'A mérés nem futott le végig – próbáld újra.';
+    const fh = String(f).replace('.', ',');   // magyar tizedesvessző
+    // ha a legkönnyebb és a legnehezebb lépés ugyanannyit megy, és az kevés, akkor nem a jelenet lassú: a képfrissítést valami korlátozza
+    const f1 = r.steps[0].fps; if(f < B.fps.good && Math.abs(f1 - f) <= 2) return `Minden lépés ugyanannyit ment (${fh} képkocka/s), az 1 sziget is. Ez korlát, nem a jelenet terhe: energiatakarékos mód, vagy a lap a háttérben futott. Kapcsold ki az energiatakarékos módot, hagyd elöl a lapot, és mérd újra.`;
+    const tris = islandTris <= B.sampleSceneTris ? `Egy sziget ${islandTris} háromszög (a keret legfeljebb ${B.sampleSceneTris}).` : `Egy sziget ${islandTris} háromszög, ez több a keretnél (${B.sampleSceneTris}).`;
+    const head = f >= B.fps.good ? `Ez a telefon simán viszi a próbajelenetet: 19 szigeten ${fh} képkocka/s.`
+      : f >= B.fps.fail ? `A telefon elmegy a próbajelenettel (19 szigeten ${fh} képkocka/s), de a nehezebb játékoknál lassulhat.`
+      : `A telefon a próbajelenettel is a 40 képkocka/s alatt van (19 szigeten ${fh}), ezért a játékokban a minőség visszaesik.`;
+    return `${head} ${tris} Ez az alap: a játékot ehhez viszonyítva nézzük.`;
+  }
+  addEventListener('ds-meter-result', ev => {
+    const r = ev.detail; if(!r.steps) return;
+    $('#out').hidden = false; $('#verdict').textContent = say(r); $('#open').disabled = false;
+    $('#tbl tbody').innerHTML = r.steps.map((s, i) => `<tr><td>${PLAN[i].name}</td><td>${s.triangles == null ? '–' : s.triangles}</td><td>${s.calls == null ? '–' : s.calls}</td><td>${String(s.fps).replace('.', ',')}</td><td>${String(s.low).replace('.', ',')}</td></tr>`).join('');
+    $('#go').textContent = 'Újra mérek'; $('#go').classList.add('is-secondary');
+  });
+  $('#go').onclick = () => panel.start({ device:$('#dev').value.trim() });
+  $('#open').onclick = () => panel.open();
+
+  size(); build(7, true); still(); readyMs = Math.round(M.mark('ready'));
+  // az első állókép elveszhet, ha a lap még rendeződik (betűk, háttérben nyitott fül): a vászon méretváltásakor és a lap előtérbe kerülésekor újrarajzolunk
+  const redraw = () => { if(!spinning){ size(); still(); } };
+  if(typeof ResizeObserver === 'function') new ResizeObserver(redraw).observe(canvas);
+  addEventListener('load', redraw); document.addEventListener('visibilitychange', () => { if(!document.hidden) redraw(); }); requestAnimationFrame(redraw);
+})();
+</script>
+</body>
+</html>

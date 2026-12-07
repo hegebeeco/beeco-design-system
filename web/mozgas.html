@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="hu">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="robots" content="noindex" />
+  <title>Mozgáskészlet – beeco játék-kit</title>
+  <link rel="icon" href="assets/brand/ikon-32.png" sizes="32x32" />
+  <link rel="stylesheet" href="css/fonts.css">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/ds.css">
+  <link rel="stylesheet" href="css/ds-game.css">
+  <link rel="stylesheet" href="css/ds-motion.css">
+  <style>
+    /* a bemutató oldal elrendezése – csak tokenekkel */
+    *, *::before, *::after { box-sizing:border-box; }
+    body { margin:0; background:var(--bg); color:var(--ink); font-family:var(--body); }
+    .wrap { max-width:960px; margin:0 auto; padding:max(20px, env(safe-area-inset-top)) var(--sp-4) 48px; }
+    h1 { font:400 clamp(30px, 4.5vw, 48px)/1 var(--display); margin:8px 0 4px; }
+    section { margin-top:var(--sp-5); } h2 { font:400 var(--fs-xl)/1.1 var(--display); margin:0 0 8px; }
+    code { background:var(--sage-bg); padding:1px 5px; border-radius:6px; font-size:13px; overflow-wrap:anywhere; }
+    .ds-btn-sm { min-height:44px; min-width:44px; }
+    .stage { position:relative; overflow:hidden; padding:0; }
+    .stage canvas { display:block; width:100%; height:clamp(260px, 52vw, 440px); touch-action:none; }
+    .pick, .acts { display:flex; flex-wrap:wrap; gap:var(--sp-2); align-items:center; margin-top:var(--sp-3); }
+    .acts { display:grid; grid-template-columns:repeat(auto-fill, minmax(230px, 1fr)); gap:var(--sp-3); align-items:start; }
+    .act { display:flex; flex-direction:column; gap:var(--sp-1); }
+    .act .ds-btn-sm { align-self:flex-start; }
+    .act span, .muted { font-size:var(--fs-s); color:var(--ink-soft); line-height:1.4; }
+    .ds-btn-sm[aria-pressed="true"] { background:var(--accent); color:var(--on-accent); }
+    table { width:100%; border-collapse:collapse; font-size:var(--fs-s); }
+    th, td { text-align:left; vertical-align:top; padding:var(--sp-2) var(--sp-3); border-bottom:2px solid var(--line); }
+    th { font-size:var(--fs-xs); color:var(--ink-soft); }
+    td:first-child { font-weight:700; white-space:nowrap; }
+    td:last-child code { white-space:nowrap; }
+    pre { background:var(--surface); border:var(--line-w) solid var(--line); border-radius:var(--r-m); padding:var(--sp-3); overflow-x:auto; font-size:13px; line-height:1.5; margin:0; }
+    @media (max-width:640px){   /* keskeny kijelzőn a sorok kártyává válnak: nincs vízszintes görgetés */
+      thead { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); }
+      table, tbody, tr, td { display:block; }
+      tr { background:var(--surface); border:2px solid var(--line); border-radius:var(--r-m); padding:var(--sp-2) var(--sp-1); margin-bottom:var(--sp-3); }
+      td { border:0; padding:var(--sp-1) var(--sp-3); }
+      td[data-l]::before { content:attr(data-l); display:block; font-size:var(--fs-xs); color:var(--ink-soft); font-weight:400; }
+      td:first-child { white-space:normal; font-size:var(--fs-m); }
+    }
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <a href="kit.html" class="ds-btn-sm">← Vissza a kalauzhoz</a>
+  <h1>Mozgáskészlet</h1>
+  <p class="ds-lead">Így mozog minden a játékokban: ugyanaz a szabály 3D-ben és a felületen. Leírás: <code>docs/mozgas.md</code>.</p>
+  <p class="muted">Javaslat (47). A számok kiindulópontok: játékban még nem próbáltuk ki, telefonon nem mértük.</p>
+
+  <section>
+    <h2>Próbáld ki</h2>
+    <div class="ds-card stage"><canvas id="view" tabindex="0" aria-label="A színpad: kuka, fa és kenyérpirító egy csempén. Húzással forgatható."></canvas></div>
+    <div class="pick" role="group" aria-label="Melyik tárgyon játsszon?"><span class="muted">Melyik tárgyon?</span>
+      <button class="ds-btn-sm" type="button" data-who="bin" aria-pressed="true">Kuka</button>
+      <button class="ds-btn-sm" type="button" data-who="tree" aria-pressed="false">Fa</button>
+      <button class="ds-btn-sm" type="button" data-who="toaster" aria-pressed="false">Kenyérpirító</button></div>
+    <div class="acts" id="acts"></div>
+    <div class="pick"><button class="ds-btn-sm" type="button" id="calm" aria-pressed="false">Kevesebb mozgás</button>
+      <span class="muted" id="calmNote">Kikapcsolva. Bekapcsolva minden áll, és az állapot így is látszik.</span></div>
+  </section>
+
+  <section>
+    <h2>Mi hogyan mozog</h2>
+    <p class="muted">Egy táblában a 3D tárgy, a felület és a hang. A 3D számok a kódból jönnek (<code>F_MOTION.RULES</code>): ezek a képlet beállításai, a rugó csillapítása miatt a szemmel látható csúcs kisebb. A hang és a rezgés oszlop ajánlott párosítás a meglévő nevekből.</p>
+    <table><thead><tr><th>Pillanat</th><th>3D tárgy</th><th>Felület (2D)</th><th>Hang és rezgés</th></tr></thead><tbody id="rows"></tbody></table>
+  </section>
+
+  <section>
+    <h2>Így használd</h2>
+    <pre id="snippet"></pre>
+  </section>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="js/ds.js"></script>
+<script src="js/art/art.js"></script>
+<script src="js/art/model-kit.js"></script>
+<script src="js/3d/f-stilus.js"></script>
+<script src="js/3d/f-modellek.js"></script>
+<script src="js/3d/f-haztartas.js"></script>
+<script src="js/3d/f-motion.js"></script>
+<script src="js/3d/orbit.js"></script>
+<script>
+(function(){
+  const $ = s => document.querySelector(s), R = F_MOTION.RULES, FS = F_STYLE, FM = F_MODELS;
+  const pct = v => Math.round(v * 100) + '%', sec = v => String(v).replace('.', ',') + ' s', deg = r => Math.round(r * 180 / Math.PI) + '°';
+
+  // ---- 1. Színpad: egy csempe, három F tárgy (ugyanúgy, mint a modellek.html: három r128, F fény és anyag) ----
+  const canvas = $('#view'), renderer = new THREE.WebGLRenderer({ canvas, antialias:true });
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 2)); renderer.outputEncoding = THREE.sRGBEncoding;
+  renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  const scene = new THREE.Scene(); scene.background = new THREE.Color(FS.BASE.sky);
+  const camera = new THREE.PerspectiveCamera(38, 1, 0.05, 100);
+  FS.lights(THREE, scene, { center:[0, 0.5, 0], radius:8, cameraAz:25 });
+  const orb = beecoOrbit(THREE, camera, canvas, { target:[0, 0.9, 0], dist:12, az:25, el:24, auto:false, minDist:5, maxDist:20 });
+  const stage = new THREE.Group(); scene.add(stage);
+  stage.add(FM.tile(FS.K).toThree(THREE));
+  const place = (obj, x, z, k) => { obj.position.set(x, 0, z); obj.scale.setScalar(k || 1); stage.add(obj); return obj; };
+
+  // kuka: a részek a saját forgáspontjukon állnak (pivots), így a fedél, a szint és a kilógó tartalom külön mozgatható
+  const bp = FM.bin(FS.K, { fill:0.15, parts:true }), binRoot = place(new THREE.Group(), -1.8, 0.7, 1.15), bin = {};
+  for(const k of ['body', 'lid', 'level', 'over']){ const g = new THREE.Group(); g.add(bp[k].toThree(THREE)); if(bp.pivots[k]) g.position.set(...bp.pivots[k]); binRoot.add(g); bin[k] = g; }
+  bin.over.visible = false;
+  // fa: a lomb külön csoport a saját pontja körül; ez lélegzik (a főszereplő)
+  const tp = FM.tree(FS.K, { mood:1, parts:true }), treeRoot = place(new THREE.Group(), 0.2, -0.9, 1.3), crown = new THREE.Group();
+  treeRoot.add(tp.trunk.toThree(THREE)); crown.add(tp.crown.toThree(THREE)); crown.position.set(...tp.pivots.crown); treeRoot.add(crown);
+  // kenyérpirító: nem 1 az alap-léptéke – a készlet a sajátját őrzi meg
+  const toasterRoot = place(new THREE.Group(), 1.9, 1.0, 2.2); toasterRoot.add(FM.toaster(FS.K, { on:true }).toThree(THREE));
+  const who = { bin:binRoot, tree:treeRoot, toaster:toasterRoot };
+
+  // ---- 2. Mozgás: egy futtató a jelenethez; igény szerinti rajzolás (csak ha mozog valami, vagy a kamera) ----
+  const mo = F_MOTION.create();
+  let target = 'bin', dirty = true, stopBreath = () => {};
+  const calm = () => document.body.classList.contains('reduce-motion');
+  const startBreath = () => { stopBreath(); stopBreath = mo.breathe([crown]); };
+  startBreath();
+  let level = 0.15, over = 0, lidAngle = 0, lidOpen = false, step = 0;
+  const LEVELS = [0.15, 0.45, 0.75, 1];
+  const setLevel = v => { level = v; bin.level.scale.y = Math.max(0.03, v); };
+  const setOver = v => { over = v; const k = Math.max(0, v); bin.over.scale.setScalar(k); bin.over.visible = k > 0.01; };
+  const setLid = a => { lidAngle = a; bin.lid.rotation.x = a; };
+  const ACTS = [
+    ['Pattan', 'pattan = „értettem”', () => mo.tap(who[target])],
+    ['Billen', 'billen = „ez nem ide való”', () => mo.tilt(who[target])],
+    ['Ugrik', 'ugrik = siker', () => mo.hop(who[target])],
+    ['Megtelik', 'a kuka szintje rugósan lép; teli kukánál kilóg a tartalom', () => { step = (step + 1) % LEVELS.length; mo.to(setLevel, level, LEVELS[step]); mo.to(setOver, over, LEVELS[step] >= 1 ? 1 : 0); }],
+    ['Kinyílik', 'a kuka fedele nyílik / csukódik', () => { lidOpen = !lidOpen; mo.to(setLid, lidAngle, lidOpen ? -0.62 : 0); }],
+    ['Kinő', 'a fa újra kinő (növény)', () => { treeRoot.visible = false; mo.grow(treeRoot); }],
+    ['Lehuppan', 'a kenyérpirító újra lehuppan (letett tárgy)', () => mo.drop(toasterRoot)],
+  ];
+  const acts = $('#acts');
+  for(const [name, mean, fn] of ACTS){ const d = document.createElement('div'); d.className = 'act';
+    d.innerHTML = '<button class="ds-btn-sm" type="button"></button><span></span>'; d.firstChild.textContent = name; d.lastChild.textContent = mean;
+    d.firstChild.addEventListener('click', () => { fn(); dirty = true; }); acts.appendChild(d); }
+  document.querySelectorAll('[data-who]').forEach(b => b.addEventListener('click', () => { target = b.dataset.who;
+    document.querySelectorAll('[data-who]').forEach(x => x.setAttribute('aria-pressed', String(x === b))); }));
+  $('#calm').addEventListener('click', e => { const on = !calm(); document.body.classList.toggle('reduce-motion', on);
+    e.currentTarget.setAttribute('aria-pressed', String(on)); $('#calmNote').textContent = on ? 'Bekapcsolva: minden áll, az állapot így is látszik.' : 'Kikapcsolva. Bekapcsolva minden áll, és az állapot így is látszik.';
+    if(on) stopBreath(); else startBreath(); dirty = true; });
+
+  function size(){ const w = canvas.clientWidth, h = canvas.clientHeight; renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix(); dirty = true; }
+  new ResizeObserver(size).observe(canvas); size();
+  ['pointerdown', 'pointermove', 'wheel', 'keydown'].forEach(ev => canvas.addEventListener(ev, () => { dirty = true; }, { passive:true }));
+  let last = performance.now();
+  (function frame(now){ const dt = (now - last) / 1000; last = now;
+    const busy = mo.update(dt);
+    if(busy || dirty){ orb.update(0); renderer.render(scene, camera); dirty = false; }
+    requestAnimationFrame(frame); })(last);
+  window.demo = { mo, who, binRoot, treeRoot, toasterRoot, crown, bin };   // csak a headless ellenőrzés használja
+
+  // ---- 3. „Mi hogyan mozog”: a 3D oszlop a RULES-ból épül, nem kézzel írt számokból ----
+  const c = t => '<code>' + t + '</code>';
+  const ROWS = [
+    ['Koppintás', c('mo.tap(obj)') + ` – beállítás: ${pct(R.tap.squash)} összenyomódás, ${pct(R.tap.widen)} szélesedés (látható kb. 9,5% és 5%), ${sec(R.tap.time)} alatt lecseng`, c('ds-anim-pop'), c("dsSound('tap')") + '<br>' + c("dsHaptic('tap')")],
+    ['Rossz hely', c('mo.tilt(obj)') + ` – beállítás: ${deg(R.tilt.angle)} (látható kilengés kb. 7°), ${sec(R.tilt.time)} alatt lecseng`, c('ds-anim-shake'), c("dsSound('try')") + '<br>' + c("dsHaptic('try')")],
+    ['Siker', c('mo.hop(obj)') + ` – ${sec(R.hop.air)} a levegőben, érkezéskor beállítás: ${pct(R.hop.land.squash)} (látható kb. 5%)`, c('DS.motion.celebrate(el)'), c("dsSound('great')") + '<br>' + c("dsHaptic('great')")],
+    ['Állapotváltás (megtelik, kinyílik)', c('mo.to(setter, from, to)') + ` – ${sec(R.change.time)} lépésenként, kb. ${pct(R.change.overshoot)} túllendülés; léptetett váltás nincs`, c('DS.motion.meter(el, 0…1)'), 'nincs'],
+    ['Új tárgy: növény', c('mo.grow(obj)') + ` – kinő ${sec(R.grow.time)} alatt`, c('ds-anim-pop'), c("dsSound('pop')")],
+    ['Új tárgy: letett tárgy', c('mo.drop(obj)') + ` – ${sec(R.drop.fall)} esés, érkezéskor beállítás: ${pct(R.drop.land.squash)} (látható kb. 8%)`, c('ds-anim-drop'), c("dsSound('tap')")],
+    ['Nyugalom', c('mo.breathe(parts)') + ` – ±${pct(R.breathe.amount)}, kb. ${sec((2 * Math.PI / R.breathe.freq).toFixed(1))}-onként; csak a főszereplő`, c('ds-anim-pulse') + ' (csak a főszereplő)', 'nincs'],
+    ['Jó válasz a felületen', c('mo.tap(obj)') + ' a tárgyon', c('ds-anim-tick') + ' · ' + c('ds-anim-stamp'), c("dsFeedback('good')")],
+    ['Pont nő', '–', c('DS.motion.countUp(el, to)') + ' · ' + c("DS.motion.rise('+120', x, y)"), c("dsSound('pop')")],
+    ['Panel érkezik', '–', c('.ds-panel') + ' · ' + c('ds-anim-slide-l') + ' · ' + c('DS.motion.stagger(box)'), c("dsSound('whoosh')")],
+    ['Kör vége', c('mo.hop(főszereplő)'), c('keretEredmeny.mutat({ … })'), c("dsFeedback('great')")],
+  ];
+  const labels = ['Pillanat', '3D tárgy', 'Felület (2D)', 'Hang és rezgés'];
+  $('#rows').innerHTML = ROWS.map(r => '<tr>' + r.map((cell, i) => `<td data-l="${labels[i]}">${cell}</td>`).join('') + '</tr>').join('');
+
+  $('#snippet').textContent = [
+    '<script src="js/3d/f-motion.js"><\/script>', '',
+    'const mo = F_MOTION.create();                // egy futtató a jelenethez; a „Kevesebb mozgás” beállítást magától tiszteli',
+    'mo.tap(bin);                                 // koppintás: pattan („értettem”)',
+    'mo.tilt(bin);                                // rossz hely: billen',
+    'await mo.hop(bin);                           // siker: ugrik; a Promise a végén teljesül',
+    'mo.to(v => level.scale.y = v, 0.2, 0.7);     // állapotváltás: rugósan, kis túllendüléssel',
+    'mo.grow(tree); mo.drop(toaster);             // új tárgy: a növény kinő, a letett tárgy lehuppan',
+    'const stop = mo.breathe([crown]);            // csak a főszereplő; stop() visszaállítja',
+    '',
+    '// a render-ciklusban (másodperccel); igaz, amíg bármi mozog – igény szerinti rajzolásnál ez dönti el, kell-e új képkocka',
+    'if(mo.update(dt)) renderer.render(scene, camera);',
+  ].join('\n');
+})();
+</script>
+</body>
+</html>

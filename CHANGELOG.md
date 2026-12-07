@@ -18,6 +18,14 @@ Hol tart egy játék? `node ~/CLAUDE/beeco-jatek-kit/tools/kit-sync.js <projekt>
 * Javaslatlapok: 29, 30, 32–43 és az új 45 (`45-szolgaltatas-sor.md`; a munkaágon 44-es volt, de a 44-es szám a fő ágon már a 3D F stílusé). A `docs/javaslatok/README.md` táblázata és a következő szabad szám (46) frissítve.
 * `weboldal/web-ds/` (`ds-lint.cjs` R1–R12, `organisms.py`, katalógus, migrációs tervek, fehér piktogramok) és a közös webes fájlok: `weboldal/kozos/regi-oldalak-ds.css`, `csuszka-potty.js`, `kepnezo/`, `logosor/`.
 
+**Játékfelület, mozgás és mérés a 3D játékokhoz (Javaslat 46, 47, 48; állapot: javaslat, Ági jóváhagyása később).** MELLÉK, csak bővítés: a meglévő `ds-` elemek, a `DS.motion`, az `F_STYLE`, az `F_MODELS` és a játékok változatlanok; név nem tűnt el, új token nincs.
+
+* **Játékfelület (46):** `web/css/ds-hud.css` + `web/js/ds-hud.js` (`DS.hud`): közös váz öt hellyel (Menü bal fent, pont és idő jobb fent, méh buborékkal bal lent, fő gomb jobb lent, visszajelzés fent középen), hat állapot (bevezető, játék, jó válasz, „Majdnem!”, Menü, kör vége), és a „Lapolt” bőr formái: letört sarok (`ds-cut`), hatszög a piktogram mögött (`ds-ghud-hex`), vastag olíva körvonal a koppintható elemen (`is-tap`), vékony, halvány a többin. Az idő a jeleneten is látszik (`ds-ghud-sky`). Az osztályok előtagja `ds-ghud-`, mert a `ds-hud` a 2D képernyő-váz meglévő sora (az érintetlen). Bemutató: `web/jatekfelulet.html` (fektetett telefonon `?full=1`). Teszt: `tests/check-hud.js`.
+* **Mozgáskészlet (47):** `web/js/3d/f-motion.js` (`F_MOTION`): pattan, billen, ugrik, rugós állapotváltás, kinő, lehuppan, lélegzik; a számok az `F_MOTION.RULES`-ban; „Kevesebb mozgás” mellett minden áll. Egy táblázatban a 3D, a felület (2D, `DS.motion`) és a hang párosítása: `docs/mozgas.md`. Bemutató: `web/mozgas.html`. Teszt: `tests/check-motion.js`.
+* **Mérés (48):** `web/js/ds-meter.js` (`DS.meter`, a játék címe után `?meter=1`), `tools/game-audit.js` (böngészős mérés gépen: arculat-megfelelés és teljesítmény, két pontszám), `web/meres.html` (mérőlap: a telefon alapszintje 1, 7 és 19 szigettel). Módszer, keretek és telefonos menet: `docs/jatek-meres.md`. Teszt: `tests/check-meter.js`. A mérő nem küld adatot sehova.
+* **Irányelvek:** a `docs/jatek-iranyelvek.md` 0., 8., 9., 11., 12., 13. pontja frissült, új 9a. pont a mérésről; a kalauz (`web/kit.html`) három új csempét kapott. Mind a `KIT-FILES.json` „sync” listáján.
+* **Nyitott:** Ági jóváhagyása (Lapolt formák, mozgás); egyik sem futott még valódi játékban és valódi telefonon; a referencia-telefonok és a javasolt keretek jóváhagyása HIÁNYZIK.
+
 ## 1.58.0 – 2026-12-07
 
 **F stílus: low poly, „Méz és olíva” – választható 3D-megjelenés a B szint mellé (Javaslat 44, `docs/javaslatok/44-f-stilus-3d.md`, állapot: javaslat).** MELLÉK, csak bővítés: a `MODEL`, az `ART.MAT`, a `DS.world` és a meglévő modellek változatlanok; név nem tűnt el.

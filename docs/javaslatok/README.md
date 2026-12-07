@@ -58,5 +58,8 @@ mindig a **fájlnevet** írd, ne csak a számot. Új lap mindig egyedi számot k
 | 43 | [`43-fooldal-forma-ds-szinten.md`](43-fooldal-forma-ds-szinten.md) | A főoldal formája DS-szinten, natív Webflow-elemekkel | jóváhagyva (2026-11-23); stagingen |
 | 44 | [`44-f-stilus-3d.md`](44-f-stilus-3d.md) | F stílus: low poly, „Méz és olíva” – választható 3D-megjelenés a B szint mellé (`F_STYLE`, `F_MODELS`) | javaslat |
 | 45 | [`45-szolgaltatas-sor.md`](45-szolgaltatas-sor.md) | Szolgáltatás-sor: képcsúszka és leírás egymás mellett, váltakozó oldallal (`ds-szolgsor`, `ds-szolgsor-szoveg`, `ds-fotosor-jobb`, `ds-szolgsorok`), a Javaslat 34 képsorára építve | jóváhagyásra vár (2026-12-04); stagingen: zöld marketing |
+| 46 | [`46-jatekfelulet-3d.md`](46-jatekfelulet-3d.md) | Játékfelület 3D játékokhoz: közös váz és „Lapolt” bőr (`DS.hud`, `ds-ghud-`, `ds-cut`) | javaslat |
+| 47 | [`47-mozgas-3d.md`](47-mozgas-3d.md) | Mozgáskészlet 3D-ben: pattan, billen, ugrik, rugós váltás, kinő, lehuppan, lélegzik (`F_MOTION`) | javaslat |
+| 48 | [`48-jatek-meres.md`](48-jatek-meres.md) | Játékok mérése telefonon és weben: arculat-megfelelés és teljesítmény (`DS.meter`, `tools/game-audit.js`) | javaslat |
 
-Új lap: másold a `_sablon.md`-t `46-<rovid-nev>.md` néven, és vedd fel ebbe a táblázatba.
+Új lap: másold a `_sablon.md`-t `49-<rovid-nev>.md` néven, és vedd fel ebbe a táblázatba.
