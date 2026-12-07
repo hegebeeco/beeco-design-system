@@ -42,5 +42,6 @@ mindig a **fájlnevet** írd, ne csak a számot. Új lap mindig egyedi számot k
 | 26 | [`26-szabaly-feloldasok.md`](26-szabaly-feloldasok.md) | Szabály-feloldások: ellentmondások és hiányzó tokenek | eldöntve, 1.54.0-ban kiadva |
 | 27 | [`27-mobil-visszairas.md`](27-mobil-visszairas.md) | Mobil visszaírás: közös ikonkészlet (42, az 1.56.0-ban 55), halvány méz (`accent-soft`), bronz rangszín, mobil puha árnyék, sötét állapot-skála | jóváhagyva, 1.55.0-ban kiadva (ikonok bővítése: 1.56.0) |
 | 28 | [`28-egy-grafikai-forras.md`](28-egy-grafikai-forras.md) | Egy grafikai forrás, sok kimenet: grafikai katalógus (`grafika/katalogus.json`), a méhek, madarak, logó egységes azonosítója, LICENSE | jóváhagyva (A változat, 2026-10-26); 1. lépés: katalógus + őr |
+| 44 | [`44-f-stilus-3d.md`](44-f-stilus-3d.md) | F stílus: low poly, „Méz és olíva” – választható 3D-megjelenés a B szint mellé (`F_STYLE`, `F_MODELS`) | javaslat |
 
-Új lap: másold a `_sablon.md`-t `29-<rovid-nev>.md` néven, és vedd fel ebbe a táblázatba.
+Új lap: másold a `_sablon.md`-t `45-<rovid-nev>.md` néven, és vedd fel ebbe a táblázatba.

@@ -37,6 +37,7 @@ ugyanazzal a minőséggel induljon, és a fejlesztések (új matrica, új piktog
 | **Design system 1.2** – változásjelző, profil-ábra, tanító, gyűrű, csúszka, lap, képernyő-váz, adatskálák | `web/js/ds-ext.js`, `web/css/ds-ext.css`, `docs/adatskala.md` |
 | **2D hátterek + áramlás** – város, konyha, kert, méhsejt; mozgó pöttyök | `web/js/hatter2d/`, `web/js/aramlas.js`, `docs/hatterek-2d.md` |
 | **3D világ-készlet** – 42 kódból épített tárgy + `beecoVilag()` (ég, felhők, szigetek, rét) | `web/js/3d/`, `web/js/vilag/`, `docs/3d-vilag.md` |
+| **Játék-irányelvek (F stílus)** – a 3D játékok kinézete és viselkedése, képekkel; a játékok arculatának gazdája ez a tároló | `docs/jatek-iranyelvek.md` |
 | **Játék-mechanikák** – döntéskártya, rácsos lerakás, vonalhúzás, kombinálás | `web/js/mech/`, `docs/mechanikak.md` |
 | **Közös keret** – kör vége, beállítások, kifelé menő csatorna + mérés, kioszk, hang, szereplők | `web/js/keret/`, `hang.js`, `szereplok.js`, `docs/keret.md` |
 | **Közös profil** – album, napi küldetés, jelvények minden játékon át (+ a központ) | `web/js/profil.js`, `docs/kozos-profil.md` |

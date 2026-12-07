@@ -7,6 +7,7 @@
 //     • részenként legalább 1 háromszög, nincs NaN / végtelen csúcs, nincs elfajult (nulla területű) háromszögekből álló modell
 //     • a galériában mutatott, másolható hívás (call) pontosan ugyanazt építi, mint a katalógus
 //     • az anyagok (színek) száma: B szinten 4–6 a cél (figyelmeztetés 8 fölött)
+//     • az F stílusú tételek (style:'F', 3d/f-modellek.js) kerete más: F_STYLE.RULES.tris (apróság is lehet tárgy; minta-jelenet: sceneMax)
 //  3. A vilag modul fájljai szintaktikailag rendben vannak (node --check), és ≤ 200 sorosak.
 // ============================================================
 const fs = require('fs'), path = require('path'), { execFileSync } = require('child_process');
@@ -26,15 +27,16 @@ require(J('3d/varos-modellek.js')); require(J('3d/varos-poszmeh.js')); require(J
 require(J('3d/kaptar-modellek.js')); require(J('3d/kaptar-viragok.js'));   // → globalThis.KP_MODELS (Méhpilóta)
 require(J('3d/kozosseg-modellek.js'));   // → globalThis.KZ_MODELS (Közösségi Kaptár)
 require(J('3d/birtok-modellek.js')); require(J('3d/birtok-novenyek.js')); require(J('3d/birtok-kellekek.js'));   // → globalThis.BT_MODELS (Élő birtok)
+globalThis.F_STYLE = require(J('3d/f-stilus.js')); globalThis.F_MODELS = require(J('3d/f-modellek.js')); require(J('3d/f-haztartas.js'));   // F stílus (low poly) – választható, a B szint mellé
 const CAT = require(J('3d/katalogus.js'));
 
 // a hívás-szöveg kiértékelése ugyanazokkal a nevekkel, mint a böngészőben
-const NAMES = ['MODEL', 'SZ_MODELS', 'HUTO_MODELS', 'RZ_MODELS', 'OT_MODELS', 'OT', 'VILAG_MODELS', 'EK_MODELS', 'VAROS_MODELS', 'KP_MODELS', 'BT_MODELS'];
+const NAMES = ['MODEL', 'SZ_MODELS', 'HUTO_MODELS', 'RZ_MODELS', 'OT_MODELS', 'OT', 'VILAG_MODELS', 'EK_MODELS', 'VAROS_MODELS', 'KP_MODELS', 'BT_MODELS', 'F_STYLE', 'F_MODELS'];
 const evalCall = call => new Function(...NAMES, 'return ' + call)(...NAMES.map(n => globalThis[n]));
 const sig = r => CAT.parts(r).map(([n, m]) => n + ':' + m.stats().tris + '/' + m.stats().materials).join(',');
 
 const rows = [];
-let models = 0, inB = 0;
+let models = 0, inB = 0, inF = 0;
 for(const it of CAT.LIST){
   if(!CAT.GROUPS.includes(it.group)) errors.push(`${it.id}: ismeretlen csoport „${it.group}”`);
   for(const va of it.variants){
@@ -59,9 +61,15 @@ for(const it of CAT.LIST){
       if(flat > st.tris * 0.1) warns.push(`${tag} / ${pn}: ${flat} elfajult (nulla területű) háromszög`);
     }
     models++;
-    if(tris < 50 || tris > 2000) errors.push(`${tag}: ${tris} háromszög – a keret 50–2000`);
-    else if(tris < 300 || tris > 1200) warns.push(`${tag}: ${tris} háromszög (B cél: 300–1200)`); else inB++;
-    if(colors.size > 8) warns.push(`${tag}: ${colors.size} szín (B cél: 4–6)`);
+    if(it.style === 'F'){   // F stílus: kevés, nagy lap – a keret az F_STYLE.RULES.tris (docs/3d-vilag.md 9.)
+      const R = F_STYLE.RULES.tris, max = it.scene ? R.sceneMax : R.max; inF++;
+      if(tris < R.min || tris > max) errors.push(`${tag}: ${tris} háromszög – az F keret ${R.min}–${max}`);
+      if(!it.scene && colors.size > 8) warns.push(`${tag}: ${colors.size} szín (F cél: legfeljebb 8)`);
+    } else {
+      if(tris < 50 || tris > 2000) errors.push(`${tag}: ${tris} háromszög – a keret 50–2000`);
+      else if(tris < 300 || tris > 1200) warns.push(`${tag}: ${tris} háromszög (B cél: 300–1200)`); else inB++;
+      if(colors.size > 8) warns.push(`${tag}: ${colors.size} szín (B cél: 4–6)`);
+    }
     try{ const again = evalCall(va.call); if(sig(again) !== sig(res)) errors.push(`${tag}: a másolható hívás (${va.call}) mást épít, mint a katalógus`); }
     catch(e){ errors.push(`${tag}: a másolható hívás hibás: ${va.call} (${e.message})`); }
     rows.push(`${it.group.padEnd(24)} ${tag.padEnd(44)} ${String(tris).padStart(5)} △  ${colors.size} szín${parts.length > 1 ? '  részek: ' + parts.map(p => p[0]).join(', ') : ''}`);
@@ -69,7 +77,7 @@ for(const it of CAT.LIST){
 }
 
 // a vilag modul: szintaxis + fájlméret (≤ 200 sor – CLAUDE.md 5.)
-for(const f of ['vilag/vilag.js', 'vilag/vilag-fold.js', 'vilag/vilag-modellek.js', '3d/katalogus.js']){
+for(const f of ['vilag/vilag.js', 'vilag/vilag-fold.js', 'vilag/vilag-modellek.js', '3d/katalogus.js', '3d/f-stilus.js', '3d/f-modellek.js', '3d/f-haztartas.js']){
   try{ execFileSync(process.execPath, ['--check', J(f)], { stdio:'pipe' }); }catch(e){ errors.push(`${f}: szintaktikai hiba\n${e.stderr}`); }
   const n = fs.readFileSync(J(f), 'utf8').split('\n').length; if(n > 200) warns.push(`${f}: ${n} sor – bontsd fel (≤ 200)`);
 }
@@ -81,7 +89,7 @@ for(const f of ['vilag/vilag.js', 'vilag/vilag-fold.js', 'vilag/vilag-modellek.j
 }
 
 console.log(rows.join('\n'));
-console.log(`\n${models} modell-változat · ebből ${inB} a B-sávban (300–1200 △) · ${CAT.LIST.length} katalógus-tétel`);
+console.log(`\n${models} modell-változat · ebből ${inB} a B-sávban (300–1200 △), ${inF} F stílusú · ${CAT.LIST.length} katalógus-tétel`);
 warns.forEach(w => console.log('⚠️  ' + w));
 if(errors.length){ errors.forEach(e => console.log('❌ ' + e)); process.exit(1); }
 console.log('✓ minden rendben');
