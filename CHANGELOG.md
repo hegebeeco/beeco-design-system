@@ -11,7 +11,7 @@ A kit verziószáma a `VERSION` fájlban van, **szemantikus verziózással** (F�
 a játékokban `node ~/CLAUDE/beeco-jatek-kit/tools/kit-sync.js .` (ez beírja a projekt `KIT-VERZIO` fájljába az új verziót).
 Hol tart egy játék? `node ~/CLAUDE/beeco-jatek-kit/tools/kit-sync.js <projekt> --check` – kiírja a projekt és a kit verzióját.
 
-## Készül
+## 1.58.0 – 2026-12-07
 
 **F stílus: low poly, „Méz és olíva” – választható 3D-megjelenés a B szint mellé (Javaslat 44, `docs/javaslatok/44-f-stilus-3d.md`, állapot: javaslat).** MELLÉK, csak bővítés: a `MODEL`, az `ART.MAT`, a `DS.world` és a meglévő modellek változatlanok; név nem tűnt el.
 
