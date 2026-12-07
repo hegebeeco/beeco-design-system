@@ -36,7 +36,7 @@ Hat állapot, mind kipróbálható a bemutatón (`web/jatekfelulet.html`):
 | Játék | Menü, pont, idő, méh egy mondattal, fő gomb | `hud.score()`, `hud.time()`, `hud.say()`, `hud.main()` |
 | Jó válasz | lapka fent középen, a pont felugrik; magától eltűnik | `hud.good('Szép! +10')` |
 | „Majdnem!” | halvány rózsa lapka, gondolkodó méh; **nem lép tovább magától** | `hud.retry()`, majd `hud.clear()` |
-| Menü | megállítja a játékot: Folytatás, Hang, Súgó, Újra, Kilépés | a Menü gomb, vagy `hud.openMenu()` |
+| Menü | megállítja a játékot: Folytatás, Hang, Súgó, Beállítások, Újra, Kilépés | a Menü gomb, vagy `hud.openMenu()` |
 | Kör vége | méh, csillagok, egy mondat, legfeljebb három szám, mit tanultál, egy gomb | `hud.end({ … })` |
 
 Elemenként: alap · lenyomva (2 képponttal lejjebb) · fókuszban (kék keret) · letiltva. Az idő pasztillája az utolsó 5 másodpercben vajszínű (javaslat, `lowAt:0` kikapcsolja).
@@ -44,7 +44,7 @@ Elemenként: alap · lenyomva (2 képponttal lejjebb) · fókuszban (kék keret)
 ## 5. Szélső esetek
 - **Hosszú szöveg:** a buborék legfeljebb 250 képpont széles, több sorba törik; a visszajelzés három szónál hosszabb szövegére a kód a konzolon figyelmeztet.
 - **Nincs pont vagy idő:** a pasztilla meg sem jelenik. **Nincs fő gomb:** a jobb alsó hely üres.
-- **Nincs hangmodul, súgó vagy kilépés:** a menüből az a gomb hiányzik, a többi marad.
+- **Nincs hangmodul, súgó, beállítások vagy kilépés:** a menüből az a gomb hiányzik, a többi marad.
 - **Kivágás (notch):** mind az öt hely a biztonságos területen belül marad (`env(safe-area-inset-*)`).
 - **Álló telefon:** `landscape:true` mellett a váz helyett egy lapka kéri, hogy fordítsd el a telefont.
 - **Kevesebb mozgás:** nincs érkezés-animáció és pont-ugrás; az állapot így is látszik.
@@ -63,7 +63,7 @@ Elemenként: alap · lenyomva (2 képponttal lejjebb) · fókuszban (kék keret)
 const hud = DS.hud.mount(host, {               // host: position:relative doboz, benne a vászon
   score: 0, time: 20, say: 'Húzd a palackot a jó kukába!',
   main: { label: 'Bedobom', onTap() {} },
-  menu: { onPause() {}, onResume() {}, onRestart() {}, onHelp() {}, onExit() {} },
+  menu: { onPause() {}, onResume() {}, onRestart() {}, onHelp() {}, onSettings() {}, onExit() {} },
   sky: document.querySelector('.ds-ghud-sky'),  // az idő a jeleneten is látszik: az ég melegszik, a nap lemegy
   onPhase(p) {},                               // 1 délelőtt · 2 délután · 3 naplemente: itt melegítsd a 3D fényt
 });

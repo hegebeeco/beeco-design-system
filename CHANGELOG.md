@@ -11,9 +11,20 @@ A kit verziószáma a `VERSION` fájlban van, **szemantikus verziózással** (F�
 a játékokban `node ~/CLAUDE/beeco-jatek-kit/tools/kit-sync.js .` (ez beírja a projekt `KIT-VERZIO` fájljába az új verziót).
 Hol tart egy játék? `node ~/CLAUDE/beeco-jatek-kit/tools/kit-sync.js <projekt> --check` – kiírja a projekt és a kit verzióját.
 
-## 1.59.0 – 2026-12-07
+## Készül
+
+**3D kezdőjáték a sablonban (Javaslat 49, állapot: javaslat).** MELLÉK, csak bővítés: a 2D sablon és a meglévő hívások nem változnak.
+
+* **Új játék 3D-ben:** `node tools/uj-jatek.js <mappa> "<név>" "<leírás>" --3d` – a `sablon-3d/` réteg kerül a projektbe: „Keresd meg!” mintajáték F stílusú szigeten, `DS.hud` kerettel, `F_MOTION` mozgással, bekötött telefonos mérővel (`?meter=1`) és `meter.config.json`-nal.
+* **`DS.hud`:** a Menüben választható „Beállítások” gomb (`menu.onSettings`); a váz a rajta kívüli ablak fókuszát nem viszi el; `hud.refresh()` – a nyitott Menü újraolvassa a hang állapotát.
+* **`tools/uj-jatek.js`:** ha a névben számjegy vagy % van, illetve a névben vagy a leírásban egyenes idézőjel, aposztróf vagy fordított perjel, előre megáll (eddig félúton állt meg, vagy hibás kódot írt).
+* **A kezdőjáték 3D nélkül:** ha a WebGL nem indul el, üres lap helyett üzenet jelenik meg.
+* **`KIT-FILES.json`** a közös fájlok között: a projektbe is átkerül, így a `tools/game-audit.js` ott is meg tudja különböztetni a készlet és a játék saját fájljait. A `kit-sync.js --vissza` ezt a fájlt nem írja vissza a kitbe.
+* **Teszt:** `tests/check-starter3d.js`; a `tests/check-hud.js` a „Beállítások” gombot is nézi.
 
 **Játéktervezési folyamat: új `beeco-jatektervezes` skill (dokumentáció, nincs token- vagy API-változás).** Kilenc fázis kapukkal (brief → koncepció → játékterv → prototípus → vertical slice → gyártás → játékteszt → kiadás → utóélet), szigorúsági szintek és sablonok (`.claude/skills/beeco-jatektervezes/`). A `beeco-jatek` skill és a `docs/jatektervezes.md` erre mutat; a sablon `docs/jatekterv.md`-je és új `docs/dontesek.md`-je a kapudöntéseket rögzíti.
+
+## 1.59.0 – 2026-12-07
 
 **Web DS szabályai a fő ágon (dokumentáció, nincs token- vagy API-változás).** A beeco.hu webes DS-e eddig csak a `web-tokenek-tipo` ágon élt:
 * `docs/web-ds.md` (v2-es szabálykönyv: atomok → molekulák → organizmusok → sablonok, Webflow-komponensek azonosítóval) és a frissített `docs/weboldal.md`.

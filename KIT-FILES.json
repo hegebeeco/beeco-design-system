@@ -1,6 +1,7 @@
 {
  "_readme": "A beeco-jatek-kit leltára. \"sync\": a kit a gazdájuk – a kit-sync ezeket másolja a játék-projektekbe (ugyanazon az útvonalon), és ezeket lehet visszaküldeni a kitbe (--vissza). \"sablon\": csak az új projekt létrehozásakor kerül át (utána a projekt a sajátjára írhatja, pl. a tesztekbe játék-specifikus ellenőrzés). Mappa = a teljes tartalma.",
  "sync": [
+  "KIT-FILES.json",
   "web/css/fonts.css",
   "web/css/tokens.css",
   "web/css/ds.css",

@@ -31,10 +31,10 @@ t('a játék szövege nem kerülhet jelölésként a lapra', () => { const f = H
 // ---- 3. panelek és visszajelzés ----
 const intro = H.html.intro({ title:'Válogass!', goal:'Cél.', rules:[['hand', 'a'], ['timer', 'b'], ['star', 'c'], ['info', 'd']] });
 const end = H.html.end({ stars:2, title:'Szép munka!', line:'Egy mondat.', stats:[['star', '1'], ['timer', '2'], ['check', '3'], ['info', '4']], learned:'Megtanultad.' });
-const menu = H.html.menu({ sound:true, help:true, restart:true, exit:true });
+const menu = H.html.menu({ sound:true, help:true, settings:true, restart:true, exit:true });
 t('bevezető: legfeljebb három szabály, egy fő gomb', () => { assert.strictEqual(count(intro, /ds-ghud-chip is-small/g), 3); assert.strictEqual(count(intro, /ds-ghud-btn/g), 1); });
 t('kör vége: legfeljebb három szám, egy fő gomb, csillagok felirattal, „mit tanultál”', () => { assert.strictEqual(count(end, /ds-ghud-chip is-small/g), 3); assert.strictEqual(count(end, /ds-ghud-btn/g), 1); assert(end.includes('aria-label="3-ból 2 csillag"')); assert(end.includes('ds-ghud-learn')); });
-t('menü: egy fő gomb (Folytatás), benne hang, súgó, újra, kilépés', () => { assert.strictEqual(count(menu, /ds-ghud-btn/g), 1); ['resume', 'sound', 'help', 'restart', 'exit'].forEach(a => assert(menu.includes(`data-hud-act="${a}"`), a)); });
+t('menü: egy fő gomb (Folytatás), benne hang, súgó, újra, kilépés', () => { assert.strictEqual(count(menu, /ds-ghud-btn/g), 1); ['resume', 'sound', 'help', 'settings', 'restart', 'exit'].forEach(a => assert(menu.includes(`data-hud-act="${a}"`), a)); });
 t('menü: ami nincs bekötve, nem jelenik meg', () => assert.strictEqual(count(H.html.menu({ sound:null }), /ds-ghud-sm/g), 0));
 t('panelek: párbeszédablak névvel', () => [intro, end, menu].forEach(p => assert(/role="dialog" aria-modal="true" aria-label="[^"]+"/.test(p))));
 t('„Majdnem!”: külön változat, nem a hiba (piros) színe', () => { assert(H.html.feedback('Majdnem!', true).includes('is-retry')); assert(!H.html.feedback('Szép! +10', false).includes('is-retry')); assert(!/is-bad|ds-anim-shake/.test(js)); });
@@ -73,7 +73,7 @@ function stage(portrait, legacy){
   const doc = node(); doc.body = node(); doc.createElement = () => (st.el = node());
   const mq = { matches:!!portrait, _l:null };
   if(legacy){ mq.addListener = f => { mq._l = f; }; mq.removeListener = () => { mq._l = null; }; } else { mq.addEventListener = (k, f) => { mq._l = f; }; mq.removeEventListener = () => { mq._l = null; }; }
-  const st = { doc, mq, ev:[], turn(b){ mq.matches = b; if(mq._l) mq._l(); }, click(act){ st.el._l.click({ target:{ closest:() => ({ dataset:{ hudAct:act } }) } }); } };
+  const st = { doc, mq, node, ev:[], turn(b){ mq.matches = b; if(mq._l) mq._l(); }, click(act){ st.el._l.click({ target:{ closest:() => ({ dataset:{ hudAct:act } }) } }); } };
   global.document = doc; global.matchMedia = () => mq;
   st.mount = extra => (st.hud = H.mount(node(), Object.assign({ time:20, landscape:true, silent:true, onBlock:b => st.ev.push('block:' + b),
     menu:{ onPause:() => st.ev.push('pause'), onResume:() => st.ev.push('resume'), onRestart:() => st.ev.push('restart'), onExit:() => st.ev.push('exit') } }, extra)));
@@ -81,6 +81,16 @@ function stage(portrait, legacy){
 }
 const tick = () => new Promise(r => setTimeout(r, 0));
 const ta = async (name, fn) => { n++; try{ await fn(); }catch(e){ fails.push(`${name}: ${e.message}`); } };
+t('refresh(): a nyitott Menü újraolvassa a hang állapotát; zárt Menünél nem nyúl semmihez', () => {
+  const s = stage(false), parts = {}; s.mount(); s.el.querySelector = sel => (parts[sel] = parts[sel] || s.node());
+  const center = () => Object.keys(parts).filter(k => /center/.test(k)).map(k => parts[k].innerHTML).join('');
+  global.beecoHang = { muted:false };
+  try{
+    s.hud.openMenu(); assert(/Hang: be/.test(center()), 'a Menü a hang állapotával nyílik');
+    global.beecoHang.muted = true; s.hud.refresh(); assert(/Hang: ki/.test(center()), 'refresh után az új állapot látszik');
+    s.hud.closeMenu(); const before = center(); global.beecoHang.muted = false; s.hud.refresh(); assert.strictEqual(center(), before, 'zárt Menünél a refresh nem ír');
+  }finally{ delete global.beecoHang; s.hud.destroy(); }
+});
 (async () => {
   await ta('futó kör: állóba fordul → szünet, vissza → folytatás', async () => { const s = stage(); s.mount(); s.turn(true); assert.strictEqual(s.hud.paused, true); s.turn(false); assert.strictEqual(s.ev.join(), 'pause,block:true,resume,block:false'); });
   await ta('bevezető alatt az elforgatás nem szól a játéknak (nem indul el a kör a panel alatt)', async () => { const s = stage(); s.mount(); s.hud.intro({ title:'t', goal:'g', onStart:() => s.ev.push('start') }); s.turn(true); s.turn(false); assert.strictEqual(s.ev.join(), 'block:true,block:false'); s.click('start'); assert.strictEqual(s.ev.join(), 'block:true,block:false,start'); });

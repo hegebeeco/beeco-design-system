@@ -6,12 +6,12 @@
 //    main:{ label:'Bedobom', onTap(){} },      // jobb lent: a képernyő EGYETLEN fő gombja (elhagyható)
 //    score:0, time:20, total:20,               // jobb fent: pont és idő (bármelyik elhagyható)
 //    say:'Húzd a palackot a jó kukába!',       // bal lent: a méh mondata – képernyőnként egy
-//    menu:{ onPause(){}, onResume(){}, onRestart(){}, onHelp(){}, onExit(){} },   // bal fent: Menü – megállítja a játékot
+//    menu:{ onPause(){}, onResume(){}, onRestart(){}, onHelp(){}, onSettings(){}, onExit(){} },   // bal fent: Menü – megállítja a játékot; ami nincs megadva, annak nincs gombja
 //    sky:elem, onPhase(p){}, landscape:true }) // sky: .ds-ghud-sky elem (az idő a jeleneten is látszik) · landscape: állva „fordítsd el”
 //  hud.score(50) · hud.time(12) → napszak 1|2|3 · hud.say(szöveg, hangulat) · hud.main(felirat, fn) · hud.main(null)
 //  hud.good('Szép! +10')  – legfeljebb három szó, magától eltűnik · hud.retry()  – „Majdnem!”, NEM lép tovább magától → hud.clear()
 //  hud.intro({ title, goal, rules:[[ikon, szöveg]], start, onStart }) · hud.end({ stars, title, line, stats:[[ikon, szöveg]], learned, next, onNext })
-//  hud.openMenu() · hud.closeMenu() · hud.close() (panel be) · hud.paused · hud.blocked · hud.panel ('intro'|'end'|'menu'|null) · hud.el · hud.destroy()
+//  hud.openMenu() · hud.closeMenu() · hud.close() (panel be) · hud.refresh() (a nyitott Menü újraolvassa a hang állapotát) · hud.paused · hud.blocked · hud.panel ('intro'|'end'|'menu'|null) · hud.el · hud.destroy()
 //  további beállítás: lowAt (hány mp-nél vajszínű az idő; 0 = soha), silent:true (nincs hang és rezgés), onBlock(igaz|hamis) (álló telefon)
 //  Szünet: onPause, ha nyílik a Menü vagy futó kör közben álló helyzetbe fordul a telefon; onResume, ha mindkettő megszűnt. hud.paused: áll-e a játék.
 //  Bevezető és kör vége alatt a váz nem szól a játéknak, és az addigi szünet onResume nélkül ér véget: állapotot állíts vele, ne számlálót.
@@ -52,7 +52,7 @@
     end:o => `<div class="ds-cut ds-ghud-panel" role="dialog" aria-modal="true" aria-label="${esc(o.title)}"><div class="ds-ghud-side"><img src="${esc(o.bee || mood(o.mood || (o.stars >= 3 ? 'great' : 'good')))}" alt="" width="104" height="104">${o.stars != null ? stars(o.stars, o.maxStars || 3) : ''}</div>
       <div class="ds-ghud-col"><h2>${esc(o.title)}</h2><p>${esc(o.line)}</p>${row((o.stats || []).slice(0, LIMIT.stats))}${o.learned ? `<p class="ds-ghud-learn">${esc(o.learned)}</p>` : ''}${btn(o.next || T('Még egy kör'), 'next')}</div></div>`,
     menu:o => `<div class="ds-cut ds-ghud-panel is-menu" role="dialog" aria-modal="true" aria-label="${esc(T('Szünet'))}"><h2>${esc(T('Szünet'))}</h2>${btn(T('Folytatás'), 'resume', 'play')}
-      <div class="ds-ghud-row">${o.sound != null ? sm(o.sound ? 'sound' : 'mute', o.sound ? T('Hang: be') : T('Hang: ki'), 'sound') : ''}${o.help ? sm('info', T('Súgó'), 'help') : ''}${o.restart ? sm('refresh', T('Újra'), 'restart') : ''}${o.exit ? sm('home', T('Kilépés'), 'exit') : ''}</div></div>`,
+      <div class="ds-ghud-row">${o.sound != null ? sm(o.sound ? 'sound' : 'mute', o.sound ? T('Hang: be') : T('Hang: ki'), 'sound') : ''}${o.help ? sm('info', T('Súgó'), 'help') : ''}${o.settings ? sm('gear', T('Beállítások'), 'settings') : ''}${o.restart ? sm('refresh', T('Újra'), 'restart') : ''}${o.exit ? sm('home', T('Kilépés'), 'exit') : ''}</div></div>`,
   };
 
   // ---- a váz felrakása ----
@@ -73,7 +73,7 @@
     function sync(){ if(destroyed) return; const want = panel === 'menu' || (blocked && !panel); if(want === held) return; held = want; if(panel === 'intro' || panel === 'end') return; const fn = want ? M.onPause : M.onResume; if(fn) fn(); }
     const refocus = () => { if(!panel && !destroyed) (main ? mainBtn : menuBtn).focus({ preventScroll:true }); };   // panel után a fókusz nem esik a lap elejére
     const low = o.lowAt == null ? LIMIT.lowAt : o.lowAt;
-    const menuMarkup = () => html.menu({ sound:sound() ? !sound().muted : null, help:!!M.onHelp, restart:!!M.onRestart, exit:!!M.onExit });
+    const menuMarkup = () => html.menu({ sound:sound() ? !sound().muted : null, help:!!M.onHelp, settings:!!M.onSettings, restart:!!M.onRestart, exit:!!M.onExit });
     const api = {
       el, get paused(){ return held; }, get blocked(){ return blocked; }, get panel(){ return panel; },
       score(n){ const c = $('score'); if(!c) return; c.querySelector('b').textContent = n; c.setAttribute('aria-label', T('Pont: {n}', { n }));
@@ -89,19 +89,20 @@
       intro(p){ show('intro', html.intro(p), { start:p.onStart }); sync(); }, end(p){ api.clear(); show('end', html.end(p), { next:p.onNext }); sync(); },   // nyitott menü fölé is jöhet: a szünet ilyenkor véget ér, onResume nélkül
       openMenu(){ if(panel) return; show('menu', menuMarkup()); sync(); },
       closeMenu(){ if(panel !== 'menu') return; hide(); menuBtn.focus({ preventScroll:true }); sync(); },
-      close(){ hide(); sync(); refocus(); }, destroy(){ destroyed = true; clearTimeout(timer); el.removeEventListener('click', onClick); document.removeEventListener('keydown', onKey); if(mq){ if(mq.removeEventListener) mq.removeEventListener('change', onTurn); else mq.removeListener(onTurn); } el.remove(); },
+      close(){ hide(); sync(); refocus(); }, refresh(){ if(panel === 'menu') $('center').innerHTML = menuMarkup(); }, destroy(){ destroyed = true; clearTimeout(timer); el.removeEventListener('click', onClick); document.removeEventListener('keydown', onKey); if(mq){ if(mq.removeEventListener) mq.removeEventListener('change', onTurn); else mq.removeListener(onTurn); } el.remove(); },
     };
     function onClick(e){
       const b = e.target.closest('[data-hud-act]'); if(!b || !el.contains(b)) return; const a = b.dataset.hudAct;
       if(a === 'menu') api.openMenu(); else if(a === 'resume') api.closeMenu(); else if(a === 'main'){ if(main && main.onTap) main.onTap(); }
       else if(a === 'sound'){ const H = sound(); if(H){ H.setMuted(!H.muted); b.outerHTML = sm(H.muted ? 'mute' : 'sound', H.muted ? T('Hang: ki') : T('Hang: be'), 'sound'); const s = $('center').querySelector('[data-hud-act="sound"]'); if(s) s.focus({ preventScroll:true }); } }   // csak a gomb cserélődik, a panel nem érkezik újra
-      else if(a === 'help'){ if(M.onHelp) M.onHelp(); }
+      else if(a === 'help'){ if(M.onHelp) M.onHelp(); } else if(a === 'settings'){ if(M.onSettings) M.onSettings(); }
       else if(a === 'restart'){ hide(); held = false; if(M.onRestart) M.onRestart(); sync(); refocus(); } else if(a === 'exit'){ hide(); held = false; if(M.onExit) M.onExit(); sync(); refocus(); }
       else if(a === 'start' || a === 'next'){ const fn = cb[a]; hide(); if(fn) fn(); sync(); refocus(); }
     }
     function onKey(e){   // Esc: a menü zár · Tab: a nyitott panelen belül marad
       if(e.key === 'Escape' && panel === 'menu'){ api.closeMenu(); return; }
-      if(e.key !== 'Tab' || !panel) return; const f = [...$('center').querySelectorAll('button')]; if(!f.length) return;
+      if(e.key !== 'Tab' || !panel) return; const at = document.activeElement; if(at && at !== document.body && !el.contains(at)) return;   // a vázon kívüli ablak (pl. Beállítások) fókuszát nem visszük el
+      const f = [...$('center').querySelectorAll('button')]; if(!f.length) return;
       const i = f.indexOf(document.activeElement), n = e.shiftKey ? (i <= 0 ? f.length - 1 : i - 1) : (i === f.length - 1 || i < 0 ? 0 : i + 1); e.preventDefault(); f[n].focus();
     }
     // álló telefon (landscape:true): a „fordítsd el” lapka alatt a játék áll – ugyanazt a szünetet kapja, mint a Menünél
