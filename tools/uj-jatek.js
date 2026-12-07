@@ -21,6 +21,7 @@ const [dest, name, desc, idArg] = argv.filter(a => a !== '--3d');
 if(!dest || !name){ console.log('Használat: node tools/uj-jatek.js <célmappa> "<Játék neve>" ["leírás"] [azonosító] [--3d]'); process.exit(1); }
 // a név a tartalomba kerül (web/data/tartalom.json), ahol szám csak forrással állhat (tests/check-forras.js): jobb itt megállni, mint félkész mappát hagyni
 if(/[\d%]/.test(name)){ console.log('A játék nevében ne legyen számjegy vagy % (pl. „3D”): a forrás-ellenőr megállítaná a létrehozást. Írd ki betűvel, vagy hagyd el.'); process.exit(1); }
+if(/['"`\\]/.test(name + (desc || ''))){ console.log('A névben és a leírásban ne legyen egyenes idézőjel, aposztróf vagy fordított perjel: a sablon kódjába kerülnek. Használj „magyar” idézőjelet.'); process.exit(1); }
 const DEST = path.resolve(dest.replace(/^~/, process.env.HOME));
 // Azonosító (slug): kisbetű, ékezet nélkül, [a-z0-9] és kötőjel, „beeco-” előtag nélkül
 const slug = s => String(s).toLowerCase().replace(/[áàâä]/g, 'a').replace(/[éèêë]/g, 'e').replace(/[íìîï]/g, 'i')

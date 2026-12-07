@@ -78,11 +78,13 @@ const settingsOpen = () => !settingsPanel.classList.contains('hidden');
 function openSettings(){ settingsRows.innerHTML = keretBeallitasok.panelHTML(); settingsPanel.classList.remove('hidden'); settingsPanel.querySelector('button').focus(); }
 function closeSettings(){ if(!settingsOpen()) return; settingsPanel.classList.add('hidden'); hud.refresh(); const b = host.querySelector('[data-hud-act="settings"]'); if(b) b.focus(); }
 settingsPanel.addEventListener('click', e => { if(e.target === settingsPanel || e.target.closest('[data-ds-close]')) closeSettings(); });
-document.addEventListener('keydown', e => {                                            // amíg nyitva van: az Esc ezt zárja (nem a Menüt), a Tab benne marad – akkor is, ha a fókusz épp elveszett
+settingsPanel.addEventListener('click', e => {                                         // kapcsolás után a sorok újrarajzolódnak: a fókusz ugyanarra a kapcsolóra kerül vissza
+  const k = e.target.closest('[data-ker]'); if(!k) return;
+  setTimeout(() => { const b = settingsRows.querySelector(`[data-ker="${k.dataset.ker}"]`); if(b && settingsOpen() && !settingsPanel.contains(document.activeElement)) b.focus(); }, 0);
+}, true);
+document.addEventListener('keydown', e => {                                            // amíg nyitva van: az Esc ezt zárja (nem a Menüt); a Tab-ot a DS ablak-őre tartja bent (ds.js), a váz nem szól bele
   if(!settingsOpen() || (e.key !== 'Escape' && e.key !== 'Tab')) return; e.stopPropagation();
-  if(e.key === 'Escape'){ closeSettings(); return; }
-  const f = [...settingsPanel.querySelectorAll('button, input, select, [tabindex]')], i = f.indexOf(document.activeElement);
-  e.preventDefault(); if(f.length) f[e.shiftKey ? (i <= 0 ? f.length - 1 : i - 1) : (i < 0 || i === f.length - 1 ? 0 : i + 1)].focus();
+  if(e.key === 'Escape') closeSettings();
 }, true);
 function leaveRound(){ if(beecoBridge.fut()) beecoBridge.meres('quit'); round.running = false; closeSettings(); view.pause(); }   // kilépés és a kioszk tétlenségi alaphelyzete
 
