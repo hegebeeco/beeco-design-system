@@ -82,7 +82,19 @@
   "tests/check-i18n.js",
   "docs/nyelvek.md",
   "web/js/bevezeto.js",
-  "web/css/bevezeto.css"
+  "web/css/bevezeto.css",
+  "web/css/ds-hud.css",
+  "web/js/ds-hud.js",
+  "web/jatekfelulet.html",
+  "tests/check-hud.js",
+  "web/mozgas.html",
+  "docs/mozgas.md",
+  "tests/check-motion.js",
+  "web/js/ds-meter.js",
+  "tools/game-audit.js",
+  "web/meres.html",
+  "docs/jatek-meres.md",
+  "tests/check-meter.js"
  ],
  "sablon": [
   "tests/check-arculat.js",

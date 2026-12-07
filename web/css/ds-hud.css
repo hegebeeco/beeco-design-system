@@ -1,0 +1,126 @@
+/* ============================================================
+   beeco design system — JÁTÉKFELÜLET 3D JÁTÉKOKHOZ (váz + „Lapolt” bőr). Csak tokenekkel.
+   Állapot: JAVASLAT (docs/javaslatok/46-jatekfelulet-3d.md). Szabályok: docs/jatek-iranyelvek.md 9. pont.
+   Aki nem tölti be, nem kapja: a ds-btn, ds-chip, ds-bubble, ds-feedback, ds-panel változatlan.
+
+   VÁZ: a .ds-ghud a jelenet (vászon) fölé kerül, és öt helye van:
+     .ds-ghud-tl  bal fent   – Menü gomb            .ds-ghud-tr  jobb fent – pont és idő, külön pasztillában
+     .ds-ghud-bl  bal lent   – a méh, buborékkal    .ds-ghud-br  jobb lent – a képernyő egyetlen fő gombja
+     .ds-ghud-top fent közép – visszajelzés         közép: a jelenet, szabadon
+   LAPOLT FORMA: .ds-cut – letört sarok, hatszög a piktogram mögött (.ds-ghud-hex).
+     Ami koppintható: .ds-cut.is-tap → vastag olíva körvonal. Ami nem: vékony, halvány körvonal.
+   JS: web/js/ds-hud.js (DS.hud.mount) · bemutató: web/jatekfelulet.html
+   ============================================================ */
+
+/* ---- 1. Lapolt forma: a körvonal a ::before, a kitöltés a ::after; az árnyék így nem vágódik le ---- */
+.ds-cut{ --cut:9px; --cut-w:1.5px; --cut-line:var(--hud-faint); --fill:var(--surface);
+  --hud-faint:color-mix(in srgb, var(--line) 35%, var(--paper));
+  --cut-in:calc(var(--cut) - var(--cut-w) * .6);
+  position:relative; isolation:isolate; box-sizing:border-box; border:0; border-radius:0; background:none; color:var(--ink);
+  filter:drop-shadow(0 2px 0 color-mix(in srgb, var(--olive) 14%, transparent)); }
+.ds-cut::before, .ds-cut::after{ content:""; position:absolute; pointer-events:none; }
+.ds-cut::before{ inset:0; z-index:-2; background:var(--cut-line);
+  clip-path:polygon(var(--cut) 0, calc(100% - var(--cut)) 0, 100% var(--cut), 100% calc(100% - var(--cut)), calc(100% - var(--cut)) 100%, var(--cut) 100%, 0 calc(100% - var(--cut)), 0 var(--cut)); }
+.ds-cut::after{ inset:var(--cut-w); z-index:-1; background:var(--fill);
+  clip-path:polygon(var(--cut-in) 0, calc(100% - var(--cut-in)) 0, 100% var(--cut-in), 100% calc(100% - var(--cut-in)), calc(100% - var(--cut-in)) 100%, var(--cut-in) 100%, 0 calc(100% - var(--cut-in)), 0 var(--cut-in)); }
+/* koppintható: vastag olíva körvonal, „vastagság” alul */
+.ds-cut.is-tap{ --cut-w:var(--line-w); --cut-line:var(--line); cursor:pointer; -webkit-tap-highlight-color:transparent;
+  filter:drop-shadow(var(--soft-sm)); transition:transform var(--t-press) var(--ease-out), filter var(--t-press) var(--ease-out); }
+.ds-cut.is-tap:active{ transform:translateY(2px); filter:drop-shadow(0 1px 0 var(--line)); }
+.ds-cut.is-tap:focus-visible{ outline:3px solid var(--focus); outline-offset:3px; }
+.ds-cut.is-tap[disabled]{ opacity:.5; cursor:not-allowed; }
+
+/* hatszög a piktogram mögött: koppintható elemen méz, a többin vaj */
+.ds-ghud-hex{ display:grid; place-items:center; flex:0 0 auto; width:28px; height:30px; background:var(--butter); clip-path:var(--hex); }
+.ds-ghud-hex .pic{ width:18px; height:18px; }
+.ds-cut.is-tap .ds-ghud-hex{ background:var(--accent); }
+
+/* ---- 2. Elemek ---- */
+/* fő gomb: képernyőnként egy, jobb lent (panelen a panel alján) */
+.ds-ghud-btn{ --cut:12px; --fill:var(--accent); display:inline-flex; align-items:center; justify-content:center; gap:var(--sp-2);
+  min-height:50px; padding:12px 30px 9px; color:var(--on-accent); font:400 21px/1.1 var(--display); letter-spacing:.2px; white-space:nowrap; }
+.ds-ghud-btn.is-tap{ filter:drop-shadow(var(--press)); }
+.ds-ghud-btn .pic{ width:22px; height:22px; }
+/* kis gomb: Menü, és a menü gombjai – 44 képpont */
+.ds-ghud-sm{ display:inline-flex; align-items:center; gap:var(--sp-2); min-height:var(--tap); padding:7px 16px 7px 8px;
+  font:700 var(--fs-s)/1.25 var(--body); white-space:nowrap; }
+.ds-ghud-sm .pic{ width:22px; height:22px; }
+/* pasztilla: pont, idő – nem koppintható */
+.ds-ghud-chip{ display:inline-flex; align-items:center; gap:6px; padding:4px 12px 2px 6px; white-space:nowrap;
+  font:400 var(--fs-l)/1 var(--display); font-variant-numeric:tabular-nums; }
+.ds-ghud-chip.is-small{ font-size:var(--fs-m); padding:3px 10px 1px 5px; }
+.ds-ghud-chip.is-small .ds-ghud-hex{ width:24px; height:26px; } .ds-ghud-chip.is-small .ds-ghud-hex .pic{ width:15px; height:15px; }
+.ds-ghud-chip.is-low{ --fill:var(--butter); } .ds-ghud-chip.is-low .ds-ghud-hex{ background:var(--paper); }
+/* a méh és a buborék: a képernyő egyetlen mondata */
+.ds-ghud-bee{ width:64px; height:64px; object-fit:contain; flex:0 0 auto; }
+.ds-ghud-bubble{ padding:10px 14px; max-width:250px; margin-bottom:6px; font:400 var(--fs-s)/1.45 var(--body); }
+/* visszajelzés: legfeljebb három szó; „próbáld újra” = halvány rózsa, nincs piros */
+.ds-ghud-fb{ --cut:12px; --fill:var(--good-bg); display:inline-flex; align-items:center; gap:10px; padding:10px 18px 8px; color:var(--good-ink);
+  font:400 24px/1.1 var(--display); white-space:nowrap; filter:drop-shadow(0 5px 0 color-mix(in srgb, var(--olive) 30%, transparent)); }
+.ds-ghud-fb .pic{ width:28px; height:28px; }
+.ds-ghud-fb.is-retry{ --fill:var(--bad-bg); color:var(--bad-ink); }
+/* panel: bevezető, Menü, kör vége – fektetve két oszlop (bal: méh, jobb: tartalom) */
+.ds-ghud-panel{ --cut:18px; --fill:var(--bg); display:flex; gap:6px 18px; align-items:stretch;
+  width:min(540px, 100%); max-height:100%; padding:18px 20px 16px;
+  filter:drop-shadow(0 5px 0 color-mix(in srgb, var(--olive) 30%, transparent)); }
+.ds-ghud-panel h2{ font:400 28px/1.05 var(--display); margin:0; }
+.ds-ghud-panel p{ margin:0; font-size:var(--fs-s); line-height:1.4; }
+.ds-ghud-panel .ds-ghud-learn{ font-weight:700; }
+.ds-ghud-side{ display:grid; gap:6px; justify-items:center; align-content:center; flex:0 0 auto; } .ds-ghud-side img{ width:104px; height:104px; object-fit:contain; }
+/* ha a tartalom nem fér ki (nagy betű), a jobb oszlop görög; a panel maga nem, hogy a kitöltése a helyén maradjon */
+.ds-ghud-col{ display:grid; gap:var(--sp-2); justify-items:start; align-content:safe center; flex:1 1 auto; min-width:0; min-height:0; overflow:auto; padding:6px; margin:-6px; }
+.ds-ghud-row{ display:flex; flex-wrap:wrap; gap:6px; }
+.ds-ghud-stars{ display:inline-flex; gap:4px; } .ds-ghud-stars .pic{ width:30px; height:30px; }
+.ds-ghud-panel.is-menu{ width:min(330px, 100%); flex-direction:column; text-align:center; }
+.ds-ghud-panel.is-menu .ds-ghud-btn{ width:100%; }
+.ds-ghud-panel.is-menu .ds-ghud-row{ display:grid; grid-template-columns:1fr 1fr; gap:var(--sp-2); }
+.ds-ghud-panel.is-menu .ds-ghud-sm{ width:100%; }
+
+/* ---- 3. Váz: öt hely a jelenet fölött; a kivágáson (safe area) belül marad ---- */
+.ds-ghud{ position:absolute; inset:0; z-index:var(--z-hud); overflow:hidden; pointer-events:none; color:var(--ink); font:400 var(--fs-s)/1.45 var(--body);
+  -webkit-user-select:none; user-select:none; }
+.ds-ghud *, .ds-ghud *::before, .ds-ghud *::after{ box-sizing:border-box; }
+.ds-ghud [hidden]{ display:none !important; }
+.ds-ghud-tl, .ds-ghud-tr, .ds-ghud-bl, .ds-ghud-br, .ds-ghud-top{ position:absolute; pointer-events:auto; }
+.ds-ghud-tl{ left:max(16px, env(safe-area-inset-left)); top:max(14px, env(safe-area-inset-top)); }
+.ds-ghud-tr{ right:max(16px, env(safe-area-inset-right)); top:max(14px, env(safe-area-inset-top)); display:flex; gap:var(--sp-2); align-items:center; }
+.ds-ghud-bl{ left:max(14px, env(safe-area-inset-left)); bottom:max(12px, env(safe-area-inset-bottom)); display:flex; align-items:flex-end; gap:10px; max-width:calc(100% - 220px); }
+.ds-ghud-br{ right:max(18px, env(safe-area-inset-right)); bottom:max(18px, env(safe-area-inset-bottom)); }
+.ds-ghud-top{ left:50%; top:max(70px, calc(env(safe-area-inset-top) + 56px)); transform:translateX(-50%); pointer-events:none; }
+.ds-ghud-scrim{ position:absolute; inset:0; background:var(--scrim); pointer-events:auto; }
+.ds-ghud-center{ position:absolute; inset:0; display:grid; place-items:center; pointer-events:none;
+  padding:max(12px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) max(12px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left)); }
+.ds-ghud-center > *{ pointer-events:auto; }
+/* nyitott panel alatt a méh és a fő gomb nem látszik (egy képernyő, egy fő gomb) */
+.ds-ghud.has-panel .ds-ghud-bl, .ds-ghud.has-panel .ds-ghud-br{ visibility:hidden; }
+/* „Nagyobb betűk” beállítás: a három rögzített méretű felirat is nő (a többi a --fs- tokenekkel magától) */
+html.nagy-betuk .ds-ghud-btn{ font-size:24px; } html.nagy-betuk .ds-ghud-fb{ font-size:28px; } html.nagy-betuk .ds-ghud-panel h2{ font-size:32px; }
+/* nagy érintőkijelzőn 52 képpont a fő és a kis gomb */
+@media (pointer:coarse) and (min-width:1024px){ .ds-ghud-btn{ min-height:56px; } .ds-ghud-sm{ min-height:52px; } }
+/* álló telefonon a 3D játék nem fut: a kérés lapkán jelenik meg (csak ha a váz kéri: .needs-landscape) */
+.ds-ghud-turn{ display:none; }
+@media (orientation:portrait) and (max-width:600px){
+  .ds-ghud.needs-landscape > :not(.ds-ghud-turn){ display:none; }
+  .ds-ghud.needs-landscape .ds-ghud-turn{ position:absolute; inset:0; display:grid; place-items:center; padding:var(--sp-5); background:var(--bg); pointer-events:auto; text-align:center; }
+}
+
+/* ---- 4. Az idő a jeleneten is látszik: az ég melegszik, a nap lemegy (átlátszó vászon mögé; data-time = 1 | 2 | 3) ---- */
+.ds-ghud-sky{ position:absolute; inset:0; overflow:hidden; background:linear-gradient(var(--sky-bg), var(--paper)); }
+.ds-ghud-sky::before, .ds-ghud-sky::after{ content:""; position:absolute; inset:0; opacity:0; transition:opacity .6s var(--ease-out); }
+.ds-ghud-sky::before{ background:linear-gradient(var(--butter), var(--cream)); }
+.ds-ghud-sky::after{ background:linear-gradient(color-mix(in srgb, var(--ember) 38%, var(--butter)), var(--butter)); }
+.ds-ghud-sky[data-time="2"]::before, .ds-ghud-sky[data-time="3"]::before, .ds-ghud-sky[data-time="3"]::after{ opacity:1; }
+.ds-ghud-sun{ position:absolute; z-index:1; left:67%; top:12%; width:44px; height:44px; border-radius:50%; background:var(--butter);
+  transition:top .6s var(--ease-out), background-color .6s var(--ease-out), transform .6s var(--ease-out); }
+.ds-ghud-sky[data-time="2"] .ds-ghud-sun{ top:35%; background:var(--accent); transform:scale(1.2); }
+.ds-ghud-sky[data-time="3"] .ds-ghud-sun{ top:63%; background:color-mix(in srgb, var(--ember) 55%, var(--accent)); transform:scale(1.45); }
+
+/* ---- 5. Mozgás: érkezés és pont-ugrás; „Kevesebb mozgás” mellett minden áll ---- */
+@keyframes dsHudIn{ from{ transform:translateY(14px) scale(.98); opacity:0; } to{ transform:none; opacity:1; } }
+@keyframes dsHudDrop{ from{ transform:translateY(-16px); opacity:0; } to{ transform:none; opacity:1; } }
+@keyframes dsHudPop{ 0%{ transform:scale(.6); } 60%{ transform:scale(1.12); } 100%{ transform:none; } }
+.ds-ghud-panel{ animation:dsHudIn var(--t-base) var(--ease-out) both; }
+.ds-ghud-fb{ animation:dsHudDrop var(--t-base) var(--ease-out) both; }
+.ds-ghud-chip.is-pop{ animation:dsHudPop var(--t-slow) var(--bounce) both; }
+@media (prefers-reduced-motion: reduce){ .ds-ghud *, .ds-ghud-sky, .ds-ghud-sky *, .ds-ghud-sky::before, .ds-ghud-sky::after{ animation:none !important; transition:none !important; } }
+.reduce-motion .ds-ghud *, .reduce-motion .ds-ghud-sky, .reduce-motion .ds-ghud-sky *, .reduce-motion .ds-ghud-sky::before, .reduce-motion .ds-ghud-sky::after{ animation:none !important; transition:none !important; }

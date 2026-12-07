@@ -7,7 +7,8 @@
 a döntés pedig ide kerül. Ha a kettő eltér, a játékokra ez a fájl az irányadó, és az eltérést jelezd.
 
 Ez a lap azt írja le, **hogyan nézzen ki és hogyan viselkedjen egy beeco 3D játék** az új, F stílusban. A kód és a pontos
-számok helye: `docs/3d-vilag.md` 9. pont, `web/js/3d/f-stilus.js` (`F_STYLE`). A javaslatlap: `docs/javaslatok/44-f-stilus-3d.md`.
+számok helye: `docs/3d-vilag.md` 9. pont, `web/js/3d/f-stilus.js` (`F_STYLE`). A javaslatlapok: `docs/javaslatok/44-f-stilus-3d.md` (stílus),
+`46-jatekfelulet-3d.md` (játékfelület), `47-mozgas-3d.md` (mozgás), `48-jatek-meres.md` (mérés).
 
 ## 0. Mi van kész, és mi nincs
 
@@ -16,10 +17,10 @@ számok helye: `docs/3d-vilag.md` 9. pont, `web/js/3d/f-stilus.js` (`F_STYLE`). 
 | 3D stílus: forma, paletta, fény, csempe | eldöntve; a formákhoz Ági jóváhagyása kell | kód: `F_STYLE`, `F_MODELS`; ez a lap 1–6. |
 | Tárgykészlet | 16 természeti és kerti tárgy, 15 háztartási gép; a régi tárgyak F-ben is megnézhetők | `web/js/3d/f-modellek.js`, `f-haztartas.js`, `web/modellek.html` |
 | Állapot a tárgyon | szabály eldöntve; a kuka és a fa próbadarab, Ági jóváhagyása kell | ez a lap 7.; `F_MODELS.bin`, `F_MODELS.tree` |
-| Mozgás 3D-ben | eldöntve (2026-12-07); **kód nincs hozzá**, játékban nem próbáltuk ki | ez a lap 8. |
-| Játékfelület | elrendezés és bőr (B · Lapolt) eldöntve (2026-12-07); **a váz és a Lapolt formái nincsenek a készletben** | ez a lap 9. |
+| Mozgás 3D-ben | eldöntve (2026-12-07); a kód a készletben van, **javaslat** (47); játékban nem próbáltuk ki | ez a lap 8.; `F_MOTION` (`web/js/3d/f-motion.js`), `docs/mozgas.md`, `web/mozgas.html` |
+| Játékfelület | elrendezés és bőr (B · Lapolt) eldöntve (2026-12-07); a váz és a Lapolt formái a készletben vannak, **javaslat** (46); Ági jóváhagyása kell | ez a lap 9.; `DS.hud` (`web/js/ds-hud.js`, `web/css/ds-hud.css`), `web/jatekfelulet.html` |
 | Meglévő játékok | változatlanok: a B szint (`docs/rajzolas.md`) marad, amíg egy játékról külön döntés nincs | – |
-| Mérés valódi telefonon | HIÁNYZIK | – |
+| Mérés | a módszer és az eszközök megvannak, **javaslat** (48); **valódi telefonon még nem futott**, referencia-telefon: HIÁNYZIK | `docs/jatek-meres.md`; `DS.meter` (`web/js/ds-meter.js`), `tools/game-audit.js`, `web/meres.html` |
 
 ![A 15 háztartási gép F stílusban, névvel](jatek-iranyelvek/gepek-15.webp)
 *A 15 háztartási gép (`f-haztartas.js`). A természeti és kerti tárgyak az 1. pont képén vannak.*
@@ -172,30 +173,38 @@ Az állapot a tárgyon látszik, nem külön sávon. Szám csak mellé kerül, m
 
 ## 8. Mozgás 3D-ben
 
-Eldöntve 2026-12-07. **A készletben még nincs hozzá kód, és játékban nem próbáltuk ki**; a számok kiindulópontok.
+Eldöntve 2026-12-07. A kód a készletben van: **`F_MOTION`** (`web/js/3d/f-motion.js`, javaslat 47), a számok az `F_MOTION.RULES`-ban.
+**Játékban és telefonon még nem próbáltuk ki**; a számok kiindulópontok. Próbáld ki: `web/mozgas.html`. A 3D, a felület (2D) és a
+hang közös táblázata: `docs/mozgas.md`.
 
 | Helyzet | Szabály | Kiinduló érték |
 |---|---|---|
-| Koppintás | A tárgy válaszol, és a mozdulat jelent valamit: **pattan** = „értettem”, **billen** = „ez nem ide való”, **ugrik** = siker. | pattan: legfeljebb 16% összenyomódás, 8% szélesedés · billen: kb. 11° kilengés · ugrik: 0,42 s a levegőben, érkezéskor 10% |
-| Állapotváltás (megtelik, kinyílik) | **Rugósan** vált, kis túllendüléssel. Léptetett váltás 3D-ben nincs. | 0,5 s lépésenként, kb. 7% túllendülés |
-| Új tárgy megjelenése | **A növény kinő, a letett tárgy lehuppan.** Darabonként csak nagy pillanatnál épül fel valami. | kinő: 0,5 s · lehuppan: 0,32 s esés, érkezéskor 14% |
-| Nyugalom | **Csak a főszereplő lélegzik,** a többi tárgy áll. | a lombtömbök 4%-ot nőnek és húzódnak vissza, kb. 3,2 s-onként |
+| Koppintás | A tárgy válaszol, és a mozdulat jelent valamit: **pattan** = „értettem” (`mo.tap`), **billen** = „ez nem ide való” (`mo.tilt`), **ugrik** = siker (`mo.hop`). | pattan: legfeljebb 16% összenyomódás, 8% szélesedés · billen: kb. 11° kilengés · ugrik: 0,42 s a levegőben, érkezéskor 10% |
+| Állapotváltás (megtelik, kinyílik) | **Rugósan** vált, kis túllendüléssel (`mo.to`). Léptetett váltás 3D-ben nincs. | 0,5 s lépésenként, kb. 7% túllendülés |
+| Új tárgy megjelenése | **A növény kinő** (`mo.grow`), **a letett tárgy lehuppan** (`mo.drop`). Darabonként csak nagy pillanatnál épül fel valami. | kinő: 0,5 s · lehuppan: 0,32 s esés, érkezéskor 14% |
+| Nyugalom | **Csak a főszereplő lélegzik** (`mo.breathe`), a többi tárgy áll. | a lombtömbök 4%-ot nőnek és húzódnak vissza, kb. 3,2 s-onként |
 
 ![A négy mozgásszabály rajzon: koppintás, állapotváltás, megjelenés, nyugalom](jatek-iranyelvek/mozgas.webp)
-*Vázlat, nem képkocka a játékból. Élőben a Mozgókönyv „Irányelvek” fülén, a „Mozgás 3D-ben” résznél próbálható ki.*
+*Vázlat, nem képkocka a játékból. Élőben: `web/mozgas.html` (a készletben) és a Mozgókönyv „Irányelvek” füle.*
 
+- A táblázat számai a képlet **beállításai** (`F_MOTION.RULES`). A rugó csillapítása miatt a szemmel látható csúcs kisebb:
+  pattanásnál kb. 9,5% összenyomódás, billenésnél kb. 7°, az ugrás érkezésekor kb. 5%, lehuppanáskor kb. 8% (a `tests/check-motion.js` méri).
+- Egy tárgyon egyszerre egy mozdulat fut; ha a játék áthelyezi a tárgyat, `mo.rest(obj)`; jelenet lebontásakor `mo.clear()`.
 - A lapok nem gyűrődnek: az egész tárgy nyúlik.
 - **Csökkentett mozgásnál minden áll**, a nyugalmi helyzet az alaphelyzet, és az állapot így is látszik a tárgyon.
 - Végtelen hurok csak a főszereplőn. Minden más egyszer játszik le, és megáll.
 - A méh lehet huncut: ha hibázol, körberepül, aztán a jó megoldáshoz száll.
-- Nincs benne: a méh mozgása (2D matrica, a `DS.motion` szerint), a kamera és a hang.
+- A tárgy a mozdulat végén pontosan az alaphelyzetébe tér vissza; a futtató (`mo.update(dt)`) megmondja, kell-e még rajzolni.
+- Nincs benne: a méh mozgása (2D matrica, a `DS.motion` szerint) és a kamera. A hang és a rezgés párosítása a `docs/mozgas.md`
+  táblázatában van, javaslatként.
 
 ## 9. Játékfelület a 3D játékokhoz
 
 Az elrendezés és a bőr eldöntve 2026-12-07. A bőr a **B · Lapolt**: letört sarkok, hatszög a piktogram mögött.
 **Ami koppintható** (Menü, fő gomb, a menü kis gombjai), vastag olíva körvonalat kap; **ami nem** (pont és idő, buborék,
-visszajelzés, panel), vékonyat és halványat. **A közös váz és a Lapolt formái még nincsenek a készletben**; a képek minták,
-a számok rajtuk mintaadatok. (A korábbi A · Matrica választást Kristóf ugyanaznap felülírta.)
+visszajelzés, panel), vékonyat és halványat. A közös váz és a Lapolt formái a készletben vannak: **`DS.hud`** (`web/js/ds-hud.js`,
+`web/css/ds-hud.css`, javaslat 46). Próbáld ki: `web/jatekfelulet.html` (mind a hat állapot, fektetett telefonon a „Teljes képernyő”
+gombbal). Az alábbi képek a Mozgókönyv mintái, a számok rajtuk mintaadatok. (A korábbi A · Matrica választást Kristóf ugyanaznap felülírta.)
 
 ![A játékfelület kiosztása számokkal jelölve](jatek-iranyelvek/felulet-kiosztas.webp)
 
@@ -225,25 +234,45 @@ A tíz szabály:
 ![A hat állapot: bevezető, játék közben, jó válasz, Majdnem!, Menü, kör vége](jatek-iranyelvek/felulet-allapotok.webp)
 *A hat állapot fektetett telefonon (812 × 375 képpont), a B · Lapolt bőrrel.*
 
-Miből épül (a méretek a készlet mai elemeiből jönnek; a Lapolt forma ezekre kerül rá):
+Miből épül (a méretek a készlet mai elemeiből jönnek; a 3D játékokban a `ds-ghud-` elemek adják a Lapolt formát):
 
-| Elem | A készletben | Méret a mintán |
-|---|---|---|
-| Menü gomb | `ds-btn-sm` piktogrammal (a készletben 36 képpont magas) | 44 képpont |
-| Pont, idő | `ds-chip` | 20 képpontos szám, 22 képpontos piktogram |
-| Fő gomb | `ds-btn` | 50 képpont |
-| Méh és buborék | `ds-say`, `ds-bubble` | 64 képpontos méh, 14 képpontos szöveg |
-| Visszajelzés | `ds-feedback`, jó és „próbáld újra” változat | 24 képpontos felirat |
-| Bevezető, Menü, Kör vége | `ds-panel`, eredmény-minta | legfeljebb 343 képpont magas |
+| Elem | 2D játékban (marad) | 3D játékban (Lapolt) | Méret |
+|---|---|---|---|
+| Menü gomb | `ds-btn-sm` piktogrammal (36 képpont magas) | `ds-cut is-tap ds-ghud-sm` | 44 képpont |
+| Pont, idő | `ds-chip` | `ds-cut ds-ghud-chip` | 20 képpontos szám, 22 képpontos piktogram |
+| Fő gomb | `ds-btn` | `ds-cut is-tap ds-ghud-btn` | 50 képpont |
+| Méh és buborék | `ds-say`, `ds-bubble` | `ds-ghud-bee`, `ds-cut ds-ghud-bubble` | 64 képpontos méh, 14 képpontos szöveg |
+| Visszajelzés | `ds-feedback`, jó és „próbáld újra” változat | `ds-cut ds-ghud-fb` (+ `is-retry`) | 24 képpontos felirat |
+| Bevezető, Menü, Kör vége | `ds-panel`, eredmény-minta | `ds-cut ds-ghud-panel` | legfeljebb 343 képpont magas |
 
-- **Ami új, és a készletben még nincs:** a sarkok kiosztása mint közös váz, a lemenő nap mint időjelző, a fektetett,
-  kétoszlopos panel, a 44 képpontos kis gomb, és a Lapolt bőr formái: a letört sarok, a hatszög a piktogram mögött és a
-  vékony, halvány körvonal (a mintán 1,5 képpont, `#B6B8AA`; a koppintható elemen 3 képpont, olíva). Ezekhez külön
-  javaslatlap kell, és a Lapolt új formáit Ágival is egyeztetni kell.
+A játék nem a jelölést írja, hanem a vázat hívja: `DS.hud.mount(host, { … })`, majd `hud.score()`, `hud.time()`, `hud.say()`,
+`hud.good()`, `hud.retry()`, `hud.intro()`, `hud.end()`. A részletek és a szélső esetek: `docs/javaslatok/46-jatekfelulet-3d.md`.
+
+- **Ami új a készletben (javaslat 46):** a sarkok kiosztása mint közös váz, a lemenő nap mint időjelző (`ds-ghud-sky`), a
+  fektetett, kétoszlopos panel, a 44 képpontos kis gomb, és a Lapolt bőr formái: a letört sarok (`ds-cut`), a hatszög a
+  piktogram mögött (`ds-ghud-hex`) és a vékony, halvány körvonal (1,5 képpont, 35% olíva a papírszínen; a koppintható elemen
+  3 képpont, olíva). Új token nincs. A Lapolt formáit Ágival még egyeztetni kell.
 - **Javaslat, nem szabály:** ha van mozgató, a méh fölé kerül; az utolsó öt másodpercben vajszínű az idő pasztillája.
-- **Teljesítmény:** a képpontsűrűség felső határa 2; 40 képkocka alatt a minőség automatikusan visszavesz.
+- **Teljesítmény:** a képpontsűrűség felső határa 2; 40 képkocka alatt a minőség automatikusan visszavesz. Hogyan mérd:
+  `docs/jatek-meres.md` (9a. pont lent).
 - A méretek forrása a készlet és a meglévő játékok kódja (felmérés: 2026-12-05). A fő számokat (44 és 52 képpont,
   12 képpont, 375 képpont, „Majdnem!”, három szó) a kódban ellenőriztük, a többit nem.
+
+## 9a. Mérés: megfelel-e az arculatnak, és elég gyors-e
+
+Minden játékot ugyanúgy mérünk, két számmal: **arculat-megfelelés** és **teljesítmény**. A módszer, a keretek és a telefonos
+menet: **`docs/jatek-meres.md`** (javaslat 48).
+
+| Hol | Mivel | Mit ad |
+|---|---|---|
+| Weben, gépen (fejlesztés közben, CI-ben) | `node tools/game-audit.js <játék mappa>` (kell hozzá `meter.config.json`) | arculat: betűméret, érintési méret, kilógás, egy fő gomb, kontraszt, nyers szín; teljesítmény: betöltés, képkockaidő, rajzolási hívás, háromszög |
+| Telefonon (a valódi mérce) | a játék címe után `?meter=1` (`DS.meter`; a játékba egyszer be kell kötni a `js/ds-meter.js`-t), előtte egyszer a `web/meres.html` mérőlap | képkocka/s, a lassú képkockák aránya, a telefon alapszintje (1, 7, 19 sziget) |
+
+- A keretek közül **szabály**, ami ebben a lapban és a `docs/3d-vilag.md`-ben már szerepel (12 és 44 képpont, 375 képpont,
+  képpontsűrűség legfeljebb 2). A 40 képkocka/s mint bukási határ a „40 alatt visszavesz” szabályból levezetett **javaslat**; a többi
+  küszöb is javaslat, amíg telefonon nem mértük. A háromszög-keretet a `tests/check-3d.js` ellenőrzi, a mérő csak kiírja a számot.
+- **HIÁNYZIK:** a referencia-telefonok (melyik gyenge és melyik átlagos készüléken mérünk), és az első valódi mérés.
+- A mérő nem küld adatot sehova: az eredményt a képernyőn mutatja, és kimásolható.
 
 ## 10. Jó gyakorlatok
 
@@ -272,10 +301,12 @@ Egy meglévő játék csak külön döntés után vált stílust. Ha megvan a d�
    `F_STYLE.reskin(…)`. Új tárgy: `docs/3d-vilag.md` 9. pont.
 4. A fényt egyszer állítsd be: `F_STYLE.lights(THREE, scene, …)`. Saját fényt ne tegyél mellé.
 5. Csempénként tartsd az 1 + 2 + 3 arányt, és nézd át a Go / No-go listát.
-6. Az állapotot a tárgyon mutasd (7. pont); a mozgást a 8. pont szerint add hozzá, csökkentett mozgásnál álljon minden.
-7. A kezelőfelületet a 9. pont kiosztása szerint rendezd. A Lapolt bőr formái még nincsenek a készletben: amíg nincsenek,
-   a meglévő `ds-` elemekkel dolgozz, és ne építs saját másolatot.
-8. Ellenőrzés: `node tests/check-3d.js`, képernyőképek 375 képpont szélesen és fektetve, és próba valódi telefonon.
+6. Az állapotot a tárgyon mutasd (7. pont); a mozgást a 8. pont szerint az `F_MOTION`-nel add hozzá (`3d/f-motion.js`):
+   egy futtató jelenetenként (`F_MOTION.create()`), a rajzoló hurokban `mo.update(dt)`. Csökkentett mozgásnál magától áll.
+7. A kezelőfelületet a közös vázzal építsd: `css/ds-hud.css`, `js/ds-hud.js`, majd `DS.hud.mount(host, { … })` (9. pont).
+   Saját másolatot ne építs; ha valami hiányzik a vázból, javaslatlap kell.
+8. Ellenőrzés: `node tests/check-3d.js`, `node tools/game-audit.js .` (arculat és teljesítmény, 9a. pont), képernyőképek
+   375 képpont szélesen és fektetve, és mérés valódi telefonon (`?meter=1`).
 
 Nézd meg élőben: `web/modellek.html` („Stílus” váltó, F minta-jelenet).
 
@@ -289,8 +320,10 @@ játékfelület, az állapot- és az évszak-képek a Mozgókönyv mintái; a pa
 
 - **Ágira vár:** a formák jóváhagyása (fa, szintcsík, hervadt lomb), és a tizenkét közös design-alapkő (2D és 3D együtt;
   a Mozgókönyvben van, jóváhagyás után kerül ide).
-- **Kód:** a mozgás-szabályok, a játékfelület váza és a Lapolt bőr formái nincsenek a készletben.
-- **Mérés:** valódi telefonon még nem futott.
+- **Javaslat állapotban (2026-12-07):** a játékfelület váza és a Lapolt formái (46), a mozgáskészlet (47), a mérés (48).
+  Kód van, de valódi játékban egyik sem futott még.
+- **Mérés:** valódi telefonon még nem futott; a referencia-telefonok és a javasolt keretek jóváhagyása hiányzik.
+- **Nyitott kérdés:** a 2D játékok maradnak-e a lekerekített formánál (most igen, a `ds-` elemek változatlanok).
 - **Rendrakás:** a mai játékokban kétféle végpanel, értesítő és „nagyobb betűk” kapcsoló él, és több stíluslapon van
   12 képpontnál kisebb betű. Külön feladat, csak kérésre.
 
@@ -304,3 +337,4 @@ játékfelület, az állapot- és az évszak-képek a Mozgókönyv mintái; a pa
 | 2026-12-07 | A bőr a B · Lapolt (felülírja az aznapi A · Matrica választást); ami nem koppintható, vékony, halvány körvonalat kap. |
 | 2026-12-07 | Mozgás: pattan, billen, ugrik jelentéssel; rugós állapotváltás; a növény kinő, a tárgy lehuppan; csak a főszereplő lélegzik. |
 | 2026-12-07 | A játékok arculatának a gazdája ez a tároló. |
+| 2026-12-07 | Kód kell a játékfelülethez és a mozgáshoz, hogy egységes legyen; mérési módszer telefonra és webre, hogy minden játék arculat-megfelelése és teljesítménye mérve legyen. Ági később hagyja jóvá. |

@@ -43,5 +43,8 @@ mindig a **fájlnevet** írd, ne csak a számot. Új lap mindig egyedi számot k
 | 27 | [`27-mobil-visszairas.md`](27-mobil-visszairas.md) | Mobil visszaírás: közös ikonkészlet (42, az 1.56.0-ban 55), halvány méz (`accent-soft`), bronz rangszín, mobil puha árnyék, sötét állapot-skála | jóváhagyva, 1.55.0-ban kiadva (ikonok bővítése: 1.56.0) |
 | 28 | [`28-egy-grafikai-forras.md`](28-egy-grafikai-forras.md) | Egy grafikai forrás, sok kimenet: grafikai katalógus (`grafika/katalogus.json`), a méhek, madarak, logó egységes azonosítója, LICENSE | jóváhagyva (A változat, 2026-10-26); 1. lépés: katalógus + őr |
 | 44 | [`44-f-stilus-3d.md`](44-f-stilus-3d.md) | F stílus: low poly, „Méz és olíva” – választható 3D-megjelenés a B szint mellé (`F_STYLE`, `F_MODELS`) | javaslat |
+| 46 | [`46-jatekfelulet-3d.md`](46-jatekfelulet-3d.md) | Játékfelület 3D játékokhoz: közös váz és „Lapolt” bőr (`DS.hud`, `ds-ghud-`, `ds-cut`) | javaslat |
+| 47 | [`47-mozgas-3d.md`](47-mozgas-3d.md) | Mozgáskészlet 3D-ben: pattan, billen, ugrik, rugós váltás, kinő, lehuppan, lélegzik (`F_MOTION`) | javaslat |
+| 48 | [`48-jatek-meres.md`](48-jatek-meres.md) | Játékok mérése telefonon és weben: arculat-megfelelés és teljesítmény (`DS.meter`, `tools/game-audit.js`) | javaslat |
 
-Új lap: másold a `_sablon.md`-t `45-<rovid-nev>.md` néven, és vedd fel ebbe a táblázatba.
+Új lap: másold a `_sablon.md`-t `49-<rovid-nev>.md` néven, és vedd fel ebbe a táblázatba.
