@@ -396,7 +396,7 @@ játékfelület, az állapot- és az évszak-képek a Mozgókönyv mintái; a pa
   Kód van, de valódi játékban egyik sem futott még.
 - **Mérés:** valódi telefonon még nem futott; a referencia-telefonok és a javasolt keretek jóváhagyása hiányzik.
 - **Nyitott kérdés:** a 2D játékok maradnak-e a lekerekített formánál (most igen, a `ds-` elemek változatlanok).
-- **Otthon-átállás:** a szoba-recept számai (4a.), a belső derítés (5.) és az alsó lap (50) a mintaszeleten dől el; az éjszaka-,
+- **Otthon-átállás:** a mintaszelet (konyha) TOVÁBB, 2026-12-08; az alsó lap és a pasztilla (50) a játékban él. A szoba-recept számai (4a.) és a belső derítés (5.) a konyhán jóváhagyott képpel, a többi helyen helyenként mérjük; az éjszaka-,
   hőkamera- és tél-nézet szabálya nincs meg.
 - **Rendrakás:** a mai játékokban kétféle végpanel, értesítő és „nagyobb betűk” kapcsoló él, és több stíluslapon van
   12 képpontnál kisebb betű. Külön feladat, csak kérésre.
@@ -420,3 +420,4 @@ játékfelület, az állapot- és az évszak-képek a Mozgókönyv mintái; a pa
 | 2026-12-07 | A konyha 15 F-tárgya (`3d/f-konyha*.js`): TOVÁBB. Csempefal és pultsor modulokból (4a.); az asztal és a szék a játék mostani méretével marad, a beépítéskor a jelenetben nézzük újra. |
 | 2026-12-08 | Az Otthonban a kamra összenyílik a konyhával (csak az F változatban, amíg a váltásról nincs döntés); a helyén teli polcfal kajával és konyhai eszközökkel (`F_MODELS.shelfWall`). |
 | 2026-12-08 | Az alsó lapot a jobb fenti, koppintható pasztilla nyitja (és egy Menü-sor); a négy sarok marad, külön alsó sáv nincs (9b.). |
+| 2026-12-08 | Az Otthon F mintaszelete (konyha + kamra, közös játékfelület: Menü, pasztilla, alsó lap, méh-tipp): **TOVÁBB** (vertical slice kapu, 11a. 3.). Gépi mérés: az F 3–4%-kal könnyebb a réginél, de a ház mindkét stílusban túllépi a 10. pont keretét (külön gyártási feladat). Az élmény NEM ÉRTÉKELT: telefonos mérés és külső kipróbálók az élesítés előtt. Jelentés: a játék `docs/okoshaz-f-mintaszelet.md`. |
