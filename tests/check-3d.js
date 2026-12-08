@@ -27,7 +27,7 @@ require(J('3d/varos-modellek.js')); require(J('3d/varos-poszmeh.js')); require(J
 require(J('3d/kaptar-modellek.js')); require(J('3d/kaptar-viragok.js'));   // → globalThis.KP_MODELS (Méhpilóta)
 require(J('3d/kozosseg-modellek.js'));   // → globalThis.KZ_MODELS (Közösségi Kaptár)
 require(J('3d/birtok-modellek.js')); require(J('3d/birtok-novenyek.js')); require(J('3d/birtok-kellekek.js'));   // → globalThis.BT_MODELS (Élő birtok)
-globalThis.F_STYLE = require(J('3d/f-stilus.js')); globalThis.F_MODELS = require(J('3d/f-modellek.js')); require(J('3d/f-haztartas.js')); require(J('3d/f-konyha.js')); require(J('3d/f-konyha-gepek.js')); require(J('3d/f-konyha-butor.js')); require(J('3d/f-kamra.js')); require(J('3d/f-kamra-targyak.js')); require(J('3d/f-polcfal.js')); require(J('3d/f-konyha-apro.js'));   // F stílus (low poly) – választható, a B szint mellé
+globalThis.F_STYLE = require(J('3d/f-stilus.js')); globalThis.F_MODELS = require(J('3d/f-modellek.js')); require(J('3d/f-haztartas.js')); require(J('3d/f-konyha.js')); require(J('3d/f-konyha-gepek.js')); require(J('3d/f-konyha-butor.js')); require(J('3d/f-kamra.js')); require(J('3d/f-kamra-targyak.js')); require(J('3d/f-polcfal.js')); require(J('3d/f-konyha-apro.js')); require(J('3d/f-nappali-butor.js')); require(J('3d/f-nappali-diszlet.js')); require(J('3d/f-nappali-gepek.js'));   // F stílus (low poly) – választható, a B szint mellé
 const CAT = require(J('3d/katalogus.js'));
 
 // a hívás-szöveg kiértékelése ugyanazokkal a nevekkel, mint a böngészőben
@@ -77,7 +77,7 @@ for(const it of CAT.LIST){
 }
 
 // a vilag modul: szintaxis + fájlméret (≤ 200 sor – CLAUDE.md 5.)
-for(const f of ['vilag/vilag.js', 'vilag/vilag-fold.js', 'vilag/vilag-modellek.js', '3d/katalogus.js', '3d/f-stilus.js', '3d/f-modellek.js', '3d/f-haztartas.js', '3d/f-konyha.js', '3d/f-konyha-gepek.js', '3d/f-konyha-butor.js', '3d/f-kamra.js', '3d/f-kamra-targyak.js', '3d/f-polcfal.js', '3d/f-konyha-apro.js']){
+for(const f of ['vilag/vilag.js', 'vilag/vilag-fold.js', 'vilag/vilag-modellek.js', '3d/katalogus.js', '3d/f-stilus.js', '3d/f-modellek.js', '3d/f-haztartas.js', '3d/f-konyha.js', '3d/f-konyha-gepek.js', '3d/f-konyha-butor.js', '3d/f-kamra.js', '3d/f-kamra-targyak.js', '3d/f-polcfal.js', '3d/f-konyha-apro.js', '3d/f-nappali-butor.js', '3d/f-nappali-diszlet.js', '3d/f-nappali-gepek.js']){
   try{ execFileSync(process.execPath, ['--check', J(f)], { stdio:'pipe' }); }catch(e){ errors.push(`${f}: szintaktikai hiba\n${e.stderr}`); }
   const n = fs.readFileSync(J(f), 'utf8').split('\n').length; if(n > 200) warns.push(`${f}: ${n} sor – bontsd fel (≤ 200)`);
 }
