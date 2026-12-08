@@ -5,6 +5,8 @@ a mért adatok meres.json-ban, a szekcióképek kepek/<szekció>-<nézet>.webp n
 
   python3 weboldal/web-ds/ds/epit.py --check              # adatok, képek, források és a Webflow-komponensek teljessége
   python3 weboldal/web-ds/ds/epit.py --kepek <mappa>      # a szekciokep.cjs kimenetéből: kepek/*.webp + meres.json
+  python3 weboldal/web-ds/ds/epit.py --elemkepek <mappa>  # az elemkep.cjs kimenetéből: kepek/elem-<id>.webp
+  python3 weboldal/web-ds/ds/epit.py --kitkepek <mappa>   # a kitkep.cjs kimenetéből: kepek/kit-<kép>.webp (egyszerusites.json)
   python3 weboldal/web-ds/ds/epit.py --nezet <ki.html>    # HTML-töredék a Kézikönyv Web DS fülére (nem commitoljuk)
 
 Kód-azonosítók angolul (G1); a JSON-kulcsok és a felület szövege magyar (a repó meglévő konvenciója).
@@ -76,6 +78,53 @@ def import_images(src):
              'oldalak': {k: {'ut': v['ut'], 'szekciok': [v['szekciok'][n] for n in sorted(v['szekciok'])]} for k, v in pages.items()}}
     (HERE / 'meres.json').write_text(json.dumps(meres, ensure_ascii=False, indent=1) + '\n')
     print(f'{len(list(IMAGES.glob("*.webp")))} kép, {len(pages)} mért oldal; hiányzik: {missing or "semmi"}')
+    return 1 if missing else 0
+
+
+def import_element_images(src):
+    """elemkep.cjs output -> kepek/elem-<id>.webp (at most 960 px wide; kep.takar elements pixelated)."""
+    src = pathlib.Path(src)
+    from PIL import Image
+    shots = {x['id']: x for x in json.loads((src / 'elemek.json').read_text())}
+    missing = []
+    for el in data()['elemek']['elemek']:
+        if 'valaszto' not in el.get('kep', {}):
+            continue
+        row = shots.get(el['id'])
+        if not row:
+            missing.append(el['id'])
+            continue
+        png = src / row['fajl']
+        width = min(960, Image.open(png).width)
+        if el['kep'].get('takar'):
+            png = pixelate(png, width, block=12)
+        subprocess.run(['cwebp', '-quiet', '-q', '72', '-resize', str(width), '0', str(png), '-o', str(IMAGES / f"elem-{el['id']}.webp")], check=True)
+    print(f'{len(list(IMAGES.glob("elem-*.webp")))} elemkép; hiányzik: {missing or "semmi"}')
+    return 1 if missing else 0
+
+
+def kit_images():
+    """{kép: takar?} for every part image the simplification plan cites."""
+    out = {}
+    for kit in load('egyszerusites.json')['keszletek']:
+        for step in kit['lepesek']:
+            if step.get('kep'):
+                out[step['kep']] = out.get(step['kep'], False) or bool(step.get('takar'))
+    return out
+
+
+def import_kit_images(src):
+    """kitkep.cjs output -> kepek/kit-<kép>.webp (720 px wide; parts with private persons pixelated)."""
+    src = pathlib.Path(src)
+    missing = []
+    for name, hide in kit_images().items():
+        png = src / f'{name}.png'
+        if not png.exists():
+            missing.append(name); continue
+        if hide:
+            png = pixelate(png, 720, block=12)
+        subprocess.run(['cwebp', '-quiet', '-q', '70', '-resize', '720', '0', str(png), '-o', str(IMAGES / f'kit-{name}.webp')], check=True)
+    print(f'{len(kit_images()) - len(missing)} készletkép; hiányzik: {missing or "semmi"}')
     return 1 if missing else 0
 
 
@@ -179,6 +228,11 @@ def check():
     for el in d['elemek']['elemek']:
         if not el.get('webflow'):
             problems.append(f'{el["id"]}: nincs Webflow-forrás')
+        kep = el.get('kep') or {}
+        if not (kep.get('valaszto') or kep.get('nincs')):
+            problems.append(f'{el["id"]}: nincs kep.valaszto és nincs kep.nincs (miért nincs képe)')
+        if kep.get('valaszto') and not (IMAGES / f'elem-{el["id"]}.webp').exists():
+            problems.append(f'{el["id"]}: hiányzik az elemkép (elemkep.cjs + epit.py --elemkepek)')
     for m in d['mozgas']['mozgasok']:
         if not m.get('csokkentett'):
             problems.append(f'mozgás {m["id"]}: nincs csökkentett mozgású viselkedés')
@@ -210,6 +264,19 @@ def check():
     if not (HERE / 'meres.json').exists():
         problems.append('hiányzik a meres.json (epit.py --kepek)')
     problems += class_owners(d)[1]
+    plan = HERE / 'egyszerusites.json'
+    if plan.exists():
+        element_ids = {el['id'] for el in d['elemek']['elemek']}
+        for kit in json.loads(plan.read_text())['keszletek']:
+            if kit['id'] not in element_ids:
+                problems.append(f'egyszerűsítés: ismeretlen készlet {kit["id"]}')
+            for step in kit['lepesek']:
+                if step['helyette'] not in ids:
+                    problems.append(f'egyszerűsítés {kit["id"]}: ismeretlen helyettesítő {step["helyette"]} ({step["resz"]})')
+                if step.get('uj_kell') and not step.get('uj'):
+                    problems.append(f'egyszerűsítés {kit["id"]}: uj_kell leírás nélkül ({step["resz"]})')
+                if step.get('kep') and not (IMAGES / f'kit-{step["kep"]}.webp').exists():
+                    problems.append(f'egyszerűsítés {kit["id"]}: hiányzik a készletkép {step["kep"]} (kitkep.cjs + epit.py --kitkepek)')
     return problems
 
 
@@ -237,6 +304,24 @@ CSS = """
 .wds-szuro button{min-height:44px;padding:0 14px;border:2px solid var(--line);border-radius:var(--r);background:var(--surface);color:var(--ink);font:600 14px/1 var(--body);cursor:pointer}
 .wds-szuro button[aria-pressed=true]{background:var(--accent);color:var(--on-accent);border-color:var(--shadow)}
 .wds-json{margin-top:8px;padding:12px;overflow:auto;max-height:260px;border:2px solid var(--line-soft);border-radius:var(--r);background:var(--surface);font:13px/1.5 var(--mono);white-space:pre}
+.wds-gal{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));margin-top:14px}
+.wds-gal h3{grid-column:1/-1;margin:14px 0 0;font:400 20px/1.2 var(--display)}
+.wds-el{display:flex;flex-direction:column;gap:8px;min-width:0;padding:10px;border:2px solid var(--line);border-radius:var(--r);background:var(--surface)}
+.wds-el figure{margin:0;height:190px;display:grid;place-items:center;overflow:hidden;border:2px solid var(--line-soft);border-radius:var(--r);background:var(--bg)}
+.wds-el img{display:block;max-width:100%;max-height:186px;width:auto;height:auto;object-fit:contain}
+.wds-el .wds-nincs{padding:12px;color:var(--ink-soft);font:600 13px/1.4 var(--body);text-align:center}
+.wds-el b{font:700 14.5px/1.3 var(--body)}
+.wds-el small{color:var(--ink-soft);font-size:13px;line-height:1.4;overflow-wrap:anywhere}
+.wds-ksz{margin-top:24px;padding-top:18px;border-top:2px solid var(--line-soft)}
+.wds-ksz h3{margin:0;font:400 22px/1.2 var(--display)}
+.wds-lep{display:grid;gap:12px;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:start;margin-top:14px;padding:12px;border:2px solid var(--line-soft);border-radius:var(--r);background:var(--surface)}
+.wds-lep>div{min-width:0}
+.wds-lep figure{margin:6px 0 0;max-height:260px;overflow:auto;border:2px solid var(--line-soft);border-radius:var(--r);background:var(--bg)}
+.wds-lep img{display:block;width:100%;height:auto}
+.wds-lep .wds-nyil{font:400 28px/1 var(--display);padding-top:6px}
+.wds-lep .wds-meta{margin-top:4px}
+.wds-uj{display:inline-block;margin-top:6px;padding:2px 8px;border:2px dashed var(--line);border-radius:var(--r);font:700 12px/1.4 var(--body)}
+@media (max-width:720px){.wds-lep{grid-template-columns:minmax(0,1fr)}.wds-lep .wds-nyil{transform:rotate(90deg);justify-self:start}}
 @media (max-width:860px){.wds-nez{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.wds-nez figure:first-child{grid-column:1/-1}}
 @media (max-width:480px){.wds-nez{grid-template-columns:minmax(0,1fr)}}
 """
@@ -353,24 +438,115 @@ def view_inventory(d):
             + table(['Elem', 'Szint', 'Osztály', 'Webflow', 'Állapot'], rows, cls='x') + '</section></div>')
 
 
-SWITCH = ('<button type="button" data-cs="szk" aria-pressed="false">Szekciók · 3 nézet</button>'
+GALLERY_GROUPS = [('ds', 'atom', 'ds- atomok'), ('ds', 'molekula', 'ds- molekulák'), ('ds', 'szekcio', 'ds- szekciókészletek'),
+                  ('fo', 'atom', 'fo- atomok (főoldal)'), ('fo', 'molekula', 'fo- molekulák (főoldal)'), ('keret', None, 'Keret: fejléc, lábléc, natív Webflow-elemek'),
+                  ('ds', 'keret', 'Szekció-keret'), ('fo', 'keret', 'Főoldal-keret'), ('oldal', None, 'Saját előtagú készletek (egyszerűsítésre várnak)'), ('regi', None, 'Régi minták')]
+
+
+def element_card(el):
+    kep = el.get('kep') or {}
+    if kep.get('valaszto'):
+        hidden = ' (pixelezve: magánszemély)' if kep.get('takar') else ''
+        pic = f'<figure><img src="ds/kepek/elem-{el["id"]}.webp" alt="{e(el["nev"])} a tesztcímen{hidden}" loading="lazy"></figure>'
+    else:
+        pic = f'<figure><span class="wds-nincs">Nincs kép: {e(kep.get("nincs", ""))}</span></figure>'
+    return (f'<article class="wds-el" data-gcs="{e(el["csalad"])}">{pic}<b>{e(el["nev"])}</b>'
+            f'<small><code>{e(el["osztaly"])}</code> · {e(el["webflow"])}</small><span>{status(el["statusz"])}</span></article>')
+
+
+def view_gallery(d):
+    els = d['elemek']['elemek']
+    shown = sum(1 for el in els if (el.get('kep') or {}).get('valaszto'))
+    out = ['<div class="cs" data-cs="gal" hidden><section class="sec"><h2>Minden elem egyben</h2>',
+           f'<p class="lead">A web DS {len(els)} eleme a tesztcímről: {shown} képpel (az első élő példány), a többinél az ok, '
+           'miért nincs. Magánszemély arca vagy elérhetősége pixelezve (a repó nyilvános).</p>',
+           '<div class="wds-szuro" role="group" aria-label="Elemcsalád">'
+           '<button type="button" data-gsz="mind" aria-pressed="true">Mind</button>'
+           '<button type="button" data-gsz="ds" aria-pressed="false">ds-</button>'
+           '<button type="button" data-gsz="fo" aria-pressed="false">fo-</button>'
+           '<button type="button" data-gsz="keret" aria-pressed="false">Keret</button>'
+           '<button type="button" data-gsz="oldal" aria-pressed="false">Saját készletek</button>'
+           '<button type="button" data-gsz="regi" aria-pressed="false">Régi</button></div><div class="wds-gal">']
+    done = set()
+    for fam, level, title in GALLERY_GROUPS:
+        group = [el for el in els if el['csalad'] == fam and (level is None or el['szint'] == level) and el['id'] not in done]
+        if not group:
+            continue
+        done |= {el['id'] for el in group}
+        out.append(f'<h3 data-gcs="{fam}">{e(title)} · {len(group)}</h3>' + ''.join(element_card(el) for el in group))
+    rest = [el for el in els if el['id'] not in done]
+    if rest:
+        out.append('<h3>Egyéb</h3>' + ''.join(element_card(el) for el in rest))
+    out.append('</div></section></div>')
+    return '\n'.join(out)
+
+
+def target_picture(d, tid):
+    """The DS replacement: a section image (desktop) or an element image, with its name."""
+    for s in d['szekciok']['szekciok']:
+        if s['id'] == tid:
+            return s['nev'], f'ds/kepek/{tid}-asztal.webp'
+    for el in d['elemek']['elemek']:
+        if el['id'] == tid:
+            ok = (el.get('kep') or {}).get('valaszto')
+            return el['nev'], (f'ds/kepek/elem-{tid}.webp' if ok else None)
+    return tid, None
+
+
+def view_simplify(d):
+    plan = load('egyszerusites.json')
+    out = ['<div class="cs" data-cs="egysz" hidden><section class="sec"><h2>Egyszerűsítés: a saját készletek közös elemekre</h2>']
+    steps = [st for k in plan['keszletek'] for st in k['lepesek']]
+    new = [st for st in steps if st.get('uj_kell')]
+    out.append(f'<p class="lead">{len(plan["keszletek"])} készlet, {len(steps)} rész: {sum(1 for st in steps if st.get("kesz"))} már közös, '
+               f'{len(steps) - len(new) - sum(1 for st in steps if st.get("kesz"))} meglévő ds-elemre áll át, {len(new)} részhez kellene új közös elem. '
+               'Javaslat, jóváhagyásra vár; a Webflow-átépítés utána jön, előbb a tesztcímen. Forrás: <code>weboldal/web-ds/ds/egyszerusites.json</code>.</p>')
+    for kit in plan['keszletek']:
+        out.append(f'<article class="wds-ksz"><h3>{e(kit["nev"])}</h3><p class="wds-meta">{kit["osztalyszam"]} saját osztály · '
+                   f'{e(", ".join(kit["oldalak"]))}</p><p class="wds-meta">{e(kit["osszegzes"])}</p>')
+        for st in kit['lepesek']:
+            name, pic = target_picture(d, st['helyette'])
+            left = ''
+            if st.get('kep'):
+                hidden = ' (pixelezve: magánszemély)' if st.get('takar') else ''
+                left = f'<figure tabindex="0" role="region" aria-label="{e(st["resz"])}, mostani"><img src="ds/kepek/kit-{st["kep"]}.webp" alt="Mostani rész: {e(st["resz"])}{hidden}" loading="lazy"></figure>'
+            right = f'<figure tabindex="0" role="region" aria-label="{e(name)}, közös"><img src="{pic}" alt="Közös elem: {e(name)}" loading="lazy"></figure>' if pic else ''
+            badge = '<span class="wds-stat is-hivatalos">Már közös</span>' if st.get('kesz') else '<span class="wds-stat is-javaslat">Jóváhagyásra vár</span>'
+            extra = f'<span class="wds-uj">Új közös elem kell: {e(st["uj"])}</span>' if st.get('uj_kell') else ''
+            out.append(f'<div class="wds-lep"><div><b>{e(st["resz"])}</b><p class="wds-meta"><code>{e(st["kit"])}</code></p>{left}</div>'
+                       f'<span class="wds-nyil" aria-hidden="true">→</span>'
+                       f'<div><b>{e(name)}</b> {badge}<p class="wds-meta">{e(st["megjegyzes"])}</p>{extra}{right}</div></div>')
+        out.append('</article>')
+    out.append('</section></div>')
+    return '\n'.join(out)
+
+
+SWITCH = ('<button type="button" data-cs="gal" aria-pressed="false">Minden elem · galéria</button>'
+          '<button type="button" data-cs="egysz" aria-pressed="false">Egyszerűsítés</button>'
+          '<button type="button" data-cs="szk" aria-pressed="false">Szekciók · 3 nézet</button>'
           '<button type="button" data-cs="hm" aria-pressed="false">Hátterek, mozgás, betöltés</button>'
           '<button type="button" data-cs="seo" aria-pressed="false">SEO · AISEO · megosztókép</button>'
           '<button type="button" data-cs="lelt" aria-pressed="false">Leltár</button>')
-JS = """<script>(function(){var b=[].slice.call(document.querySelectorAll('.wds-szuro button'));b.forEach(function(x){x.addEventListener('click',function(){
-b.forEach(function(y){y.setAttribute('aria-pressed',y===x?'true':'false')});[].forEach.call(document.querySelectorAll('.wds-sz'),function(a){a.hidden=x.dataset.wsz!=='mind'&&a.dataset.wcs!==x.dataset.wsz})})})})();</script>"""
+JS = """<script>(function(){var b=[].slice.call(document.querySelectorAll('[data-wsz]'));b.forEach(function(x){x.addEventListener('click',function(){
+b.forEach(function(y){y.setAttribute('aria-pressed',y===x?'true':'false')});[].forEach.call(document.querySelectorAll('.wds-sz'),function(a){a.hidden=x.dataset.wsz!=='mind'&&a.dataset.wcs!==x.dataset.wsz})})});
+var g=[].slice.call(document.querySelectorAll('[data-gsz]'));g.forEach(function(x){x.addEventListener('click',function(){
+g.forEach(function(y){y.setAttribute('aria-pressed',y===x?'true':'false')});[].forEach.call(document.querySelectorAll('.wds-gal [data-gcs]'),function(a){a.hidden=x.dataset.gsz!=='mind'&&a.dataset.gcs!==x.dataset.gsz})})})})();</script>"""
 
 
 def build_view(out):
     d, meres = data(), load('meres.json')
     html = '\n'.join(['<!-- web DS fő forrás: weboldal/web-ds/ds/epit.py --nezet -->', f'<style>{CSS}</style>',
-                      f'<template id="wds-kapcsolo">{SWITCH}</template>', view_sections(d, meres), view_motion(d), view_seo(d), view_inventory(d), JS])
+                      f'<template id="wds-kapcsolo">{SWITCH}</template>', view_gallery(d), view_simplify(d), view_sections(d, meres), view_motion(d), view_seo(d), view_inventory(d), JS])
     pathlib.Path(out).write_text(html)
     print(f'{out}: {len(html.encode())} bájt')
 
 
 if __name__ == '__main__':
     a = sys.argv[1:]
+    if '--kitkepek' in a:
+        sys.exit(import_kit_images(a[a.index('--kitkepek') + 1]))
+    if '--elemkepek' in a:
+        sys.exit(import_element_images(a[a.index('--elemkepek') + 1]))
     if '--kepek' in a:
         sys.exit(import_images(a[a.index('--kepek') + 1]))
     if '--nezet' in a:

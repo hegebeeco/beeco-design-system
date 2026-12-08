@@ -1,0 +1,85 @@
+{
+  "_leiras": "A saját előtagú készletek (cs-, ov-, /en ds-en, af-) egyszerűsítési terve: készletrészenként melyik közös web DS-elem vagy -szekció váltja ki. Kristóf döntése (2026-12-08): „egyszerűsíteni kellene őket”. Ez javaslat: a Webflow-átépítés csak a jóváhagyás után, előbb a tesztcímen. A `helyette` mező az elemek.json vagy a szekciok.json azonosítója (az epit.py --check ellenőrzi). `uj_kell`: a közös készletből hiányzik valami, ehhez javaslatlap kell (docs/javaslatok/). `kep`: a készletrész képe a kepek/kit-<kép>.webp fájlban (kitkep.cjs + epit.py --kitkepek); `takar`: pixelezve, mert magánszemély arca, neve vagy elérhetősége látszik. `kesz`: a rész már most is közös ds-elem.",
+  "datum": "2026-12-08",
+  "keszletek": [
+    {
+      "id": "cs-csicsergosz",
+      "nev": "Csicsergősz (cs-)",
+      "oldalak": ["/kampanyok/csicsergosz", "/kampanyok/csicsergosz-app", "/kampanyok/csicsergosz-madarkisokos"],
+      "osztalyszam": 279,
+      "osszegzes": "A 13 szakaszból 2 már közös; 9 meglévő ds-szekcióra áll át. Ami kampányos marad: az őszi táj háttérképe és a madárillusztrációk, ezek tartalomként (kép) kerülnek a közös szekcióba, nem saját osztályként.",
+      "lepesek": [
+        {"resz": "Nyitó: őszi táj, telefon, QR, áruházgombok", "kit": "cs-taj_hatter, alap-blokk, cs2-alap-blokk", "kep": "cs-01", "helyette": "fo-hero", "megjegyzes": "A főoldali nyitó letöltéssel (ígéret, áruházgomb, QR, telefonkép). A tájkép a szekció háttérképe lesz.", "uj_kell": true, "uj": "Kampány-háttérkép módosító a szekciókeretre (illusztrált háttér, krém alapszínnel tartalékként)."},
+        {"resz": "Videók (Madárbarát tippek röviden)", "kit": "ds-szekcio", "kep": "cs-03", "takar": true, "helyette": "ds-fotosor", "megjegyzes": "Már közös: Fotósor videókerettel.", "kesz": true},
+        {"resz": "„600 millió” – egy nagy szám forrással", "kit": "dia_ov_light, cs_horgony, cs-van-domb", "kep": "cs-04", "helyette": "ds-szamok", "megjegyzes": "Számok egy számmal; a forrás a ds-forras sorban."},
+        {"resz": "Mit tehetsz a madarakért?", "kit": "dia_green_ov, cs2-cs-2", "kep": "cs-05", "helyette": "ds-funkciok", "megjegyzes": "Funkciókártyák piktogrammal (itatás, etetés, odú)."},
+        {"resz": "Gondoskodás: madárbarát környezet", "kit": "dia_kek, cs2-cs-7, cs-latogatas", "kep": "cs-06", "helyette": "ds-tartalomsor", "megjegyzes": "Kép + szöveg + két gomb; a madárillusztráció a kép helyére kerül."},
+        {"resz": "Megfigyelés és Madár album (számozott lépések, kép)", "kit": "dia_ov_light, cs2-cs-11, cs-ut, cs-utvonal, cs-kamera", "kep": "cs-07", "helyette": "ds-appfolyamat", "megjegyzes": "App útja: lépések appképpel. A kanyargó útvonal-rajz (cs-ut, cs-utvonal) elmarad."},
+        {"resz": "Hírek e-mailben + Kövess minket", "kit": "dia_kek, cs2-cs-8, cs-bor", "kep": "cs-08", "helyette": "ds-b2b-feliratkozas", "megjegyzes": "A közös feliratkozó doboz lakossági szöveggel, mellette a ds-kovesd sáv. A levélboríték-keret kampánydísz, elmarad."},
+        {"resz": "Partnereink (névadó partner)", "kit": "dia_green_ov, cs_feher, cs2-feher", "kep": "cs-09", "helyette": "ds-partnerek", "megjegyzes": "DS · Szakmai partnerek komponens."},
+        {"resz": "Csatlakozzatok közösségként (cégként, önkormányzatként, iskolaként)", "kit": "dia_ov_light, cs2-cs-12, cs-kibont, cs-kinek", "kep": "cs-10", "helyette": "ds-utvalaszto", "megjegyzes": "Választó („Melyik oldalról jössz?”) a fülek helyett; kártyánként egy ajánlatkérés-gomb."},
+        {"resz": "GYIK", "kit": "ds-szekcio ds-hatter-feher", "kep": "cs-11", "helyette": "ds-gyik", "megjegyzes": "Már közös: DS · GYIK.", "kesz": true},
+        {"resz": "Záró táj + app-zárás", "kit": "cs-taj_hatter--zaro, alap-blokk", "kep": "cs-12", "helyette": "ds-app-cta", "megjegyzes": "DS · App letöltés; a zárótáj ugyanaz a kampány-háttérkép, mint a nyitóé."},
+        {"resz": "Dombok a szakaszok között", "kit": "cs-van-domb, cs-domb", "helyette": "ds-domb", "megjegyzes": "A közös domb a két szomszéd háttérszínével."}
+      ]
+    },
+    {
+      "id": "ov-vizadas",
+      "nev": "Önkéntes Vízadás (ov-)",
+      "oldalak": ["/kampanyok/onkentes-vizadas"],
+      "osztalyszam": 146,
+      "osszegzes": "A 13 szakaszból 2 már közös; 10 meglévő ds-szekcióra áll át. Új közös elem kellhet a kampányos városkép-sávhoz (vagy elhagyjuk). A kék kampányszín a kampány-háttér módosítóval megmaradhat.",
+      "lepesek": [
+        {"resz": "Nyitó: nagy szám, gombok, polaroidok", "kit": "ov-burok, ov-hero-racs, ov-polaroid", "kep": "ov-01", "takar": true, "helyette": "ds-nyito", "megjegyzes": "DS · Nyitó; a fotók fo-polaroid kerettel, a nagy szám a kiemelés (ds-kiemel)."},
+        {"resz": "Városkép-sáv (dísz)", "kit": "ov-varos", "kep": "ov-02", "helyette": "ds-domb", "megjegyzes": "Javaslat: elhagyni, a szakaszhatárt a közös domb jelzi. Ha marad, a kampány-háttér módosító része.", "uj_kell": true, "uj": "Ugyanaz a kampány-háttérkép módosító, mint a cs- nyitónál."},
+        {"resz": "„Így locsolt a város” – fotógaléria", "kit": "ov-kepek, ov-fotok, ov-foto", "kep": "ov-03", "takar": true, "helyette": "ds-fotosor", "megjegyzes": "DS · Fotósor; a képaláírások maradnak."},
+        {"resz": "Ennyit locsoltunk együtt! – számok és grafikon", "kit": "ov-eredmeny, ov-stat, ov-grafikon, ov-csepp", "kep": "ov-04", "helyette": "ds-eset", "megjegyzes": "Eset grafikonnal; a számok ds-szamok-ból, a cseppikon ds-kartya-piko."},
+        {"resz": "Az év vízadója (portré + idézet + számok)", "kit": "ov-hos, ov-idezet, ov-tenyek", "kep": "ov-05", "takar": true, "helyette": "ds-velemenyek", "megjegyzes": "Idézetkártya portréval; a három szám ds-szamok. Magánszemély neve és fotója: csak hozzájárulással."},
+        {"resz": "Jövőre méh nagyobbat locsolunk! – idővonal", "kit": "ov-jovo, ov-ido", "kep": "ov-06", "helyette": "ds-dijak", "megjegyzes": "A ds-ido idővonal (eddig a díjaknál) dátumos tervekre is; az ötletsáv ds-tartalomsor."},
+        {"resz": "Legyél része 2027-ben! – lakos, település, cég", "kit": "ov-addig, ov-kartya", "kep": "ov-07", "helyette": "ds-utvalaszto", "megjegyzes": "Választó három kártyával."},
+        {"resz": "Partnerek (település, cég) és idézet", "kit": "ov-partner, ov-logo, ov-cimer, ov-pecset", "kep": "ov-08", "takar": true, "helyette": "ds-partnerek", "megjegyzes": "Szakmai partnerek + egy ds-idezet. A névsor (nagykövetek) csak hozzájárulással."},
+        {"resz": "Ajánlatkérés", "kit": "ds-szekcio ds-hatter-feher", "kep": "ov-09", "helyette": "ds-ajanlatkeres", "megjegyzes": "Már közös: DS · Ajánlatkérés.", "kesz": true},
+        {"resz": "Országos összefogás – kerületek, városok", "kit": "ov-onk, ov-cimerek", "kep": "ov-10", "helyette": "ds-bizalom", "megjegyzes": "Logósáv a címerekkel; az alsó sáv ds-tartalomsor gombbal."},
+        {"resz": "A fiatal fák adják a jövő árnyékát – tények", "kit": "ov-miert, ov-teny", "kep": "ov-11", "helyette": "ds-szamok", "megjegyzes": "Számok szöveggel (3–5 év, 50 liter, 30–40 cm)."},
+        {"resz": "GYIK", "kit": "ds-szekcio ds-hatter-feher", "kep": "ov-12", "helyette": "ds-gyik", "megjegyzes": "Már közös: DS · GYIK.", "kesz": true},
+        {"resz": "Viszlát májusban! – záró", "kit": "ov-zaro, ov-qr", "kep": "ov-13", "takar": true, "helyette": "ds-app-cta", "megjegyzes": "DS · App letöltés; a polaroidok fo-polaroid kerettel."}
+      ]
+    },
+    {
+      "id": "ds-en-keszlet",
+      "nev": "Angol oldal /en (ds-en-készlet)",
+      "oldalak": ["/en"],
+      "osztalyszam": 64,
+      "osszegzes": "A 9 szakasz már ds-szekcio keretben áll, csak a belső részek sajátok. 8 rész közös elemre áll át; a saját angol fejléc helyett a közös fejléc angol változata kellene.",
+      "lepesek": [
+        {"resz": "Saját fejléc (ds-nav)", "kit": "ds-nav*", "kep": "en-01", "takar": true, "helyette": "navbar", "megjegyzes": "A közös „Öt ajtó” fejléc angol menüpontokkal.", "uj_kell": true, "uj": "A közös fejléc angol változata (Webflow-komponens változat vagy lokalizáció)."},
+        {"resz": "Nyitó perszónakártyákkal", "kit": "ds-persona-racs, ds-hero-dia", "kep": "en-01", "takar": true, "helyette": "ds-utvalaszto", "megjegyzes": "DS · Nyitó + Választó (városok, startupok, befektetők)."},
+        {"resz": "Problémacsempék fotóval és forrással", "kit": "ds-csempe*", "kep": "en-02", "takar": true, "helyette": "ds-funkciok", "megjegyzes": "Kártyarács fotós kártyákkal; a forrás ds-forras."},
+        {"resz": "Megoldás lépésekben, telefonnal", "kit": "ds-sav-*, ds-pipa*", "kep": "en-03", "helyette": "ds-appfolyamat", "megjegyzes": "App útja; a pipás lista ds-funkciolista."},
+        {"resz": "Városoknak: kampány fotóval és menettel", "kit": "ds-varos-*, ds-cetli*", "kep": "en-04", "takar": true, "helyette": "ds-eset", "megjegyzes": "Eset + Lépések; a cetli-fotó ds-foto."},
+        {"resz": "Startupoknak: négy kártya", "kit": "ds-blokk-*", "kep": "en-05", "helyette": "ds-kartyaracs", "megjegyzes": "Kártyarács szekciófejjel."},
+        {"resz": "Befektetőknek: 01–03, angyalok, pitch deck", "kit": "ds-angyal-*, ds-fizet-*", "kep": "en-06", "helyette": "ds-lepesek", "megjegyzes": "Lépések (01–03) + ds-tartalomsor a kiemelt mondattal."},
+        {"resz": "Kaptár: vízió, alapítók, csapat", "kit": "ds-alapito*, ds-csapat-*", "kep": "en-07", "takar": true, "helyette": "ds-emberek", "megjegyzes": "Emberkártyák; a vízió-misszió-cél hármas ds-funkciok."},
+        {"resz": "Hatás számokban", "kit": "ds-szamsor", "kep": "en-08", "helyette": "ds-szamok", "megjegyzes": "DS · Számok sötét háttéren; a díjak ds-chipsor."},
+        {"resz": "Első pilot: két út + demó", "kit": "ds-demo-*", "kep": "en-09", "helyette": "ds-utvalaszto", "megjegyzes": "Választó két kártyával; a demó-sor ds-tartalomsor."}
+      ]
+    },
+    {
+      "id": "af-app-aloldal",
+      "nev": "App-aloldalak (af-)",
+      "oldalak": ["/app/terkep", "/app/zold-esemenynaptar", "/app/kuponok", "/app/labnyomkalkulator"],
+      "osztalyszam": 11,
+      "osszegzes": "Mind a 11 osztálynak van közös párja; új elem nem kell. Az átállás a H-terv (app-oldalcsalád) átírásával együtt a legolcsóbb.",
+      "lepesek": [
+        {"resz": "Morzsamenü", "kit": "af-morzsa", "helyette": "ds-morzsa", "megjegyzes": "Azonos szerep."},
+        {"resz": "Chipek", "kit": "af-chip, af-chipek", "helyette": "ds-chipsor", "megjegyzes": "Horgonychipeknél ds-horgonysav."},
+        {"resz": "Bizalmi sor csillaggal", "kit": "af-bizalom, af-csillag", "helyette": "fo-bizalom", "megjegyzes": "Csillag és apró sor."},
+        {"resz": "Áruházgombok", "kit": "af-bolt", "helyette": "ds-letoltes-blokk", "megjegyzes": "Letöltés-blokk (áruházgombok + QR)."},
+        {"resz": "Nyitókép és ábra", "kit": "af-hero-kep, af-fig", "helyette": "ds-foto", "megjegyzes": "Fotó kerettel; telefonképnél ds-appkepernyo."},
+        {"resz": "Tartalomblokk", "kit": "af-blok", "helyette": "ds-tartalomsor", "megjegyzes": "Kép + szöveg + gomb."},
+        {"resz": "Lépések", "kit": "af-lepesek", "helyette": "ds-lepesek", "megjegyzes": "DS · Lépések."},
+        {"resz": "Telefoncímke", "kit": "af-cimke", "helyette": "fo-cimke", "megjegyzes": "Azonos szerep."}
+      ]
+    }
+  ]
+}
