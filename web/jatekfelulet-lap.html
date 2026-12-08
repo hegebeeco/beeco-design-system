@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="hu">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="robots" content="noindex" />
+  <title>Alsó lap és saját menüsor – beeco játék-kit (tesztlap)</title>
+  <link rel="icon" href="assets/brand/ikon-32.png" sizes="32x32" />
+  <link rel="stylesheet" href="css/fonts.css">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/ds.css">
+  <link rel="stylesheet" href="css/ds-game.css">
+  <link rel="stylesheet" href="css/ds-motion.css">
+  <link rel="stylesheet" href="css/ds-hud.css">
+  <link rel="stylesheet" href="css/ds-hud-sheet.css">
+  <style>
+    /* a tesztlap elrendezése – csak tokenekkel. Állapot: JAVASLAT (docs/javaslatok/50-jatek-lap-menusor.md). Az ellenőrzés: tests/check-hud-lap.js */
+    *, *::before, *::after { box-sizing:border-box; }
+    body { margin:0; background:var(--bg); color:var(--ink); font:400 var(--fs-m)/1.5 var(--body); }
+    .wrap { max-width:960px; margin:0 auto; padding:max(20px, env(safe-area-inset-top)) var(--sp-4) 48px; }
+    h1 { font:400 clamp(28px, 4vw, 40px)/1 var(--display); margin:var(--sp-3) 0 var(--sp-1); }
+    p { margin:0 0 var(--sp-2); max-width:68ch; } code { background:var(--sage-bg); padding:1px 5px; border-radius:6px; font-size:13px; }
+    .ctl { display:flex; flex-wrap:wrap; gap:var(--sp-2); align-items:center; margin:var(--sp-3) 0; }
+    .ctl .ds-seg { flex:0 1 auto; flex-wrap:wrap; max-width:100%; } .ctl .ds-seg button { min-height:var(--tap); font-size:var(--fs-s); padding:6px 12px; }
+    .ctl .ds-seg button[aria-checked="true"] { background:var(--accent); color:var(--on-accent); }
+    .ctl label { display:inline-flex; align-items:center; gap:var(--sp-2); min-height:var(--tap); font-size:var(--fs-s); }
+    .stage { position:relative; width:var(--w, 844px); height:var(--h, 390px); max-width:none; border:var(--line-w) solid var(--line); border-radius:var(--r-m); overflow:hidden; box-shadow:var(--soft-sm); }
+    .stage-scroll { overflow-x:auto; padding:2px; }
+    .scene { position:absolute; inset:0; }
+    .scene i { position:absolute; width:96px; height:104px; clip-path:var(--hex); background:var(--leaf); }
+    .scene i:nth-child(2n) { background:var(--butter); } .scene i:nth-child(3n) { background:var(--sage); }
+    .log { margin-top:var(--sp-2); padding:var(--sp-2) var(--sp-3); background:var(--sage-bg); border:2px solid var(--sage); border-radius:var(--r-s); font-size:var(--fs-s); min-height:3em; }
+    /* a lapok tartalma (mintaadat): mérők és sorrend */
+    .meter { display:grid; grid-template-columns:minmax(110px, 1fr) 3fr auto; gap:var(--sp-2); align-items:center; margin:0 0 var(--sp-2); font-size:var(--fs-s); }
+    .meter > span:nth-child(2) { display:block; height:14px; background:var(--sage-bg); border:2px solid var(--sage); border-radius:var(--r-pill); overflow:hidden; }
+    .meter > span:nth-child(2) b { display:block; height:100%; background:var(--leaf); }
+    .ranks { list-style:none; margin:0; padding:0; } .ranks li { display:flex; justify-content:space-between; gap:var(--sp-3); padding:10px 4px; border-bottom:2px solid var(--sage); font-size:var(--fs-s); }
+    body.is-full { overflow:hidden; } body.is-full .wrap > :not(#demo) { display:none; } body.is-full #demo > :not(.stage-scroll) { display:none; }
+    body.is-full .wrap { max-width:none; padding:0; } body.is-full .stage-scroll { padding:0; overflow:visible; }
+    body.is-full .stage { position:fixed; inset:0; width:auto; height:auto; border:0; border-radius:0; }
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <a href="jatekfelulet.html" class="ds-btn-sm">← Vissza a játékfelülethez</a>
+  <h1>Alsó lap és saját menüsor</h1>
+  <p class="ds-lead">A <code>DS.hud</code> két új eleme (<code>hud.sheet</code>, <code>menu.items</code>). <b>Javaslat</b>: <code>docs/javaslatok/50-jatek-lap-menusor.md</code>. A lapot a jobb fenti koppintható pasztilla nyitja (<code>stat</code>), vagy a Menü „Ökossági szint” sora (<code>menu.items</code>).</p>
+
+  <section id="demo">
+    <div class="ctl">
+      <div class="ds-seg" id="scen" role="radiogroup" aria-label="Lap változata"></div>
+    </div>
+    <div class="ctl">
+      <div class="ds-seg" id="size" role="radiogroup" aria-label="Képernyő"></div>
+      <label><input type="checkbox" id="calm"> Kevesebb mozgás</label>
+      <button type="button" class="ds-btn-sm" id="openSheet">Lap nyitása</button>
+      <button type="button" class="ds-btn-sm" id="openMenu">Menü nyitása</button>
+      <button type="button" class="ds-btn-sm" id="resolve" hidden>Töltés vége</button>
+    </div>
+    <div class="stage-scroll"><div class="stage" id="stage"><div class="scene ds-ghud-sky" id="sky" data-time="1" aria-hidden="true"><i style="left:6%;top:36%"></i><i style="left:30%;top:52%"></i><i style="left:52%;top:30%"></i><i style="left:74%;top:48%"></i><i class="ds-ghud-sun"></i></div></div></div>
+    <div class="log" id="log" role="status" aria-live="polite"></div>
+  </section>
+</div>
+
+<script src="js/ds.js"></script>
+<script src="js/pics.js"></script>
+<script src="js/hang.js"></script>
+<script src="js/ds-hud.js"></script>
+<script src="js/ds-hud-sheet.js"></script>
+<script>
+(function(){
+  const $ = s => document.querySelector(s), q = new URLSearchParams(location.search), full = q.get('full') === '1';
+  document.body.classList.toggle('is-full', full);
+  const SCEN = [['harom', '3 fül'], ['ot', '5 fül'], ['hosszu', 'Hosszú lista'], ['ures', 'Üres fül'], ['toltes', 'Töltés'], ['hiba', 'Hiba, majd Újra'], ['egy', '1 fül']];
+  const SIZES = [['844x390', 'Fektetett telefon 844×390'], ['667x375', 'Alacsony 667×375'], ['375x812', 'Álló telefon 375×812'], ['1100x700', 'Asztali 1100×700']];
+  const events = []; let hud = null, sheet = null, scen = q.get('s') || 'harom', size = q.get('size') || '844x390', gate = null, fails = 0;
+  const log = t => { events.push(t); $('#log').textContent = events.slice(-6).join(' · '); };
+
+  const meters = el => { el.innerHTML = [['Energia', 62], ['Víz', 48], ['Hulladék', 81], ['Levegő', 35]].map(([n, v]) => `<div class="meter"><span>${n}</span><span><b style="width:${v}%"></b></span><span>${v}%</span></div>`).join(''); };
+  const ranks = (el, n) => { el.innerHTML = '<ol class="ranks">' + Array.from({ length:n }, (_, i) => `<li><span>${i + 1}. Tétel neve, ami elég hosszú is lehet</span><b>${1028 - i * 7} kWh</b></li>`).join('') + '</ol>'; };
+  const tab = (id, label, render, extra) => Object.assign({ id, label, render }, extra);
+  const TABS = {
+    harom:() => [tab('merok', 'Mérők', meters), tab('sorrend', 'Sorrend', el => ranks(el, 6)), tab('lista', 'Lista', () => false, { empty:'Itt jelennek meg a megvalósított ötleteid.' })],
+    ot:() => [tab('a', 'Mérők', meters), tab('b', 'Sorrend', el => ranks(el, 6)), tab('c', 'Hosszú nevű fül', el => ranks(el, 3)), tab('d', 'Lista', () => false), tab('e', 'Összegzés', meters)],
+    hosszu:() => [tab('lista', 'Sorrend', el => ranks(el, 40)), tab('merok', 'Mérők', meters)],
+    ures:() => [tab('merok', 'Mérők', meters), tab('lista', 'Lista', () => false, { empty:'Itt jelennek meg a megvalósított ötleteid.' })],
+    toltes:() => [tab('merok', 'Mérők', el => new Promise(res => { gate = () => { meters(el); res(); }; })), tab('sorrend', 'Sorrend', el => ranks(el, 6))],
+    hiba:() => { let tries = 0; return [tab('merok', 'Mérők', el => { tries++; if(tries === 1) return Promise.reject(new Error('mintahiba')); meters(el); }), tab('sorrend', 'Sorrend', el => ranks(el, 6))]; },
+    egy:() => [tab('merok', 'Mérők', meters)],
+  };
+
+  function boot(){
+    if(hud) hud.destroy(); events.length = 0; log('kész');
+    const [w, h] = size.split('x').map(Number); $('#stage').style.setProperty('--w', w + 'px'); $('#stage').style.setProperty('--h', h + 'px');
+    hud = DS.hud.mount($('#stage'), { score:40, time:20, total:20, stat:{ icon:'star', label:'Ökossági szint', value:'Hagyományos · 1 028 658 Ft/év', onTap(){ sheet.open('merok') } }, say:'Koppints a jobb fenti számra, vagy a Menü Ökossági szint sorára.', sky:$('#sky'), landscape:true, silent:true, main:{ label:'Bedobom', onTap(){ log('fő gomb') } },
+      menu:{ onPause(){ log('onPause') }, onResume(){ log('onResume') }, onRestart(){}, onHelp(){}, items:[
+        { id:'makett', label:'Makett és katalógus', icon:'home', toggle:true, on:false, onTap(on){ log('makett: ' + (on ? 'be' : 'ki')) } },
+        { id:'okossag', label:'Ökossági szint', icon:'star', onTap(){ sheet.open('merok') } },
+        { id:'tilos', label:'Hamarosan', icon:'info', disabled:true, onTap(){ log('NEM LEHET') } } ] } });
+    sheet = hud.sheet({ title:'Ökossági szint', tabs:TABS[scen](), onOpen(){ log('lap nyit') }, onClose(){ log('lap zár') } });
+    $('#resolve').hidden = scen !== 'toltes';
+    window.demo = { hud, sheet, events, release:() => gate && gate() };
+  }
+  const radios = (host, list, cur, set) => { host.innerHTML = list.map(([id, label]) => `<button type="button" role="radio" aria-checked="${id === cur}" data-v="${id}">${label}</button>`).join(''); host.onclick = e => { const b = e.target.closest('[data-v]'); if(!b) return; set(b.dataset.v); }; };
+  const paintCtl = () => { radios($('#scen'), SCEN, scen, v => { scen = v; paintCtl(); boot(); }); radios($('#size'), SIZES, size, v => { size = v; paintCtl(); boot(); }); };
+  $('#calm').onchange = e => document.body.classList.toggle('reduce-motion', e.target.checked);
+  if(q.get('calm') === '1'){ $('#calm').checked = true; document.body.classList.add('reduce-motion'); }
+  $('#openSheet').onclick = () => sheet.open(); $('#openMenu').onclick = () => hud.openMenu(); $('#resolve').onclick = () => window.demo.release();
+  paintCtl(); boot();
+})();
+</script>
+</body>
+</html>

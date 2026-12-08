@@ -50,6 +50,9 @@
   font:400 var(--fs-l)/1 var(--display); font-variant-numeric:tabular-nums; }
 .ds-ghud-chip.is-small{ font-size:var(--fs-m); padding:3px 10px 1px 5px; }
 .ds-ghud-chip.is-small .ds-ghud-hex{ width:24px; height:26px; } .ds-ghud-chip.is-small .ds-ghud-hex .pic{ width:15px; height:15px; }
+/* a játék saját állandó száma jobb fent; ha koppintható (gomb): vastag olíva körvonal, legalább 44 képpont */
+.ds-ghud-stat{ min-height:var(--tap); max-width:min(380px, 58vw); font:400 var(--fs-m)/1 var(--display); }
+.ds-ghud-stat b{ overflow:hidden; text-overflow:ellipsis; font-weight:400; }
 .ds-ghud-chip.is-low{ --fill:var(--butter); } .ds-ghud-chip.is-low .ds-ghud-hex{ background:var(--paper); }
 /* a méh és a buborék: a képernyő egyetlen mondata */
 .ds-ghud-bee{ width:64px; height:64px; object-fit:contain; flex:0 0 auto; }
@@ -75,6 +78,14 @@
 .ds-ghud-panel.is-menu .ds-ghud-btn{ width:100%; }
 .ds-ghud-panel.is-menu .ds-ghud-row{ display:grid; grid-template-columns:1fr 1fr; gap:var(--sp-2); }
 .ds-ghud-panel.is-menu .ds-ghud-sm{ width:100%; }
+/* a játék saját sorai a Menüben (menu.items): egy oszlop, hosszú lista görög; a kapcsoló-soron látható Be / Ki felirat */
+.ds-ghud-items{ display:grid; gap:var(--sp-2); min-height:0; overflow-y:auto; padding:6px; margin:-6px; }
+.ds-ghud-item{ justify-content:flex-start; padding-left:14px; text-align:left; white-space:normal; }
+.ds-ghud-item.has-icon{ padding-left:8px; }
+.ds-ghud-item-label{ flex:1 1 auto; min-width:0; }
+.ds-ghud-item.is-on{ --fill:var(--butter); }
+.ds-ghud-state{ flex:0 0 auto; min-width:40px; padding:2px 8px 1px; text-align:center; font:700 var(--fs-xs)/1.4 var(--body); color:var(--ink); background:var(--surface); border:2px solid var(--line); border-radius:var(--r-s); }
+.ds-ghud-item.is-on .ds-ghud-state{ color:var(--surface); background:var(--line); }
 
 /* ---- 3. Váz: öt hely a jelenet fölött; a kivágáson (safe area) belül marad ---- */
 .ds-ghud{ position:absolute; inset:0; z-index:var(--z-hud); overflow:hidden; pointer-events:none; color:var(--ink); font:400 var(--fs-s)/1.45 var(--body);
@@ -88,7 +99,7 @@
 .ds-ghud-br{ right:max(18px, env(safe-area-inset-right)); bottom:max(18px, env(safe-area-inset-bottom)); }
 .ds-ghud-top{ left:50%; top:max(70px, calc(env(safe-area-inset-top) + 56px)); transform:translateX(-50%); pointer-events:none; }
 .ds-ghud-scrim{ position:absolute; inset:0; background:var(--scrim); pointer-events:auto; }
-.ds-ghud-center{ position:absolute; inset:0; display:grid; place-items:center; pointer-events:none;
+.ds-ghud-center{ position:absolute; inset:0; display:grid; grid-template-rows:minmax(0, 1fr); place-items:center; pointer-events:none;   /* a sor a váz magassága: a panel max-height:100%-a ehhez mér, a hosszú Menü görög */
   padding:max(12px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) max(12px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left)); }
 .ds-ghud-center > *{ pointer-events:auto; }
 /* nyitott panel alatt a méh és a fő gomb nem látszik (egy képernyő, egy fő gomb) */

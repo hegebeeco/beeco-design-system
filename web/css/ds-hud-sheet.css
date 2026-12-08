@@ -1,0 +1,47 @@
+/* ============================================================
+   beeco design system — ALSÓ LAP a 3D játékfelülethez (a „Lapolt” bőr része, a ds-hud.css-re épül). Csak tokenekkel.
+   Állapot: JAVASLAT (docs/javaslatok/50-jatek-lap-menusor.md). JS: web/js/ds-hud-sheet.js (hud.sheet) · próba: web/jatekfelulet-lap.html
+   Aki nem tölti be, nem kapja: a ds-hud.css és a meglévő hívások változatlanok.
+
+   .ds-ghud-sheetbox  a lap + a mögötte lévő áttetsző „fal” (elnyeli a koppintást, a jelenet látszik)
+   .ds-ghud-sheet     a lap (Lapolt panel: ds-cut + ds-ghud-panel): fejléc, fülek, görgethető tartalom
+   Magasság: a váz 40%-a, de legalább 220 képpont (alacsony fektetett telefonon a jelenet fölé nyúlik). Fektetve a szélessége legfeljebb 760 képpont.
+   ============================================================ */
+
+/* ---- 1. A fal és a lap: a kivágáson (safe area) belül ---- */
+.ds-ghud-sheetbox{ position:absolute; inset:0; z-index:2; display:flex; flex-direction:column; justify-content:flex-end; align-items:center; pointer-events:auto;
+  padding:max(12px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) max(10px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left)); }
+/* nyitva a méh és a fő gomb nem látszik (egy képernyő, egy fő gomb) – mint a panelnél */
+.ds-ghud.has-sheet .ds-ghud-bl, .ds-ghud.has-sheet .ds-ghud-br{ visibility:hidden; }
+/* a ds-ghud-panel adja a kitöltést és az árnyékot; az elrendezés a lapé (a .ds-ghud előtag a specificitás miatt kell) */
+.ds-ghud .ds-ghud-sheet{ --cut:14px; flex-direction:column; align-items:stretch; gap:6px; width:min(760px, 100%); height:max(40%, 220px); max-height:100%; padding:6px 14px 10px;
+  animation:dsHudSheetIn var(--t-base) var(--ease-drawer) both; transition:transform var(--t-fast) var(--ease-out); }
+.ds-ghud .ds-ghud-sheet.is-dragging{ transition:none; }
+
+/* ---- 2. Fejléc (húzható) és bezáró gomb ---- */
+.ds-ghud-sheet-head{ position:relative; display:flex; align-items:center; gap:var(--sp-3); flex:0 0 auto; min-height:var(--tap); padding-top:6px; touch-action:none; cursor:grab; }
+.ds-ghud-sheet-grip{ position:absolute; left:50%; top:0; width:36px; height:4px; margin-left:-18px; border-radius:var(--r-pill); background:var(--line); opacity:.45; }
+.ds-ghud .ds-ghud-sheet h2{ flex:1 1 auto; min-width:0; font:400 22px/1.1 var(--display); overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+html.nagy-betuk .ds-ghud .ds-ghud-sheet h2{ font-size:26px; }
+.ds-ghud-sheet-head .ds-ghud-sheet-x{ flex:0 0 auto; justify-content:center; min-width:var(--tap); padding:7px; cursor:pointer; }
+
+/* ---- 3. Fülek: állnak, nem görögnek a tartalommal; sok fülnél vízszintesen görgethetők ---- */
+.ds-ghud-tabs{ display:flex; gap:6px; flex:0 0 auto; overflow-x:auto; padding:6px; margin:-6px; scrollbar-width:none; }
+.ds-ghud-tabs::-webkit-scrollbar{ display:none; }
+.ds-ghud-tab{ flex:0 0 auto; min-height:var(--tap); padding:7px 16px; font:700 var(--fs-s)/1.25 var(--body); white-space:nowrap; }
+.ds-ghud-tab[aria-selected="true"]{ --fill:var(--accent); color:var(--on-accent); }
+
+/* ---- 4. Tartalom: ez görög; a játék rajzolja bele (render) ---- */
+.ds-ghud-sheet-body{ flex:1 1 auto; min-height:0; overflow:auto; overscroll-behavior:contain; touch-action:pan-y; padding:6px 4px 4px; margin:0 -4px; -webkit-user-select:text; user-select:text; }
+.ds-ghud-sheet-body:focus-visible{ outline:3px solid var(--focus); outline-offset:-3px; }
+.ds-ghud-sheet-body[aria-busy="true"]{ cursor:progress; }
+/* üres, töltés, hiba: egy rövid mondat – a hiba halvány rózsa, nincs piros (mint a „Majdnem!”) */
+.ds-ghud-sheet-note{ margin:0; padding:var(--sp-3) var(--sp-1); font:400 var(--fs-m)/1.4 var(--body); }
+.ds-ghud-sheet-note.is-error{ --fill:var(--bad-bg); --cut:9px; display:flex; flex-wrap:wrap; align-items:center; gap:var(--sp-2) var(--sp-3); padding:var(--sp-3) var(--sp-4); color:var(--bad-ink); }
+.ds-ghud-sheet-note.is-error p{ margin:0; font-weight:700; }
+
+/* ---- 5. Mozgás: alulról csúszik be (≤ 300 ms, ease-out); „Kevesebb mozgás” mellett csak áttűnik ---- */
+@keyframes dsHudSheetIn{ from{ transform:translateY(28px); opacity:0; } to{ transform:none; opacity:1; } }
+@keyframes dsHudSheetFade{ from{ opacity:0; } to{ opacity:1; } }
+@media (prefers-reduced-motion: reduce){ .ds-ghud .ds-ghud-sheet{ animation:dsHudSheetFade var(--t-fast) linear both !important; } }
+.reduce-motion .ds-ghud .ds-ghud-sheet{ animation:dsHudSheetFade var(--t-fast) linear both !important; }

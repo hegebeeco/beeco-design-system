@@ -8,6 +8,7 @@ const fs = require('fs'), path = require('path'), assert = require('assert');
 const ROOT = path.join(__dirname, '..'), read = p => fs.readFileSync(path.join(ROOT, p), 'utf8');
 const H = require(path.join(ROOT, 'web/js/ds-hud.js'));
 const css = read('web/css/ds-hud.css').replace(/\/\*[\s\S]*?\*\//g, ''), js = read('web/js/ds-hud.js');
+const S = require(path.join(ROOT, 'web/js/ds-hud-sheet.js')), sjs = read('web/js/ds-hud-sheet.js'), scss = read('web/css/ds-hud-sheet.css').replace(/\/\*[\s\S]*?\*\//g, '');
 let n = 0; const fails = [];
 const t = (name, fn) => { n++; try{ fn(); }catch(e){ fails.push(`${name}: ${e.message}`); } };
 const count = (s, re) => (s.match(re) || []).length;
@@ -39,6 +40,35 @@ t('menü: ami nincs bekötve, nem jelenik meg', () => assert.strictEqual(count(H
 t('panelek: párbeszédablak névvel', () => [intro, end, menu].forEach(p => assert(/role="dialog" aria-modal="true" aria-label="[^"]+"/.test(p))));
 t('„Majdnem!”: külön változat, nem a hiba (piros) színe', () => { assert(H.html.feedback('Majdnem!', true).includes('is-retry')); assert(!H.html.feedback('Szép! +10', false).includes('is-retry')); assert(!/is-bad|ds-anim-shake/.test(js)); });
 
+// ---- 3b. saját menüsor, állandó szám ----
+const itemMenu = H.html.menu({ sound:null, items:[{ id:'makett', label:'Makett <és> katalógus', icon:'home', toggle:true, on:true }, { id:'okossag', label:'Ökossági szint' }, { id:'tilos', label:'Hamarosan', disabled:true }] });
+t('menüsor: a kapcsoló-sor aria-pressed + látható Be / Ki, a sima soron nincs aria-pressed, a letiltott disabled', () => {
+  assert(/data-hud-item="makett"[^>]*aria-pressed="true"/.test(itemMenu) && itemMenu.includes('>Be</b>')); assert(!/data-hud-item="okossag"[^>]*aria-pressed/.test(itemMenu)); assert(/data-hud-item="tilos"[^>]*disabled/.test(itemMenu));
+  assert(H.html.item({ id:'m', label:'x', toggle:true, on:false }).includes('aria-pressed="false"') && H.html.item({ id:'m', label:'x', toggle:true, on:false }).includes('>Ki</b>')); });
+t('menüsor: a Folytatás után, a beépített gombok előtt van; a szöveg nem kerül jelölésként; mind 44 képpontos kis gomb', () => {
+  assert(itemMenu.indexOf('resume') < itemMenu.indexOf('ds-ghud-items')); assert(itemMenu.includes('Makett &lt;és&gt; katalógus')); assert.strictEqual(count(itemMenu, /ds-ghud-sm ds-ghud-item/g), 3); assert(!H.html.menu({ sound:null }).includes('ds-ghud-items')); });
+const statFrame = o => H.html.frame(Object.assign({ say:'x' }, o));
+t('stat: koppintható pasztilla = gomb, aria-expanded, név a számmal; onTap nélkül nem gomb, a váz a pont és az idő mellé teszi', () => {
+  const f = statFrame({ score:1, time:5, stat:{ icon:'star', label:'Ökossági szint', value:'Hagyományos · 1 028 658 Ft/év', onTap(){} } });
+  assert(/<button type="button" class="ds-cut is-tap ds-ghud-chip ds-ghud-stat"[^>]*aria-expanded="false" aria-label="Ökossági szint: Hagyományos · 1 028 658 Ft\/év"/.test(f)); assert(f.indexOf('ds-ghud-stat') < f.indexOf('data-hud="score"'));
+  const g = statFrame({ stat:{ label:'Szint', value:'3' } }); assert(!/ds-ghud-stat/.test(g) && /data-hud="stat" role="img" aria-label="Szint: 3"/.test(g)); assert(!statFrame({}).includes('data-hud="stat"')); });
+// ---- 3c. alsó lap: tiszta segédek és jelölés ----
+t('lap: legfeljebb 5 fül; egyedi id és label kell; a kihagyottak száma jön', () => {
+  const r = S.tabsOf([1, 2, 3, 4, 5, 6, 7].map(i => ({ id:'t' + i, label:'L' + i }))); assert.strictEqual(r.tabs.length, 5); assert.strictEqual(r.dropped, 2);
+  const d = S.tabsOf([{ id:'a', label:'A' }, { id:'a', label:'B' }, { id:'', label:'C' }, { id:'d' }, null, { id:1, label:'E' }]); assert.deepStrictEqual(d.tabs.map(t => t.id), ['a', '1']); assert.strictEqual(d.dropped, 4);
+  assert.deepStrictEqual(S.tabsOf(undefined), { tabs:[], dropped:0 }); });
+t('lap: fülsor billentyűi körbeérnek, Home / End, más billentyű nem a fülsoré', () => {
+  assert.deepStrictEqual(['ArrowRight', 'ArrowLeft', 'Home', 'End', 'x'].map(k => S.nextTab(0, k, 3)), [1, 2, 0, 2, -1]); assert.strictEqual(S.nextTab(2, 'ArrowRight', 3), 0); assert.strictEqual(S.nextTab(0, 'ArrowRight', 0), -1); });
+t('lap: a fejléc húzása – hosszú húzás zár, rövid lassú nem, rövid gyors (pöccintés) igen, felfelé nem', () => {
+  assert(S.dragCloses(64, 900)); assert(!S.dragCloses(40, 900)); assert(S.dragCloses(30, 40)); assert(!S.dragCloses(10, 5)); assert(!S.dragCloses(0, 100)); assert(!S.dragCloses(-80, 100)); });
+const sheetMk = n => S.sheetHtml.sheet({ title:'Ökossági <szint>', tabs:Array.from({ length:n }, (_, i) => ({ label:'Fül ' + i })) }, 'x');
+t('lap: párbeszédablak névvel, a bezáró gomb nevet kap, a cím nem kerül jelölésként; Lapolt forma', () => { const m = sheetMk(3); assert(/role="dialog" aria-modal="true" aria-labelledby="x-h"/.test(m)); assert(m.includes('aria-label="Bezár"')); assert(m.includes('Ökossági &lt;szint&gt;')); assert(/class="ds-cut ds-ghud-panel ds-ghud-sheet"/.test(m)); });
+t('lap: több fülnél tablist + tab + tabpanel (roving tabindex a futásban); egy fülnél nincs fülsor, a tartalom régió', () => {
+  const m = sheetMk(5); assert.strictEqual(count(m, /role="tab"/g), 5); assert(m.includes('role="tablist"') && m.includes('role="tabpanel"')); assert(/aria-controls="x-b"/.test(m));
+  const e = sheetMk(1); assert(!e.includes('tablist') && !e.includes('role="tab"') && /role="region"[^>]*aria-labelledby="x-h"/.test(e)); });
+t('lap: üres, töltés, hiba – külön jelölés: töltés role=status, hiba role=alert + Újra gomb, üres egy mondat', () => {
+  assert(/role="status"/.test(S.sheetHtml.note('loading'))); const er = S.sheetHtml.note('error'); assert(/role="alert"/.test(er) && er.includes('data-sheet="retry"')); assert(S.sheetHtml.note('empty', 'Üres.').includes('>Üres.<')); assert(S.sheetHtml.note('empty').includes('Itt még nincs semmi.')); });
+
 // ---- 4. a stíluslap szabályai ----
 t('css: csak token – nincs nyers szín', () => assert.deepStrictEqual(css.match(/#[0-9a-f]{3,8}\b|rgba?\(|hsla?\(/gi) || [], []));
 t('css: a koppintható elem vastag olíva, a többi vékony, halvány körvonalat kap', () => { assert(/\.ds-cut\{[^}]*--cut-w:1\.5px[^}]*--cut-line:var\(--hud-faint\)/.test(css)); assert(/\.ds-cut\.is-tap\{[^}]*--cut-w:var\(--line-w\)[^}]*--cut-line:var\(--line\)/.test(css)); });
@@ -50,12 +80,39 @@ t('css: a váz a kivágáson belül marad', () => assert(count(css, /env\(safe-a
 t('css: egyetlen új ds- osztály sem ütközik a készlet meglévő stíluslapjaival (pl. a 2D váz ds-hud sora érintetlen marad)', () => {
   const own = new Set([...css.matchAll(/\.(ds-[a-z0-9-]+)/g)].map(m => m[1]));
   for(const dir of ['web/css', 'termek/css', 'brandbook/css'].filter(d => fs.existsSync(path.join(ROOT, d))))
-    for(const f of fs.readdirSync(path.join(ROOT, dir)).filter(f => f.endsWith('.css') && !(dir === 'web/css' && f === 'ds-hud.css'))){
+    for(const f of fs.readdirSync(path.join(ROOT, dir)).filter(f => f.endsWith('.css') && !(dir === 'web/css' && /^ds-hud(-sheet)?\.css$/.test(f)))){
       const other = read(dir + '/' + f).replace(/\/\*[\s\S]*?\*\//g, '');
       for(const m of other.matchAll(/\.(ds-[a-z0-9-]+)/g)) assert(!own.has(m[1]), `${m[1]} már létezik: ${dir}/${f}`);
     }
   assert(!own.has('ds-hud'), 'a ds-hud név foglalt (ds-ext.css)');
 });
+t('lap-css: a ds- osztályai nem ütköznek más stíluslappal (a ds-ghud és a ds-cut csak hivatkozás)', () => {
+  const own = [...new Set([...scss.matchAll(/\.(ds-[a-z0-9-]+)/g)].map(m => m[1]))].filter(c => !/^ds-(ghud|cut)$/.test(c));
+  own.forEach(c => assert(/^ds-ghud-/.test(c), c + ': nem ds-ghud- előtagú'));
+  for(const dir of ['web/css', 'termek/css', 'brandbook/css'].filter(d => fs.existsSync(path.join(ROOT, d))))
+    for(const f of fs.readdirSync(path.join(ROOT, dir)).filter(f => f.endsWith('.css') && !(dir === 'web/css' && f === 'ds-hud-sheet.css'))){
+      const other = read(dir + '/' + f).replace(/\/\*[\s\S]*?\*\//g, '');
+      const mine = new Set(own.filter(c => !/^ds-ghud-(tl|tr|bl|br|top|btn|sm|hex|chip|panel|bee|bubble|fb|row|col|side|stars|scrim|center|turn|learn|sky|sun)$/.test(c)));
+      for(const m of other.matchAll(/\.(ds-[a-z0-9-]+)/g)) if(!(dir === 'web/css' && f === 'ds-hud.css' && /^ds-ghud-(item|items|state|stat)$/.test(m[1])))
+        assert(!mine.has(m[1]), `${m[1]} már létezik: ${dir}/${f}`);
+    }
+});
+t('lap-css: csak token, a legkisebb betű 12 képpont, a kivágáson belül marad, „Kevesebb mozgás” mellett áttűnik', () => {
+  assert.deepStrictEqual(scss.match(/#[0-9a-f]{3,8}\b|rgba?\(|hsla?\(/gi) || [], []);
+  for(const m of scss.matchAll(/font(?:-size)?:[^;}]*?(\d+(?:\.\d+)?)px/g)) assert(Number(m[1]) >= 12, m[0]);
+  assert(count(scss, /env\(safe-area-inset-/g) >= 4);
+  assert(/@media \(prefers-reduced-motion: reduce\)\{[^}]*dsHudSheetFade[^}]*!important/.test(scss) && /\.reduce-motion \.ds-ghud \.ds-ghud-sheet\{[^}]*dsHudSheetFade/.test(scss));
+});
+t('lap-css: magasság a váz 40%-a, de legalább 220 képpont; az animáció legfeljebb 300 ms (token), ease-out jellegű', () => {
+  assert(new RegExp(`height:max\\(${S.sheetLimit.share * 100}%, ${S.sheetLimit.minHeight}px\\)`).test(scss));
+  const t = read('web/css/tokens.css'); assert(/--t-base:\.2s/.test(t) && /--ease-drawer:/.test(t)); assert(/animation:dsHudSheetIn var\(--t-base\) var\(--ease-drawer\)/.test(scss));
+});
+t('lap-css: minden szabály a ds-ghud / html.nagy-betuk / .reduce-motion alá tartozik; a fül 44 képpont', () => {
+  for(const m of scss.replace(/@media[^{]*\{/g, '').replace(/@keyframes[^{]*\{[^}]*\}\s*[^}]*\}\s*\}/g, '').matchAll(/(^|\})\s*([^{}@]+)\{/g))
+    for(const sel of m[2].split(',').map(x => x.trim()).filter(Boolean)) if(!/^(from|to|\d+%)$/.test(sel)) assert(/^(html\.nagy-betuk |\.reduce-motion )?\.ds-ghud[\w.:\[\]="-]*(\s|$|>|\[|::)/.test(sel), sel);
+  assert(/\.ds-ghud-tab\{[^}]*min-height:var\(--tap\)/.test(scss) && /\.ds-ghud-sheet-x\{[^}]*min-width:var\(--tap\)/.test(scss));
+});
+t('menüsor-css: a sor 44 képpontos (ds-ghud-sm), görög, a stat pasztilla 44 képpontos', () => { assert(/\.ds-ghud-items\{[^}]*overflow-y:auto/.test(css)); assert(/\.ds-ghud-stat\{[^}]*min-height:var\(--tap\)/.test(css)); });
 t('css: minden szabály a saját nevei alá tartozik (ds-ghud, ds-cut) – más elemhez nem ér hozzá', () => {
   for(const m of css.replace(/@media[^{]*\{/g, '').replace(/@keyframes[^{]*\{[^}]*(\}[^}]*)*?\}\s*\}/g, '').matchAll(/(^|\})\s*([^{}@]+)\{/g))
     for(const sel of m[2].split(',').map(x => x.trim()).filter(Boolean)) if(!/^(from|to|\d+%)$/.test(sel)) assert(/^(html\.nagy-betuk |\.reduce-motion )?\.(ds-ghud|ds-cut)[\w.:-]*(\s|$|>|\[|::)/.test(sel) && !/[~+]/.test(sel), sel);
@@ -63,6 +120,7 @@ t('css: minden szabály a saját nevei alá tartozik (ds-ghud, ds-cut) – más 
 t('napszak-küszöb és álló telefon: a js és a css ugyanazt a feltételt használja', () => assert(css.includes('@media (orientation:portrait) and (max-width:600px)') && js.includes("'(orientation:portrait) and (max-width:600px)'")));
 t('„Nagyobb betűk”: a rögzített méretű feliratok is nőnek', () => assert(/html\.nagy-betuk \.ds-ghud-btn\{[^}]*font-size/.test(css) && /html\.nagy-betuk \.ds-ghud-fb\{/.test(css) && /html\.nagy-betuk \.ds-ghud-panel h2\{/.test(css)));
 t('js: a játéknak egyetlen helyen szól a szünetről (Menü és álló telefon együtt is egy pár onPause / onResume)', () => { assert.strictEqual(count(js, /M\.onPause/g), 1); assert.strictEqual(count(js, /M\.onResume/g), 1); assert(/function sync\(\)/.test(js)); });
+t('lap-js: legfeljebb 200 sor, nem hív hálózatot, a szünetről nem szól a játéknak (azt a váz teszi)', () => { assert(sjs.split('\n').length <= 200); assert(!/fetch\(|XMLHttpRequest|sendBeacon|onPause|onResume\(/.test(sjs.replace(/\/\/.*$/gm, ''))); });
 t('js: a fájl legfeljebb 200 sor, és nem hív hálózatot', () => { assert(js.split('\n').length <= 200); assert(!/fetch\(|XMLHttpRequest|sendBeacon/.test(js)); });
 
 // ---- 5. szünet és elforgatás futás közben (kis DOM-pótlék: a váz csak ennyit kér a böngészőtől) ----

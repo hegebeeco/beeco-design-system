@@ -303,6 +303,9 @@ készletbe, nem a játék saját másolataként, hogy a következő játék is h
 | Tipp, útmutatás | bal lent, a méh buborékában | „Koppints egy jelölőre” |
 | Helyzetfüggő teendő | jobb lent, a fő gomb | „Kikapcsolom” |
 
+A lapot a **jobb fenti pasztilla** nyitja: ha a játék saját állandó számát mutatja (Otthon: „Hagyományos · 1 028 658 Ft/év”), a pasztilla
+koppintható, vastag olíva körvonallal; ugyanezt egy Menü-sor is nyitja. Külön alsó sáv nincs (Kristóf, 2026-12-08).
+
 ## 9a. Mérés: megfelel-e az arculatnak, és elég gyors-e
 
 Minden játékot ugyanúgy mérünk, két számmal: **arculat-megfelelés** és **teljesítmény**. A módszer, a keretek és a telefonos
@@ -416,3 +419,4 @@ játékfelület, az állapot- és az évszak-képek a Mozgókönyv mintái; a pa
 | 2026-12-07 | Az F hűtő (`F_MODELS.fridge`, `3d/f-konyha.js`) a nagy háztartási gépek mintája: TOVÁBB. Az Otthonban zöld. Nyitható gépnél a belső rész külön számít az elemszámban. |
 | 2026-12-07 | A konyha 15 F-tárgya (`3d/f-konyha*.js`): TOVÁBB. Csempefal és pultsor modulokból (4a.); az asztal és a szék a játék mostani méretével marad, a beépítéskor a jelenetben nézzük újra. |
 | 2026-12-08 | Az Otthonban a kamra összenyílik a konyhával (csak az F változatban, amíg a váltásról nincs döntés); a helyén teli polcfal kajával és konyhai eszközökkel (`F_MODELS.shelfWall`). |
+| 2026-12-08 | Az alsó lapot a jobb fenti, koppintható pasztilla nyitja (és egy Menü-sor); a négy sarok marad, külön alsó sáv nincs (9b.). |
