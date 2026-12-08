@@ -132,6 +132,9 @@ A csempe-recept kültérre szól. Egy berendezett szobában szó szerint alkalma
   legfeljebb 100 rajzolási hívás és 150 000 háromszög (10. pont).
 - **Hosszú díszletfelület modulokból:** a csempefal és a pultsor darabja legfeljebb kb. 2 egység (kb. 1 m) széles (mérve: 2,1 széles csempefal 892 háromszög, 20 lap); a hosszabb
   falat a játék több darabból rakja össze. Így minden darab a tárgyankénti elem- és háromszög-keretben marad (Kristóf, 2026-12-07).
+- **Teli polcfal (kamra, éléskamra-fal):** a sok áru egy díszlet-tömbnek számít, nem apróságnak, így a „legfeljebb 3 apróság” szabály
+  rá nem vonatkozik. Modulokból áll (legfeljebb kb. 2 egység), a színei a paletta tompított tónusai, méz nincs rajta, és a játéktárgyaknak
+  szabad helyet hagy a deszkán (Kristóf, 2026-12-08: a kamra a konyhával összenyílik, helyén teli polcfal).
 - **Járhatóság:** a nagy bútor falhoz áll, nem a járás közepére; ajtó előtt és a jelölő előtt szabad hely marad.
 - **Évszak és napszak:** a ház F palettája ugyanúgy hangolható (`withSeason`). Az éjszaka, a hőkamera és a tél nézet szabálya
   **nyitott**: a mintaszelet után döntünk róla.
@@ -412,3 +415,4 @@ játékfelület, az állapot- és az évszak-képek a Mozgókönyv mintái; a pa
 | 2026-12-07 | A szabályokat (4a., 5., 9b., 11a.) elfogadta. Mintaszelet: a konyha. A bejárható játék is csak fektetve fut telefonon (nincs kivétel a 10. szabály alól). |
 | 2026-12-07 | Az F hűtő (`F_MODELS.fridge`, `3d/f-konyha.js`) a nagy háztartási gépek mintája: TOVÁBB. Az Otthonban zöld. Nyitható gépnél a belső rész külön számít az elemszámban. |
 | 2026-12-07 | A konyha 15 F-tárgya (`3d/f-konyha*.js`): TOVÁBB. Csempefal és pultsor modulokból (4a.); az asztal és a szék a játék mostani méretével marad, a beépítéskor a jelenetben nézzük újra. |
+| 2026-12-08 | Az Otthonban a kamra összenyílik a konyhával (csak az F változatban, amíg a váltásról nincs döntés); a helyén teli polcfal kajával és konyhai eszközökkel (`F_MODELS.shelfWall`). |

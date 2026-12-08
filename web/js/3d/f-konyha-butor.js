@@ -17,7 +17,7 @@
   const { pal, color, shift, up, block, rod } = FM.shape;
   const slab = (K, w, h, d) => shift(K.box(w, h, d), 0, h / 2, 0);                                  // éles hasáb, a talpa az origóban
   const mix = (a, b, k) => F().mix(a, b, k), offWhite = P => mix(P.white, P.cream, 0.6);
-  const sage = P => mix(P.leaf, P.cream, 0.62), wood = P => mix(P.wood, P.cream, 0.4), soft = P => mix(P.graphite, P.cream, 0.25), cl = v => Math.max(0, Math.min(1, +v || 0));
+  const sage = P => mix(P.leaf, P.cream, 0.62), wood = P => mix(mix(P.wood, P.stone, 0.7), P.cream, 0.15), soft = P => mix(P.graphite, P.cream, 0.25), cl = v => Math.max(0, Math.min(1, +v || 0));
 
   // ================= PULT ÉS FELSŐSZEKRÉNY =================
   // alsó szekrénymodul (2,0 × 1,0 × 1,5): lábazat, test, fa lap kis túlnyúlással, modulonként ajtó + fiókelőlap + fogantyú. opts.w: szélesség (0,9-esével több modul), opts.color: a front színe (alapból zsálya).

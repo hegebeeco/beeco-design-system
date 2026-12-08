@@ -24,10 +24,13 @@
 
   // ================= HŰTŐ =================
   // hűtő-fagyasztó: letört élű szekrény, fönt a hűtőajtó, lent a fagyasztó fiókja, függőleges fogantyú, kis kijelző, cédula,
-  // hátul a hűtőrács. Elemszám (3. pont, nyitható gép): kívül 24, belül 12 (meleg lábassal 15). Az Otthonban zöld: { color:'leafLight' } (Kristóf, 2026-12-07). opts.open 0…1: a hűtőajtó a bal zsanéron kinyílik, bent polcok, palack, doboz, tojástartó
+  // hátul a hűtőrács. Elemszám (3. pont, nyitható gép): kívül 24, belül 12 (meleg lábassal 15). Az Otthonban zöld (Kristóf, 2026-12-07), tompítva: { color:F_MODELS.FRIDGE_GREEN } (2026-12-08). opts.open 0…1: a hűtőajtó a bal zsanéron kinyílik, bent polcok, palack, doboz, tojástartó
   // (opts.hot: meleg lábas a polcon, fölötte gőz); opts.on: a belső fény világít (nyitott ajtónál magától is); opts.note:false = cédula nélkül.
+  // opts.age:'old' = régi gép (sárgult krém, vaskos fogantyú, tekerőgomb kijelző helyett); opts.frost (csak régin): jégpáncél a fagyasztón, jégcsapok.
+  // A játék három állapota: régi jeges { age:'old', frost:true } · régi beállítva { age:'old' } · új {}. Az Otthon zöldje tompított: FRIDGE_GREEN (Kristóf, 2026-12-08).
   function fridge(K, o){
-    o = o || {}; const P = pal(K, o), c = color(P, o.color, null) || offWhite(P), m = K.model();
+    o = o || {}; const P = pal(K, o), old = o.age === 'old', m = K.model();
+    const c = color(P, o.color, null) || (old ? F().mix(P.cream, P.wood, 0.3) : offWhite(P)), ice = F().mix(P.water, P.cream, 0.45);
     const W = 1.2, H = 3.4, D = 1.25, split = 1.18, gap = 0.035, fz = D / 2, t = 0.1;   // a fagyasztó 1,18 magas, az ajtó 0,1 vastag
     const open = Math.max(0, Math.min(1, o.open || 0)), lit = open > 0.05 || !!o.on, inside = light(P.water, 0.75);
     // szekrény: elöl nyitott doboz (hátfal, két oldal, tető, alj), hogy nyitott ajtónál belelássunk
@@ -46,6 +49,10 @@
     m.add(block(K, W - 0.02, split - 0.2 - gap, t, 0.03), { color:c, t:[0, 0.18, fz - t / 2] });
     m.add(slab(K, W - 0.3, 0.06, 0.06), { color:P.graphite, t:[0, split - 0.2, fz + 0.02] });
     for(const x of [-W / 2 + 0.15, W / 2 - 0.15]) m.add(slab(K, 0.16, 0.06, 0.16), { color:P.graphite, t:[x, 0, fz - 0.18] });
+    if(old && o.frost){                                                                                   // jégpáncél: kitüremkedő jég a fiók résén, két jégcsap, dér a fiókon
+      m.add(block(K, W - 0.06, 0.15, 0.12, 0.03), { color:ice, t:[0, split - 0.17, fz + 0.04] });
+      for(const x of [-0.28, 0.12]) m.add(up(K, 0.01, 0.08, 0.28, 6), { color:ice, t:[x, split - 0.45, fz + 0.07] });
+      m.add(slab(K, 0.8, 0.42, 0.02), { color:ice, t:[-0.08, 0.3, fz + 0.008] }); }
     // hátul a hűtőrács: hat vízszintes cső két függőleges tartón
     const zb = -D / 2 - 0.07;
     for(let i = 0; i < 6; i++){ const y = 0.6 + i * 0.44; rod(m, K, [-0.42, y, zb], [0.42, y, zb], 0.03, 5, P.graphite); }
@@ -56,9 +63,11 @@
     door.add(block(K, dw, dh, t, 0.03), { color:c, t:[dw / 2, 0, -t / 2] });
     door.add(slab(K, dw - 0.24, dh - 0.4, 0.04), { color:inside, t:[dw / 2, 0.2, -t - 0.02] });                 // belső ajtólap
     for(const y of [0.35, 0.95]) door.add(slab(K, dw - 0.3, 0.12, 0.14), { color:inside, t:[dw / 2, y, -t - 0.08] });   // ajtópolcok
-    door.add(block(K, 0.08, 1.0, 0.09, 0.02), { color:P.graphite, t:[dw - 0.12, 0.45, 0.045] });                  // fogantyú
-    door.add(slab(K, 0.3, 0.14, 0.02), { color:P.graphite, t:[0.32, dh - 0.4, 0.005] });           // kijelző
-    door.add(slab(K, 0.06, 0.05, 0.02), { color:lit ? P.leafLight : P.graphite, t:[0.4, dh - 0.355, 0.012] });
+    if(old){ door.add(block(K, 0.12, 0.5, 0.12, 0.03), { color:P.graphite, t:[dw - 0.14, 0.75, 0.06] });   // régi: rövid, vaskos fogantyú
+      door.add(up(K, 0.08, 0.08, 0.05, 8), { color:P.graphite, r:[90, 0, 0], t:[0.32, dh - 0.32, 0.03] }); }         // tekerőgomb kijelző helyett
+    else { door.add(block(K, 0.08, 1.0, 0.09, 0.02), { color:P.graphite, t:[dw - 0.12, 0.45, 0.045] });           // fogantyú
+      door.add(slab(K, 0.3, 0.14, 0.02), { color:P.graphite, t:[0.32, dh - 0.4, 0.005] });                       // kijelző
+      door.add(slab(K, 0.06, 0.05, 0.02), { color:lit ? P.leafLight : P.graphite, t:[0.4, dh - 0.355, 0.012] }); }
     if(o.note !== false){ door.add(slab(K, 0.34, 0.42, 0.015), { color:P.cream, t:[0.42, 0.7, 0.005] });          // bevásárlólista a mágnessel
       for(const y of [0.96, 0.85]) door.add(slab(K, 0.22, 0.02, 0.01), { color:P.graphite, t:[0.42, y, 0.014] });
       door.add(up(K, 0.05, 0.05, 0.03, 6), { color:P.red, r:[90, 0, 0], t:[0.42, 1.06, 0.03] }); }
@@ -67,6 +76,7 @@
     return m.merge(door, { r:[0, -105 * open, 0], t:pivots.door });
   }
 
+  FM.FRIDGE_GREEN = F().mix(F().mix(F().BASE.leafLight, F().BASE.leaf, 0.45), F().BASE.cream, 0.2);     // az Otthon hűtőjének tompított zöldje
   const cl = v => Math.max(0, Math.min(1, +v || 0));
   const steel = (P, k) => F().mix(offWhite(P), P.graphite, k == null ? 0.25 : k);                   // rozsdamentes szürke: soha nem tiszta fehér
 
