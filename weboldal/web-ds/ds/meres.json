@@ -940,6 +940,575 @@
      "jelzok": []
     }
    ]
+  },
+  "cegeknek": {
+   "ut": "/cegeknek",
+   "szekciok": [
+    {
+     "sorrend": 1,
+     "nev": "kezdes",
+     "hatter": "vaj",
+     "magassag": {
+      "asztal": 702,
+      "tablet": 897,
+      "mobil": 912
+     },
+     "jelzok": []
+    },
+    {
+     "sorrend": 2,
+     "nev": "ds-szekcio",
+     "hatter": "feher",
+     "magassag": {
+      "asztal": 162,
+      "tablet": 236,
+      "mobil": 336
+     },
+     "jelzok": []
+    },
+    {
+     "sorrend": 3,
+     "nev": "ajanlatok",
+     "hatter": "feher",
+     "magassag": {
+      "asztal": 716,
+      "tablet": 901,
+      "mobil": 1493
+     },
+     "jelzok": []
+    },
+    {
+     "sorrend": 4,
+     "nev": "kiegeszitok",
+     "hatter": "feher",
+     "magassag": {
+      "asztal": 639,
+      "tablet": 1036,
+      "mobil": 1084
+     },
+     "jelzok": []
+    },
+    {
+     "sorrend": 5,
+     "nev": "programok-kepekben",
+     "hatter": "krem",
+     "magassag": {
+      "asztal": 1586,
+      "tablet": 1544,
+      "mobil": 1456
+     },
+     "jelzok": []
+    },
+    {
+     "sorrend": 6,
+     "nev": "eredmenyek",
+     "hatter": "sotet",
+     "magassag": {
+      "asztal": 1144,
+      "tablet": 1909,
+      "mobil": 1915
+     },
+     "jelzok": []
+    },
+    {
+     "sorrend": 7,
+     "nev": "esettanulmany",
+     "hatter": "feher",
+     "magassag": {
+      "asztal": 849,
+      "tablet": 1269,
+      "mobil": 1127
+     },
+     "jelzok": []
+    },
+    {
+     "sorrend": 8,
+     "nev": "visszajelzesek",
+     "hatter": "feher",
+     "magassag": {
+      "asztal": 636,
+      "tablet": 687,
+      "mobil": 703
+     },
+     "jelzok": []
+    },
+    {
+     "sorrend": 9,
+     "nev": "ds-szekcio",
+     "hatter": "zold",
+     "magassag": {
+      "asztal": 816,
+      "tablet": 1203,
+      "mobil": 1642
+     },
+     "jelzok": []
+    },
+    {
+     "sorrend": 10,
+     "nev": "gyik",
+     "hatter": "feher",
+     "magassag": {
+      "asztal": 492,
+      "tablet": 656,
+      "mobil": 646
+     },
+     "jelzok": []
+    },
+    {
+     "sorrend": 11,
+     "nev": "ajanlatkeres",
+     "hatter": "feher",
+     "magassag": {
+      "asztal": 1230,
+      "tablet": 1186,
+      "mobil": 1570
+     },
+     "jelzok": []
+    }
+   ]
+  },
+  "csapatunk": {
+   "ut": "/rolunk/csapatunk",
+   "szekciok": [
+    {
+     "sorrend": 1,
+     "nev": "kezdes",
+     "hatter": "vaj",
+     "magassag": {
+      "asztal": 725,
+      "tablet": 1184,
+      "mobil": 1037
+     },
+     "jelzok": []
+    },
+    {
+     "sorrend": 2,
+     "nev": "ds-szekcio",
+     "hatter": "feher",
+     "magassag": {
+      "asztal": 432,
+      "tablet": 348,
+      "mobil": 309
+     },
+     "jelzok": []
+    },
+    {
+     "sorrend": 3,
+     "nev": "ds-szekcio",
+     "hatter": "krem",
+     "magassag": {
+      "asztal": 1101,
+      "tablet": 1244,
+      "mobil": 1312
+     },
+     "jelzok": []
+    },
+    {
+     "sorrend": 4,
+     "nev": "rajok",
+     "hatter": "zold",
+     "magassag": {
+      "asztal": 1293,
+      "tablet": 2146,
+      "mobil": 3702
+     },
+     "jelzok": []
+    },
+    {
+     "sorrend": 5,
+     "nev": "ds-szekcio",
+     "hatter": "feher",
+     "magassag": {
+      "asztal": 535,
+      "tablet": 615,
+      "mobil": 785
+     },
+     "jelzok": []
+    },
+    {
+     "sorrend": 6,
+     "nev": "ds-szekcio",
+     "hatter": "krem",
+     "magassag": {
+      "asztal": 677,
+      "tablet": 1980,
+      "mobil": 1165
+     },
+     "jelzok": []
+    },
+    {
+     "sorrend": 7,
+     "nev": "ds-szekcio",
+     "hatter": "feher",
+     "magassag": {
+      "asztal": 863,
+      "tablet": 684,
+      "mobil": 1077
+     },
+     "jelzok": []
+    },
+    {
+     "sorrend": 8,
+     "nev": "csatlakozz",
+     "hatter": "vaj",
+     "magassag": {
+      "asztal": 561,
+      "tablet": 471,
+      "mobil": 484
+     },
+     "jelzok": []
+    }
+   ]
+  },
+  "marketing": {
+   "ut": "/szolgaltatas/zold-marketing",
+   "szekciok": [
+    {
+     "sorrend": 1,
+     "nev": "kezdes",
+     "hatter": "vaj",
+     "magassag": {
+      "asztal": 682,
+      "tablet": 851,
+      "mobil": 909
+     },
+     "jelzok": []
+    },
+    {
+     "sorrend": 2,
+     "nev": "ds-szekcio",
+     "hatter": "feher",
+     "magassag": {
+      "asztal": 659,
+      "tablet": 911,
+      "mobil": 1054
+     },
+     "jelzok": []
+    },
+    {
+     "sorrend": 3,
+     "nev": "miert",
+     "hatter": "sotet",
+     "magassag": {
+      "asztal": 552,
+      "tablet": 686,
+      "mobil": 693
+     },
+     "jelzok": []
+    },
+    {
+     "sorrend": 4,
+     "nev": "ds-szekcio",
+     "hatter": "krem",
+     "magassag": {
+      "asztal": 564,
+      "tablet": 863,
+      "mobil": 879
+     },
+     "jelzok": []
+    },
+    {
+     "sorrend": 5,
+     "nev": "ds-szekcio",
+     "hatter": "zold",
+     "magassag": {
+      "asztal": 816,
+      "tablet": 1177,
+      "mobil": 1584
+     },
+     "jelzok": []
+    },
+    {
+     "sorrend": 6,
+     "nev": "szolgaltatasok",
+     "hatter": "krem",
+     "magassag": {
+      "asztal": 5454,
+      "tablet": 7366,
+      "mobil": 7300
+     },
+     "jelzok": []
+    },
+    {
+     "sorrend": 7,
+     "nev": "referenciak",
+     "hatter": "krem",
+     "magassag": {
+      "asztal": 930,
+      "tablet": 2189,
+      "mobil": 1757
+     },
+     "jelzok": []
+    },
+    {
+     "sorrend": 8,
+     "nev": "csomagok",
+     "hatter": "krem",
+     "magassag": {
+      "asztal": 754,
+      "tablet": 1429,
+      "mobil": 1451
+     },
+     "jelzok": []
+    },
+    {
+     "sorrend": 9,
+     "nev": "ds-szekcio",
+     "hatter": "feher",
+     "magassag": {
+      "asztal": 752,
+      "tablet": 653,
+      "mobil": 617
+     },
+     "jelzok": []
+    },
+    {
+     "sorrend": 10,
+     "nev": "gyik",
+     "hatter": "feher",
+     "magassag": {
+      "asztal": 492,
+      "tablet": 656,
+      "mobil": 613
+     },
+     "jelzok": []
+    },
+    {
+     "sorrend": 11,
+     "nev": "ds-szekcio",
+     "hatter": "sotet",
+     "magassag": {
+      "asztal": 613,
+      "tablet": 1010,
+      "mobil": 1026
+     },
+     "jelzok": []
+    },
+    {
+     "sorrend": 12,
+     "nev": "ajanlatkeres",
+     "hatter": "feher",
+     "magassag": {
+      "asztal": 1230,
+      "tablet": 1186,
+      "mobil": 1480
+     },
+     "jelzok": []
+    }
+   ]
+  },
+  "blog": {
+   "ut": "/beecopedia/blog",
+   "szekciok": [
+    {
+     "sorrend": 1,
+     "nev": "tartalom",
+     "hatter": "vaj",
+     "magassag": {
+      "asztal": 422,
+      "tablet": 380,
+      "mobil": 365
+     },
+     "jelzok": []
+    },
+    {
+     "sorrend": 2,
+     "nev": "ds-szekcio",
+     "hatter": "feher",
+     "magassag": {
+      "asztal": 534,
+      "tablet": 1882,
+      "mobil": 1232
+     },
+     "jelzok": []
+    },
+    {
+     "sorrend": 3,
+     "nev": "ds-szekcio",
+     "hatter": "zold",
+     "magassag": {
+      "asztal": 6840,
+      "tablet": 26232,
+      "mobil": 17431
+     },
+     "jelzok": []
+    },
+    {
+     "sorrend": 4,
+     "nev": "CTA",
+     "hatter": "krem",
+     "magassag": {
+      "asztal": 1386,
+      "tablet": 2030,
+      "mobil": 2244
+     },
+     "jelzok": []
+    },
+    {
+     "sorrend": 5,
+     "nev": "CTA",
+     "hatter": "feher",
+     "magassag": {
+      "asztal": 824,
+      "tablet": 1204,
+      "mobil": 1385
+     },
+     "jelzok": []
+    },
+    {
+     "sorrend": 6,
+     "nev": "app",
+     "hatter": "zold",
+     "magassag": {
+      "asztal": 656,
+      "tablet": 1010,
+      "mobil": 828
+     },
+     "jelzok": []
+    }
+   ]
+  },
+  "szolgaltato": {
+   "ut": "/szolgaltatasok/blessyou",
+   "szekciok": [
+    {
+     "sorrend": 1,
+     "nev": "kezdes",
+     "hatter": "vaj",
+     "magassag": {
+      "asztal": 606,
+      "tablet": 1008,
+      "mobil": 803
+     },
+     "jelzok": []
+    },
+    {
+     "sorrend": 2,
+     "nev": "bemutatkozas",
+     "hatter": "feher",
+     "magassag": {
+      "asztal": 1075,
+      "tablet": 1333,
+      "mobil": 1558
+     },
+     "jelzok": []
+    },
+    {
+     "sorrend": 3,
+     "nev": "ajanlatkeres",
+     "hatter": "feher",
+     "magassag": {
+      "asztal": 1230,
+      "tablet": 1186,
+      "mobil": 1570
+     },
+     "jelzok": []
+    }
+   ]
+  },
+  "en": {
+   "ut": "/en",
+   "szekciok": [
+    {
+     "sorrend": 1,
+     "nev": "tartalom",
+     "hatter": "vaj",
+     "magassag": {
+      "asztal": 1401,
+      "tablet": 1502,
+      "mobil": 2477
+     },
+     "jelzok": []
+    },
+    {
+     "sorrend": 2,
+     "nev": "problem",
+     "hatter": "sotet",
+     "magassag": {
+      "asztal": 1887,
+      "tablet": 1650,
+      "mobil": 2848
+     },
+     "jelzok": []
+    },
+    {
+     "sorrend": 3,
+     "nev": "solutions",
+     "hatter": "vaj",
+     "magassag": {
+      "asztal": 3830,
+      "tablet": 4467,
+      "mobil": 4787
+     },
+     "jelzok": []
+    },
+    {
+     "sorrend": 4,
+     "nev": "cities",
+     "hatter": "feher",
+     "magassag": {
+      "asztal": 5371,
+      "tablet": 6630,
+      "mobil": 7742
+     },
+     "jelzok": []
+    },
+    {
+     "sorrend": 5,
+     "nev": "startups",
+     "hatter": "vaj",
+     "magassag": {
+      "asztal": 1184,
+      "tablet": 1811,
+      "mobil": 2055
+     },
+     "jelzok": []
+    },
+    {
+     "sorrend": 6,
+     "nev": "investors",
+     "hatter": "feher",
+     "magassag": {
+      "asztal": 1237,
+      "tablet": 1726,
+      "mobil": 1860
+     },
+     "jelzok": []
+    },
+    {
+     "sorrend": 7,
+     "nev": "hive",
+     "hatter": "vaj",
+     "magassag": {
+      "asztal": 2282,
+      "tablet": 2300,
+      "mobil": 2919
+     },
+     "jelzok": []
+    },
+    {
+     "sorrend": 8,
+     "nev": "impact",
+     "hatter": "sotet",
+     "magassag": {
+      "asztal": 975,
+      "tablet": 1118,
+      "mobil": 1283
+     },
+     "jelzok": []
+    },
+    {
+     "sorrend": 9,
+     "nev": "contact",
+     "hatter": "zold",
+     "magassag": {
+      "asztal": 899,
+      "tablet": 1115,
+      "mobil": 1236
+     },
+     "jelzok": []
+    }
+   ]
   }
  }
 }

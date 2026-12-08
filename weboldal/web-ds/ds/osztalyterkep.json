@@ -1,0 +1,413 @@
+{
+ "_leiras": "Osztálytérkép: a weboldal minden család-osztálya (ds-, fo-, af-, cs-, ov-, fs-, bc-) melyik DS-elemhez vagy -szekcióhoz tartozik. Sorrend: pontos egyezés, aztán a leghosszabb előtag (minta*), aztán az elemek osztály- és a szekciók webflow-mezőjében szereplő név, végül a gazda (a legközelebbi ős család-osztálya, a keretek kivételével). Az epit.py --check hibát ad, ha a leltar/hasznalat.json egy élő osztályának nincs gazdája.",
+ "keret": [
+  "ds-keret",
+  "fo-keret"
+ ],
+ "szabalyok": [
+  {
+   "minta": "ds-hero-*",
+   "cel": "ds-nyito"
+  },
+  {
+   "minta": "ds-app-kep",
+   "cel": "ds-nyito"
+  },
+  {
+   "minta": "ds-sejt",
+   "cel": "ds-app-cta"
+  },
+  {
+   "minta": "ds-logosor*",
+   "cel": "ds-bizalom"
+  },
+  {
+   "minta": "ds-logo*",
+   "cel": "ds-bizalom"
+  },
+  {
+   "minta": "ds-lcs-*",
+   "cel": "ds-bizalom"
+  },
+  {
+   "minta": "ds-sziget*",
+   "cel": "ds-b2b-feliratkozas"
+  },
+  {
+   "minta": "ds-feliratkozas-*",
+   "cel": "ds-b2b-feliratkozas"
+  },
+  {
+   "minta": "ds-zaro",
+   "cel": "ds-ajanlatkeres"
+  },
+  {
+   "minta": "ds-szam",
+   "cel": "ds-szamok"
+  },
+  {
+   "minta": "ds-szam-*",
+   "cel": "ds-szamok"
+  },
+  {
+   "minta": "ds-szamsav",
+   "cel": "ds-szamok"
+  },
+  {
+   "minta": "ds-szamfal",
+   "cel": "ds-szamok"
+  },
+  {
+   "minta": "ds-kartya-nyitott",
+   "cel": "ds-kartya"
+  },
+  {
+   "minta": "ds-kov-fej",
+   "cel": "ds-fotosor"
+  },
+  {
+   "minta": "ds-burok",
+   "cel": "ds-keret"
+  },
+  {
+   "minta": "ds-szekcio*",
+   "cel": "ds-keret"
+  },
+  {
+   "minta": "ds-hatter-*",
+   "cel": "ds-keret"
+  },
+  {
+   "minta": "fo-szk*",
+   "cel": "fo-keret"
+  },
+  {
+   "minta": "fo-burok-*",
+   "cel": "fo-keret"
+  },
+  {
+   "minta": "fo-racs-*",
+   "cel": "fo-keret"
+  },
+  {
+   "minta": "fo-x*",
+   "cel": "fo-keret"
+  },
+  {
+   "minta": "fo-div-*",
+   "cel": "fo-keret"
+  },
+  {
+   "minta": "fo-szoveg",
+   "cel": "fo-hero"
+  },
+  {
+   "minta": "fo-focim",
+   "cel": "fo-hero"
+  },
+  {
+   "minta": "fo-vizual",
+   "cel": "fo-hero"
+  },
+  {
+   "minta": "fo-szin",
+   "cel": "fo-hero"
+  },
+  {
+   "minta": "fo-tel",
+   "cel": "fo-hero"
+  },
+  {
+   "minta": "fo-kep",
+   "cel": "fo-megertes"
+  },
+  {
+   "minta": "fo-t",
+   "cel": "fo-megertes"
+  },
+  {
+   "minta": "fo-tv",
+   "cel": "fo-megertes"
+  },
+  {
+   "minta": "fo-mi*",
+   "cel": "fo-osszegzes"
+  },
+  {
+   "minta": "fo-koz-*",
+   "cel": "fo-kozosseg"
+  },
+  {
+   "minta": "fo-forras",
+   "cel": "fo-szamok"
+  },
+  {
+   "minta": "fo-ov-*",
+   "cel": "fo-szamok"
+  },
+  {
+   "minta": "fo-logocim",
+   "cel": "fo-partnerek"
+  },
+  {
+   "minta": "fo-kerdes-*",
+   "cel": "fo-letoltes"
+  },
+  {
+   "minta": "ds-chipsav",
+   "cel": "ds-horgonysav"
+  },
+  {
+   "minta": "af-chipek",
+   "cel": "ds-horgonysav"
+  },
+  {
+   "minta": "ds-idezet",
+   "cel": "ds-idezet"
+  },
+  {
+   "minta": "ds-idezet-*",
+   "cel": "ds-idezet"
+  },
+  {
+   "minta": "ds-idezetek",
+   "cel": "ds-velemenyek"
+  },
+  {
+   "minta": "ds-ember",
+   "cel": "ds-ember"
+  },
+  {
+   "minta": "ds-ember-*",
+   "cel": "ds-ember"
+  },
+  {
+   "minta": "ds-emberek",
+   "cel": "ds-emberek"
+  },
+  {
+   "minta": "ds-raj",
+   "cel": "ds-raj"
+  },
+  {
+   "minta": "ds-raj-*",
+   "cel": "ds-raj"
+  },
+  {
+   "minta": "ds-feladat",
+   "cel": "ds-raj"
+  },
+  {
+   "minta": "ds-rajok",
+   "cel": "ds-rajok"
+  },
+  {
+   "minta": "ds-tanacsado*",
+   "cel": "ds-tanacsado"
+  },
+  {
+   "minta": "ds-video-*",
+   "cel": "ds-videokeret"
+  },
+  {
+   "minta": "ds-videokeret",
+   "cel": "ds-videokeret"
+  },
+  {
+   "minta": "ds-nezo*",
+   "cel": "ds-kepnezegeto"
+  },
+  {
+   "minta": "ds-tartalom",
+   "cel": "ds-oldaltartalom"
+  },
+  {
+   "minta": "ds-tartalom-*",
+   "cel": "ds-oldaltartalom"
+  },
+  {
+   "minta": "ds-aktiv",
+   "cel": "ds-oldaltartalom"
+  },
+  {
+   "minta": "ds-kovesd*",
+   "cel": "ds-kovesd"
+  },
+  {
+   "minta": "ds-szojegyzek",
+   "cel": "ds-szojegyzek"
+  },
+  {
+   "minta": "ds-sticky-*",
+   "cel": "ds-ragados-ajanlat"
+  },
+  {
+   "minta": "ds-funkcio*",
+   "cel": "ds-funkciolista"
+  },
+  {
+   "minta": "ds-flekk",
+   "cel": "ds-funkciolista"
+  },
+  {
+   "minta": "ds-szolgsor*",
+   "cel": "ds-szolgsorok"
+  },
+  {
+   "minta": "ds-ref-*",
+   "cel": "ds-referenciak"
+  },
+  {
+   "minta": "ds-lista-*",
+   "cel": "ds-cikklista"
+  },
+  {
+   "minta": "ds-szolg-*",
+   "cel": "ds-szolgaltato"
+  },
+  {
+   "minta": "ds-leiras-*",
+   "cel": "ds-szolgaltato"
+  },
+  {
+   "minta": "ds-tovabb",
+   "cel": "ds-tovabb"
+  },
+  {
+   "minta": "ds-nav",
+   "cel": "ds-en-keszlet"
+  },
+  {
+   "minta": "ds-nav-*",
+   "cel": "ds-en-keszlet"
+  },
+  {
+   "minta": "ds-persona-*",
+   "cel": "ds-en-keszlet"
+  },
+  {
+   "minta": "ds-hero-dia",
+   "cel": "ds-en-keszlet"
+  },
+  {
+   "minta": "ds-csempe*",
+   "cel": "ds-en-keszlet"
+  },
+  {
+   "minta": "ds-sav-kiemelt",
+   "cel": "ds-en-keszlet"
+  },
+  {
+   "minta": "ds-sav-test",
+   "cel": "ds-en-keszlet"
+  },
+  {
+   "minta": "ds-varos-*",
+   "cel": "ds-en-keszlet"
+  },
+  {
+   "minta": "ds-cetli*",
+   "cel": "ds-en-keszlet"
+  },
+  {
+   "minta": "ds-pipa",
+   "cel": "ds-en-keszlet"
+  },
+  {
+   "minta": "ds-pipa-kesz",
+   "cel": "ds-en-keszlet"
+  },
+  {
+   "minta": "ds-alapito-*",
+   "cel": "ds-en-keszlet"
+  },
+  {
+   "minta": "ds-csapat-*",
+   "cel": "ds-en-keszlet"
+  },
+  {
+   "minta": "ds-angyal-*",
+   "cel": "ds-en-keszlet"
+  },
+  {
+   "minta": "ds-fizet-*",
+   "cel": "ds-en-keszlet"
+  },
+  {
+   "minta": "ds-blokk-*",
+   "cel": "ds-en-keszlet"
+  },
+  {
+   "minta": "ds-demo-*",
+   "cel": "ds-en-keszlet"
+  },
+  {
+   "minta": "ds-szamsor",
+   "cel": "ds-en-keszlet"
+  },
+  {
+   "minta": "af-*",
+   "cel": "af-app-aloldal"
+  },
+  {
+   "minta": "cs-*",
+   "cel": "cs-csicsergosz"
+  },
+  {
+   "minta": "ov-*",
+   "cel": "ov-vizadas"
+  },
+  {
+   "minta": "fs-*",
+   "cel": "fs-regi-fooldal"
+  },
+  {
+   "minta": "bc-*",
+   "cel": "bc-termekbor"
+  },
+  {
+   "minta": "ds-cim-*",
+   "cel": "ds-cim"
+  },
+  {
+   "minta": "ds-bizalom-*",
+   "cel": "ds-bizalom"
+  },
+  {
+   "minta": "ds-domb*",
+   "cel": "ds-domb"
+  },
+  {
+   "minta": "ds-gyik-*",
+   "cel": "ds-gyik"
+  },
+  {
+   "minta": "ds-kerdesek",
+   "cel": "ds-gyik"
+  },
+  {
+   "minta": "ds-ido-*",
+   "cel": "ds-dijak"
+  },
+  {
+   "minta": "ds-lepes-*",
+   "cel": "ds-lepesek"
+  },
+  {
+   "minta": "fo-nezo*",
+   "cel": "ds-kepnezegeto"
+  },
+  {
+   "minta": "fo-hol",
+   "cel": "ds-kepnezegeto"
+  },
+  {
+   "minta": "fo-meh*",
+   "cel": "ds-meh"
+  },
+  {
+   "minta": "fo-szam-*",
+   "cel": "fo-szamok"
+  }
+ ]
+}

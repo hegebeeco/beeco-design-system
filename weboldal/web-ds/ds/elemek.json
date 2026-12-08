@@ -831,6 +831,215 @@
    "statusz": "regi",
    "forras": "weboldal/web-ds/leltar/komponensek.json",
    "megjegyzes": "0 példány, mentésként megtartva."
+  },
+  {
+   "id": "ds-keret",
+   "csalad": "ds",
+   "szint": "keret",
+   "nev": "Szekció-keret és rács",
+   "osztaly": "ds-szekcio, ds-szekcio-tomor, ds-burok, ds-hatter-*, ds-ketto, ds-harom, ds-negy, ds-kompakt",
+   "webflow": "osztály (Section + Container)",
+   "statusz": "hivatalos",
+   "forras": "weboldal/web-ds/leltar/hasznalat.json"
+  },
+  {
+   "id": "fo-keret",
+   "csalad": "fo",
+   "szint": "keret",
+   "nev": "Főoldal-keret és szekció-módosítók",
+   "osztaly": "fo-szk, fo-szk-b, fo-burok-*, fo-racs-*, fo-x* (számozott combo), fo-div-*",
+   "webflow": "osztály + embed CSS (fo.css)",
+   "statusz": "hivatalos",
+   "forras": "weboldal/web-ds/leltar/hasznalat.json",
+   "megjegyzes": "A fo-x* a Webflow számozott combo-osztálya (szekciónként háttér és térköz); tartalmi szerepe nincs."
+  },
+  {
+   "id": "ds-horgonysav",
+   "csalad": "ds",
+   "szint": "molekula",
+   "nev": "Horgonysáv (chipsáv)",
+   "osztaly": "ds-chipsav, af-chipek",
+   "webflow": "osztály (Div + linkek)",
+   "statusz": "hivatalos",
+   "forras": "weboldal/web-ds/leltar/hasznalat.json"
+  },
+  {
+   "id": "ds-idezet",
+   "csalad": "ds",
+   "szint": "molekula",
+   "nev": "Idézetkártya",
+   "osztaly": "ds-idezet, ds-idezet-szoveg, ds-idezet-nev, ds-idezet-szerzo",
+   "webflow": "osztály",
+   "statusz": "hivatalos",
+   "forras": "weboldal/web-ds/leltar/hasznalat.json"
+  },
+  {
+   "id": "ds-ember",
+   "csalad": "ds",
+   "szint": "molekula",
+   "nev": "Emberkártya (portré + méh)",
+   "osztaly": "ds-ember, ds-ember-foto, ds-ember-meh",
+   "webflow": "osztály",
+   "statusz": "hivatalos",
+   "forras": "weboldal/web-ds/leltar/hasznalat.json"
+  },
+  {
+   "id": "ds-raj",
+   "csalad": "ds",
+   "szint": "molekula",
+   "nev": "Rajkártya",
+   "osztaly": "ds-raj, ds-raj-kep, ds-raj-test, ds-raj-tagok, ds-feladat",
+   "webflow": "osztály",
+   "statusz": "hivatalos",
+   "forras": "weboldal/web-ds/leltar/hasznalat.json"
+  },
+  {
+   "id": "ds-tanacsado",
+   "csalad": "ds",
+   "szint": "molekula",
+   "nev": "Tanácsadó-kártya",
+   "osztaly": "ds-tanacsado, ds-tanacsado-foto",
+   "webflow": "osztály",
+   "statusz": "hivatalos",
+   "forras": "weboldal/web-ds/leltar/hasznalat.json"
+  },
+  {
+   "id": "ds-videokeret",
+   "csalad": "ds",
+   "szint": "molekula",
+   "nev": "Videókeret",
+   "osztaly": "ds-videokeret, ds-video-kep, ds-video-gomb",
+   "webflow": "osztály + külső videólink",
+   "statusz": "hivatalos",
+   "forras": "weboldal/web-ds/leltar/hasznalat.json"
+  },
+  {
+   "id": "ds-kepnezegeto",
+   "csalad": "ds",
+   "szint": "molekula",
+   "nev": "Képnézegető (ds-)",
+   "osztaly": "ds-nezo, ds-nezo-kep, ds-nezo-elozo, ds-nezo-kov, ds-nezo-zar",
+   "webflow": "embed (ds-nezo)",
+   "statusz": "javaslat",
+   "forras": "weboldal/web-ds/leltar/hasznalat.json",
+   "megjegyzes": "Csak a tesztcímen; a fo- család képnézegetője (fo-nezo) élesben fut."
+  },
+  {
+   "id": "ds-oldaltartalom",
+   "csalad": "ds",
+   "szint": "molekula",
+   "nev": "Oldalsó tartalomjegyzék",
+   "osztaly": "ds-tartalom, ds-tartalom-belso, ds-tartalom-link, ds-aktiv",
+   "webflow": "osztály + embed (aktív pont görgetésre)",
+   "statusz": "hivatalos",
+   "forras": "weboldal/web-ds/leltar/hasznalat.json"
+  },
+  {
+   "id": "ds-kovesd",
+   "csalad": "ds",
+   "szint": "molekula",
+   "nev": "„Kövess minket” sáv",
+   "osztaly": "ds-kovesd-*",
+   "webflow": "osztály",
+   "statusz": "javaslat",
+   "forras": "weboldal/web-ds/leltar/hasznalat.json",
+   "megjegyzes": "Csak a tesztcímen (/rolunk/kapcsolat)."
+  },
+  {
+   "id": "ds-szojegyzek",
+   "csalad": "ds",
+   "szint": "molekula",
+   "nev": "Szójegyzék-sor",
+   "osztaly": "ds-szojegyzek",
+   "webflow": "osztály",
+   "statusz": "hivatalos",
+   "forras": "weboldal/web-ds/leltar/hasznalat.json"
+  },
+  {
+   "id": "ds-ragados-ajanlat",
+   "csalad": "ds",
+   "szint": "molekula",
+   "nev": "Ragadós ajánlatsáv",
+   "osztaly": "ds-sticky-ajanlat",
+   "webflow": "osztály (position: sticky)",
+   "statusz": "hivatalos",
+   "forras": "weboldal/web-ds/leltar/hasznalat.json"
+  },
+  {
+   "id": "ds-funkciolista",
+   "csalad": "ds",
+   "szint": "molekula",
+   "nev": "Funkciólista flekkes piktogrammal",
+   "osztaly": "ds-funkcio, ds-funkcio-ik, ds-flekk",
+   "webflow": "osztály",
+   "statusz": "hivatalos",
+   "forras": "weboldal/web-ds/leltar/hasznalat.json"
+  },
+  {
+   "id": "ds-en-keszlet",
+   "csalad": "ds",
+   "szint": "szekcio",
+   "nev": "Angol oldal (/en) saját készlete",
+   "osztaly": "ds-nav*, ds-persona-racs, ds-hero-dia, ds-csempe*, ds-sav-*, ds-varos-*, ds-cetli*, ds-pipa*, ds-alapito*, ds-csapat-*, ds-angyal-*, ds-fizet-*, ds-blokk-*, ds-demo-*, ds-szamsor",
+   "webflow": "osztály (natív)",
+   "statusz": "elteres",
+   "forras": "weboldal/web-ds/leltar/hasznalat.json",
+   "megjegyzes": "Saját fejléc (ds-nav) és saját kártyák az /en oldalon a közös NAVBAR_OT_AJTO és DS-kártyák helyett. Döntés kell: marad az angol oldal saját készleteként, vagy a közös elemekre áll át."
+  },
+  {
+   "id": "af-app-aloldal",
+   "csalad": "oldal",
+   "szint": "szekcio",
+   "nev": "App-aloldalak kiegészítői (af-)",
+   "osztaly": "af-bizalom, af-bolt, af-csillag, af-morzsa, af-hero-kep, af-fig, af-blok, af-lepesek",
+   "webflow": "osztály (natív)",
+   "statusz": "elteres",
+   "forras": "weboldal/web-ds/leltar/hasznalat.json",
+   "megjegyzes": "Saját előtag a ds-nyitó mellett (/app/zold-esemenynaptar, /app/terkep, /app/kuponok, /app/labnyomkalkulator). Döntés kell: ds-elemmé emelés vagy marad."
+  },
+  {
+   "id": "cs-csicsergosz",
+   "csalad": "oldal",
+   "szint": "szekcio",
+   "nev": "Csicsergősz kampánykészlet (cs-)",
+   "osztaly": "cs-*",
+   "webflow": "osztály + embed",
+   "statusz": "elteres",
+   "forras": "weboldal/web-ds/leltar/hasznalat.json",
+   "megjegyzes": "279 saját osztály 3 oldalon (/kampanyok/csicsergosz, -app, -madarkisokos), élesben. Döntés kell: kampánykészletként marad, vagy újrahúzáskor ds-re vált."
+  },
+  {
+   "id": "ov-vizadas",
+   "csalad": "oldal",
+   "szint": "szekcio",
+   "nev": "Önkéntes Vízadás kampánykészlet (ov-)",
+   "osztaly": "ov-*",
+   "webflow": "osztály + embed",
+   "statusz": "elteres",
+   "forras": "weboldal/web-ds/leltar/hasznalat.json",
+   "megjegyzes": "146 saját osztály a /kampanyok/onkentes-vizadas oldalon, élesben. Döntés ugyanaz, mint a cs-nél."
+  },
+  {
+   "id": "fs-regi-fooldal",
+   "csalad": "oldal",
+   "szint": "szekcio",
+   "nev": "Régi főoldal-készlet (fs-)",
+   "osztaly": "fs-*",
+   "webflow": "osztály",
+   "statusz": "regi",
+   "forras": "weboldal/web-ds/leltar/hasznalat.json",
+   "megjegyzes": "243 osztály van a Webflow-ban, ebből egy él (fs-kosar-hely a beebolt kosarán); a többi takarítható."
+  },
+  {
+   "id": "bc-termekbor",
+   "csalad": "oldal",
+   "szint": "atom",
+   "nev": "Termékbőr-osztályok a Webflow-ban (bc-)",
+   "osztaly": "bc-*",
+   "webflow": "osztály",
+   "statusz": "regi",
+   "forras": "weboldal/web-ds/leltar/hasznalat.json",
+   "megjegyzes": "35 osztály a Webflow-ban, egyik oldalon sem használt."
   }
  ]
 }

@@ -766,6 +766,414 @@
     "/szolgaltatas/partner"
    ],
    "statusz": "hivatalos"
+  },
+  {
+   "id": "ds-velemenyek",
+   "csalad": "ds",
+   "nev": "Vélemények (idézetkártyák)",
+   "mire": "partneri visszajelzések idézetkártyán, névvel és szereppel",
+   "webflow": "natív (ds-idezet, ds-idezetek)",
+   "hatter": "feher",
+   "kep": {
+    "oldal": "cegeknek",
+    "sorrend": 8,
+    "takar": true
+   },
+   "reszponziv": {
+    "asztal": "2 oszlop",
+    "tablet": "2 oszlop",
+    "mobil": "vízszintesen görgethető sor (a 2. kártya kilóg jelzésként)"
+   },
+   "oldalak": [
+    "/cegeknek",
+    "/rolunk/hatasunk",
+    "/en"
+   ],
+   "statusz": "javaslat",
+   "megjegyzes": "A /cegeknek változata csak a tesztcímen él; a /rolunk/hatasunk idézetsora élesben is. A kép pixelezve: magánszemély neve, arca vagy elérhetősége látszik rajta (a repó nyilvános)."
+  },
+  {
+   "id": "ds-emberek",
+   "csalad": "ds",
+   "nev": "Emberek (alapítók, csoportvezetők)",
+   "mire": "portré méhes jelvénnyel, név, szerep",
+   "webflow": "natív (ds-emberek, ds-ember)",
+   "hatter": "krem",
+   "kep": {
+    "oldal": "csapatunk",
+    "sorrend": 3,
+    "takar": true
+   },
+   "reszponziv": {
+    "asztal": "4 oszlop",
+    "tablet": "3 oszlop",
+    "mobil": "2 oszlop"
+   },
+   "oldalak": [
+    "/rolunk/csapatunk"
+   ],
+   "statusz": "hivatalos",
+   "megjegyzes": "A kép pixelezve: magánszemély neve, arca vagy elérhetősége látszik rajta (a repó nyilvános)."
+  },
+  {
+   "id": "ds-rajok",
+   "csalad": "ds",
+   "nev": "Rajok",
+   "mire": "a csapat rajai kártyán: rajz, leírás, tagok; az utolsó kártya felhívás",
+   "webflow": "natív (ds-rajok, ds-raj)",
+   "hatter": "zold",
+   "kep": {
+    "oldal": "csapatunk",
+    "sorrend": 4,
+    "takar": true
+   },
+   "reszponziv": {
+    "asztal": "4 oszlop",
+    "tablet": "2 oszlop",
+    "mobil": "1 oszlop"
+   },
+   "oldalak": [
+    "/rolunk/csapatunk",
+    "/rolunk/csatlakozz"
+   ],
+   "statusz": "hivatalos",
+   "megjegyzes": "A kép pixelezve: magánszemély neve, arca vagy elérhetősége látszik rajta (a repó nyilvános)."
+  },
+  {
+   "id": "ds-tanacsadok",
+   "csalad": "ds",
+   "nev": "Tanácsadók",
+   "mire": "mentor portréval, névvel és idézettel",
+   "webflow": "natív (ds-tanacsado)",
+   "hatter": "feher",
+   "kep": {
+    "oldal": "csapatunk",
+    "sorrend": 5,
+    "takar": true
+   },
+   "reszponziv": {
+    "asztal": "2 oszlop",
+    "tablet": "1 oszlop",
+    "mobil": "1 oszlop"
+   },
+   "oldalak": [
+    "/rolunk/csapatunk",
+    "/szolgaltatas/klimafresko",
+    "/szolgaltatas/zold-esemeny-szervezes"
+   ],
+   "statusz": "hivatalos",
+   "megjegyzes": "A kép pixelezve: magánszemély neve, arca vagy elérhetősége látszik rajta (a repó nyilvános)."
+  },
+  {
+   "id": "ds-tovabb",
+   "csalad": "ds",
+   "nev": "Tovább-kártyák („Még többet rólunk”)",
+   "mire": "két-három nagy képes kártya a kapcsolódó oldalakra",
+   "webflow": "natív (ds-tovabb, ds-tovabb-kartya)",
+   "hatter": "feher",
+   "kep": {
+    "oldal": "csapatunk",
+    "sorrend": 7
+   },
+   "reszponziv": {
+    "asztal": "2 oszlop",
+    "tablet": "2 oszlop",
+    "mobil": "1 oszlop"
+   },
+   "oldalak": [
+    "/rolunk/csapatunk",
+    "/rolunk/hatasunk",
+    "/kampanyok/hulladekcsokkentesi-het-2026",
+    "/szolgaltatas/zold-szolgaltatas-kiajanlo"
+   ],
+   "statusz": "hivatalos"
+  },
+  {
+   "id": "ds-szolgsorok",
+   "csalad": "ds",
+   "nev": "Szolgáltatássorok",
+   "mire": "szolgáltatásonként kép-csúszka és leírás pipás listával, ajánlatkérő linkkel; a sorok váltakoznak",
+   "webflow": "natív (ds-szolgsorok, ds-szolgsor) + Slider",
+   "hatter": "krem",
+   "kep": {
+    "oldal": "marketing",
+    "sorrend": 6
+   },
+   "reszponziv": {
+    "asztal": "2 hasáb, váltakozó oldal",
+    "tablet": "1 oszlop: csúszka a szöveg fölött",
+    "mobil": "1 oszlop, a csúszka a következő diát kilógatja"
+   },
+   "oldalak": [
+    "/szolgaltatas/zold-marketing"
+   ],
+   "statusz": "javaslat",
+   "megjegyzes": "Csak a tesztcímen."
+  },
+  {
+   "id": "ds-referenciak",
+   "csalad": "ds",
+   "nev": "Referenciák",
+   "mire": "munkák képes kártyán: város, cím, egy mondat; alatta címkesor",
+   "webflow": "natív (ds-harom, ds-ref-kep)",
+   "hatter": "krem",
+   "kep": {
+    "oldal": "marketing",
+    "sorrend": 7
+   },
+   "reszponziv": {
+    "asztal": "3 oszlop",
+    "tablet": "1 oszlop",
+    "mobil": "1 oszlop"
+   },
+   "oldalak": [
+    "/szolgaltatas/zold-marketing"
+   ],
+   "statusz": "hivatalos",
+   "megjegyzes": "Tableten 1 oszlop (a ds-harom ≤991 px-en vált): javaslat 2 oszlopra, mint a ds-kartyaracsnál."
+  },
+  {
+   "id": "ds-cikklista",
+   "csalad": "ds",
+   "nev": "Cikklista",
+   "mire": "képes cikkkártyák témacímkével és olvasási idővel (Collection List)",
+   "webflow": "natív (Collection List, ds-lista-racs, ds-lista-elem)",
+   "hatter": "feher",
+   "kep": {
+    "oldal": "blog",
+    "sorrend": 2
+   },
+   "reszponziv": {
+    "asztal": "3 oszlop",
+    "tablet": "1 oszlop (nagy kép)",
+    "mobil": "1 oszlop"
+   },
+   "oldalak": [
+    "/beecopedia/blog",
+    "/beecopedia/zold-cimkek"
+   ],
+   "statusz": "hivatalos",
+   "megjegyzes": "Tableten 1 oszlop: javaslat 2 oszlopra."
+  },
+  {
+   "id": "ds-szolgaltato",
+   "csalad": "ds",
+   "nev": "Szolgáltatói adatlap (CMS)",
+   "mire": "a zöld szolgáltató bemutatása, vásárlói idézetek, ragadós ár- és ajánlatkérő doboz",
+   "webflow": "natív (CMS-sablon: ds-szolg-racs, ds-leiras-szoveg)",
+   "hatter": "feher",
+   "kep": {
+    "oldal": "szolgaltato",
+    "sorrend": 2
+   },
+   "reszponziv": {
+    "asztal": "2 hasáb: szöveg + ármező",
+    "tablet": "1 oszlop, az ármező a szöveg alatt",
+    "mobil": "1 oszlop"
+   },
+   "oldalak": [
+    "/szolgaltatasok/*"
+   ],
+   "statusz": "hivatalos"
+  },
+  {
+   "id": "ds-en-nyito",
+   "csalad": "ds",
+   "nev": "Angol nyitó perszónakártyákkal",
+   "mire": "nyitó telefonképpel, alatta három perszóna-kártya (városoknak, startupoknak, befektetőknek)",
+   "webflow": "natív (ds- osztályok, /en)",
+   "hatter": "vaj",
+   "kep": {
+    "oldal": "en",
+    "sorrend": 1
+   },
+   "reszponziv": {
+    "asztal": "2 hasáb + 3 kártya",
+    "tablet": "1 hasáb, a kártyák 3 oszlopban",
+    "mobil": "1 oszlop"
+   },
+   "oldalak": [
+    "/en"
+   ],
+   "statusz": "hivatalos",
+   "megjegyzes": "Az angol B2B-oldal (/en, Web Summit) saját szekciója; élesben fut."
+  },
+  {
+   "id": "ds-en-problema",
+   "csalad": "ds",
+   "nev": "Problémacsempék",
+   "mire": "négy képes csempe forrásolt adattal, sötét háttéren",
+   "webflow": "natív (ds- osztályok, /en)",
+   "hatter": "sotet",
+   "kep": {
+    "oldal": "en",
+    "sorrend": 2
+   },
+   "reszponziv": {
+    "asztal": "2×2",
+    "tablet": "2 oszlop",
+    "mobil": "1 oszlop"
+   },
+   "oldalak": [
+    "/en"
+   ],
+   "statusz": "hivatalos",
+   "megjegyzes": "Az angol B2B-oldal (/en, Web Summit) saját szekciója; élesben fut."
+  },
+  {
+   "id": "ds-en-megoldas",
+   "csalad": "ds",
+   "nev": "Megoldás lépésekben",
+   "mire": "számozott funkciósorok telefonképpel és szaggatott keretes megjegyzéssel",
+   "webflow": "natív (ds- osztályok, /en)",
+   "hatter": "vaj",
+   "kep": {
+    "oldal": "en",
+    "sorrend": 3
+   },
+   "reszponziv": {
+    "asztal": "szöveg + telefonkép",
+    "tablet": "1 oszlop",
+    "mobil": "1 oszlop"
+   },
+   "oldalak": [
+    "/en"
+   ],
+   "statusz": "hivatalos",
+   "megjegyzes": "Az angol B2B-oldal (/en, Web Summit) saját szekciója; élesben fut."
+  },
+  {
+   "id": "ds-en-varosok",
+   "csalad": "ds",
+   "nev": "Városoknak (kampánylap)",
+   "mire": "fotó és leírás, alatta a kampány menete lépésenként, cetlik pipával, számsor",
+   "webflow": "natív (ds- osztályok, /en)",
+   "hatter": "feher",
+   "kep": {
+    "oldal": "en",
+    "sorrend": 4
+   },
+   "reszponziv": {
+    "asztal": "2 hasáb, majd lépésdoboz",
+    "tablet": "1 oszlop",
+    "mobil": "1 oszlop"
+   },
+   "oldalak": [
+    "/en"
+   ],
+   "statusz": "hivatalos",
+   "megjegyzes": "Az angol B2B-oldal (/en, Web Summit) saját szekciója; élesben fut."
+  },
+  {
+   "id": "ds-en-startupok",
+   "csalad": "ds",
+   "nev": "Startupoknak",
+   "mire": "szöveg + telefonképek, négy funkciókártya",
+   "webflow": "natív (ds- osztályok, /en)",
+   "hatter": "vaj",
+   "kep": {
+    "oldal": "en",
+    "sorrend": 5
+   },
+   "reszponziv": {
+    "asztal": "2 hasáb + 4 kártya",
+    "tablet": "1 hasáb, kártyák 2 oszlopban",
+    "mobil": "1 oszlop"
+   },
+   "oldalak": [
+    "/en"
+   ],
+   "statusz": "hivatalos",
+   "megjegyzes": "Az angol B2B-oldal (/en, Web Summit) saját szekciója; élesben fut."
+  },
+  {
+   "id": "ds-en-befektetok",
+   "csalad": "ds",
+   "nev": "Befektetőknek",
+   "mire": "három számozott kártya, sötét adatblokk, sárga idézetsáv, szaggatott ajánlat",
+   "webflow": "natív (ds- osztályok, /en)",
+   "hatter": "feher",
+   "kep": {
+    "oldal": "en",
+    "sorrend": 6
+   },
+   "reszponziv": {
+    "asztal": "3 kártya + 2 hasáb",
+    "tablet": "1 oszlop",
+    "mobil": "1 oszlop"
+   },
+   "oldalak": [
+    "/en"
+   ],
+   "statusz": "hivatalos",
+   "megjegyzes": "Az angol B2B-oldal (/en, Web Summit) saját szekciója; élesben fut."
+  },
+  {
+   "id": "ds-en-kaptar",
+   "csalad": "ds",
+   "nev": "Kaptár (alapítók, csapat)",
+   "mire": "vízió/misszió/cél kártyák, alapítók kártyán, csapatfotó",
+   "webflow": "natív (ds- osztályok, /en)",
+   "hatter": "vaj",
+   "kep": {
+    "oldal": "en",
+    "sorrend": 7,
+    "takar": true
+   },
+   "reszponziv": {
+    "asztal": "3 kártya, alapítók 2 oszlopban",
+    "tablet": "1 oszlop",
+    "mobil": "1 oszlop"
+   },
+   "oldalak": [
+    "/en"
+   ],
+   "statusz": "hivatalos",
+   "megjegyzes": "Az angol B2B-oldal (/en, Web Summit) saját szekciója; élesben fut. A kép pixelezve: magánszemély neve, arca vagy elérhetősége látszik rajta (a repó nyilvános)."
+  },
+  {
+   "id": "ds-en-hatas",
+   "csalad": "ds",
+   "nev": "Hatás számokban",
+   "mire": "hat szám, díjcímkék, forrássor",
+   "webflow": "natív (ds- osztályok, /en)",
+   "hatter": "sotet",
+   "kep": {
+    "oldal": "en",
+    "sorrend": 8
+   },
+   "reszponziv": {
+    "asztal": "3×2",
+    "tablet": "2 oszlop",
+    "mobil": "2 oszlop"
+   },
+   "oldalak": [
+    "/en"
+   ],
+   "statusz": "hivatalos",
+   "megjegyzes": "Az angol B2B-oldal (/en, Web Summit) saját szekciója; élesben fut."
+  },
+  {
+   "id": "ds-en-pilot",
+   "csalad": "ds",
+   "nev": "Első pilot (kapcsolat)",
+   "mire": "három cselekvőkártya gombbal",
+   "webflow": "natív (ds- osztályok, /en)",
+   "hatter": "zold",
+   "kep": {
+    "oldal": "en",
+    "sorrend": 9
+   },
+   "reszponziv": {
+    "asztal": "2 + 1 kártya",
+    "tablet": "1 oszlop",
+    "mobil": "1 oszlop"
+   },
+   "oldalak": [
+    "/en"
+   ],
+   "statusz": "hivatalos",
+   "megjegyzes": "Az angol B2B-oldal (/en, Web Summit) saját szekciója; élesben fut."
   }
  ]
 }

@@ -32,6 +32,17 @@ def data():
 
 
 # ---------- mérésből: képek és meres.json ----------
+def pixelate(png, width, block=20):
+    """The repo is public: a section showing private persons (name, face, e-mail) keeps only its layout (kep.takar)."""
+    from PIL import Image  # only needed for --kepek, not for --check (CI)
+    im = Image.open(png).convert('RGB')
+    im = im.resize((width, max(1, round(im.height * width / im.width))))
+    small = im.resize((max(1, im.width // block), max(1, im.height // block)), Image.BILINEAR)
+    out = pathlib.Path(tempfile.mkstemp(suffix='.png')[1])
+    small.resize(im.size, Image.NEAREST).save(out)
+    return out
+
+
 def import_images(src):
     src = pathlib.Path(src)
     index = json.loads((src / 'szekciok.json').read_text())
@@ -47,7 +58,10 @@ def import_images(src):
                 missing.append(f"{s['id']} {view}")
                 continue
             out = IMAGES / f"{s['id']}-{view}.webp"
-            subprocess.run(['cwebp', '-quiet', '-q', '70', '-resize', str(widths[view]), '0', str(src / row['fajl']), '-o', str(out)], check=True)
+            png = src / row['fajl']
+            if s['kep'].get('takar'):
+                png = pixelate(png, widths[view])
+            subprocess.run(['cwebp', '-quiet', '-q', '70', '-resize', str(widths[view]), '0', str(png), '-o', str(out)], check=True)
     pages = {}
     for x in index:
         page = pages.setdefault(x['oldal'], {'ut': x['ut'], 'szekciok': {}})
@@ -87,6 +101,54 @@ def background_findings(meres):
 # ---------- ellenőrzés ----------
 def source_paths(text):
     return [m for m in re.findall(r'(?:docs|weboldal|tokens|termek|tools|tests|grafika|\.claude)/[\w./-]+\.\w+', text)]
+
+
+def class_owners(d):
+    """Each live family class -> the DS element or section that owns it (osztalyterkep.json; README: Osztálytérkép)."""
+    usage_file = HERE.parent / 'leltar' / 'hasznalat.json'
+    if not usage_file.exists():
+        return None, ['hiányzik a leltar/hasznalat.json (teszt/osztalyhasznalat.cjs)']
+    usage, cmap = json.loads(usage_file.read_text())['osztalyok'], load('osztalyterkep.json')
+    rows = d['elemek']['elemek'] + d['szekciok']['szekciok']
+    ids, problems = {r['id'] for r in rows}, []
+    exact = {r['minta']: r['cel'] for r in cmap['szabalyok'] if not r['minta'].endswith('*')}
+    prefix = sorted(((r['minta'][:-1], r['cel']) for r in cmap['szabalyok'] if r['minta'].endswith('*')), key=lambda x: -len(x[0]))
+    for r in cmap['szabalyok']:
+        if r['cel'] not in ids:
+            problems.append(f'osztálytérkép: ismeretlen cél {r["cel"]} ({r["minta"]})')
+    mention = {}
+    for r in rows:
+        for c in re.findall(r'\b(?:ds|fo|fs|cs|ov|af|bc)-[\w-]+', r.get('osztaly', '') + ' ' + r.get('webflow', '')):
+            mention.setdefault(c.rstrip('-'), r['id'])
+
+    def direct(c):
+        if c in exact:
+            return exact[c]
+        for pre, cel in prefix:
+            if c.startswith(pre):
+                return cel
+        return mention.get(c) or (c if c in ids else None)
+
+    owners = {}
+
+    def owner(c, seen=()):
+        if c in owners:
+            return owners[c]
+        own = direct(c)
+        if not own and c in usage and c not in seen:  # the nearest family ancestor decides, unless it is only a frame (keret)
+            for g, _ in sorted(usage[c]['gazda'].items(), key=lambda x: -x[1]):
+                go = owner(g, seen + (c,)) if g != '-' else None
+                if go and go not in cmap['keret']:
+                    own = go
+                    break
+        if not seen:
+            owners[c] = own
+        return own
+
+    for c, info in usage.items():
+        if not owner(c):
+            problems.append(f'gazdátlan osztály: {c} ({info["db"]} db, pl. {info["oldalak"][0]})')
+    return owners, problems
 
 
 def check():
@@ -147,6 +209,7 @@ def check():
                 problems.append(f'{name}.json: nem létező forrásfájl: {p}')
     if not (HERE / 'meres.json').exists():
         problems.append('hiányzik a meres.json (epit.py --kepek)')
+    problems += class_owners(d)[1]
     return problems
 
 
@@ -283,8 +346,10 @@ def view_inventory(d):
     for el in d['elemek']['elemek']:
         counts[el['statusz']] = counts.get(el['statusz'], 0) + 1
     summary = ' · '.join(f'{STATUS_LABEL[k]}: {v}' for k, v in counts.items())
+    owners = class_owners(d)[0] or {}
+    pages = len(json.loads((HERE.parent / 'leltar' / 'hasznalat.json').read_text())['oldalak'])
     return ('<div class="cs" data-cs="lelt" hidden><section class="sec"><h2>Minden elem és a Webflow-forrása</h2>'
-            f'<p class="lead">{len(rows)} elem ({summary}). A Webflow mind a 49 komponense szerepel; a régi minták az oldal újrahúzásakor cserélődnek.</p>'
+            f'<p class="lead">{len(rows)} elem ({summary}). A Webflow mind a 49 komponense szerepel, és a tesztcím {pages} közzétett oldalán élő mind a {len(owners)} osztálynak van gazdája (osztalyterkep.json). A régi minták az oldal újrahúzásakor cserélődnek.</p>'
             + table(['Elem', 'Szint', 'Osztály', 'Webflow', 'Állapot'], rows, cls='x') + '</section></div>')
 
 

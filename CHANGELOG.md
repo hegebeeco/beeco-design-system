@@ -17,6 +17,11 @@ Hol tart egy játék? `node ~/CLAUDE/beeco-jatek-kit/tools/kit-sync.js <projekt>
   állapotok (M1–M7), SEO-írás, JSON-LD minták, AISEO, megosztókép (OG), oldalsablonok. Minden tétel állapottal: hivatalos,
   eltérés, javaslat, régi. Webflow-leltár (csak olvasva): `weboldal/web-ds/leltar/`. Szekciókép-készítő: `weboldal/web-ds/teszt/szekciokep.cjs`.
   Új teszt: `tests/check-web-ds.js` (az `epit.py --check`; az élő oldal háttér-eltéréseit csak jelzi).
+* **Web DS teljesség a teljes weboldalon:** a tesztcím ~80 közzétett oldalán (aloldalak, gyűjteménytételek) élő 990 család-osztály
+  mind gazdát kapott (`weboldal/web-ds/ds/osztalyterkep.json`, adat: `leltar/hasznalat.json`, gyűjtő: `teszt/osztalyhasznalat.cjs`);
+  az `epit.py --check` hibát ad a gazdátlan osztályra. Új: 20 elem (pl. idézet, ember- és rajkártya, videókeret, képnézegető,
+  oldaltartalom, ragadós ajánlat; az /en, a Csicsergősz-, Vízadás- és app-aloldal saját készlete „eltérés”, a fs-/bc- maradék „régi”)
+  és 18 szekció (köztük az /en kilenc szekciója) képpel; 159 WebP, a magánszemélyt mutató öt szekció képe pixelezett.
 
 ## 1.60.0 – 2026-12-07
 
