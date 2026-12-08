@@ -11,7 +11,7 @@ A kit verziószáma a `VERSION` fájlban van, **szemantikus verziózással** (F�
 a játékokban `node ~/CLAUDE/beeco-jatek-kit/tools/kit-sync.js .` (ez beírja a projekt `KIT-VERZIO` fájljába az új verziót).
 Hol tart egy játék? `node ~/CLAUDE/beeco-jatek-kit/tools/kit-sync.js <projekt> --check` – kiírja a projekt és a kit verzióját.
 
-## Készül
+## 1.61.0 – 2026-12-08
 
 * **Weboldal-szerepek + reszponzív tipó** (2026-10-30, Kristóf kérése: a weboldal a DS-ből dolgozzon, egységes és mobile first; MELLÉK): (1) hat új termékbőr-szerep a weboldalnak – `surface-deep`, `surface-deeper`, `on-deep`, `line-deep`, `accent-ink`, `surface-paper` (világos + sötét, kontrasztpárokkal; a Dartban nem kötelezők, így a meglévő `BeecoRoles(...)` nem törik); egy új primitív: `honey-ink` (#8A6A00, mézszínű szöveg világos alapon 4,8:1, a `honey-deep` 2,1:1 volt); (2) a 13 eddig csak-Webflow változó rendezve: 2 szerep ugyanazon a néven (`bc-accent-ink`) vagy új néven, a többi alias (`aliasok` a `webflow-valtozok.json`-ban); (3) `typeScale`: 10 reszponzív betűméret-lépcső mobile first (`--bc-type-*`, telefon az alap, @media min-width sm/md/lg), a Webflow „Tipográfia” kollekció mai értékeiből rögzítve (vizuális változás nincs), `tipografia` a `webflow-valtozok.json`-ban; (4) `tests/check-weboldal.js`: alias- és tipó-őr (felfelé nem csökkenhet, törzs ≥ 16 px telefonon). Törés nincs: semmi nem lett átnevezve vagy törölve.
 
