@@ -1,0 +1,679 @@
+{
+ "forras": "Webflow data_component_tool get_all_components (2026-12-08); kompaktált: a propok „név:típus=alapérték” formában",
+ "osszesen": 49,
+ "csoportonkent": {
+  "ÉPÍTŐELEM": 4,
+  "ANALITIKA": 1,
+  "NAVIGÁCIÓ": 6,
+  "MARKETING": 10,
+  "(nincs csoport)": 2,
+  "Web DS": 26
+ },
+ "nincsHasznalatban(0 peldany)": [
+  "bulletpoint",
+  "spacer12",
+  "social blokk",
+  "NAVBAR_MEGA",
+  "NAVBAR_REGI_BACKUP",
+  "ROLUNK_ERTEKEK",
+  "CSAPAT_FOTOSLIDER",
+  "DS · Céges ajánlatok"
+ ],
+ "megjegyzes": "Az elemfa (melyik oldalon használt) nem olvasható ezzel az eszközzel; csak példányszám. Az alapértelmezett linkek/képazonosítók elhagyva.",
+ "komponensek": [
+  {
+   "id": "ed0ce11c-ad45-348c-fcc4-255eb0f9cd32",
+   "name": "bulletpoint",
+   "group": "ÉPÍTŐELEM",
+   "instanceCount": 0,
+   "props": [],
+   "variants": [
+    "Base"
+   ]
+  },
+  {
+   "id": "d4c0e15b-b38a-a06a-05f3-a8e1bfbb7f14",
+   "name": "Tag manager",
+   "group": "ANALITIKA",
+   "instanceCount": 59,
+   "props": [],
+   "variants": [
+    "Base"
+   ]
+  },
+  {
+   "id": "9948677c-1b6d-87f1-2e57-b84921acc9c3",
+   "name": "spacer12",
+   "group": "ÉPÍTŐELEM",
+   "instanceCount": 0,
+   "props": [],
+   "variants": [
+    "Base"
+   ]
+  },
+  {
+   "id": "3aa034f6-33ec-4f20-0f37-45eff1ac7922",
+   "name": "Spacer8",
+   "group": "ÉPÍTŐELEM",
+   "instanceCount": 4,
+   "props": [],
+   "variants": [
+    "Base"
+   ]
+  },
+  {
+   "id": "277cf647-4d61-2b5d-84c8-fbab3e439695",
+   "name": "Spacer16",
+   "group": "ÉPÍTŐELEM",
+   "instanceCount": 12,
+   "props": [],
+   "variants": [
+    "Base"
+   ]
+  },
+  {
+   "id": "94d4b532-2a0e-8f0f-0c1e-67b282d36712",
+   "name": "Csapat",
+   "group": "NAVIGÁCIÓ",
+   "instanceCount": 1,
+   "props": [],
+   "variants": [
+    "Base"
+   ]
+  },
+  {
+   "id": "373b1d1b-9e8e-4c22-0f76-d4ded61b9db9",
+   "name": "Együttműködések",
+   "group": "MARKETING",
+   "instanceCount": 1,
+   "props": [],
+   "variants": [
+    "Base"
+   ]
+  },
+  {
+   "id": "e97d3b48-c691-1e3a-1525-3e7f4c849ad9",
+   "name": "Versenyek - szereplések",
+   "group": "MARKETING",
+   "instanceCount": 1,
+   "props": [],
+   "variants": [
+    "Base"
+   ]
+  },
+  {
+   "id": "2ee4e402-881c-9da8-b67a-f9436cfe9cf6",
+   "name": "social blokk",
+   "group": "MARKETING",
+   "instanceCount": 0,
+   "props": [],
+   "variants": [
+    "Base"
+   ]
+  },
+  {
+   "id": "8accdbad-2f1a-d13f-f2d1-fb3d552995f9",
+   "name": "MÉDIA_BLOKK",
+   "group": "MARKETING",
+   "instanceCount": 1,
+   "props": [],
+   "variants": [
+    "Base"
+   ]
+  },
+  {
+   "id": "e926b227-7be3-70a1-006b-3b6c3eb6355c",
+   "name": "kapcsolat sziget",
+   "group": "MARKETING",
+   "instanceCount": 1,
+   "props": [],
+   "variants": [
+    "Base"
+   ]
+  },
+  {
+   "id": "c187d146-1cdd-553b-2dd9-9d6c9e4dadb7",
+   "name": "beecopedia_Ajanlo",
+   "group": "NAVIGÁCIÓ",
+   "instanceCount": 9,
+   "props": [],
+   "variants": [
+    "Base"
+   ]
+  },
+  {
+   "id": "260dba19-a4c5-3be4-ea7f-a16aa2fd1947",
+   "name": "BANNER - újdonság",
+   "group": "MARKETING",
+   "instanceCount": 6,
+   "props": [],
+   "variants": [
+    "Base"
+   ]
+  },
+  {
+   "id": "fe53a621-b892-0d06-4698-606f2f11e5df",
+   "name": "APP_FEATURE_BLOKK",
+   "group": null,
+   "instanceCount": 13,
+   "props": [],
+   "variants": [
+    "Base"
+   ]
+  },
+  {
+   "id": "53f370d6-0097-8392-41d7-af795dfd8cb0",
+   "name": "DOWNLOAD_BLOCK",
+   "group": "MARKETING",
+   "instanceCount": 93,
+   "props": [
+    "Variant:variant=base",
+    "Link 1:link (Google Play)",
+    "Image 1:image",
+    "Link 2:link (App Store)",
+    "Image 2:image",
+    "Image 3:image"
+   ],
+   "variants": [
+    "Base",
+    "ÖV",
+    "Balra",
+    "Áruházgombok telefonon is"
+   ],
+   "description": "Áruházgombok és QR-kód; telefonon egy „Töltsd le az appot” gomb a /app/letoltes oldalra."
+  },
+  {
+   "id": "77c9bc6a-df75-37a5-7821-189524e42988",
+   "name": "NAVBAR_MEGA",
+   "group": "NAVIGÁCIÓ",
+   "instanceCount": 0,
+   "props": [
+    "Variant:variant"
+   ],
+   "variants": [
+    "ALAP",
+    "WEBSHOP",
+    "LETOLTES"
+   ],
+   "description": "Nagy lenyílós navigáció (2026-09 terv), nincs használatban."
+  },
+  {
+   "id": "0002e012-1d38-3338-7004-f9cfaa43d880",
+   "name": "NAVBAR_REGI_BACKUP",
+   "group": "NAVIGÁCIÓ",
+   "instanceCount": 0,
+   "props": [
+    "Variant:variant"
+   ],
+   "variants": [
+    "ALAP",
+    "WEBSHOP",
+    "LETOLTES"
+   ],
+   "description": "2026-09-17 előtti navigáció biztonsági másolata, sehol nincs használva."
+  },
+  {
+   "id": "4bbe58cc-4ba9-7797-1dd0-0fd42d11c98d",
+   "name": "ROLUNK_VIZIO",
+   "group": "MARKETING",
+   "instanceCount": 1,
+   "props": [],
+   "variants": [
+    "Base"
+   ]
+  },
+  {
+   "id": "83a92f59-78d5-2b7b-a1eb-e829f7a8e9b6",
+   "name": "ROLUNK_ERTEKEK",
+   "group": "MARKETING",
+   "instanceCount": 0,
+   "props": [],
+   "variants": [
+    "Base"
+   ]
+  },
+  {
+   "id": "62f980b8-db94-ca75-cc99-a7161882898e",
+   "name": "CSAPAT_FOTOSLIDER",
+   "group": "MARKETING",
+   "instanceCount": 0,
+   "props": [],
+   "variants": [
+    "Base"
+   ]
+  },
+  {
+   "id": "8eb38c4b-2278-3b97-c382-2cb50492d4ca",
+   "name": "NAVBAR_OT_AJTO",
+   "group": "NAVIGÁCIÓ",
+   "instanceCount": 71,
+   "props": [
+    "Variant:variant",
+    "Vissza link:link=/",
+    "Gomb szöveg:string=App letöltése",
+    "Gomb link:link=/app/letoltes",
+    "Vissza szöveg:string",
+    "Egyedi vissza szöveg:boolean=false",
+    "Alap vissza szöveg:boolean=true",
+    "EN gomb:boolean=false"
+   ],
+   "variants": [
+    "Base",
+    "Egyszerű",
+    "Webshop"
+   ],
+   "description": "Öt ajtó navbar (2026-10-14); CSS+JS a saját embedjében."
+  },
+  {
+   "id": "31f70823-de1d-bba6-2378-48e1cdcfdf78",
+   "name": "LABLEC_ZARO",
+   "group": "NAVIGÁCIÓ",
+   "instanceCount": 72,
+   "props": [
+    "Variant:variant",
+    "Magyar alsó sáv:boolean=true",
+    "Angol alsó sáv:boolean=false"
+   ],
+   "variants": [
+    "Base",
+    "Egyszerű",
+    "Főoldal"
+   ],
+   "description": "Záró jelenet lábléc: domb, letöltés, hírlevél-feliratkozás, linksorok, közösségi ikonok."
+  },
+  {
+   "id": "cdfb35c0-e352-6c29-76b4-fc2abedce5a9",
+   "name": "DS · Szakmai partnerek",
+   "group": "Web DS",
+   "instanceCount": 7,
+   "props": [],
+   "variants": [
+    "Base"
+   ]
+  },
+  {
+   "id": "ac7611cf-d666-f84b-d349-16271a460e0b",
+   "name": "DS · Csatlakozz a rajhoz",
+   "group": "Web DS",
+   "instanceCount": 1,
+   "props": [],
+   "variants": [
+    "Base"
+   ]
+  },
+  {
+   "id": "18b953bc-5dbc-c820-52fc-b872c83459cb",
+   "name": "DS · Ajánlatkérés",
+   "group": "Web DS",
+   "instanceCount": 19,
+   "props": [],
+   "variants": [
+    "Base"
+   ],
+   "description": "B2B ajánlatkérő szekció natív űrlappal; horgony #ajanlatkeres"
+  },
+  {
+   "id": "4a8cf67e-8a4c-11c0-c7b0-d9ee058d623c",
+   "name": "DS · Céges ajánlatok",
+   "group": "Web DS",
+   "instanceCount": 0,
+   "props": [],
+   "variants": [
+    "Base"
+   ]
+  },
+  {
+   "id": "cb9fa756-68f8-f437-f703-a87c224a7b00",
+   "name": "DS · Utak",
+   "group": "Web DS",
+   "instanceCount": 8,
+   "props": [
+    "Mutat: HR és csapatépítés:boolean=true",
+    "Mutat: ESG:boolean=true",
+    "Mutat: Marketing:boolean=true",
+    "Mutat: Zöld bolt, KKV:boolean=true",
+    "Mutat: Önkormányzat:boolean=true"
+   ],
+   "variants": [
+    "Base"
+   ]
+  },
+  {
+   "id": "cb52f5f8-c216-ccd5-1b82-24411269ccfc",
+   "name": "DS · Morzsamenü",
+   "group": "Web DS",
+   "instanceCount": 42,
+   "props": [
+    "Középső szint:textContent",
+    "Középső link:link",
+    "Középső szint látszik:boolean=true",
+    "Oldal neve:textContent",
+    "Második szint:textContent",
+    "Második link:link",
+    "Második szint látszik:boolean=false"
+   ],
+   "variants": [
+    "Base"
+   ]
+  },
+  {
+   "id": "d90a6abf-dd67-c4e6-c073-775f80c2694a",
+   "name": "DS · Velük dolgoztunk",
+   "group": "Web DS",
+   "instanceCount": 11,
+   "props": [
+    "Variant:variant",
+    "Cím:textContent"
+   ],
+   "variants": [
+    "Vegyes",
+    "Nagyvállalatok",
+    "Önkormányzatok",
+    "Kuponpartnerek"
+   ]
+  },
+  {
+   "id": "3c90afc8-1d53-ebc7-228a-020a939b8640",
+   "name": "DS · GYIK tovább",
+   "group": "Web DS",
+   "instanceCount": 26,
+   "props": [],
+   "variants": [
+    "Base"
+   ]
+  },
+  {
+   "id": "59461a08-cce1-8595-017b-3759be535a96",
+   "name": "Social_small blokk",
+   "group": null,
+   "instanceCount": 1,
+   "props": [
+    "Image 1..6:image",
+    "Text 1,2:textContent",
+    "Link 1..5:link (közösségi csatornák)"
+   ],
+   "variants": [
+    "Base"
+   ]
+  },
+  {
+   "id": "ad993b5e-bdbd-a8e3-169e-0fbe16aaf0a7",
+   "name": "DS · Domb",
+   "group": "Web DS",
+   "instanceCount": 309,
+   "props": [
+    "Variant:variant"
+   ],
+   "variants": [
+    "Krém",
+    "Fehér",
+    "Halványzöld",
+    "Vaj",
+    "Zöld",
+    "Sötét"
+   ],
+   "description": "Domb-elválasztó; a változat a KÖVETKEZŐ szekció színe. Mobilon 40 px, máshol 56 px; aria-hidden."
+  },
+  {
+   "id": "e74780a9-bafd-0eef-ba0d-2caac02bcf7d",
+   "name": "DS · Velük dolgoztunk · Nagyvállalatok",
+   "group": "Web DS",
+   "instanceCount": 2,
+   "props": [],
+   "variants": [
+    "Base"
+   ]
+  },
+  {
+   "id": "e3bff70b-4460-0ea0-f7e9-8598064ff13a",
+   "name": "DS · Fotósor vezérlő",
+   "group": "Web DS",
+   "instanceCount": 30,
+   "props": [],
+   "variants": [
+    "Base"
+   ],
+   "description": "A beecoFotosor szkript kezeli"
+  },
+  {
+   "id": "18603966-8b77-9ab5-1895-5cddc4e14f4b",
+   "name": "DS · Számok",
+   "group": "Web DS",
+   "instanceCount": 3,
+   "props": [
+    "Szám 1..6 érték:string",
+    "Szám 1..6 felirat:string",
+    "Források:string",
+    "Link felirata:string",
+    "Link célja:link"
+   ],
+   "variants": [
+    "Base"
+   ]
+  },
+  {
+   "id": "e34730c2-0a8f-aeed-bbec-5e89a13e7d7d",
+   "name": "DS · Választó",
+   "group": "Web DS",
+   "instanceCount": 1,
+   "props": [
+    "Csempe 1..6 cím:string",
+    "Csempe 1..6 alcím:string",
+    "Csempe 1..6 link:link"
+   ],
+   "variants": [
+    "Base"
+   ]
+  },
+  {
+   "id": "b4d9cdd6-8f03-9e66-069b-d31ac50a6d3e",
+   "name": "DS · B2B feliratkozás",
+   "group": "Web DS",
+   "instanceCount": 17,
+   "props": [],
+   "variants": [
+    "Base"
+   ],
+   "description": "Natív Webflow-űrlap: B2B_FELIRATKOZAS"
+  },
+  {
+   "id": "96a96302-3999-4e1f-a655-23fc1d4aa55f",
+   "name": "DS · Szekciófej",
+   "group": "Web DS",
+   "instanceCount": 148,
+   "props": [
+    "Variant:variant",
+    "Címke:textContent",
+    "Cím:textContent",
+    "Bevezető:textContent",
+    "Címke látszik:boolean=true",
+    "Bevezető látszik:boolean=true"
+   ],
+   "variants": [
+    "Világos háttér",
+    "Sötét háttér"
+   ]
+  },
+  {
+   "id": "ef6762a3-cbeb-9948-b80c-263095d2a4d0",
+   "name": "DS · Gomb",
+   "group": "Web DS",
+   "instanceCount": 2,
+   "props": [
+    "Variant:variant",
+    "Felirat:textContent",
+    "Link:link=/app/letoltes",
+    "Mérési címke:string (data-app-cta)"
+   ],
+   "variants": [
+    "Elsődleges",
+    "Másodlagos"
+   ]
+  },
+  {
+   "id": "0951b307-2dd7-06cb-f1d9-b7da79410404",
+   "name": "DS · App letöltés",
+   "group": "Web DS",
+   "instanceCount": 10,
+   "props": [
+    "Variant:variant",
+    "Címke:textContent",
+    "Cím:textContent",
+    "Szöveg:textContent",
+    "Slot"
+   ],
+   "variants": [
+    "Halványzöld",
+    "Fehér",
+    "Krém"
+   ]
+  },
+  {
+   "id": "066156dc-911c-d3b8-e189-fad56e1e5c55",
+   "name": "DS · GYIK",
+   "group": "Web DS",
+   "instanceCount": 19,
+   "props": [
+    "Variant:variant",
+    "Címke:textContent",
+    "Cím:textContent",
+    "Bevezető:textContent",
+    "Slot x2",
+    "Címke látszik:boolean=true",
+    "Bevezető látszik:boolean=true"
+   ],
+   "variants": [
+    "Fehér",
+    "Krém",
+    "Halványzöld"
+   ]
+  },
+  {
+   "id": "abcb65a8-4709-5d8e-1787-b39649dadeb9",
+   "name": "DS · Lépések",
+   "group": "Web DS",
+   "instanceCount": 14,
+   "props": [
+    "1..4. cím:textContent",
+    "1..4. szöveg:textContent",
+    "4. lépés látszik:boolean=true"
+   ],
+   "variants": [
+    "Base"
+   ]
+  },
+  {
+   "id": "8821a69d-e2dc-6a62-2281-5f39eca5ae1d",
+   "name": "DS · Kártya",
+   "group": "Web DS",
+   "instanceCount": 62,
+   "props": [
+    "Cím:textContent",
+    "Szöveg:textContent",
+    "Piktogram:image",
+    "Piktogram leírása:altText",
+    "Piktogram látszik:boolean=true"
+   ],
+   "variants": [
+    "Base"
+   ],
+   "description": "Álló kártya: 4 px sarok, 2 px keret, árnyék nélkül."
+  },
+  {
+   "id": "8d61b136-2043-8021-9275-ea119f69898e",
+   "name": "DS · Kártyarács",
+   "group": "Web DS",
+   "instanceCount": 13,
+   "props": [
+    "Variant:variant",
+    "Slot"
+   ],
+   "variants": [
+    "Három oszlop",
+    "Két oszlop",
+    "Négy oszlop"
+   ]
+  },
+  {
+   "id": "655da44b-36dc-9130-48cb-d80d6f1c9953",
+   "name": "DS · Fotósor",
+   "group": "Web DS",
+   "instanceCount": 9,
+   "props": [
+    "Slot",
+    "Leírás:string (aria-label)"
+   ],
+   "variants": [
+    "Base"
+   ]
+  },
+  {
+   "id": "9b682fa3-0643-33e3-1edf-18ffc1adbfae",
+   "name": "DS · Nyitó",
+   "group": "Web DS",
+   "instanceCount": 4,
+   "props": [
+    "Variant:variant",
+    "Slot x6 (Morzsa, Cím, Gombok, Chipek, Kép, Domb)",
+    "Címke:textContent",
+    "Címke látszik:boolean=true",
+    "Bevezető:textContent",
+    "Bevezető látszik:boolean=true",
+    "Morzsa látszik:boolean=false",
+    "Chipek látszanak:boolean=true",
+    "Horgony:id"
+   ],
+   "variants": [
+    "Vaj",
+    "Fehér",
+    "Krém"
+   ]
+  },
+  {
+   "id": "7647f1a3-ceff-6861-7a7d-426fc165ec3f",
+   "name": "DS · Cikk-kártya",
+   "group": "Web DS",
+   "instanceCount": 13,
+   "props": [
+    "Kép:image",
+    "Kép leírása:altText=inherit",
+    "Cím:textContent",
+    "Leírás:textContent",
+    "Felirat:textContent",
+    "Link:link",
+    "Leírás látszik:boolean=true"
+   ],
+   "variants": [
+    "Base"
+   ]
+  },
+  {
+   "id": "261bf2bf-7e1c-2ca2-72f9-5f28aef3814a",
+   "name": "DS · Appképernyő",
+   "group": "Web DS",
+   "instanceCount": 1,
+   "props": [
+    "1..3. képernyő:image",
+    "1..3. képernyő leírása:altText",
+    "Funkciócímke:boolean=false",
+    "Funkció neve:textContent",
+    "Funkció alcíme:textContent",
+    "Piktogram:image"
+   ],
+   "variants": [
+    "Base"
+   ]
+  },
+  {
+   "id": "54e97f31-3d73-4768-cd74-1cab18955733",
+   "name": "DS · Méh",
+   "group": "Web DS",
+   "instanceCount": 1,
+   "props": [],
+   "variants": [
+    "Base"
+   ],
+   "description": "Szuperhős méh díszkép (alt=\"\"), szekciónként legfeljebb egy."
+  }
+ ]
+}

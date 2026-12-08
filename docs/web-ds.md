@@ -9,6 +9,7 @@ A [weboldal.md](weboldal.md) (tokenek → Webflow-változók, publikálási szab
 
 | Mit keresel | Hol |
 |---|---|
+| **A web DS fő forrása** (elemek mindkét családban, 35 mintaszekció három nézetben, hátterek, mozgás és betöltés, SEO, AISEO, megosztókép, Webflow-leltár) | [weboldal/web-ds/ds/](../weboldal/web-ds/ds/README.md) (`python3 weboldal/web-ds/ds/epit.py --check`) |
 | Szabályok, atomok, organizmusok, sablonok | ez a lap |
 | Gépi mérés egy publikált oldalon | `weboldal/web-ds/teszt/ds-lint.cjs` |
 | Organizmus-könyvtár új oldal generálásához | `weboldal/web-ds/organisms.py` (`python3 weboldal/web-ds/organisms.py --demo`) |

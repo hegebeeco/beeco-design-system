@@ -1,0 +1,771 @@
+{
+ "_leiras": "Mintaszekciók (organizmusok) a tesztcímről mérve, három nézetben. kep: melyik oldal hányadik szekciója (weboldal/web-ds/teszt/szekciokep.cjs sorrendje); az epit.py --kepek ebből készíti a kepek/<id>-<nezet>.webp fájlokat. webflow: komponens (név + azonosító a docs/web-ds.md 9. fejezetéből), natív (Webflow-elemek DS-osztályokkal) vagy embed. A tablet 768 px, ezért a ds- családban a ≤991 px szabályai, a fo- családban a ≤1000 px konténerszabályok érvényesek rá.",
+ "nezetek": {
+  "asztal": {
+   "szelesseg": 1440,
+   "kep": 960
+  },
+  "tablet": {
+   "szelesseg": 768,
+   "kep": 512
+  },
+  "mobil": {
+   "szelesseg": 390,
+   "kep": 390
+  }
+ },
+ "szekciok": [
+  {
+   "id": "fo-hero",
+   "csalad": "fo",
+   "nev": "Nyitó letöltéssel",
+   "mire": "a főoldal-család első képernyője: ígéret, áruházgombok, QR, telefonkép váltóval",
+   "webflow": "natív (fo-hero, fo-racs, fo-cta, fo-bolt) + embed CSS + fo.js",
+   "hatter": "zold",
+   "kep": {
+    "oldal": "fooldal",
+    "sorrend": 1
+   },
+   "reszponziv": {
+    "asztal": "két oszlop: szöveg és telefon",
+    "tablet": "két oszlop marad, kisebb telefon",
+    "mobil": "egy oszlop, a QR rejtve, egygombos letöltés az eszköz áruházába (fo-egygomb)"
+   },
+   "oldalak": [
+    "/",
+    "/app/letoltes"
+   ],
+   "statusz": "hivatalos"
+  },
+  {
+   "id": "fo-most-fut",
+   "csalad": "fo",
+   "nev": "Kampánysáv („Most fut”)",
+   "mire": "az aktuális kampány egy sorban, pulzáló pöttyel",
+   "webflow": "natív (fo-bansav, fo-banner) + embed",
+   "hatter": "feher",
+   "kep": {
+    "oldal": "fooldal",
+    "sorrend": 2
+   },
+   "reszponziv": {
+    "asztal": "egy sor: ikon, szöveg, gomb",
+    "tablet": "egy sor",
+    "mobil": "a gomb a szöveg alá törik"
+   },
+   "oldalak": [
+    "/",
+    "/app/letoltes"
+   ],
+   "statusz": "hivatalos"
+  },
+  {
+   "id": "fo-kov",
+   "csalad": "fo",
+   "nev": "Így működik (kör)",
+   "mire": "három lépés körben a következő lépéshez",
+   "webflow": "natív (fo-kor, fo-lepesek) + embed",
+   "hatter": "feher",
+   "kep": {
+    "oldal": "fooldal",
+    "sorrend": 3
+   },
+   "reszponziv": {
+    "asztal": "kör, középen a telefon",
+    "tablet": "kör",
+    "mobil": "a kör listává alakul"
+   },
+   "oldalak": [
+    "/",
+    "/app/letoltes"
+   ],
+   "statusz": "hivatalos"
+  },
+  {
+   "id": "fo-megertes",
+   "csalad": "fo",
+   "nev": "Funkcióblokk (megértés, cselekvés, jutalom)",
+   "mire": "egy témakör funkciói: funkcióváltó + appképernyő; háromszor ismétlődik, váltakozó háttérrel és oldallal",
+   "webflow": "natív (fo-ketto, fo-ford, fo-fv) + embed",
+   "hatter": "zold",
+   "kep": {
+    "oldal": "fooldal",
+    "sorrend": 4
+   },
+   "reszponziv": {
+    "asztal": "két oszlop, a fo-ford tükrözi",
+    "tablet": "két oszlop",
+    "mobil": "egy oszlop, a telefon a szöveg alatt"
+   },
+   "oldalak": [
+    "/",
+    "/app/letoltes"
+   ],
+   "statusz": "hivatalos"
+  },
+  {
+   "id": "fo-osszegzes",
+   "csalad": "fo",
+   "nev": "Összegző letöltés",
+   "mire": "a funkciók után egy mondat és a letöltés",
+   "webflow": "natív (fo-ossz) + embed",
+   "hatter": "feher",
+   "kep": {
+    "oldal": "fooldal",
+    "sorrend": 7
+   },
+   "reszponziv": {
+    "asztal": "két oszlop",
+    "tablet": "két oszlop",
+    "mobil": "egy oszlop"
+   },
+   "oldalak": [
+    "/"
+   ],
+   "statusz": "hivatalos"
+  },
+  {
+   "id": "fo-szamok",
+   "csalad": "fo",
+   "nev": "Számok",
+   "mire": "hatás számokkal, forrással; sötét szekció",
+   "webflow": "natív (fo-szam, fo-szamok) + fo.js számláló",
+   "hatter": "sotet",
+   "kep": {
+    "oldal": "fooldal",
+    "sorrend": 8
+   },
+   "reszponziv": {
+    "asztal": "számsor egy sorban",
+    "tablet": "3 szám egy sorban, alatta partnerlogók",
+    "mobil": "egy oszlop"
+   },
+   "oldalak": [
+    "/"
+   ],
+   "statusz": "hivatalos"
+  },
+  {
+   "id": "fo-partnerek",
+   "csalad": "fo",
+   "nev": "Partnerek (logósor)",
+   "mire": "bizalom: partnerlogók, lenyitható",
+   "webflow": "natív (fo-logosor) + fo.js",
+   "hatter": "feher",
+   "kep": {
+    "oldal": "fooldal",
+    "sorrend": 10
+   },
+   "reszponziv": {
+    "asztal": "egy sor, 5 logó + több",
+    "tablet": "egy sor",
+    "mobil": "3 logó + több"
+   },
+   "oldalak": [
+    "/"
+   ],
+   "statusz": "hivatalos"
+  },
+  {
+   "id": "fo-merre",
+   "csalad": "fo",
+   "nev": "Merre tovább?",
+   "mire": "útválasztó csempék célcsoportonként",
+   "webflow": "natív (fo-utak, fo-ut) + embed",
+   "hatter": "zold",
+   "kep": {
+    "oldal": "fooldal",
+    "sorrend": 11
+   },
+   "reszponziv": {
+    "asztal": "csempesor",
+    "tablet": "4 csempe egy sorban",
+    "mobil": "egy oszlop"
+   },
+   "oldalak": [
+    "/"
+   ],
+   "statusz": "hivatalos"
+  },
+  {
+   "id": "fo-velemenyek",
+   "csalad": "fo",
+   "nev": "Vélemények",
+   "mire": "áruházi értékelések vízszintesen görgetve, lapozóval",
+   "webflow": "natív (fo-vel-fej, fo-velemenyek) + embed",
+   "hatter": "zold",
+   "kep": {
+    "oldal": "fooldal",
+    "sorrend": 12
+   },
+   "reszponziv": {
+    "asztal": "görgethető sor, lapozógombok",
+    "tablet": "görgethető sor, 2 kártya látszik",
+    "mobil": "görgethető sor, egy kártya látszik"
+   },
+   "oldalak": [
+    "/",
+    "/app/letoltes"
+   ],
+   "statusz": "hivatalos"
+  },
+  {
+   "id": "fo-kozosseg",
+   "csalad": "fo",
+   "nev": "Közösség (fotók)",
+   "mire": "polaroid fotók képnézegetővel",
+   "webflow": "natív (fo-fotok, fo-polaroid) + fo.js képnéző",
+   "hatter": "feher",
+   "kep": {
+    "oldal": "fooldal",
+    "sorrend": 13
+   },
+   "reszponziv": {
+    "asztal": "fotórács",
+    "tablet": "4 oszlopos fotórács",
+    "mobil": "két oszlop"
+   },
+   "oldalak": [
+    "/"
+   ],
+   "statusz": "hivatalos"
+  },
+  {
+   "id": "fo-gyik",
+   "csalad": "fo",
+   "nev": "GYIK (DS · GYIK)",
+   "mire": "a meglévő natív DS-szekció a főoldalon",
+   "webflow": "komponens: DS · GYIK (066156dc-911c-d3b8-e189-fad56e1e5c55)",
+   "hatter": "feher",
+   "kep": {
+    "oldal": "fooldal",
+    "sorrend": 14
+   },
+   "reszponziv": {
+    "asztal": "fej balra, kérdések jobbra",
+    "tablet": "egy oszlop",
+    "mobil": "egy oszlop"
+   },
+   "oldalak": [
+    "/",
+    "/app/letoltes"
+   ],
+   "statusz": "hivatalos"
+  },
+  {
+   "id": "fo-letoltes",
+   "csalad": "fo",
+   "nev": "Záró letöltés",
+   "mire": "utolsó ajánlat: letöltés, QR, gördülő kérdések",
+   "webflow": "natív (fo-zaro, fo-kerdesek) + embed",
+   "hatter": "vaj",
+   "kep": {
+    "oldal": "fooldal",
+    "sorrend": 15
+   },
+   "reszponziv": {
+    "asztal": "két oszlop",
+    "tablet": "két oszlop",
+    "mobil": "egy oszlop, egygombos letöltés"
+   },
+   "oldalak": [
+    "/",
+    "/app/letoltes"
+   ],
+   "statusz": "hivatalos",
+   "megjegyzes": "Hiba (mérve 2026-12-08, 390 px, csökkentett mozgás): a gördülő kérdés-címkék statikus listaként rácsúsznak a H2-re. Javítás a fo.css-ben és a Webflow-embedben (4. lépés)."
+  },
+  {
+   "id": "fo-beebolt",
+   "csalad": "fo",
+   "nev": "beebolt",
+   "mire": "termékkártyák a webshopból",
+   "webflow": "natív (fo-bolt-fej, fo-termekek) + embed",
+   "hatter": "vaj",
+   "kep": {
+    "oldal": "fooldal",
+    "sorrend": 16
+   },
+   "reszponziv": {
+    "asztal": "termékrács",
+    "tablet": "termékrács",
+    "mobil": "egy oszlop: szöveg, alatta a termékek vízszintesen görgethető sorban"
+   },
+   "oldalak": [
+    "/"
+   ],
+   "statusz": "hivatalos"
+  },
+  {
+   "id": "ds-nyito",
+   "csalad": "ds",
+   "nev": "Nyitó (DS · Nyitó)",
+   "mire": "aloldal első képernyője: morzsa, H1, lead, gombok, chipek, kép vagy fotósor",
+   "webflow": "komponens: DS · Nyitó (9b682fa3-0643-33e3-1edf-18ffc1adbfae)",
+   "hatter": "vaj",
+   "kep": {
+    "oldal": "beecopedia",
+    "sorrend": 1
+   },
+   "reszponziv": {
+    "asztal": "két oszlop: szöveg és kép",
+    "tablet": "egy oszlop (≤991), a kép a szöveg alatt",
+    "mobil": "egy oszlop, 56 px térköz"
+   },
+   "oldalak": [
+    "/beecopedia",
+    "/szolgaltatas/*",
+    "/rolunk/*"
+   ],
+   "statusz": "hivatalos"
+  },
+  {
+   "id": "ds-bizalom",
+   "csalad": "ds",
+   "nev": "Logósáv (DS · Velük dolgoztunk)",
+   "mire": "bizalom a nyitó alatt, a közönség szerinti logócsoporttal",
+   "webflow": "komponens: DS · Velük dolgoztunk (d90a6abf-dd67-c4e6-c073-775f80c2694a)",
+   "hatter": "feher",
+   "kep": {
+    "oldal": "madarraj",
+    "sorrend": 2
+   },
+   "reszponziv": {
+    "asztal": "egy sor",
+    "tablet": "4 oszlop",
+    "mobil": "2 oszlop (≤479)"
+   },
+   "oldalak": [
+    "/szolgaltatas/*"
+   ],
+   "statusz": "hivatalos"
+  },
+  {
+   "id": "ds-kartyaracs",
+   "csalad": "ds",
+   "nev": "Kártyarács szekciófejjel",
+   "mire": "3 álló kártya egy kérdésre (gond, megoldás, haszon)",
+   "webflow": "komponens: DS · Szekciófej + DS · Kártyarács (8d61b136-2043-8021-9275-ea119f69898e: Három, Két, Négy oszlop) + DS · Kártya",
+   "hatter": "feher",
+   "kep": {
+    "oldal": "work",
+    "sorrend": 2
+   },
+   "reszponziv": {
+    "asztal": "3 oszlop",
+    "tablet": "1 oszlop (ds-harom ≤991)",
+    "mobil": "1 oszlop"
+   },
+   "oldalak": [
+    "/szolgaltatas/*"
+   ],
+   "statusz": "hivatalos",
+   "megjegyzes": "Tablet: 991 px alatt egy oszlop (ds-harom); lásd a ds-cikkek megjegyzését."
+  },
+  {
+   "id": "ds-tartalomsor",
+   "csalad": "ds",
+   "nev": "Tartalomsor (kép + szöveg + gomb)",
+   "mire": "egy téma képpel és egy gombbal; tömör szekció, váltakozó háttér",
+   "webflow": "natív (ds-szekcio-tomor, ds-ketto) – organisms.py feature_row()",
+   "hatter": "feher",
+   "kep": {
+    "oldal": "beecopedia",
+    "sorrend": 2
+   },
+   "reszponziv": {
+    "asztal": "két oszlop, váltakozó oldal",
+    "tablet": "egy oszlop",
+    "mobil": "egy oszlop, kép felül"
+   },
+   "oldalak": [
+    "/beecopedia"
+   ],
+   "statusz": "hivatalos"
+  },
+  {
+   "id": "ds-cikkek",
+   "csalad": "ds",
+   "nev": "Cikk-kártyák (CMS-lista)",
+   "mire": "kattintható kártyák a gyűjteményből, „Az összes” linkkel",
+   "webflow": "komponens: DS · Cikk-kártya (7647f1a3-ceff-6861-7a7d-426fc165ec3f) Collection Listben",
+   "hatter": "feher",
+   "kep": {
+    "oldal": "beecopedia",
+    "sorrend": 8
+   },
+   "reszponziv": {
+    "asztal": "3 oszlop",
+    "tablet": "1 oszlop",
+    "mobil": "1 oszlop"
+   },
+   "oldalak": [
+    "/beecopedia",
+    "/rolunk/hatasunk"
+   ],
+   "statusz": "hivatalos",
+   "megjegyzes": "Tablet: a ds-harom 991 px alatt egy oszlop, így a kártyák nagy képpel egymás alá kerülnek. Javaslat: 768–991 px között 2 oszlop."
+  },
+  {
+   "id": "ds-funkciok",
+   "csalad": "ds",
+   "nev": "Funkciókártyák piktogrammal",
+   "mire": "linkes kártyák az app funkcióihoz",
+   "webflow": "natív (ds-harom, ds-kartya, ds-kartya-piko)",
+   "hatter": "krem",
+   "kep": {
+    "oldal": "beecopedia",
+    "sorrend": 10
+   },
+   "reszponziv": {
+    "asztal": "3 oszlop",
+    "tablet": "1 oszlop",
+    "mobil": "1 oszlop"
+   },
+   "oldalak": [
+    "/beecopedia"
+   ],
+   "statusz": "hivatalos"
+  },
+  {
+   "id": "ds-appsor",
+   "csalad": "ds",
+   "nev": "Appképernyők sora",
+   "mire": "valódi appképernyők telefonkeretben, felirattal",
+   "webflow": "natív (ds-negy ds-appsor, ds-appkep)",
+   "hatter": "feher",
+   "kep": {
+    "oldal": "madarraj",
+    "sorrend": 4
+   },
+   "reszponziv": {
+    "asztal": "4 oszlop",
+    "tablet": "2 oszlop",
+    "mobil": "2 oszlop"
+   },
+   "oldalak": [
+    "/szolgaltatas/*"
+   ],
+   "statusz": "hivatalos"
+  },
+  {
+   "id": "ds-lepesek",
+   "csalad": "ds",
+   "nev": "Lépések (DS · Lépések)",
+   "mire": "„Így működik” 3–4 lépésben",
+   "webflow": "komponens: DS · Lépések (abcb65a8-4709-5d8e-1787-b39649dadeb9)",
+   "hatter": "zold",
+   "kep": {
+    "oldal": "madarraj",
+    "sorrend": 6
+   },
+   "reszponziv": {
+    "asztal": "4 oszlop",
+    "tablet": "2 oszlop",
+    "mobil": "1 oszlop"
+   },
+   "oldalak": [
+    "/szolgaltatas/*",
+    "/app/kuponok"
+   ],
+   "statusz": "hivatalos"
+  },
+  {
+   "id": "ds-fotosor",
+   "csalad": "ds",
+   "nev": "Fotósor (DS · Fotósor)",
+   "mire": "saját fotók vízszintesen, vezérlővel",
+   "webflow": "komponens: DS · Fotósor (655da44b-36dc-9130-48cb-d80d6f1c9953) + DS · Fotósor vezérlő",
+   "hatter": "feher",
+   "kep": {
+    "oldal": "work",
+    "sorrend": 6
+   },
+   "reszponziv": {
+    "asztal": "3 kép látszik",
+    "tablet": "2 kép látszik",
+    "mobil": "1 kép, húzható"
+   },
+   "oldalak": [
+    "/szolgaltatas/*"
+   ],
+   "statusz": "hivatalos"
+  },
+  {
+   "id": "ds-szamok",
+   "csalad": "ds",
+   "nev": "Számok (DS · Számok)",
+   "mire": "6 szám felirattal és forrássorral; sötét",
+   "webflow": "komponens: DS · Számok (18603966-8b77-9ab5-1895-5cddc4e14f4b)",
+   "hatter": "sotet",
+   "kep": {
+    "oldal": "hatasunk",
+    "sorrend": 2
+   },
+   "reszponziv": {
+    "asztal": "3 oszlop",
+    "tablet": "2 oszlop",
+    "mobil": "1 oszlop (≤479)"
+   },
+   "oldalak": [
+    "/rolunk",
+    "/rolunk/hatasunk",
+    "/sajto"
+   ],
+   "statusz": "hivatalos"
+  },
+  {
+   "id": "ds-jelentes",
+   "csalad": "ds",
+   "nev": "Hatásjelentés (B2B)",
+   "mire": "mit kap a megrendelő: grafikon, tábla, dashboard-kép",
+   "webflow": "natív (ds-jelentes, ds-grafikon)",
+   "hatter": "sotet",
+   "kep": {
+    "oldal": "work",
+    "sorrend": 8
+   },
+   "reszponziv": {
+    "asztal": "két oszlop",
+    "tablet": "két oszlop marad",
+    "mobil": "egy oszlop"
+   },
+   "oldalak": [
+    "/szolgaltatas/beeco-at-work"
+   ],
+   "statusz": "hivatalos"
+  },
+  {
+   "id": "ds-csomagok",
+   "csalad": "ds",
+   "nev": "Csomagok",
+   "mire": "2–3 ajánlat, a kiemelt mézszínű",
+   "webflow": "natív (ds-csomagok, ds-csomag)",
+   "hatter": "krem",
+   "kep": {
+    "oldal": "madarraj",
+    "sorrend": 7
+   },
+   "reszponziv": {
+    "asztal": "3 oszlop",
+    "tablet": "1 oszlop",
+    "mobil": "1 oszlop"
+   },
+   "oldalak": [
+    "/szolgaltatas/*"
+   ],
+   "statusz": "hivatalos"
+  },
+  {
+   "id": "ds-eset",
+   "csalad": "ds",
+   "nev": "Eset grafikonnal és fotósorral",
+   "mire": "egy kampány eredménye: szöveg, számgrafikon, fotók",
+   "webflow": "natív (ds-eset, ds-grafikon) + DS · Fotósor",
+   "hatter": "feher",
+   "kep": {
+    "oldal": "hatasunk",
+    "sorrend": 3
+   },
+   "reszponziv": {
+    "asztal": "két oszlop",
+    "tablet": "egy oszlop",
+    "mobil": "egy oszlop"
+   },
+   "oldalak": [
+    "/rolunk/hatasunk"
+   ],
+   "statusz": "hivatalos"
+  },
+  {
+   "id": "ds-dijak",
+   "csalad": "ds",
+   "nev": "Díjak idővonalon",
+   "mire": "elismerések évszámmal",
+   "webflow": "natív (ds-ido, ds-dij)",
+   "hatter": "krem",
+   "kep": {
+    "oldal": "hatasunk",
+    "sorrend": 4
+   },
+   "reszponziv": {
+    "asztal": "két oszlop",
+    "tablet": "egy oszlop",
+    "mobil": "egy oszlop"
+   },
+   "oldalak": [
+    "/rolunk/hatasunk"
+   ],
+   "statusz": "hivatalos"
+  },
+  {
+   "id": "ds-sajto",
+   "csalad": "ds",
+   "nev": "Sajtó",
+   "mire": "cikkek kártyán + sajtó-logósor",
+   "webflow": "natív (ds-logosor-sajto, ds-kartya)",
+   "hatter": "zold",
+   "kep": {
+    "oldal": "hatasunk",
+    "sorrend": 5
+   },
+   "reszponziv": {
+    "asztal": "3 kártya, logósor",
+    "tablet": "1 oszlop",
+    "mobil": "1 oszlop"
+   },
+   "oldalak": [
+    "/rolunk/hatasunk"
+   ],
+   "statusz": "hivatalos"
+  },
+  {
+   "id": "ds-partnerek",
+   "csalad": "ds",
+   "nev": "Szakmai partnerek",
+   "mire": "egyetemek, szövetségek logói",
+   "webflow": "komponens: DS · Szakmai partnerek (cdfb35c0-e352-6c29-76b4-fc2abedce5a9)",
+   "hatter": "krem",
+   "kep": {
+    "oldal": "madarraj",
+    "sorrend": 9
+   },
+   "reszponziv": {
+    "asztal": "egy sor",
+    "tablet": "4 oszlop",
+    "mobil": "2–3 oszlop"
+   },
+   "oldalak": [
+    "/szolgaltatas/*",
+    "/rolunk/*"
+   ],
+   "statusz": "hivatalos"
+  },
+  {
+   "id": "ds-gyik",
+   "csalad": "ds",
+   "nev": "GYIK (DS · GYIK)",
+   "mire": "4–6 kérdés lenyitható, „Az összes kérdés” link",
+   "webflow": "komponens: DS · GYIK (066156dc-911c-d3b8-e189-fad56e1e5c55)",
+   "hatter": "feher",
+   "kep": {
+    "oldal": "work",
+    "sorrend": 12
+   },
+   "reszponziv": {
+    "asztal": "fej balra, kérdések jobbra",
+    "tablet": "egy oszlop",
+    "mobil": "egy oszlop"
+   },
+   "oldalak": [
+    "minden aloldal"
+   ],
+   "statusz": "hivatalos"
+  },
+  {
+   "id": "ds-app-cta",
+   "csalad": "ds",
+   "nev": "App letöltés (DS · App letöltés)",
+   "mire": "lakossági oldal záró ajánlata: áruházgombok, QR, appkép",
+   "webflow": "komponens: DS · App letöltés (0951b307-2dd7-06cb-f1d9-b7da79410404)",
+   "hatter": "zold",
+   "kep": {
+    "oldal": "beecopedia",
+    "sorrend": 11
+   },
+   "reszponziv": {
+    "asztal": "két oszlop",
+    "tablet": "egy oszlop, a telefon a szöveg alatt",
+    "mobil": "egy oszlop, csak a letöltés gomb (QR rejtve)"
+   },
+   "oldalak": [
+    "minden lakossági aloldal"
+   ],
+   "statusz": "hivatalos"
+  },
+  {
+   "id": "ds-utak",
+   "csalad": "ds",
+   "nev": "Kapcsolódó szolgáltatások (DS · Utak)",
+   "mire": "a sales-rendszer többi útja, a saját kártya rejtve",
+   "webflow": "komponens: DS · Utak (cb9fa756-68f8-f437-f703-a87c224a7b00)",
+   "hatter": "sotet",
+   "kep": {
+    "oldal": "work",
+    "sorrend": 13
+   },
+   "reszponziv": {
+    "asztal": "3 oszlop",
+    "tablet": "1 oszlop",
+    "mobil": "1 oszlop"
+   },
+   "oldalak": [
+    "/szolgaltatas/*"
+   ],
+   "statusz": "hivatalos"
+  },
+  {
+   "id": "ds-ajanlatkeres",
+   "csalad": "ds",
+   "nev": "Ajánlatkérés (DS · Ajánlatkérés)",
+   "mire": "B2B-oldal záró űrlapja natív Webflow-űrlappal",
+   "webflow": "komponens: DS · Ajánlatkérés (18b953bc-5dbc-c820-52fc-b872c83459cb)",
+   "hatter": "feher",
+   "kep": {
+    "oldal": "madarraj",
+    "sorrend": 12
+   },
+   "reszponziv": {
+    "asztal": "két mezőoszlop",
+    "tablet": "két mezőoszlop",
+    "mobil": "egy mezőoszlop (ds-urlap ≤767)"
+   },
+   "oldalak": [
+    "/szolgaltatas/*"
+   ],
+   "statusz": "hivatalos"
+  },
+  {
+   "id": "ds-utvalaszto",
+   "csalad": "ds",
+   "nev": "Választó („Melyik oldalról jössz?”)",
+   "mire": "célcsoport szerinti útválasztó csempék",
+   "webflow": "natív (ds-harom, ds-ut)",
+   "hatter": "vaj",
+   "kep": {
+    "oldal": "hatasunk",
+    "sorrend": 8
+   },
+   "reszponziv": {
+    "asztal": "3 oszlop",
+    "tablet": "1 oszlop",
+    "mobil": "1 oszlop"
+   },
+   "oldalak": [
+    "/rolunk/hatasunk"
+   ],
+   "statusz": "hivatalos"
+  },
+  {
+   "id": "ds-appfolyamat",
+   "csalad": "ds",
+   "nev": "App útja (lépések appképpel)",
+   "mire": "a partner útja az appban, idővonalon telefonképekkel",
+   "webflow": "natív + DS · Fotósor vezérlő",
+   "hatter": "feher",
+   "kep": {
+    "oldal": "partner",
+    "sorrend": 3
+   },
+   "reszponziv": {
+    "asztal": "vízszintes idővonal",
+    "tablet": "görgethető",
+    "mobil": "görgethető, egy lépés látszik"
+   },
+   "oldalak": [
+    "/szolgaltatas/partner"
+   ],
+   "statusz": "hivatalos"
+  }
+ ]
+}

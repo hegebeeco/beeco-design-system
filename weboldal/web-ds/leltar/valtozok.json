@@ -1,0 +1,1347 @@
+{
+ "forras": "Webflow data_variable_tool get_variables (modok) + publikalt staging CSS :root (cssName, ertek); 2026-12-08",
+ "megjegyzes": "A Sötét mód értékei a data_variable_tool-ból; ahol a Sötét mód nincs felsorolva, ott megegyezik az alap értékkel. Az „refersTo” a Webflow-változók közötti hivatkozás.",
+ "kollekciok": [
+  {
+   "collection": "default",
+   "id": "collection-9fad8dc0-c4f3-a0b0-edfb-f5595c79677c",
+   "modes": [
+    "Base mode"
+   ],
+   "count": 38,
+   "variables": [
+    {
+     "cssName": "--háttér",
+     "name": "--háttér",
+     "value": "#fffcf2",
+     "type": "Color"
+    },
+    {
+     "cssName": "--barna-main-feka",
+     "name": "--barna-main-feka",
+     "value": "#000",
+     "type": "Color"
+    },
+    {
+     "cssName": "--fekete",
+     "name": "--fekete",
+     "value": "black",
+     "type": "Color"
+    },
+    {
+     "cssName": "--zöld",
+     "name": "--zöld",
+     "value": "#6e8947",
+     "type": "Color"
+    },
+    {
+     "cssName": "--fehér",
+     "name": "--fehér",
+     "value": "white",
+     "type": "Color"
+    },
+    {
+     "cssName": "--sárga",
+     "name": "--sárga",
+     "value": "#fecf39",
+     "type": "Color"
+    },
+    {
+     "cssName": "--ov_blue_mid",
+     "name": "--ov_blue_mid",
+     "value": "var(--_vizadas---ov-kek)",
+     "refersTo": "--_vizadas---ov-kek",
+     "type": "Color"
+    },
+    {
+     "cssName": "--sandy-brown\\<deleted\\|variable-7f32407d\\>",
+     "name": "--sandy-brown\\<deleted\\|variable-7f32407d\\>",
+     "value": "#e2a57b",
+     "type": "Color"
+    },
+    {
+     "cssName": "--átlátszó",
+     "name": "--átlátszó",
+     "value": "#fffcf200",
+     "type": "Color"
+    },
+    {
+     "cssName": "--combine-library-grey-600",
+     "name": "--combine-library-grey-600",
+     "value": "#5f6570",
+     "type": "Color"
+    },
+    {
+     "cssName": "--untitled-ui-gray700\\<deleted\\|variable-d4f37b50\\>",
+     "name": "--untitled-ui-gray700\\<deleted\\|variable-d4f37b50\\>",
+     "value": "#344054",
+     "type": "Color"
+    },
+    {
+     "cssName": "--untitled-ui-gray900\\<deleted\\|variable-f63dbb51\\>",
+     "name": "--untitled-ui-gray900\\<deleted\\|variable-f63dbb51\\>",
+     "value": "#101828",
+     "type": "Color"
+    },
+    {
+     "cssName": "--ov_blue_dark",
+     "name": "--ov_blue_dark",
+     "value": "var(--_vizadas---ov-melykek)",
+     "refersTo": "--_vizadas---ov-melykek",
+     "type": "Color"
+    },
+    {
+     "cssName": "--maindia",
+     "name": "--maindia",
+     "value": "#fcf1c5",
+     "type": "Color"
+    },
+    {
+     "cssName": "--elements-webflow-library-general--shadow-01",
+     "name": "--elements-webflow-library-general--shadow-01",
+     "value": "#14142b0f",
+     "type": "Color"
+    },
+    {
+     "cssName": "--blue",
+     "name": "--blue",
+     "value": "#a8daff",
+     "type": "Color"
+    },
+    {
+     "cssName": "--elements-webflow-library-neutral--800\\<deleted\\|variable-44c33ad4\\>",
+     "name": "--elements-webflow-library-neutral--800\\<deleted\\|variable-44c33ad4\\>",
+     "value": "#211f54",
+     "type": "Color"
+    },
+    {
+     "cssName": "--untitled-ui-primary50\\<deleted\\|variable-a4451441\\>",
+     "name": "--untitled-ui-primary50\\<deleted\\|variable-a4451441\\>",
+     "value": "#f9f5ff",
+     "type": "Color"
+    },
+    {
+     "cssName": "--untitled-ui-primary600\\<deleted\\|variable-c514c1b4\\>",
+     "name": "--untitled-ui-primary600\\<deleted\\|variable-c514c1b4\\>",
+     "value": "#7f56d9",
+     "type": "Color"
+    },
+    {
+     "cssName": "--elements-webflow-library-neutral--300\\<deleted\\|variable-37cef123\\>",
+     "name": "--elements-webflow-library-neutral--300\\<deleted\\|variable-37cef123\\>",
+     "value": "#eff0f6",
+     "type": "Color"
+    },
+    {
+     "cssName": "--elements-webflow-library-neutral--100\\<deleted\\|variable-07926372\\>",
+     "name": "--elements-webflow-library-neutral--100\\<deleted\\|variable-07926372\\>",
+     "value": "white",
+     "type": "Color"
+    },
+    {
+     "cssName": "--ov_blue_light",
+     "name": "--ov_blue_light",
+     "value": "var(--_vizadas---ov-egkek)",
+     "refersTo": "--_vizadas---ov-egkek",
+     "type": "Color"
+    },
+    {
+     "cssName": "--error",
+     "name": "--error",
+     "value": "#ffdede",
+     "type": "Color"
+    },
+    {
+     "cssName": "--fs",
+     "name": "--fs",
+     "value": "1",
+     "type": "Number"
+    },
+    {
+     "cssName": "--ov",
+     "name": "--ov",
+     "value": "1",
+     "type": "Number"
+    },
+    {
+     "cssName": "--fo",
+     "name": "--fo",
+     "value": "1",
+     "type": "Number"
+    },
+    {
+     "cssName": "--cs",
+     "name": "--cs",
+     "value": "1",
+     "type": "Number"
+    },
+    {
+     "cssName": "--af",
+     "name": "--af",
+     "value": "1",
+     "type": "Number"
+    },
+    {
+     "cssName": "--ov_blue_grenn",
+     "name": "--ov_blue_grenn",
+     "value": "var(--_vizadas---ov-zold)",
+     "refersTo": "--_vizadas---ov-zold",
+     "type": "Color"
+    },
+    {
+     "cssName": "--secondary",
+     "name": "--secondary",
+     "value": "#ad571d",
+     "type": "Color"
+    },
+    {
+     "cssName": "--kiemelt-szín",
+     "name": "--kiemelt-szín",
+     "value": "#824217",
+     "type": "Color"
+    },
+    {
+     "cssName": "--rózsa",
+     "name": "--rózsa",
+     "value": "#f5b4c7",
+     "type": "Color"
+    },
+    {
+     "cssName": "--vörös",
+     "name": "--vörös",
+     "value": "#ea580c",
+     "type": "Color"
+    },
+    {
+     "cssName": "--sárga-háttér",
+     "name": "--sárga-háttér",
+     "value": "#fefdd0",
+     "type": "Color"
+    },
+    {
+     "cssName": "--heading_space",
+     "name": "--heading_space",
+     "value": "0px",
+     "type": "Size"
+    },
+    {
+     "cssName": "--lekerekítés",
+     "name": "--lekerekítés",
+     "value": "12px",
+     "type": "Size"
+    },
+    {
+     "cssName": "--elements-webflow-library-general--shadow-02",
+     "name": "--elements-webflow-library-general--shadow-02",
+     "value": "#14142b14",
+     "type": "Color"
+    },
+    {
+     "cssName": "--elements-webflow-library-general--shadow-03",
+     "name": "--elements-webflow-library-general--shadow-03",
+     "value": "#14142b1a",
+     "type": "Color"
+    }
+   ]
+  },
+  {
+   "collection": "Tipográfia",
+   "id": "collection-c8a0b7d0-b586-9707-5ebd-b35e22fbab15",
+   "modes": [
+    "Base mode",
+    "Tablet",
+    "Mobil fekvő",
+    "Mobil"
+   ],
+   "count": 10,
+   "variables": [
+    {
+     "cssName": "--_tipográfia---szoveg-cikk",
+     "name": "--_tipográfia---szoveg-cikk",
+     "value": "18px",
+     "type": "Size"
+    },
+    {
+     "cssName": "--_tipográfia---cim-xl",
+     "name": "--_tipográfia---cim-xl",
+     "value": "64px",
+     "type": "Size"
+    },
+    {
+     "cssName": "--_tipográfia---cim-l",
+     "name": "--_tipográfia---cim-l",
+     "value": "48px",
+     "type": "Size"
+    },
+    {
+     "cssName": "--_tipográfia---cim-m",
+     "name": "--_tipográfia---cim-m",
+     "value": "32px",
+     "type": "Size"
+    },
+    {
+     "cssName": "--_tipográfia---cim-s",
+     "name": "--_tipográfia---cim-s",
+     "value": "24px",
+     "type": "Size"
+    },
+    {
+     "cssName": "--_tipográfia---szoveg-l",
+     "name": "--_tipográfia---szoveg-l",
+     "value": "20px",
+     "type": "Size"
+    },
+    {
+     "cssName": "--_tipográfia---szoveg-s",
+     "name": "--_tipográfia---szoveg-s",
+     "value": "14px",
+     "type": "Size"
+    },
+    {
+     "cssName": "--_tipográfia---szoveg-m",
+     "name": "--_tipográfia---szoveg-m",
+     "value": "16px",
+     "type": "Size"
+    },
+    {
+     "cssName": "--_tipográfia---szoveg-xs",
+     "name": "--_tipográfia---szoveg-xs",
+     "value": "12px",
+     "type": "Size"
+    },
+    {
+     "cssName": "--_tipográfia---ikon",
+     "name": "--_tipográfia---ikon",
+     "value": "26px",
+     "type": "Size"
+    }
+   ]
+  },
+  {
+   "collection": "beeco DS",
+   "id": "collection-577a93e4-17f2-6b00-cbb9-8ba298d1b104",
+   "modes": [
+    "Base mode",
+    "Sötét"
+   ],
+   "count": 77,
+   "variables": [
+    {
+     "cssName": "--_beeco-ds---bc-olive-soft",
+     "name": "bc-olive-soft",
+     "value": "var(--_beeco-ds---bc-line-deep)",
+     "refersTo": "--_beeco-ds---bc-line-deep",
+     "type": "Color",
+     "modes": {
+      "Base mode": "var(--_beeco-ds---bc-line-deep)",
+      "Sötét": "#D3DDBB"
+     }
+    },
+    {
+     "cssName": "--_beeco-ds---bc-line",
+     "name": "bc-line",
+     "value": "#000",
+     "type": "Color",
+     "modes": {
+      "Base mode": "#000",
+      "Sötét": "#B6C4A3"
+     }
+    },
+    {
+     "cssName": "--_beeco-ds---bc-r-s",
+     "name": "bc-r-s",
+     "value": "4px",
+     "type": "Size"
+    },
+    {
+     "cssName": "--_beeco-ds---bc-accent",
+     "name": "bc-accent",
+     "value": "#fecf39",
+     "type": "Color"
+    },
+    {
+     "cssName": "--_beeco-ds---bc-bw-base",
+     "name": "bc-bw-base",
+     "value": "2px",
+     "type": "Size"
+    },
+    {
+     "cssName": "--_beeco-ds---bc-ink",
+     "name": "bc-ink",
+     "value": "#000",
+     "type": "Color",
+     "modes": {
+      "Base mode": "#000",
+      "Sötét": "#FFF8E7"
+     }
+    },
+    {
+     "cssName": "--_beeco-ds---bc-surface-accent",
+     "name": "bc-surface-accent",
+     "value": "#feeebb",
+     "type": "Color",
+     "modes": {
+      "Base mode": "#feeebb",
+      "Sötét": "#48542D"
+     }
+    },
+    {
+     "cssName": "--_beeco-ds---bc-bg",
+     "name": "bc-bg",
+     "value": "#fff8e7",
+     "type": "Color",
+     "modes": {
+      "Base mode": "#fff8e7",
+      "Sötét": "#1F2615"
+     }
+    },
+    {
+     "cssName": "--_beeco-ds---bc-surface-2",
+     "name": "bc-surface-2",
+     "value": "#f0f3ec",
+     "type": "Color",
+     "modes": {
+      "Base mode": "#f0f3ec",
+      "Sötét": "#2F371E"
+     }
+    },
+    {
+     "cssName": "--_beeco-ds---bc-success-bg",
+     "name": "bc-success-bg",
+     "value": "#e3eccd",
+     "type": "Color",
+     "modes": {
+      "Base mode": "#e3eccd",
+      "Sötét": "#3D4E27"
+     }
+    },
+    {
+     "cssName": "--_beeco-ds---bc-ink-soft",
+     "name": "bc-ink-soft",
+     "value": "#505050",
+     "type": "Color",
+     "modes": {
+      "Base mode": "#505050",
+      "Sötét": "#D3DDBB"
+     }
+    },
+    {
+     "cssName": "--_beeco-ds---bc-surface",
+     "name": "bc-surface",
+     "value": "#fff",
+     "type": "Color",
+     "modes": {
+      "Base mode": "#fff",
+      "Sötét": "#353F25"
+     }
+    },
+    {
+     "cssName": "--_beeco-ds---bc-olive",
+     "name": "bc-olive",
+     "value": "var(--_beeco-ds---bc-surface-deep)",
+     "refersTo": "--_beeco-ds---bc-surface-deep",
+     "type": "Color",
+     "modes": {
+      "Base mode": "var(--_beeco-ds---bc-surface-deep)",
+      "Sötét": "#FFF8E7"
+     }
+    },
+    {
+     "cssName": "--_beeco-ds---bc-tap",
+     "name": "bc-tap",
+     "value": "44px",
+     "type": "Size"
+    },
+    {
+     "cssName": "--_beeco-ds---bc-sp-5",
+     "name": "bc-sp-5",
+     "value": "24px",
+     "type": "Size"
+    },
+    {
+     "cssName": "--_beeco-ds---bc-sp-2",
+     "name": "bc-sp-2",
+     "value": "8px",
+     "type": "Size"
+    },
+    {
+     "cssName": "--_beeco-ds---bc-r-m",
+     "name": "bc-r-m",
+     "value": "8px",
+     "type": "Size"
+    },
+    {
+     "cssName": "--_beeco-ds---bc-shadow",
+     "name": "bc-shadow",
+     "value": "#000",
+     "type": "Color"
+    },
+    {
+     "cssName": "--_beeco-ds---bc-on-accent",
+     "name": "bc-on-accent",
+     "value": "#000",
+     "type": "Color"
+    },
+    {
+     "cssName": "--_beeco-ds---bc-fs-l",
+     "name": "bc-fs-l",
+     "value": "20px",
+     "type": "Size"
+    },
+    {
+     "cssName": "--_beeco-ds---bc-sp-3",
+     "name": "bc-sp-3",
+     "value": "12px",
+     "type": "Size"
+    },
+    {
+     "cssName": "--_beeco-ds---bc-fs-m",
+     "name": "bc-fs-m",
+     "value": "16px",
+     "type": "Size"
+    },
+    {
+     "cssName": "--_beeco-ds---bc-sp-6",
+     "name": "bc-sp-6",
+     "value": "32px",
+     "type": "Size"
+    },
+    {
+     "cssName": "--_beeco-ds---bc-fs-xl",
+     "name": "bc-fs-xl",
+     "value": "26px",
+     "type": "Size"
+    },
+    {
+     "cssName": "--_beeco-ds---bc-bw-hair",
+     "name": "bc-bw-hair",
+     "value": "1px",
+     "type": "Size"
+    },
+    {
+     "cssName": "--_beeco-ds---bc-fs-s",
+     "name": "bc-fs-s",
+     "value": "14px",
+     "type": "Size"
+    },
+    {
+     "cssName": "--_beeco-ds---bc-fs-3xl",
+     "name": "bc-fs-3xl",
+     "value": "46px",
+     "type": "Size"
+    },
+    {
+     "cssName": "--_beeco-ds---bc-fs-2xl",
+     "name": "bc-fs-2xl",
+     "value": "34px",
+     "type": "Size"
+    },
+    {
+     "cssName": "--_beeco-ds---bc-sp-1",
+     "name": "bc-sp-1",
+     "value": "4px",
+     "type": "Size"
+    },
+    {
+     "cssName": "--_beeco-ds---bc-sp-4",
+     "name": "bc-sp-4",
+     "value": "16px",
+     "type": "Size"
+    },
+    {
+     "cssName": "--_beeco-ds---bc-line-soft",
+     "name": "bc-line-soft",
+     "value": "#c6c6c6",
+     "type": "Color",
+     "modes": {
+      "Base mode": "#c6c6c6",
+      "Sötét": "#596B39"
+     }
+    },
+    {
+     "cssName": "--_beeco-ds---bc-fs-xs",
+     "name": "bc-fs-xs",
+     "value": "12px",
+     "type": "Size"
+    },
+    {
+     "cssName": "--_beeco-ds---bc-sp-8",
+     "name": "bc-sp-8",
+     "value": "64px",
+     "type": "Size"
+    },
+    {
+     "cssName": "--_beeco-ds---bc-sp-7",
+     "name": "bc-sp-7",
+     "value": "48px",
+     "type": "Size"
+    },
+    {
+     "cssName": "--_beeco-ds---bc-accent-press",
+     "name": "bc-accent-press",
+     "value": "#d8a500",
+     "type": "Color"
+    },
+    {
+     "cssName": "--_beeco-ds---bc-focus",
+     "name": "bc-focus",
+     "value": "#2656d9",
+     "type": "Color",
+     "modes": {
+      "Base mode": "#2656d9",
+      "Sötét": "#B1DEFF"
+     }
+    },
+    {
+     "cssName": "--_beeco-ds---bc-on-olive",
+     "name": "bc-on-olive",
+     "value": "var(--_beeco-ds---bc-on-deep)",
+     "refersTo": "--_beeco-ds---bc-on-deep",
+     "type": "Color"
+    },
+    {
+     "cssName": "--_beeco-ds---bc-accent-ink",
+     "name": "bc-accent-ink",
+     "value": "#8a6a00",
+     "type": "Color",
+     "modes": {
+      "Base mode": "#8a6a00",
+      "Sötét": "#FECF39"
+     }
+    },
+    {
+     "cssName": "--_beeco-ds---bc-raj-bg",
+     "name": "bc-raj-bg",
+     "value": "var(--_beeco-ds---bc-surface-deep)",
+     "refersTo": "--_beeco-ds---bc-surface-deep",
+     "type": "Color",
+     "modes": {
+      "Base mode": "var(--_beeco-ds---bc-surface-deep)",
+      "Sötét": "#12170C"
+     }
+    },
+    {
+     "cssName": "--_beeco-ds---bc-krem",
+     "name": "bc-krem",
+     "value": "var(--_beeco-ds---bc-bg)",
+     "refersTo": "--_beeco-ds---bc-bg",
+     "type": "Color"
+    },
+    {
+     "cssName": "--_beeco-ds---bc-surface-deep",
+     "name": "bc-surface-deep",
+     "value": "#2f371e",
+     "type": "Color"
+    },
+    {
+     "cssName": "--_beeco-ds---bc-on-deep",
+     "name": "bc-on-deep",
+     "value": "#d3ddbb",
+     "type": "Color"
+    },
+    {
+     "cssName": "--_beeco-ds---bc-r-l",
+     "name": "bc-r-l",
+     "value": "12px",
+     "type": "Size"
+    },
+    {
+     "cssName": "--_beeco-ds---bc-vaj",
+     "name": "bc-vaj",
+     "value": "var(--_beeco-ds---bc-surface-accent)",
+     "refersTo": "--_beeco-ds---bc-surface-accent",
+     "type": "Color"
+    },
+    {
+     "cssName": "--_beeco-ds---bc-lablec-zold",
+     "name": "bc-lablec-zold",
+     "value": "var(--_beeco-ds---bc-surface-deep)",
+     "refersTo": "--_beeco-ds---bc-surface-deep",
+     "type": "Color"
+    },
+    {
+     "cssName": "--_beeco-ds---bc-olive-deep",
+     "name": "bc-olive-deep",
+     "value": "var(--_beeco-ds---bc-surface-deeper)",
+     "refersTo": "--_beeco-ds---bc-surface-deeper",
+     "type": "Color"
+    },
+    {
+     "cssName": "--_beeco-ds---bc-ink-muted",
+     "name": "bc-ink-muted",
+     "value": "#676767",
+     "type": "Color",
+     "modes": {
+      "Base mode": "#676767",
+      "Sötét": "#B6C4A3"
+     }
+    },
+    {
+     "cssName": "--_beeco-ds---bc-domb",
+     "name": "bc-domb",
+     "value": "var(--_beeco-ds---bc-on-deep)",
+     "refersTo": "--_beeco-ds---bc-on-deep",
+     "type": "Color",
+     "modes": {
+      "Base mode": "var(--_beeco-ds---bc-on-deep)",
+      "Sötét": "#48542D"
+     }
+    },
+    {
+     "cssName": "--_beeco-ds---bc-paper",
+     "name": "bc-paper",
+     "value": "var(--_beeco-ds---bc-surface-paper)",
+     "refersTo": "--_beeco-ds---bc-surface-paper",
+     "type": "Color"
+    },
+    {
+     "cssName": "--_beeco-ds---bc-success",
+     "name": "bc-success",
+     "value": "#6e8947",
+     "type": "Color",
+     "modes": {
+      "Base mode": "#6e8947",
+      "Sötét": "#CDEC82"
+     }
+    },
+    {
+     "cssName": "--_beeco-ds---bc-surface-paper",
+     "name": "bc-surface-paper",
+     "value": "#fffdf6",
+     "type": "Color",
+     "modes": {
+      "Base mode": "#fffdf6",
+      "Sötét": "#353F25"
+     }
+    },
+    {
+     "cssName": "--_beeco-ds---bc-accent-soft",
+     "name": "bc-accent-soft",
+     "value": "#fee79c",
+     "type": "Color",
+     "modes": {
+      "Base mode": "#fee79c",
+      "Sötét": "#5C4A12"
+     }
+    },
+    {
+     "cssName": "--_beeco-ds---bc-success-ink",
+     "name": "bc-success-ink",
+     "value": "#3d4e27",
+     "type": "Color",
+     "modes": {
+      "Base mode": "#3d4e27",
+      "Sötét": "#CDEC82"
+     }
+    },
+    {
+     "cssName": "--_beeco-ds---bc-danger",
+     "name": "bc-danger",
+     "value": "#db3a34",
+     "type": "Color"
+    },
+    {
+     "cssName": "--_beeco-ds---bc-danger-bg",
+     "name": "bc-danger-bg",
+     "value": "#fdeee6",
+     "type": "Color",
+     "modes": {
+      "Base mode": "#fdeee6",
+      "Sötét": "#7A2E3F"
+     }
+    },
+    {
+     "cssName": "--_beeco-ds---bc-danger-ink",
+     "name": "bc-danger-ink",
+     "value": "#b3261e",
+     "type": "Color",
+     "modes": {
+      "Base mode": "#b3261e",
+      "Sötét": "#FDE2E8"
+     }
+    },
+    {
+     "cssName": "--_beeco-ds---bc-warning",
+     "name": "bc-warning",
+     "value": "#ea580c",
+     "type": "Color"
+    },
+    {
+     "cssName": "--_beeco-ds---bc-warning-bg",
+     "name": "bc-warning-bg",
+     "value": "#feeebb",
+     "type": "Color",
+     "modes": {
+      "Base mode": "#feeebb",
+      "Sötét": "#824217"
+     }
+    },
+    {
+     "cssName": "--_beeco-ds---bc-warning-ink",
+     "name": "bc-warning-ink",
+     "value": "#824217",
+     "type": "Color",
+     "modes": {
+      "Base mode": "#824217",
+      "Sötét": "#FEEEBB"
+     }
+    },
+    {
+     "cssName": "--_beeco-ds---bc-info",
+     "name": "bc-info",
+     "value": "#0083e4",
+     "type": "Color",
+     "modes": {
+      "Base mode": "#0083e4",
+      "Sötét": "#B1DEFF"
+     }
+    },
+    {
+     "cssName": "--_beeco-ds---bc-info-bg",
+     "name": "bc-info-bg",
+     "value": "#d3ecff",
+     "type": "Color",
+     "modes": {
+      "Base mode": "#d3ecff",
+      "Sötét": "#003E74"
+     }
+    },
+    {
+     "cssName": "--_beeco-ds---bc-info-ink",
+     "name": "bc-info-ink",
+     "value": "#003e74",
+     "type": "Color",
+     "modes": {
+      "Base mode": "#003e74",
+      "Sötét": "#D3ECFF"
+     }
+    },
+    {
+     "cssName": "--_beeco-ds---bc-highlight",
+     "name": "bc-highlight",
+     "value": "#f5b4c7",
+     "type": "Color"
+    },
+    {
+     "cssName": "--_beeco-ds---bc-scrim",
+     "name": "bc-scrim",
+     "value": "#000",
+     "type": "Color"
+    },
+    {
+     "cssName": "--_beeco-ds---bc-r-xs",
+     "name": "bc-r-xs",
+     "value": "2px",
+     "type": "Size"
+    },
+    {
+     "cssName": "--_beeco-ds---bc-r-pill",
+     "name": "bc-r-pill",
+     "value": "999px",
+     "type": "Size"
+    },
+    {
+     "cssName": "--_beeco-ds---bc-shadow-s-x",
+     "name": "bc-shadow-s-x",
+     "value": "2px",
+     "type": "Size"
+    },
+    {
+     "cssName": "--_beeco-ds---bc-shadow-s-y",
+     "name": "bc-shadow-s-y",
+     "value": "2px",
+     "type": "Size"
+    },
+    {
+     "cssName": "--_beeco-ds---bc-shadow-m-x",
+     "name": "bc-shadow-m-x",
+     "value": "4px",
+     "type": "Size"
+    },
+    {
+     "cssName": "--_beeco-ds---bc-shadow-m-y",
+     "name": "bc-shadow-m-y",
+     "value": "4px",
+     "type": "Size"
+    },
+    {
+     "cssName": "--_beeco-ds---bc-shadow-l-x",
+     "name": "bc-shadow-l-x",
+     "value": "6px",
+     "type": "Size"
+    },
+    {
+     "cssName": "--_beeco-ds---bc-shadow-l-y",
+     "name": "bc-shadow-l-y",
+     "value": "6px",
+     "type": "Size"
+    },
+    {
+     "cssName": "--_beeco-ds---bc-raj-line",
+     "name": "bc-raj-line",
+     "value": "var(--_beeco-ds---bc-line)",
+     "refersTo": "--_beeco-ds---bc-line",
+     "type": "Color",
+     "modes": {
+      "Base mode": "var(--_beeco-ds---bc-line)",
+      "Sötét": "#B6C4A3"
+     }
+    },
+    {
+     "cssName": "--_beeco-ds---bc-d-perem",
+     "name": "bc-d-perem",
+     "value": "var(--_beeco-ds---bc-surface)",
+     "refersTo": "--_beeco-ds---bc-surface",
+     "type": "Color",
+     "modes": {
+      "Base mode": "var(--_beeco-ds---bc-surface)",
+      "Sötét": "#353F25"
+     }
+    },
+    {
+     "cssName": "--_beeco-ds---bc-surface-deeper",
+     "name": "bc-surface-deeper",
+     "value": "#1f2615",
+     "type": "Color"
+    },
+    {
+     "cssName": "--_beeco-ds---bc-line-deep",
+     "name": "bc-line-deep",
+     "value": "#596b39",
+     "type": "Color"
+    },
+    {
+     "cssName": "--_beeco-ds---bc-focus-on-accent",
+     "name": "bc-focus-on-accent",
+     "value": "#2656d9",
+     "type": "Color",
+     "modes": {
+      "Base mode": "#2656d9",
+      "Sötét": "#000000"
+     }
+    }
+   ]
+  },
+  {
+   "collection": "Csicsergosz",
+   "id": "collection-8f32f939-4b29-61f6-a71e-bfe94c1e962f",
+   "modes": [
+    "Base mode"
+   ],
+   "count": 46,
+   "variables": [
+    {
+     "cssName": "--_csicsergosz---cs-szoveg-cim",
+     "name": "cs-szoveg-cim",
+     "value": "var(--_csicsergosz---cs-kakao)",
+     "refersTo": "--_csicsergosz---cs-kakao",
+     "type": "Color"
+    },
+    {
+     "cssName": "--_csicsergosz---cs-kakao",
+     "name": "cs-kakao",
+     "value": "#6b3b16",
+     "type": "Color"
+    },
+    {
+     "cssName": "--_csicsergosz---cs-feher",
+     "name": "cs-feher",
+     "value": "#fff",
+     "type": "Color"
+    },
+    {
+     "cssName": "--_csicsergosz---cs-tinta",
+     "name": "cs-tinta",
+     "value": "#1a1a1a",
+     "type": "Color"
+    },
+    {
+     "cssName": "--_csicsergosz---cs-szoveg-torzs",
+     "name": "cs-szoveg-torzs",
+     "value": "var(--_csicsergosz---cs-tinta)",
+     "refersTo": "--_csicsergosz---cs-tinta",
+     "type": "Color"
+    },
+    {
+     "cssName": "--_csicsergosz---cs-fs-torzs",
+     "name": "cs-fs-torzs",
+     "value": "16px",
+     "type": "Size"
+    },
+    {
+     "cssName": "--_csicsergosz---cs-kiemeles",
+     "name": "cs-kiemeles",
+     "value": "var(--_csicsergosz---cs-mez)",
+     "refersTo": "--_csicsergosz---cs-mez",
+     "type": "Color"
+    },
+    {
+     "cssName": "--_csicsergosz---cs-felulet-csendes",
+     "name": "cs-felulet-csendes",
+     "value": "var(--_csicsergosz---cs-krem)",
+     "refersTo": "--_csicsergosz---cs-krem",
+     "type": "Color"
+    },
+    {
+     "cssName": "--_csicsergosz---cs-fs-h1",
+     "name": "cs-fs-h1",
+     "value": "56px",
+     "type": "Size"
+    },
+    {
+     "cssName": "--_csicsergosz---cs-fs-h2",
+     "name": "cs-fs-h2",
+     "value": "40px",
+     "type": "Size"
+    },
+    {
+     "cssName": "--_csicsergosz---cs-fs-h3",
+     "name": "cs-fs-h3",
+     "value": "26px",
+     "type": "Size"
+    },
+    {
+     "cssName": "--_csicsergosz---cs-keret-szin",
+     "name": "cs-keret-szin",
+     "value": "var(--_csicsergosz---cs-kakao)",
+     "refersTo": "--_csicsergosz---cs-kakao",
+     "type": "Color"
+    },
+    {
+     "cssName": "--_csicsergosz---cs-font-cim",
+     "name": "cs-font-cim",
+     "value": "Lalezar,sans-serif",
+     "type": "FontFamily"
+    },
+    {
+     "cssName": "--_csicsergosz---cs-felulet-meleg",
+     "name": "cs-felulet-meleg",
+     "value": "var(--_csicsergosz---cs-barack)",
+     "refersTo": "--_csicsergosz---cs-barack",
+     "type": "Color"
+    },
+    {
+     "cssName": "--_csicsergosz---cs-krem",
+     "name": "cs-krem",
+     "value": "#fef7de",
+     "type": "Color"
+    },
+    {
+     "cssName": "--_csicsergosz---cs-ferde",
+     "name": "cs-ferde",
+     "value": "4vw",
+     "type": "Size"
+    },
+    {
+     "cssName": "--_csicsergosz---cs-felulet-sotet",
+     "name": "cs-felulet-sotet",
+     "value": "var(--_csicsergosz---cs-kakao)",
+     "refersTo": "--_csicsergosz---cs-kakao",
+     "type": "Color"
+    },
+    {
+     "cssName": "--_csicsergosz---cs-barack",
+     "name": "cs-barack",
+     "value": "#ffe2b5",
+     "type": "Color"
+    },
+    {
+     "cssName": "--_csicsergosz---cs-felulet-kartya",
+     "name": "cs-felulet-kartya",
+     "value": "var(--_csicsergosz---cs-feher)",
+     "refersTo": "--_csicsergosz---cs-feher",
+     "type": "Color"
+    },
+    {
+     "cssName": "--_csicsergosz---cs-keret",
+     "name": "cs-keret",
+     "value": "2px",
+     "type": "Size"
+    },
+    {
+     "cssName": "--_csicsergosz---cs-szoveg-felcim",
+     "name": "cs-szoveg-felcim",
+     "value": "var(--_csicsergosz---cs-kakao)",
+     "refersTo": "--_csicsergosz---cs-kakao",
+     "type": "Color"
+    },
+    {
+     "cssName": "--_csicsergosz---cs-fs-felcim",
+     "name": "cs-fs-felcim",
+     "value": "13px",
+     "type": "Size"
+    },
+    {
+     "cssName": "--_csicsergosz---cs-fs-lead",
+     "name": "cs-fs-lead",
+     "value": "20px",
+     "type": "Size"
+    },
+    {
+     "cssName": "--_csicsergosz---cs-szoveg-vilagos",
+     "name": "cs-szoveg-vilagos",
+     "value": "var(--_csicsergosz---cs-krem)",
+     "refersTo": "--_csicsergosz---cs-krem",
+     "type": "Color"
+    },
+    {
+     "cssName": "--_csicsergosz---cs-fs-szam",
+     "name": "cs-fs-szam",
+     "value": "112px",
+     "type": "Size"
+    },
+    {
+     "cssName": "--_csicsergosz---cs-gesztenye",
+     "name": "cs-gesztenye",
+     "value": "#905e39",
+     "type": "Color"
+    },
+    {
+     "cssName": "--_csicsergosz---cs-r-kicsi",
+     "name": "cs-r-kicsi",
+     "value": "16px",
+     "type": "Size"
+    },
+    {
+     "cssName": "--_csicsergosz---cs-r-level",
+     "name": "cs-r-level",
+     "value": "24px",
+     "type": "Size"
+    },
+    {
+     "cssName": "--_csicsergosz---cs-dekor-attetszoseg",
+     "name": "cs-dekor-attetszoseg",
+     "value": "1",
+     "type": "Number"
+    },
+    {
+     "cssName": "--_csicsergosz---cs-mez",
+     "name": "cs-mez",
+     "value": "#ffaa2e",
+     "type": "Color"
+    },
+    {
+     "cssName": "--_csicsergosz---cs-narancs",
+     "name": "cs-narancs",
+     "value": "#ea6c18",
+     "type": "Color"
+    },
+    {
+     "cssName": "--_csicsergosz---cs-dio",
+     "name": "cs-dio",
+     "value": "#a87552",
+     "type": "Color"
+    },
+    {
+     "cssName": "--_csicsergosz---cs-homok",
+     "name": "cs-homok",
+     "value": "#cb9c7e",
+     "type": "Color"
+    },
+    {
+     "cssName": "--_csicsergosz---cs-font-szoveg",
+     "name": "cs-font-szoveg",
+     "value": "\"Open Sans\",sans-serif",
+     "type": "FontFamily"
+    },
+    {
+     "cssName": "--_csicsergosz---cs-arnyek",
+     "name": "cs-arnyek",
+     "value": "6px",
+     "type": "Size"
+    },
+    {
+     "cssName": "--_csicsergosz---cs-jelzes",
+     "name": "cs-jelzes",
+     "value": "var(--_csicsergosz---cs-narancs)",
+     "refersTo": "--_csicsergosz---cs-narancs",
+     "type": "Color"
+    },
+    {
+     "cssName": "--_csicsergosz---cs-dekor",
+     "name": "cs-dekor",
+     "value": "var(--_csicsergosz---cs-homok)",
+     "refersTo": "--_csicsergosz---cs-homok",
+     "type": "Color"
+    },
+    {
+     "cssName": "--_csicsergosz---cs-ido-nyomas-ms",
+     "name": "cs-ido-nyomas-ms",
+     "value": "120",
+     "type": "Number"
+    },
+    {
+     "cssName": "--_csicsergosz---cs-ido-pop-ms",
+     "name": "cs-ido-pop-ms",
+     "value": "180",
+     "type": "Number"
+    },
+    {
+     "cssName": "--_csicsergosz---cs-ido-belepes-ms",
+     "name": "cs-ido-belepes-ms",
+     "value": "300",
+     "type": "Number"
+    },
+    {
+     "cssName": "--_csicsergosz---cs-ido-lepcso-ms",
+     "name": "cs-ido-lepcso-ms",
+     "value": "70",
+     "type": "Number"
+    },
+    {
+     "cssName": "--_csicsergosz---cs-ido-szamlalo-ms",
+     "name": "cs-ido-szamlalo-ms",
+     "value": "1200",
+     "type": "Number"
+    },
+    {
+     "cssName": "--_csicsergosz---cs-ido-utvonal-ms",
+     "name": "cs-ido-utvonal-ms",
+     "value": "1400",
+     "type": "Number"
+    },
+    {
+     "cssName": "--_csicsergosz---cs-mozgas-tav",
+     "name": "cs-mozgas-tav",
+     "value": "16px",
+     "type": "Size"
+    },
+    {
+     "cssName": "--_csicsergosz---cs-szalag-szog-deg",
+     "name": "cs-szalag-szog-deg",
+     "value": "-2",
+     "type": "Number"
+    },
+    {
+     "cssName": "--_csicsergosz---cs-arnyek-kicsi",
+     "name": "cs-arnyek-kicsi",
+     "value": "4px",
+     "type": "Size"
+    }
+   ]
+  },
+  {
+   "collection": "Vizadas",
+   "id": "collection-6c089a89-4c11-7f0a-84cb-eb02b533bf71",
+   "modes": [
+    "Base mode"
+   ],
+   "count": 17,
+   "variables": [
+    {
+     "cssName": "--_vizadas---ov-felulet-kartya",
+     "name": "ov-felulet-kartya",
+     "value": "var(--_vizadas---ov-feher)",
+     "refersTo": "--_vizadas---ov-feher",
+     "type": "Color"
+    },
+    {
+     "cssName": "--_vizadas---ov-jelzes",
+     "name": "ov-jelzes",
+     "value": "var(--_vizadas---ov-zold)",
+     "refersTo": "--_vizadas---ov-zold",
+     "type": "Color"
+    },
+    {
+     "cssName": "--_vizadas---ov-keret-szin",
+     "name": "ov-keret-szin",
+     "value": "var(--_vizadas---ov-melykek)",
+     "refersTo": "--_vizadas---ov-melykek",
+     "type": "Color"
+    },
+    {
+     "cssName": "--_vizadas---ov-szoveg-cim",
+     "name": "ov-szoveg-cim",
+     "value": "var(--_vizadas---ov-melykek)",
+     "refersTo": "--_vizadas---ov-melykek",
+     "type": "Color"
+    },
+    {
+     "cssName": "--_vizadas---ov-felulet-hero",
+     "name": "ov-felulet-hero",
+     "value": "var(--_vizadas---ov-egkek)",
+     "refersTo": "--_vizadas---ov-egkek",
+     "type": "Color"
+    },
+    {
+     "cssName": "--_vizadas---ov-szoveg-kiemelt",
+     "name": "ov-szoveg-kiemelt",
+     "value": "var(--_vizadas---ov-kek)",
+     "refersTo": "--_vizadas---ov-kek",
+     "type": "Color"
+    },
+    {
+     "cssName": "--_vizadas---ov-kek",
+     "name": "ov-kek",
+     "value": "#0a0af2",
+     "type": "Color"
+    },
+    {
+     "cssName": "--_vizadas---ov-melykek",
+     "name": "ov-melykek",
+     "value": "#060077",
+     "type": "Color"
+    },
+    {
+     "cssName": "--_vizadas---ov-egkek",
+     "name": "ov-egkek",
+     "value": "#64c4ff",
+     "type": "Color"
+    },
+    {
+     "cssName": "--_vizadas---ov-zold",
+     "name": "ov-zold",
+     "value": "#00ba96",
+     "type": "Color"
+    },
+    {
+     "cssName": "--_vizadas---ov-feher",
+     "name": "ov-feher",
+     "value": "#fff",
+     "type": "Color"
+    },
+    {
+     "cssName": "--_vizadas---ov-egkek-halvany",
+     "name": "ov-egkek-halvany",
+     "value": "#dcf1ff",
+     "type": "Color"
+    },
+    {
+     "cssName": "--_vizadas---ov-felulet-kek",
+     "name": "ov-felulet-kek",
+     "value": "var(--_vizadas---ov-kek)",
+     "refersTo": "--_vizadas---ov-kek",
+     "type": "Color"
+    },
+    {
+     "cssName": "--_vizadas---ov-felulet-sotet",
+     "name": "ov-felulet-sotet",
+     "value": "var(--_vizadas---ov-melykek)",
+     "refersTo": "--_vizadas---ov-melykek",
+     "type": "Color"
+    },
+    {
+     "cssName": "--_vizadas---ov-felulet-csendes",
+     "name": "ov-felulet-csendes",
+     "value": "var(--_vizadas---ov-egkek-halvany)",
+     "refersTo": "--_vizadas---ov-egkek-halvany",
+     "type": "Color"
+    },
+    {
+     "cssName": "--_vizadas---ov-szoveg-torzs",
+     "name": "ov-szoveg-torzs",
+     "value": "var(--_vizadas---ov-melykek)",
+     "refersTo": "--_vizadas---ov-melykek",
+     "type": "Color"
+    },
+    {
+     "cssName": "--_vizadas---ov-szoveg-vilagos",
+     "name": "ov-szoveg-vilagos",
+     "value": "var(--_vizadas---ov-feher)",
+     "refersTo": "--_vizadas---ov-feher",
+     "type": "Color"
+    }
+   ]
+  }
+ ]
+}

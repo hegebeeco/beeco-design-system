@@ -1,0 +1,399 @@
+{
+ "forras": "Webflow data_fonts_tool, data_forms_tool, data_sites_tool, staging HTML/robots/sitemap, publikált CSS (2026-12-08)",
+ "fontok": {
+  "sajat_feltoltott": [
+   {
+    "csalad": "Open Sans",
+    "suly": "300–800 (változó, wght tengely)",
+    "stilus": "normál + dőlt",
+    "forras": "Webflow custom font, woff2",
+    "display": "swap"
+   },
+   {
+    "csalad": "Lalezar",
+    "suly": 400,
+    "stilus": "normál",
+    "forras": "Webflow custom font, woff2",
+    "display": "swap"
+   }
+  ],
+  "preload": "Lalezar-Regular és OpenSans-Var woff2 a site head-ben",
+  "kulso": "webfont.js (Google Fonts betöltő) minden oldalon",
+  "megjegyzes": "A Csicsergősz változók fontjai: Lalezar (cím), Open Sans (szöveg). A Webflow CSS 4 @font-face-t tartalmaz."
+ },
+ "urlapok": {
+  "db_peldany": 154,
+  "beolvasott_peldany": 154,
+  "egyedi_urlap": 11,
+  "lista": [
+   {
+    "nev": "Ajánlatkérés",
+    "peldany": 56,
+    "mezok": [
+     {
+      "nev": "nev",
+      "tipus": "Plain"
+     },
+     {
+      "nev": "ceg",
+      "tipus": "Plain"
+     },
+     {
+      "nev": "email",
+      "tipus": "Email"
+     },
+     {
+      "nev": "telefon",
+      "tipus": "Phone"
+     },
+     {
+      "nev": "termek",
+      "tipus": "Select"
+     },
+     {
+      "nev": "letszam",
+      "tipus": "Select"
+     },
+     {
+      "nev": "idopont",
+      "tipus": "Select"
+     },
+     {
+      "nev": "keret",
+      "tipus": "Select"
+     },
+     {
+      "nev": "uzenet",
+      "tipus": "Plain"
+     },
+     {
+      "nev": "b2b_hirlevel",
+      "tipus": "Checkbox"
+     }
+    ]
+   },
+   {
+    "nev": "B2B_FELIRATKOZAS",
+    "peldany": 47,
+    "mezok": [
+     {
+      "nev": "email",
+      "tipus": "Email"
+     },
+     {
+      "nev": "erdekel_hirek",
+      "tipus": "Checkbox"
+     },
+     {
+      "nev": "erdekel_szolgaltatasok",
+      "tipus": "Checkbox"
+     },
+     {
+      "nev": "erdekel_kampanyok",
+      "tipus": "Checkbox"
+     },
+     {
+      "nev": "erdekel_kollaboraciok",
+      "tipus": "Checkbox"
+     },
+     {
+      "nev": "b2b_feliratkozas_hozzajarulas",
+      "tipus": "Checkbox"
+     }
+    ]
+   },
+   {
+    "nev": "Eseményajánló",
+    "peldany": 3,
+    "mezok": [
+     {
+      "nev": "esemeny",
+      "tipus": "Plain"
+     },
+     {
+      "nev": "link",
+      "tipus": "Plain"
+     }
+    ]
+   },
+   {
+    "nev": "CsicsergŐsz hírlevél",
+    "peldany": 6,
+    "mezok": [
+     {
+      "nev": "Csicsergosz Email",
+      "tipus": "Email"
+     }
+    ]
+   },
+   {
+    "nev": "Csatlakozz jelentkezés",
+    "peldany": 3,
+    "mezok": [
+     {
+      "nev": "nev",
+      "tipus": "Plain"
+     },
+     {
+      "nev": "email",
+      "tipus": "Email"
+     },
+     {
+      "nev": "raj",
+      "tipus": "Select"
+     },
+     {
+      "nev": "feladat",
+      "tipus": "Plain"
+     },
+     {
+      "nev": "heti_ido",
+      "tipus": "Select"
+     },
+     {
+      "nev": "varos",
+      "tipus": "Plain"
+     },
+     {
+      "nev": "munkamod",
+      "tipus": "Select"
+     },
+     {
+      "nev": "tapasztalat",
+      "tipus": "Select"
+     },
+     {
+      "nev": "portfolio",
+      "tipus": "Plain"
+     },
+     {
+      "nev": "telefon",
+      "tipus": "Phone"
+     },
+     {
+      "nev": "forras",
+      "tipus": "Select"
+     },
+     {
+      "nev": "uzenet",
+      "tipus": "Plain"
+     },
+     {
+      "nev": "adatkezeles",
+      "tipus": "Checkbox"
+     },
+     {
+      "nev": "nyilvanos_profil",
+      "tipus": "Checkbox"
+     }
+    ]
+   },
+   {
+    "nev": "Kapcsolat",
+    "peldany": 3,
+    "mezok": [
+     {
+      "nev": "nev",
+      "tipus": "Plain"
+     },
+     {
+      "nev": "email",
+      "tipus": "Email"
+     },
+     {
+      "nev": "tema",
+      "tipus": "Select"
+     },
+     {
+      "nev": "uzenet",
+      "tipus": "Plain"
+     }
+    ]
+   },
+   {
+    "nev": "Email Form",
+    "peldany": 6,
+    "mezok": [
+     {
+      "nev": "Name 2",
+      "tipus": "Plain"
+     },
+     {
+      "nev": "Checkbox",
+      "tipus": "Checkbox"
+     },
+     {
+      "nev": "Checkbox 2",
+      "tipus": "Checkbox"
+     },
+     {
+      "nev": "Checkbox 3",
+      "tipus": "Checkbox"
+     },
+     {
+      "nev": "Checkbox 4",
+      "tipus": "Checkbox"
+     },
+     {
+      "nev": "Checkbox 5",
+      "tipus": "Checkbox"
+     },
+     {
+      "nev": "Checkbox 6",
+      "tipus": "Checkbox"
+     },
+     {
+      "nev": "Checkbox 7",
+      "tipus": "Checkbox"
+     },
+     {
+      "nev": "Checkbox 8",
+      "tipus": "Checkbox"
+     },
+     {
+      "nev": "Checkbox 9",
+      "tipus": "Checkbox"
+     },
+     {
+      "nev": "Checkbox 10",
+      "tipus": "Checkbox"
+     },
+     {
+      "nev": "Checkbox 11",
+      "tipus": "Checkbox"
+     },
+     {
+      "nev": "Checkbox 12",
+      "tipus": "Checkbox"
+     },
+     {
+      "nev": "Checkbox 13",
+      "tipus": "Checkbox"
+     },
+     {
+      "nev": "Checkbox 14",
+      "tipus": "Checkbox"
+     },
+     {
+      "nev": "Checkbox 15",
+      "tipus": "Checkbox"
+     },
+     {
+      "nev": "Checkbox 16",
+      "tipus": "Checkbox"
+     }
+    ]
+   },
+   {
+    "nev": "fp-webflow-save-form",
+    "peldany": 3,
+    "mezok": [
+     {
+      "nev": "email",
+      "tipus": "Plain"
+     },
+     {
+      "nev": "postcode",
+      "tipus": "Plain"
+     },
+     {
+      "nev": "co2KgPerYear",
+      "tipus": "Plain"
+     },
+     {
+      "nev": "co2TonPerYear",
+      "tipus": "Plain"
+     },
+     {
+      "nev": "answeredQuestions",
+      "tipus": "Plain"
+     },
+     {
+      "nev": "totalQuestions",
+      "tipus": "Plain"
+     },
+     {
+      "nev": "createdAt",
+      "tipus": "Plain"
+     }
+    ]
+   },
+   {
+    "nev": "08_BLOGCIKK_SUBS",
+    "peldany": 6,
+    "mezok": [
+     {
+      "nev": "NAME",
+      "tipus": "Plain"
+     },
+     {
+      "nev": "Email 2",
+      "tipus": "Email"
+     }
+    ]
+   },
+   {
+    "nev": "Email Form 2",
+    "peldany": 3,
+    "mezok": [
+     {
+      "nev": "Keresés",
+      "tipus": "Plain"
+     },
+     {
+      "nev": "Radio 3",
+      "tipus": "Radio"
+     }
+    ]
+   },
+   {
+    "nev": "Greenfluencer_FORM",
+    "peldany": 18,
+    "mezok": [
+     {
+      "nev": "ESG_name",
+      "tipus": "Plain"
+     },
+     {
+      "nev": "ESG_mail",
+      "tipus": "Email"
+     },
+     {
+      "nev": "ESG_desc",
+      "tipus": "Plain"
+     }
+    ]
+   }
+  ],
+  "megjegyzes": "Címzettek és beküldések szándékosan nincsenek olvasva."
+ },
+ "site": {
+  "nev": "Beeco weboldal",
+  "idozona": "Europe/Budapest",
+  "utolso_publikalas": "2026-12-07",
+  "egyedi_domain": [
+   "www.beeco.hu",
+   "beeco.hu"
+  ],
+  "nyelv": {
+   "elsodleges": "hu (HUN)",
+   "masodlagos": [],
+   "lokalizacio_engedelyezve": false
+  },
+  "google_tag": "G-6KVDRD0YQF",
+  "gtm": "GTM-WTG5C93C",
+  "adatgyujtes_beallitas": "dataCollectionEnabled=false"
+ },
+ "seo": {
+  "sitemap": "be van kapcsolva; a staging /sitemap.xml 474 <loc> bejegyzést tartalmaz (CMS-tételekkel együtt)",
+  "robots": {
+   "staging": "Disallow: / (webflow.io alapértelmezés)",
+   "eles": "User-agent: *, Allow: /, Sitemap: https://www.beeco.hu/sitemap.xml"
+  },
+  "alapertelmezett_OG_kep": "beeco-og-altalanos-v2.jpg (a főoldal og:image-e)",
+  "favicon": "webclip.png (shortcut icon)",
+  "webclip": "Webclippp.png (apple-touch-icon)",
+  "canonical": "oldalanként a HTML-ben (oldalak.json)",
+  "301_atiranyitasok": "nem olvasható az MCP-n (db és lista hiányzik)"
+ }
+}

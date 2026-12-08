@@ -11,6 +11,13 @@ A kit verziószáma a `VERSION` fájlban van, **szemantikus verziózással** (F�
 a játékokban `node ~/CLAUDE/beeco-jatek-kit/tools/kit-sync.js .` (ez beírja a projekt `KIT-VERZIO` fájljába az új verziót).
 Hol tart egy játék? `node ~/CLAUDE/beeco-jatek-kit/tools/kit-sync.js <projekt> --check` – kiírja a projekt és a kit verzióját.
 
+## Készül
+* **Teljes web DS a GitHubon** (`weboldal/web-ds/ds/`): az elemek mindkét családban (`ds-`, `fo-`) és mind a 49 Webflow-komponens,
+  35 mintaszekció három nézetben (asztal, tablet, mobil; 105 WebP a tesztcímről), hátterek (H1–H6), mozgás és betöltési
+  állapotok (M1–M7), SEO-írás, JSON-LD minták, AISEO, megosztókép (OG), oldalsablonok. Minden tétel állapottal: hivatalos,
+  eltérés, javaslat, régi. Webflow-leltár (csak olvasva): `weboldal/web-ds/leltar/`. Szekciókép-készítő: `weboldal/web-ds/teszt/szekciokep.cjs`.
+  Új teszt: `tests/check-web-ds.js` (az `epit.py --check`; az élő oldal háttér-eltéréseit csak jelzi).
+
 ## 1.60.0 – 2026-12-07
 
 **3D kezdőjáték a sablonban (Javaslat 49, állapot: javaslat).** MELLÉK, csak bővítés: a 2D sablon és a meglévő hívások nem változnak.

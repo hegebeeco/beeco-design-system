@@ -1,0 +1,208 @@
+{
+ "forras": "Webflow data_interactions_tool list_interactions, data_scripts_tool (regisztrált/alkalmazott scriptek, site és főoldal freeform kód), staging HTML 89 oldalon (2026-12-08)",
+ "interakciok": {
+  "db": 3,
+  "lista": [
+   {
+    "id": "i-64a1ef9b",
+    "nev": "Hover interaction 2",
+    "trigger": "wf:hover (mouseenter)",
+    "hatokor": "1 oldal",
+    "idovonalak": 0
+   },
+   {
+    "id": "i-af714356",
+    "nev": "Click interaction",
+    "trigger": "wf:click",
+    "hatokor": "ugyanaz az 1 oldal",
+    "idovonalak": 0
+   },
+   {
+    "id": "i-e50e1cf6",
+    "nev": "Hover interaction",
+    "trigger": "wf:hover (mouseenter)",
+    "hatokor": "2 oldal",
+    "idovonalak": 1
+   }
+  ],
+  "megjegyzes": "Mindhárom szűk hatókörű (osztálycélzású) IX3-interakció; a mozgás zöme a DS CSS-ében és a site/embed JS-ben él. Három interakcióból kettőnek nincs időgörbéje (üres).",
+  "elerheto_trigger_tipusok": [
+   "wf:click",
+   "wf:hover",
+   "wf:load",
+   "wf:scroll",
+   "wf:custom",
+   "wf:mouse-move",
+   "wf:popover",
+   "wf:modal"
+  ]
+ },
+ "regi_IX2": "89-ből 55 staging oldal HTML-jében van data-w-id attribútum (Webflow Interactions 2.0 vagy elemazonosító); a régi IX2 definíciók az MCP-n nem olvashatók.",
+ "regisztralt_scriptek": {
+  "db": 29,
+  "egyedi_nev": 19,
+  "lista": [
+   {
+    "nev": "beecokapcsolatmeres",
+    "verzio": "1.1.1 (+1.1.0, 1.0.0)",
+    "hely": "Webflow CDN, footer, site-szint"
+   },
+   {
+    "nev": "beecoFelsoHatter",
+    "verzio": "1.0.0",
+    "hely": "Webflow CDN, footer"
+   },
+   {
+    "nev": "beecoSzoveglink",
+    "verzio": "1.0.0",
+    "hely": "Webflow CDN, footer"
+   },
+   {
+    "nev": "beecoKepnezo",
+    "verzio": "1.0.2 (+1.0.1, 1.0.0)",
+    "hely": "Webflow CDN, footer"
+   },
+   {
+    "nev": "beecoLogosor",
+    "verzio": "1.0.0",
+    "hely": "Webflow CDN, footer"
+   },
+   {
+    "nev": "beecoMenuSav",
+    "verzio": "1.0.0",
+    "hely": "Webflow CDN, footer"
+   },
+   {
+    "nev": "beecoDsCsuszkaPotty",
+    "verzio": "1.1.0 (+1.0.1, 1.0.0)",
+    "hely": "Webflow CDN, footer"
+   },
+   {
+    "nev": "beecoEsemenyUrlap",
+    "verzio": "1.0.0",
+    "hely": "regisztrált, NEM site-szinten alkalmazva"
+   },
+   {
+    "nev": "beecoFotosor",
+    "verzio": "1.0.0",
+    "hely": "Webflow CDN, footer"
+   },
+   {
+    "nev": "beecoAkadalymentes",
+    "verzio": "1.2.0 (+1.1.0, 1.0.0)",
+    "hely": "jsDelivr hegebeeco/beeco-design-system@49f19c67/weboldal/kozos/akadalymentes.js, SRI-vel, footer"
+   },
+   {
+    "nev": "beecostrukturaltadat",
+    "verzio": "1.0.0",
+    "hely": "Webflow CDN, footer"
+   },
+   {
+    "nev": "beecosutisavcel",
+    "verzio": "1.0.0",
+    "hely": "Webflow CDN, footer"
+   },
+   {
+    "nev": "beecokkmeres",
+    "verzio": "1.0.0",
+    "hely": "regisztrált, nem site-szinten alkalmazva"
+   },
+   {
+    "nev": "beecoHorgonyV31",
+    "verzio": "3.1.0 (+V3 3.0.0)",
+    "hely": "Webflow CDN, footer"
+   },
+   {
+    "nev": "beecoAjanlatkeres",
+    "verzio": "1.0.0",
+    "hely": "jsDelivr @8f7daa0a/weboldal/kozos/ajanlatkeres.js, SRI-vel, footer"
+   },
+   {
+    "nev": "CsHatterParallax",
+    "verzio": "1.0.0",
+    "hely": "regisztrált, nem site-szinten (Csicsergősz)"
+   },
+   {
+    "nev": "CsMadarak",
+    "verzio": "1.0.0",
+    "hely": "regisztrált, nem site-szinten (Csicsergősz)"
+   },
+   {
+    "nev": "CsSegitsFulek",
+    "verzio": "1.0.1 (+1.0.0)",
+    "hely": "regisztrált, nem site-szinten (Csicsergősz)"
+   },
+   {
+    "nev": "beeco store gomb feliratok",
+    "verzio": "1.0.0",
+    "hely": "Webflow CDN, footer"
+   }
+  ]
+ },
+ "site_szinten_alkalmazott": {
+  "db": 14,
+  "hely": "mind footer",
+  "lista": [
+   "beecokapcsolatmeres 1.1.1",
+   "beecoHorgonyV31 3.1.0",
+   "beeco store gomb feliratok 1.0.0",
+   "beecoAjanlatkeres 1.0.0",
+   "beecosutisavcel 1.0.0",
+   "beecostrukturaltadat 1.0.0",
+   "beecoAkadalymentes 1.2.0",
+   "beecoFotosor 1.0.0",
+   "beecoDsCsuszkaPotty 1.1.0",
+   "beecoMenuSav 1.0.0",
+   "beecoLogosor 1.0.0",
+   "beecoKepnezo 1.0.2",
+   "beecoSzoveglink 1.0.0",
+   "beecoFelsoHatter 1.0.0"
+  ]
+ },
+ "site_head_egyedi_kod": [
+  "Consent Mode alapértelmezés (minden megtagadva) + GTM betöltő (GTM-WTG5C93C)",
+  "CookieYes sütisáv",
+  "Lalezar és Open Sans Var woff2 preload (LCP)",
+  "CLS-védő <style id=\"beeco-cls\">: Trustindex min-height, kép aspect-ratio, YouTube homlokzat stílus",
+  "Stripe-blokkoló + csendes helyettes csak a webshop-útvonalakon kívül; YouTube csak kattintásra (facade)",
+  "Sender hírlevél késleltetett betöltése (űrlap közelében / visszatérő látogatónál 40 mp vagy 40% görgetés)",
+  "Microsoft Clarity: sütik nélküli mód, tag késleltetve az első interakcióig/load+3 s",
+  "<style id=\"beeco-ds-gyik\">: GYIK ds-kerdes nyíl, hover csak egérrel, prefers-reduced-motion:reduce"
+ ],
+ "site_footer_egyedi_kod": [
+  "1/5 hírlevél-popup késleltetés (45 mp / 50% görgetés, 2. oldalmegtekintéstől; céges és kapcsolat-oldalon soha)",
+  "2/5 mobilon /letoltes gombok az áruház felé",
+  "3/5 app store linkek attribúciója + app_store_click esemény",
+  "4/5 strukturált adat (JSON-LD relatív URL-ek javítása, hulladék BreadcrumbList/WebPage, FAQPage)",
+  "5/5 GA4 tartalmi mérés (CTA, belső link, görgetés, GYIK, 60 mp olvasás)"
+ ],
+ "oldalszintu_kod": {
+  "fooldal": "footer: jsDelivr hegebeeco/beeco-design-system@889e91a7/weboldal/fooldal-2026-11/fo.js (defer, pinned commit, SRI nélkül); nincs regisztrált oldalszkript",
+  "mas_oldalakon_staging_HTML_alapjan": {
+   "fo.js @0f94a671": [
+    "/app/terkep",
+    "/app/kuponok",
+    "/app/labnyomkalkulator",
+    "+2 oldal"
+   ],
+   "ov.js @755929aa…": [
+    "/kampanyok/onkentes-vizadas"
+   ],
+   "cs-*.js (meres, illusztracio, levi, mozgas, utvonal, kampany)": [
+    "/kampanyok/csicsergosz"
+   ]
+  },
+  "megjegyzes": "Az oldalankénti freeform kód teljes körű lekérése 96 külön hívás; a lista a staging HTML jsDelivr-hivatkozásaiból készült."
+ },
+ "betoltes_es_mozgas": {
+  "preloader": "nincs betöltő-animáció (a HTML-ben nem található)",
+  "lazy_loading": "55/89 staging oldalon van loading=\"lazy\"",
+  "lottie": "nem található",
+  "hatter_video": "nem található (w-background-video 0 oldalon)",
+  "youtube": "minden oldalon w-video/YT-minta; kattintásra betöltő facade a site head kódban",
+  "keyframes_Webflow_CSS": [
+   "spin (csak w-lightbox-spinner)"
+  ],
+  "prefers_reduced_motion": "a Webflow shared CSS-ben 0 szabály; a site head <style id=\"beeco-ds-gyik\"> blokkban 1; a DS-mozgás (fo.js, Csicsergősz változók cs-ido-*) a saját JS/embed CSS-ben"
+ }
+}

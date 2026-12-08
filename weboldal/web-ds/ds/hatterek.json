@@ -1,0 +1,132 @@
+{
+ "_leiras": "Szekcióhátterek és a domb-elválasztó. A szín a Webflow-változóra kötve (beeco DS kollekció); a ds- család osztállyal, a fo- család a .fo gyökér változóival vált hátteret.",
+ "hatterek": [
+  {
+   "id": "krem",
+   "nev": "Krém",
+   "hex": "#FFF8E7",
+   "valtozo": "bc-bg",
+   "ds": "ds-szekcio (alap)",
+   "fo": "-",
+   "domb": "Krém",
+   "mire": "aloldalak alapja",
+   "szoveg": "#000",
+   "statusz": "hivatalos"
+  },
+  {
+   "id": "feher",
+   "nev": "Fehér",
+   "hex": "#FFFFFF",
+   "valtozo": "bc-surface",
+   "ds": "ds-hatter-feher",
+   "fo": "fo-szk (alap)",
+   "domb": "Fehér",
+   "mire": "tartalmi szekciók, GYIK",
+   "szoveg": "#000",
+   "statusz": "hivatalos"
+  },
+  {
+   "id": "zold",
+   "nev": "Halványzöld",
+   "hex": "#F0F3EC",
+   "valtozo": "bc-surface-2",
+   "ds": "ds-hatter-zold",
+   "fo": "fo-hero, #megertes, #jutalom, #merre, #velemenyek",
+   "domb": "Halványzöld",
+   "mire": "nyitó, váltakozó tartalom",
+   "szoveg": "#000",
+   "statusz": "hivatalos"
+  },
+  {
+   "id": "vaj",
+   "nev": "Vaj",
+   "hex": "#FEEEBB",
+   "valtozo": "bc-surface-accent",
+   "ds": "ds-hatter-vaj",
+   "fo": "fo-zaro (#letoltes), #beebolt",
+   "domb": "Vaj",
+   "mire": "aloldalon a nyitó, főoldalon a záró letöltés",
+   "szoveg": "#000",
+   "statusz": "hivatalos"
+  },
+  {
+   "id": "sotet",
+   "nev": "Sötét olíva",
+   "hex": "#2F371E",
+   "valtozo": "bc-surface-deep",
+   "ds": "ds-hatter-sotet",
+   "fo": "fo-szam (#szamok)",
+   "domb": "Sötét",
+   "mire": "számsáv, oldalanként legfeljebb egy",
+   "szoveg": "#D3DDBB (felirat), #FFFFFF (szám), méz címke",
+   "statusz": "hivatalos"
+  },
+  {
+   "id": "zold-kartya",
+   "nev": "Zöld kártya",
+   "hex": "#E3ECCD",
+   "valtozo": "-",
+   "ds": "-",
+   "fo": "--zold (fo- kártya és flekk)",
+   "domb": "Zöld",
+   "mire": "kártya- és jelölő felület a fo- családban, szekcióháttérnek nem",
+   "szoveg": "#000",
+   "statusz": "elteres",
+   "megjegyzes": "Nincs Webflow-változó, a fo.css-ben nyers hex. Javaslat: bc-surface-green változó."
+  }
+ ],
+ "szabalyok": [
+  {
+   "id": "H1",
+   "szoveg": "Oldalanként legfeljebb három nyugodt háttér (fehér, krém, halványzöld) váltakozik.",
+   "forras": "docs/web-ds.md R4 + Háttér",
+   "statusz": "hivatalos"
+  },
+  {
+   "id": "H2",
+   "szoveg": "Vaj: aloldalon csak a nyitóban, a főoldal-családban csak a záró letöltésben és a beeboltban.",
+   "forras": "docs/web-ds.md Háttér; mért főoldal 2026-12-08",
+   "statusz": "hivatalos"
+  },
+  {
+   "id": "H3",
+   "szoveg": "Sötét szekció oldalanként legfeljebb egy; benne a címke méz, a cím fehér (DS · Szekciófej Sötét háttér változat).",
+   "forras": "docs/web-ds.md 9. (DS · Szekciófej)",
+   "statusz": "hivatalos"
+  },
+  {
+   "id": "H4",
+   "szoveg": "Két eltérő hátterű szekció között mindig domb áll, a KÖVETKEZŐ szekció színében, árnyékkal (0 -6px 14px -4px, 16 %; sötétnél 30 %). Azonos háttér közé nem kerül domb.",
+   "forras": "docs/web-ds.md R4; organisms.py page()",
+   "statusz": "hivatalos"
+  },
+  {
+   "id": "H5",
+   "szoveg": "Háttérminta (méhsejt, fehér hatszög, kockás háttér) a weben nincs; a fotó kap fekete keretet és ragasztócsíkot.",
+   "forras": "memória: Mockup valósághű 3D; docs/web-ds.md 11. (5. kör)",
+   "statusz": "hivatalos"
+  },
+  {
+   "id": "H6",
+   "szoveg": "Szöveg sosem ül fotón; háttérkép csak díszként, alt=\"\"-vel.",
+   "forras": "docs/javaslatok/11-weboldal-mozgas.md 2.",
+   "statusz": "hivatalos"
+  }
+ ],
+ "domb": {
+  "komponens": "DS · Domb",
+  "id": "ad993b5e-bdbd-a8e3-169e-0fbe16aaf0a7",
+  "valtozatok": [
+   "Krém",
+   "Fehér",
+   "Halványzöld",
+   "Vaj",
+   "Zöld",
+   "Sötét"
+  ],
+  "fo": ".fo-domb (border-radius:50% 50% 0 0/100% 100% 0 0, szín: --kov)",
+  "magassag": "a Webflow-stílusban él (fo-: weboldal/fooldal-2026-11/nativ.json; ds-: DS · Domb komponens); tablet- és mobilméret szekcióképeken ellenőrizve",
+  "statusz": "hivatalos",
+  "forras": "docs/web-ds.md 9.; fo.css"
+ }
+}

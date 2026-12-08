@@ -1,0 +1,12 @@
+{
+ "_leiras": "Oldalsablonok: a kötelező szekciók sorrendje. A ds- sablonok a weboldal/web-ds/organisms.py TEMPLATES-ét követik (a check_page() ellenőrzi), itt a szekció-azonosítókra képezve. A fo- sablon a tesztcímen mért sorrend és háttér (szekciokep.cjs, 2026-12-08); az epit.py --kepek a mérésből a meres.json-t is frissíti, és jelzi, ha egy mért oldal a hátterek szabályaitól (H2, H3) eltér.",
+ "ds_fajta": {"hero": "ds-nyito", "feature-row": "ds-tartalomsor", "app-cta": "ds-app-cta", "faq": "ds-gyik", "steps": "ds-lepesek", "card-grid": "ds-kartyaracs"},
+ "sablonok": [
+  {"id": "hub", "csalad": "ds", "nev": "Gyűjtőoldal", "pelda": "/beecopedia", "forras": "organisms.py TEMPLATES"},
+  {"id": "landing", "csalad": "ds", "nev": "Funkció-aloldal", "pelda": "/app/kuponok", "forras": "organisms.py TEMPLATES"},
+  {"id": "guide", "csalad": "ds", "nev": "Útmutató", "pelda": "hulladék-kisokos", "forras": "organisms.py TEMPLATES"},
+  {"id": "service", "csalad": "ds", "nev": "Szolgáltatásoldal (B2B)", "pelda": "/szolgaltatas/madarraj", "zaro": "ds-ajanlatkeres", "forras": "organisms.py TEMPLATES"},
+  {"id": "fooldal", "csalad": "fo", "nev": "Főoldal", "pelda": "/", "sorrend": ["fo-hero", "fo-most-fut", "fo-kov", "fo-megertes", "fo-megertes", "fo-megertes", "fo-osszegzes", "fo-szamok", "fo-most-fut", "fo-partnerek", "fo-merre", "fo-velemenyek", "fo-kozosseg", "fo-gyik", "fo-letoltes", "fo-beebolt"], "forras": "mérés, tesztcím 2026-12-08"},
+  {"id": "app-letoltes", "csalad": "fo", "nev": "App-oldal (a főoldal-család másolata)", "pelda": "/app/letoltes", "sorrend": ["fo-hero", "fo-most-fut", "fo-kov", "fo-megertes", "fo-megertes", "fo-megertes", "fo-velemenyek", "fo-gyik", "fo-letoltes"], "forras": "mérés, tesztcím 2026-12-08"}
+ ]
+}

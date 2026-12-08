@@ -1,0 +1,50 @@
+{
+ "_leiras": "SEO-írás, AISEO (generatív keresők) és megosztókép a web DS-ben. Minden mező a Webflow natív oldalbeállításában él (Page settings: SEO, Open Graph, Custom code / Schema), a CMS-sablonokon gyűjteménymezőre kötve. statusz: hivatalos (szabály forrással), javaslat (Jóváhagyásra vár).",
+ "iras": [
+  {"id": "S1", "mezo": "SEO-cím (title)", "szabaly": "50–60 karakter, a végén „ | beeco”. Kulcsszó elöl, ember olvassa: nincs halmozás, nincs „Fedezd fel a … világát”.", "pelda": "Madárvédelem egyszerűen: etetés, itatás, odú | CsicsergŐsz, beeco", "webflow": "Page settings › SEO Settings › Title Tag", "statusz": "hivatalos", "forras": "beeco-szovegezo reference/csatornak.md; docs/web-ds.md 6. (≤ 60); az audit 30–65 sávja ezt lefedi"},
+  {"id": "S2", "mezo": "Leírás (meta description)", "szabaly": "120–155 karakter, 1–2 mondat, igével; mit kap az olvasó. Nem ismétli a címet.", "pelda": "Ismerd meg a körülötted élő madarakat, és segíts nekik itatással, etetéssel, odúval. Ingyenes beeco app, MME útmutatókkal.", "webflow": "Page settings › SEO Settings › Meta Description", "statusz": "hivatalos", "forras": "beeco-szovegezo reference/csatornak.md; docs/web-ds.md 6. (≤ 155)"},
+  {"id": "S3", "mezo": "H1", "szabaly": "Oldalanként pontosan egy, 2–7 szó, ige vagy kérdés; a kulcsszó vagy közeli rokona benne van. A H2-sor logikus, szint nem ugrik.", "webflow": "Heading elem, H1 tag", "statusz": "hivatalos", "forras": "docs/web-ds.md 6., 12.; beeco-szovegezo"},
+  {"id": "S4", "mezo": "Kép alt", "szabaly": "Leíró, magyar, 5–15 szó, „kép” szó nélkül; díszkép alt=\"\"; linkben álló kép altja a link célja.", "webflow": "Kép elem › Alt text (asset szinten is)", "statusz": "hivatalos", "forras": "memória: Alt szöveg mindig; docs/web-ds.md R7"},
+  {"id": "S5", "mezo": "URL (slug)", "szabaly": "Magyar szavak ékezet nélkül, kötőjellel, legfeljebb 4 szó; mappa a témafürt szerint (/app/…, /szolgaltatas/…, /kampanyok/…). Élő slug nem változik (301 csak kézzel, a Designerben).", "webflow": "Page settings › Slug; 301: Site settings › Publishing", "statusz": "javaslat", "forras": "docs/web-ds.md 12. (témafürtök); memória: Webflow API korlátai (301 nincs API-ból)"},
+  {"id": "S6", "mezo": "Belső linkek", "szabaly": "A hub minden aloldalára linkel, az aloldal vissza a hubra és legalább két testvérére; a horgonyszöveg a céloldal témája (nem „Tovább”).", "webflow": "Link elem; DS · Utak, DS · Cikk-kártya", "statusz": "javaslat", "forras": "docs/web-ds.md 12.; audit: általános gombfelirat −3"},
+  {"id": "S7", "mezo": "Kanonikus URL és nyelv", "szabaly": "Minden oldalon kanonikus URL a www.beeco.hu-ra; html lang=hu, az /en oldalon lang=en és hreflang-pár.", "webflow": "Site settings › SEO › Global canonical tag URL; Localization", "statusz": "hivatalos", "forras": "beeco-weboldal-audit pontozas.md (canonical, lang, hreflang)"}
+ ],
+ "oldaltipusok": [
+  {"id": "fooldal", "nev": "Főoldal", "cim_minta": "Zöld életmód app: lábnyom, kupon, program | beeco", "jsonld": ["Organization", "WebSite", "MobileApplication", "FAQPage"], "og": "márkakártya: app a telefonon + H1", "statusz": "javaslat"},
+  {"id": "app", "nev": "App-aloldal (/app/…)", "cim_minta": "<funkció kulcsszóval> az appban | beeco", "jsonld": ["MobileApplication", "BreadcrumbList", "FAQPage"], "og": "a funkció appképernyője telefonon", "statusz": "javaslat"},
+  {"id": "kampany", "nev": "Kampányoldal (/kampanyok/…)", "cim_minta": "<kampány neve>: <mit teszel> | beeco", "jsonld": ["Event vagy WebPage", "BreadcrumbList", "FAQPage"], "og": "a kampány fő fotója vagy illusztrációja", "statusz": "javaslat"},
+  {"id": "b2b", "nev": "Szolgáltatásoldal (/szolgaltatas/…)", "cim_minta": "<szolgáltatás> <célcsoportnak> | beeco", "jsonld": ["Service", "BreadcrumbList", "FAQPage"], "og": "márkakártya krém háttéren, Lalezar cím, appkép", "statusz": "hivatalos", "forras": "weboldal/b2b/gen_b2b.py, ki/*-meta.json"},
+  {"id": "rolunk", "nev": "Rólunk, Hatásunk, Sajtó", "cim_minta": "<téma> | beeco", "jsonld": ["Organization (sameAs)", "BreadcrumbList"], "og": "csapatfotó", "statusz": "javaslat"},
+  {"id": "cms", "nev": "CMS-elem (kupon, esemény, cikk, recept, hulladék-kisokos)", "cim_minta": "a gyűjtemény Név mezője + „ | beeco”", "jsonld": ["Event (esemény)", "Article (cikk)", "Recipe (recept)", "Offer (kupon)", "BreadcrumbList"], "og": "a CMS-elem fő képe (gyűjteménymezőre kötve)", "statusz": "javaslat"}
+ ],
+ "jsonld": [
+  {"tipus": "Organization", "mikor": "főoldal, Rólunk", "minta": {"@context": "https://schema.org", "@type": "Organization", "name": "beeco", "url": "https://www.beeco.hu/", "logo": "{{logo-url}}", "sameAs": ["{{közösségi profilok}}"]}, "megjegyzes": "A számok és tények csak a tenyek.json jóváhagyott soraiból."},
+  {"tipus": "MobileApplication", "mikor": "főoldal, /app/…", "minta": {"@context": "https://schema.org", "@type": "MobileApplication", "name": "beeco", "operatingSystem": "Android, iOS", "applicationCategory": "LifestyleApplication", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "HUF"}, "featureList": ["{{funkciók}}"]}},
+  {"tipus": "Service", "mikor": "/szolgaltatas/…", "minta": {"@context": "https://schema.org", "@type": "Service", "serviceType": "{{szolgáltatás}}", "provider": {"@type": "Organization", "name": "beeco"}, "areaServed": "HU"}, "forras": "weboldal/b2b/gen_b2b.py"},
+  {"tipus": "FAQPage", "mikor": "minden oldal GYIK-kel", "minta": {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "{{kérdés, ahogy az olvasó kérdezné}}", "acceptedAnswer": {"@type": "Answer", "text": "{{válasz, az első szó felel}}"}}]}, "megjegyzes": "Csak a látható GYIK szövege kerülhet bele, szó szerint."},
+  {"tipus": "BreadcrumbList", "mikor": "minden aloldal", "minta": {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Főoldal", "item": "https://www.beeco.hu/"}, {"@type": "ListItem", "position": 2, "name": "{{szülő}}", "item": "{{url}}"}]}},
+  {"tipus": "Event", "mikor": "esemény CMS-elem, kampány", "minta": {"@context": "https://schema.org", "@type": "Event", "name": "{{név}}", "startDate": "{{ÉÉÉÉ-HH-NN}}", "location": {"@type": "Place", "name": "{{helyszín}}"}, "organizer": {"@type": "Organization", "name": "{{szervező}}"}}}
+ ],
+ "jsonld_iras": "Csak a bulk_update_pages_schema_markup ment; írás után visszaolvasni (memória: Webflow JSON-LD írása). CMS-sablonon a Page settings Custom code mezőjében, gyűjteménymezőkre kötve.",
+ "aiseo": [
+  {"id": "A1", "szabaly": "Válasz elöl: minden H2 alatt az első 1–2 mondat önmagában is válasz a címre (ki, mit, mennyiért, hol).", "statusz": "javaslat"},
+  {"id": "A2", "szabaly": "GYIK: a kérdés az olvasó szavaival, a válasz az első szóval felel („Igen.”, „Nem.”, „Ingyenes.”), 1–3 mondat, és ugyanez a FAQPage JSON-LD-ben.", "statusz": "hivatalos", "forras": "beeco-szovegezo (GYIK); docs/web-ds.md R5"},
+  {"id": "A3", "szabaly": "Idézhető szám: minden szám mellett forrás és dátum (ds-forras / fo-apro), és ugyanaz a szám minden oldalon (tenyek.json).", "statusz": "hivatalos", "forras": "docs/web-ds.md 3. (ds-forras); tenyek.json"},
+  {"id": "A4", "szabaly": "Entitás egy helyen: „Mi a beeco?” egy mondatos meghatározása a főoldalon és a Rólunkon szó szerint ugyanaz, Organization JSON-LD sameAs listával.", "statusz": "javaslat"},
+  {"id": "A5", "szabaly": "AI-keresők beengedése: a robots.txt a Webflow Site settings › SEO mezőjében; a GPTBot, ClaudeBot, PerplexityBot és Google-Extended engedése vagy tiltása Kristóf döntése.", "statusz": "javaslat", "megjegyzes": "Döntésre vár."},
+  {"id": "A6", "szabaly": "llms.txt a beeco.hu-ra: rövid leírás és a fő oldalak listája. Ha a Webflow nem tud gyökérfájlt kiszolgálni, a link.beeco.hu Netlify-aldomainje adja.", "statusz": "javaslat", "megjegyzes": "Hogy a Webflow kiszolgálja-e, ellenőrizendő."},
+  {"id": "A7", "szabaly": "Mérés: a Webflow AEO-elemzése (AI-crawler forgalom, idézettség) a fiókban nincs bekapcsolva (2026-12-08: 403, entitlement). Addig GA4-ben az AI-forrású hivatkozók (chatgpt.com, perplexity.ai, gemini.google.com) havonta.", "statusz": "javaslat"}
+ ],
+ "og": {
+  "szabalyok": [
+   {"id": "O1", "szabaly": "1200×630 px, JPG (nem WebP/AVIF, mert a Facebook és a LinkedIn nem mindig mutatja).", "statusz": "hivatalos", "forras": "weboldal/b2b/atdolgozas-2026-10-30.md 28. sor"},
+   {"id": "O2", "szabaly": "Fájlnév beeco-og-<oldal>.jpg, a Webflow-assetek OG mappájában.", "statusz": "hivatalos", "forras": "weboldal/b2b/atdolgozas-2026-10-30.md 28. sor"},
+   {"id": "O3", "szabaly": "Fájlméret legfeljebb 300 kB.", "statusz": "javaslat"},
+   {"id": "O4", "szabaly": "Biztonsági terület: a szöveg és a logó a középső 1000×520 px-ben (a négyzetes vágásnál a középső 630×630-ban a cím olvasható).", "statusz": "javaslat"},
+   {"id": "O5", "szabaly": "Elrendezés: krém vagy halványzöld háttér, bal oldalon Lalezar cím legfeljebb 2 sorban (a H1 vagy rövidebb változata), jobb oldalon valódi appkép telefonon vagy saját fotó fekete kerettel; beeco logó a bal alsó sarokban. Szöveg nem ül fotón.", "statusz": "javaslat", "forras": "a B2B OG-kártyák mintája (Webflow-assetek, 2026-12-07)"},
+   {"id": "O6", "szabaly": "Az og:title és og:description a SEO-cím és -leírás; a CMS-sablonokon a gyűjtemény képmezője az OG-kép.", "statusz": "hivatalos", "forras": "beeco-weboldal-audit (seo.og-*)"},
+   {"id": "O7", "szabaly": "Ellenőrzés: az audit og:image P1, og:title/description P2; kézzel a Facebook- és LinkedIn-előnézet.", "statusz": "hivatalos", "forras": ".claude/skills/beeco-weboldal-audit/reference/kezi-lista.md 45. sor"}
+  ],
+  "webflow": "Page settings › Open Graph Settings (Open Graph Image URL, Title, Description; „Same as SEO” kapcsolók); CMS-sablonon gyűjteménymezőre kötve."
+ }
+}
