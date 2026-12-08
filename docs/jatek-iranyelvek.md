@@ -396,7 +396,7 @@ játékfelület, az állapot- és az évszak-képek a Mozgókönyv mintái; a pa
   Kód van, de valódi játékban egyik sem futott még.
 - **Mérés:** valódi telefonon még nem futott; a referencia-telefonok és a javasolt keretek jóváhagyása hiányzik.
 - **Nyitott kérdés:** a 2D játékok maradnak-e a lekerekített formánál (most igen, a `ds-` elemek változatlanok).
-- **Otthon-átállás:** a mintaszelet (konyha) TOVÁBB, 2026-12-08; az alsó lap és a pasztilla (50) a játékban él. A szoba-recept számai (4a.) és a belső derítés (5.) a konyhán jóváhagyott képpel, a többi helyen helyenként mérjük; az éjszaka-,
+- **Otthon-átállás:** a mintaszelet (konyha) és a nappali TOVÁBB, 2026-12-08; az alsó lap és a pasztilla (50) a játékban él. A szoba-recept számai (4a.) és a belső derítés (5.) a konyhán jóváhagyott képpel, a többi helyen helyenként mérjük; az éjszaka-,
   hőkamera- és tél-nézet szabálya nincs meg.
 - **Rendrakás:** a mai játékokban kétféle végpanel, értesítő és „nagyobb betűk” kapcsoló él, és több stíluslapon van
   12 képpontnál kisebb betű. Külön feladat, csak kérésre.
@@ -422,3 +422,4 @@ játékfelület, az állapot- és az évszak-képek a Mozgókönyv mintái; a pa
 | 2026-12-08 | Az alsó lapot a jobb fenti, koppintható pasztilla nyitja (és egy Menü-sor); a négy sarok marad, külön alsó sáv nincs (9b.). |
 | 2026-12-08 | Az Otthon F mintaszelete (konyha + kamra, közös játékfelület: Menü, pasztilla, alsó lap, méh-tipp): **TOVÁBB** (vertical slice kapu, 11a. 3.). Gépi mérés: az F 3–4%-kal könnyebb a réginél, de a ház mindkét stílusban túllépi a 10. pont keretét (külön gyártási feladat). Az élmény NEM ÉRTÉKELT: telefonos mérés és külső kipróbálók az élesítés előtt. Jelentés: a játék `docs/okoshaz-f-mintaszelet.md`. |
 | 2026-12-08 | Következő hely: a nappali. A 12 F-tárgy (`3d/f-nappali-*.js`) elkészült; színpár „B”: zsálya kanapé, krém fotel (F_MODELS.SOFA_SAGE, CHAIR_CREAM) – a díszlet nyugodt, a TV, a termosztát és a villanyóra válik ki. |
+| 2026-12-08 | Az Otthon F nappalija a játékban (`?stilus=f`): **TOVÁBB** (képpár + gépi mérés, 11a. 4.). Az F itt is kb. 4%-kal könnyebb; a nappali fala krém, padlója világos (a barna parketta ütközött a zsálya kanapéval). |
