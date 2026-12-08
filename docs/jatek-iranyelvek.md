@@ -135,6 +135,11 @@ A csempe-recept kültérre szól. Egy berendezett szobában szó szerint alkalma
 - **Teli polcfal (kamra, éléskamra-fal):** a sok áru egy díszlet-tömbnek számít, nem apróságnak, így a „legfeljebb 3 apróság” szabály
   rá nem vonatkozik. Modulokból áll (legfeljebb kb. 2 egység), a színei a paletta tompított tónusai, méz nincs rajta, és a játéktárgyaknak
   szabad helyet hagy a deszkán (Kristóf, 2026-12-08: a kamra a konyhával összenyílik, helyén teli polcfal).
+- **Tónus-lépcső (a tárgy elváljon a hátterétől):** a bútor és a nagy gép világossága legalább **15 L\*** egységgel térjen el
+  a padlótól és a mögötte lévő faltól (CIE L\*, 0–100, a játékban mért képen). Krém bútor krém padlón összeolvad: ilyenkor a padló
+  középtónusú fa vagy kő lesz, a fal marad a legvilágosabb, a szőnyeg legalább 10 egységgel eltér a rajta álló bútortól.
+  A padlón álló bútor alatt talpárnyék van. Körvonal nem kell hozzá (Mozgókönyv r23). Mérve az Otthon nappaliján: kanapé–padló 1 → 13,
+  TV-szekrény–padló 2 → 14, fotel–padló 6 → 18 (Kristóf, 2026-12-08: „nehezen válnak el egymástól a tárgyak” → sötétebb padló és szőnyeg, erősebb talpárnyék).
 - **Járhatóság:** a nagy bútor falhoz áll, nem a járás közepére; ajtó előtt és a jelölő előtt szabad hely marad.
 - **Évszak és napszak:** a ház F palettája ugyanúgy hangolható (`withSeason`). Az éjszaka, a hőkamera és a tél nézet szabálya
   **nyitott**: a mintaszelet után döntünk róla.
@@ -423,3 +428,4 @@ játékfelület, az állapot- és az évszak-képek a Mozgókönyv mintái; a pa
 | 2026-12-08 | Az Otthon F mintaszelete (konyha + kamra, közös játékfelület: Menü, pasztilla, alsó lap, méh-tipp): **TOVÁBB** (vertical slice kapu, 11a. 3.). Gépi mérés: az F 3–4%-kal könnyebb a réginél, de a ház mindkét stílusban túllépi a 10. pont keretét (külön gyártási feladat). Az élmény NEM ÉRTÉKELT: telefonos mérés és külső kipróbálók az élesítés előtt. Jelentés: a játék `docs/okoshaz-f-mintaszelet.md`. |
 | 2026-12-08 | Következő hely: a nappali. A 12 F-tárgy (`3d/f-nappali-*.js`) elkészült; színpár „B”: zsálya kanapé, krém fotel (F_MODELS.SOFA_SAGE, CHAIR_CREAM) – a díszlet nyugodt, a TV, a termosztát és a villanyóra válik ki. |
 | 2026-12-08 | Az Otthon F nappalija a játékban (`?stilus=f`): **TOVÁBB** (képpár + gépi mérés, 11a. 4.). Az F itt is kb. 4%-kal könnyebb; a nappali fala krém, padlója világos (a barna parketta ütközött a zsálya kanapéval). |
+| 2026-12-08 | Tónus-lépcső (4a.): a bútor ≥ 15 L\*-gal váljon el a padlótól és a faltól; a nappali padlója középtónusú tölgy (`#988265`), a szőnyeg mélyebb zsálya, az F szobákban erősebb talpárnyék. A számot minden helynél mérjük. |
