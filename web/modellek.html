@@ -147,9 +147,12 @@
 <script src="js/3d/f-kert-tarolas.js"></script>
 <script src="js/3d/f-epulet.js"></script>
 <script src="js/3d/f-epulet2.js"></script>
+<script src="js/3d/f-utca.js"></script>
+<script src="js/3d/f-utca2.js"></script>
 <script src="js/3d/katalogus.js"></script>
 <script src="js/3d/katalogus-f-kert.js"></script>
 <script src="js/3d/katalogus-f-epulet.js"></script>
+<script src="js/3d/katalogus-f-utca.js"></script>
 <script src="js/3d/orbit.js"></script>
 <script src="js/pics.js"></script>
 <script>
@@ -234,7 +237,7 @@
     for(const [b, i] of items){ const on = i === it; b.setAttribute('aria-current', on);
       if(on && focusList === false && nav.scrollHeight > nav.clientHeight + 4) nav.scrollTop = b.offsetTop - nav.clientHeight / 2; }
     $('#name').textContent = it.name; $('#desc').textContent = it.desc; $('#call').textContent = call;
-    $('#how').textContent = F ? howToF(va.call, native, built, native && /háztartás|F kert/.test(it.group)) : howTo(va.call);
+    $('#how').textContent = F ? howToF(va.call, native, built, native && /háztartás|F kert|F utca/.test(it.group)) : howTo(va.call);
     $('#style').querySelectorAll('button').forEach(b => { b.setAttribute('aria-checked', b.dataset.style === (F ? 'F' : 'B')); b.disabled = native && b.dataset.style === 'B'; });
     $('#styleNote').hidden = !F; $('#styleNote').textContent = native ? 'Ez a tárgy F stílusban készült (javaslat).' : 'Meglévő tárgy F-be öltöztetve: kevesebb oldal, Méz és olíva paletta, F fény. A játékokon ez semmit nem változtat.';
     // változatok
@@ -262,7 +265,7 @@
     `const g = ${/^(RZ_MODELS)/.test(call) ? '(m.body)' : 'm'}.toThree(THREE, { material: hex => new THREE.MeshToonMaterial({ color: hex, gradientMap: GRAD }) });`, 'scene.add(g);'].join('\n');
   const howToF = (call, native, built, household) => { const many = !(built && typeof built.groups === 'function');
     return ['<script src="js/art/art.js"><\/script>', '<script src="js/art/model-kit.js"><\/script>'].concat(native ? [] : ['<script src="js/ds.js"><\/script>', `<script src="${FILES[call.split('.')[0]] || '…'}"><\/script>`],
-      ['<script src="js/3d/f-stilus.js"><\/script>'], native ? ['<script src="js/3d/f-modellek.js"><\/script>'].concat(household ? ['<script src="js/3d/f-haztartas.js"><\/script>', '<script src="js/3d/f-konyha.js"><\/script>', '<script src="js/3d/f-konyha-gepek.js"><\/script>', '<script src="js/3d/f-konyha-butor.js"><\/script>', '<script src="js/3d/f-kamra.js"><\/script>', '<script src="js/3d/f-kamra-targyak.js"><\/script>', '<script src="js/3d/f-polcfal.js"><\/script>', '<script src="js/3d/f-konyha-apro.js"><\/script>', '<script src="js/3d/f-nappali-butor.js"><\/script>', '<script src="js/3d/f-nappali-diszlet.js"><\/script>', '<script src="js/3d/f-nappali-gepek.js"><\/script>', '<script src="js/3d/f-kert-novenyek.js"><\/script>', '<script src="js/3d/f-kert-novenyek2.js"><\/script>', '<script src="js/3d/f-kert-elohely.js"><\/script>', '<script src="js/3d/f-kert-viz.js"><\/script>', '<script src="js/3d/f-kert-ko.js"><\/script>', '<script src="js/3d/f-kert-butor.js"><\/script>', '<script src="js/3d/f-kert-targyak.js"><\/script>', '<script src="js/3d/f-kert-tarolas.js"><\/script>', '<script src="js/3d/f-epulet.js"><\/script>', '<script src="js/3d/f-epulet2.js"><\/script>'] : []) : [], ['',
+      ['<script src="js/3d/f-stilus.js"><\/script>'], native ? ['<script src="js/3d/f-modellek.js"><\/script>'].concat(household ? ['<script src="js/3d/f-haztartas.js"><\/script>', '<script src="js/3d/f-konyha.js"><\/script>', '<script src="js/3d/f-konyha-gepek.js"><\/script>', '<script src="js/3d/f-konyha-butor.js"><\/script>', '<script src="js/3d/f-kamra.js"><\/script>', '<script src="js/3d/f-kamra-targyak.js"><\/script>', '<script src="js/3d/f-polcfal.js"><\/script>', '<script src="js/3d/f-konyha-apro.js"><\/script>', '<script src="js/3d/f-nappali-butor.js"><\/script>', '<script src="js/3d/f-nappali-diszlet.js"><\/script>', '<script src="js/3d/f-nappali-gepek.js"><\/script>', '<script src="js/3d/f-kert-novenyek.js"><\/script>', '<script src="js/3d/f-kert-novenyek2.js"><\/script>', '<script src="js/3d/f-kert-elohely.js"><\/script>', '<script src="js/3d/f-kert-viz.js"><\/script>', '<script src="js/3d/f-kert-ko.js"><\/script>', '<script src="js/3d/f-kert-butor.js"><\/script>', '<script src="js/3d/f-kert-targyak.js"><\/script>', '<script src="js/3d/f-kert-tarolas.js"><\/script>', '<script src="js/3d/f-epulet.js"><\/script>', '<script src="js/3d/f-epulet2.js"><\/script>', '<script src="js/3d/f-utca.js"><\/script>', '<script src="js/3d/f-utca2.js"><\/script>'] : []) : [], ['',
       `const m = ${native ? call : 'F_STYLE.reskin(() => ' + call + ')'};`,
       many ? 'for(const [name, part] of Object.entries(m)) if(part.toThree){ const g = part.toThree(THREE' + (native ? '' : ', { material: F_STYLE.material(THREE), castShadow: true, receiveShadow: true }') + '); if(m.pivots && m.pivots[name]) g.position.set(...m.pivots[name]); scene.add(g); }'
            : 'scene.add(m.toThree(THREE' + (native ? '' : ', { material: F_STYLE.material(THREE), castShadow: true, receiveShadow: true }') + '));' + (native ? '   // F anyag, árnyékkal' : ''),
