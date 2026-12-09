@@ -401,7 +401,7 @@ játékfelület, az állapot- és az évszak-képek a Mozgókönyv mintái; a pa
   Kód van, de valódi játékban egyik sem futott még.
 - **Mérés:** valódi telefonon még nem futott; a referencia-telefonok és a javasolt keretek jóváhagyása hiányzik.
 - **Nyitott kérdés:** a 2D játékok maradnak-e a lekerekített formánál (most igen, a `ds-` elemek változatlanok).
-- **Otthon-átállás:** a mintaszelet (konyha) és a nappali TOVÁBB, 2026-12-08; a kert TOVÁBB, 2026-12-09; az alsó lap és a pasztilla (50) a játékban él. A szoba-recept számai (4a.) és a belső derítés (5.) a konyhán jóváhagyott képpel, a többi helyen helyenként mérjük; az éjszaka-,
+- **Otthon-átállás:** a mintaszelet (konyha) és a nappali TOVÁBB, 2026-12-08; a kert és az épületek TOVÁBB, 2026-12-09; az alsó lap és a pasztilla (50) a játékban él. A szoba-recept számai (4a.) és a belső derítés (5.) a konyhán jóváhagyott képpel, a többi helyen helyenként mérjük; az éjszaka-,
   hőkamera- és tél-nézet szabálya nincs meg.
 - **Rendrakás:** a mai játékokban kétféle végpanel, értesítő és „nagyobb betűk” kapcsoló él, és több stíluslapon van
   12 képpontnál kisebb betű. Külön feladat, csak kérésre.
@@ -430,4 +430,5 @@ játékfelület, az állapot- és az évszak-képek a Mozgókönyv mintái; a pa
 | 2026-12-08 | Az Otthon F nappalija a játékban (`?stilus=f`): **TOVÁBB** (képpár + gépi mérés, 11a. 4.). Az F itt is kb. 4%-kal könnyebb; a nappali fala krém, padlója világos (a barna parketta ütközött a zsálya kanapéval). |
 | 2026-12-08 | Tónus-lépcső (4a.): a bútor ≥ 15 L\*-gal váljon el a padlótól és a faltól; a nappali padlója középtónusú tölgy (`#988265`), a szőnyeg mélyebb zsálya, az F szobákban erősebb talpárnyék. A számot minden helynél mérjük. |
 | 2026-12-09 | Az Otthon F kertje (hátsó kert + előkert, `?stilus=f`): **TOVÁBB** (képpár négy nézetből, mobil, évszakok; 11a. 4.). 46 új kerti F-tárgy (`3d/f-kert-*.js`, katalógus: `3d/katalogus-f-kert.js`): gyümölcs- és árnyékfák évszakkal, sövény, rét, ágyás, tó, itató, rovarhotel, madarak, kerti bútor, fatároló, burkolat, lefolyó. Kint a tónus-lépcső fordított: a fű a világos alap (mért L\* ≈ 80), a tárgyak ≥ 15-tel sötétebbek (56–64). A levendula lila színe a palettán kívül van (JAVASLAT). |
+| 2026-12-09 | Az Otthon F épületei (`?stilus=f`): **TOVÁBB** (képpár, egy finomító kör után). Hat új F-tárgy (`3d/f-epulet.js`, `f-epulet2.js`, katalógus: `3d/katalogus-f-epulet.js`): szomszéd ház (nyereg/konty, zsalugáterrel), panelház, beálló, kémény, napelem-mező, homlokzat-folt (repedt: nedvességsáv a fal alján, szigetelt: sima). A saját ház fala krém (L\* 92), a teteje terrakotta (43), a lábazata kő (67). A ház felé néző szomszédfal vakfal (lefolyócső, szellőzőrács). |
 | 2026-12-08 | Otthon konyha: sötétebb kőpadló (asztal–padló 1 → 18 L\*); a talpárnyéknak felső korlátja van, az asztal és a szék alatt halványabb (Kristóf). |
