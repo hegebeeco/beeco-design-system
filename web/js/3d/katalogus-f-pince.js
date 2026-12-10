@@ -39,5 +39,16 @@
     it('cellardoor', 'Pinceajtó (huzatos rés ↔ tömített)', '1,6 × 0,1 × 4 (keret 1,6 × 4,1): zsálya ajtólap sötét fakeretben. Rés: az ajtólap alatt fénycsík és fényfolt a padlón; sealed: sötét tömítőcsík zárja. Játéktárgy (pinceajto).',
       [fv('Huzatos rés', 'cellarDoor'), fv('Tömítve', 'cellarDoor', '{ sealed:true }')]),
     it('utilitycabinet', 'Közműszekrény', '1,2 × 0,9 × 1,2: sötét lábazat, világos fa test, két ajtólap és fogantyú, krém lap. Díszlet.', [fv('Alap', 'utilityCabinet')]),
+    it('workbench', 'Barkácspad (satuval, fiókokkal)', '3 × 1,4 × 1,8 (háta a falnál z = −0,6; a satu fogantyúja z +0,87-ig): világos lap, négy láb, alsó polc, fiókos szekrény, balra satu, a lapon kalapács, vízmérték, szögesdoboz. Díszlet.', [fv('Alap', 'workbench')]),
+    it('pegboard', 'Szerszámtábla (falra szerelt)', '2,4 × 0,14 × 1,6 (hátlap a z = 0 falon, y = 0 a tábla közepe): sötét tábla, kalapács, fűrész, franciakulcs, fogó, két csavarhúzó, mérőszalag. Díszlet.', [fv('Alap', 'pegboard')]),
+    it('ladder', 'Létra (falnak döntve)', '0,95 × 1 × 4,4 (a felső vége a falnál z ≈ 0,05, y = 4,4; a talp z = +1,0): világos fa, nyolc fok. Díszlet.', [fv('Alap', 'ladder')]),
+    it('gardentools', 'Kerti szerszámok + locsolócső', '2,9 × 1,1 × 3,9 (a nyelek a falnak dőlnek: felső vég z ≈ 0,05; a talp z ≈ 0,7): ásó, gereblye, kapa; a padlón feltekert zöld cső narancs szórófejjel (x +0,8 … +1,8). Díszlet.', [fv('Alap', 'gardenTools')]),
+    it('tyrestack', 'Téli gumik (torony)', 'ø 1,4 × 0,38 · n + 0,1 (talp y = 0), n alap 4, 1–6; a felső gumiban acél felni. Díszlet.', [fv('4 gumi', 'tyreStack'), fv('2 gumi', 'tyreStack', '{ n:2 }')]),
+    it('paintcans', 'Festékesdobozok, ecset, festőhenger', '2,8 × 0,8 × 0,6: három fémdoboz (az egyik nyitva, piros festékkel, ecsettel a peremén), festőhenger fehér tálcában. Díszlet.', [fv('Alap', 'paintCans')]),
+    it('winerack', 'Borospolc (palackokkal)', '1,4 × 0,8 × 1,6: világos fa polc, három sor × három fekvő palack (nyak +Z felé). Díszlet.', [fv('Alap', 'wineRack')]),
+    it('barrel', 'Káposztás hordó (tányérral és kővel)', 'ø 1,24 × 1,94: nyolcszög-donga, négy vas abroncs, krém lefogó tányér, szürke kő. Díszlet.', [fv('Alap', 'barrel')]),
+    it('demijohn', 'Fonott demizson (1 ↔ 2)', 'ø 0,9 × 1,3: zöld üvegballon, világos fonott alj, dugó. opts.n 1–2 (a második x +0,95-nél, 90%-os). Díszlet.', [fv('Egy', 'demijohn'), fv('Kettő', 'demijohn', '{ n:2 }')]),
+    it('sodacrate', 'Szódásüveg-rekesz', '0,84 × 0,58 × 0,78: kék rekesz, hat halvány szifonos üveg (2 × 3) sötét fejjel. Díszlet.', [fv('Alap', 'sodaCrate')]),
+    it('jarplank', 'Befőttes polcdeszka (falra szerelt)', '2 × 0,5 × 0,9 (hátlap a z = 0 falon; y = 0 a deszka felső síkja, a deszka y −0,06 … 0, a konzol y −0,42-ig): sötét deszka két konzolon, öt befőttes üveg. Díszlet.', [fv('Alap', 'jarPlank')]),
   );
 })(typeof window !== 'undefined' ? window : globalThis);
