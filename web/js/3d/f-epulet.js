@@ -2,7 +2,7 @@
 //  F ÉPÜLETEK I. – szomszéd családi ház, panelház, kémény (F stílus, Méz és olíva). Az F_MODELS-be kerülnek.
 //
 //  Állapot: JAVASLAT – a Fenntartható otthonom épületei (docs/jatek-iranyelvek.md 4–4a., 7.). Lépték: a játék egysége (haz.json). Y fel, talp y = 0, az eleje +Z. Méz és kontúr nincs rajta.
-//  neighbourHouse opts: w, d, h (a gerincig; a kémény ~0,7-tel fölé nyúlik), wall, roof ('#rrggbb', szám vagy színszerep; a palettához keveredik), roofType 'gable' | 'hip', ridge 'x' | 'z' (alapból a hosszabb oldal), seed.
+//  neighbourHouse opts: w, d, h (a gerincig; a kémény ~0,7-tel fölé nyúlik), wall, roof ('#rrggbb', szám vagy színszerep; a palettához keveredik), roofType 'gable' | 'hip', pitch (fok, csak 'hip': a falmagasság a h-ból marad, a gerinc a lejtésből jön), ridge 'x' | 'z' (alapból a hosszabb oldal), seed.
 //    Az alaprajz (a tető-szegéllyel) pontosan w × d; a fal 0,25-tel beljebb áll. A bejárat a +Z oldalon (nyeregtetőnél a gerinc X-irányú, ha w > d). Ablak: keret + üveg; a keretek és az üvegek egy-egy tömbbe gyűjtve.
 //  panelBlock opts: w, d, h (a gépház tetejéig), seed. Ablaksáv emeletenként, függőleges panelhézagok, lépcsőház-sávok (szín + üvegsáv), erkélyek (csak elöl), peremfal, gépház.
 //  chimney opts: h (a fedlapig; a füstcső +0,4) – tégla törzs, világos gyűrű, fedlap, füstcső.
@@ -36,12 +36,13 @@
   // ================= SZOMSZÉD HÁZ =================
   // családi ház: lábazat, fal (nyeregtetőnél oromfallal egy darabból), tető (két lap vagy tömör kontyolt), kémény, ajtó lépcsővel és előtetővel, ablakok két sorban (ha a fal elég magas)
   function neighbourHouse(K, o){
-    o = o || {}; const P = pal(K, o), INK = F().INK, R = rng(o.seed), w = o.w || 14, d = o.d || 17, h = o.h || 11, hip = o.roofType === 'hip', m = K.model(), p = pile(K);
+    o = o || {}; const P = pal(K, o), INK = F().INK, R = rng(o.seed), w = o.w || 14, d = o.d || 17, h0 = o.h || 11, hip = o.roofType === 'hip', m = K.model(), p = pile(K);
     const ridgeX = o.ridge ? o.ridge === 'x' : w > d, S = ridgeX ? d : w, L = ridgeX ? w : d, a = S / 2 - 0.25, b = L / 2 - 0.25, t = 0.3;   // kanonikus keret: a gerinc a Z mentén, az eleje (bejárat) a ridgeX-nél +X
     const wall = mix(hex(o.wall, P, 0xE8DCC0), P.cream, 0.3), roof = mix(mix(hex(o.roof, P, 0x8F4A3A), P.soil, 0.25), INK, 0.12);
     const C = Object.assign({ wall, roof, plinth:mix(wall, INK, 0.3), trim:P.cream, pane:mix(P.water, INK, 0.62), door:mix(P.wood, P.trunk, 0.5) }, chimTones(P));
     const shut = o.shutters ? mix(hex(o.shutters === true ? null : o.shutters, P, 0x7E9A72), INK, 0.12) : null;   // zsalugáter (opts.shutters: true = zsálya, vagy hex)
-    const wallH = clamp(h * 0.56, 3.2, h - 2.2), eaveY = wallH - 0.2; let tan = 0.6;
+    const wallH = clamp(h0 * 0.56, 3.2, h0 - 2.2), eaveY = wallH - 0.2; let tan = 0.6;
+    const h = hip && o.pitch ? eaveY + Math.tan(o.pitch * Math.PI / 180) * (S / 2) : h0;   // opts.pitch (fok, csak kontyolt): a fal marad (h-ból), a tető a megadott lejtéssel emelkedik (Otthon F: 45°, 2026-12-10)
     if(hip) tan = (h - eaveY) / (S / 2); else for(let i = 0; i < 4; i++) tan = (h - t * Math.sqrt(1 + tan * tan) - wallH) / a;
     const th = Math.atan(tan), under = t * Math.sqrt(1 + tan * tan), rl = Math.max(0.3, L / 2 - S / 2);
     // fal és tető
