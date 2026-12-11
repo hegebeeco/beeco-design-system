@@ -162,6 +162,9 @@
   const stillSite = () => root.document && (document.body.classList.contains('reduce-motion')
     || (root.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches));
   const motion = {
+    // igaz, ha a játékos kevesebb mozgást kér (beállítás vagy a rendszer prefers-reduced-motion): DS.motion.still()
+    // (nem „reduced”: a régi modulok azt a nevet már kérdezik, és nélküle futnak – a viselkedésük így nem változik)
+    still: () => !!stillSite(),
     // animáció (újra)indítása egy elemen: DS.motion.play(el, 'stamp')
     play(el, name){ if(!el) return el; const cls = 'ds-anim-' + name;
       el.classList.remove(cls); void el.offsetWidth; el.classList.add(cls); return el; },
