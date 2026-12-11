@@ -24,12 +24,17 @@
   // ================= MOSDÓPULT =================
   // mosdópult (1,6 × 0,8 × 1,5): sötét lábazat, fa szekrény két ajtóval és fogantyúval, kerámia pultlap, rajta felálló kerámia tál (a belseje árnyékosabb), a hátsó peremen a csap (oszlop, kiöntő, kar).
   // aerator: a kiöntő végén zöld hüvely (perlátor). running: vízsugár a kiöntőtől a tálig, a tálban víztükör.
+  // o.parts (csak a rig használja, f-mozgo.js): { body, doors:[{ model, pivot, side }], pivots } – a szekrénytest belseje üres (a rig tölti), a két ajtó külön, a külső élén zsanérozva (side: -1 bal, 1 jobb).
   function vanity(K, o){
     o = o || {}; const P = pal(K, o), m = K.model(), W = 1.6, D = 0.8, c = wood(P), st = steel(P), ty = 1.95;
     m.add(slab(K, W - 0.1, 0.1, D - 0.1), { color:dark(P) });
+    const doors = [];
+    if(o.parts) for(const s of [-1, 1]){ const pv = [s * 0.73, 0.16, D / 2 - 0.02], dd = K.model();      // ajtó a külső élén zsanérozva
+      dd.add(block(K, 0.7, 1.1, 0.04, 0.015), { color:mix(c, P.wood, 0.12), t:[s * 0.38 - pv[0], 0, 0] }); dd.add(slab(K, 0.03, 0.3, 0.03), { color:dark(P), t:[s * 0.1 - pv[0], 0.7 - pv[1], D / 2 + 0.03 - pv[2]] }); doors.push({ model:dd, pivot:pv, side:s }); }
+    else {
     m.add(block(K, W - 0.06, 1.28, D - 0.06, 0.03), { color:c, t:[0, 0.1, 0] });
     m.add(row(2, i => shift(block(K, 0.7, 1.1, 0.04, 0.015), (i ? 1 : -1) * 0.38, 0.16, D / 2 - 0.02)).flat(), { color:mix(c, P.wood, 0.12) });
-    m.add(row(2, i => shift(slab(K, 0.03, 0.3, 0.03), (i ? 1 : -1) * 0.1, 0.7, D / 2 + 0.03)).flat(), { color:dark(P) });
+    m.add(row(2, i => shift(slab(K, 0.03, 0.3, 0.03), (i ? 1 : -1) * 0.1, 0.7, D / 2 + 0.03)).flat(), { color:dark(P) }); }
     m.add(block(K, W, 0.12, D, 0.03), { color:cer(P), t:[0, 1.38, 0] });
     m.add(block(K, 0.76, 0.14, 0.52, 0.05), { color:cer(P), t:[0, 1.5, 0.02] });
     m.add(slab(K, 0.6, 0.02, 0.38), { color:shade(P), t:[0, 1.63, 0.02] });
@@ -37,6 +42,7 @@
     m.add(slab(K, 0.22, 0.04, 0.05), { color:st, t:[0, ty + 0.05, -0.31] });
     if(o.aerator) m.add(up(K, 0.065, 0.065, 0.1, 8), { color:P.leaf, t:[0, ty - 0.1, 0.0] }); else rod(m, K, [0, ty, 0.0], [0, ty - 0.06, 0.0], 0.04, 8, st);
     if(o.running){ rod(m, K, [0, ty - 0.1, 0.0], [0, 1.65, 0.0], 0.03, 6, wat(P)); m.add(up(K, 0.14, 0.14, 0.012, 8), { color:wat(P), t:[0, 1.64, 0.0] }); }
+    if(o.parts) return { body:m, doors, pivots:{ doors:doors.map(q => q.pivot) }, c };
     return m;
   }
 

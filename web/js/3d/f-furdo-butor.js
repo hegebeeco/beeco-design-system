@@ -62,22 +62,24 @@
   // ================= WC =================
   // WC (0,6 × 1,05 × 1,3): lábazat, tál, ülőgyűrű nyitott, vizes üreggel, a falhoz álló tartály fedéllel. A tartály teteje y = 1,3.
   // cistern: 'old' = egy nagy kerek gomb, a tartály jobb oldalán három csepp hullik, a padlón tócsa (a szivárgás jelzése) · 'dual' = két gomb: nagy grafit (teljes öblítés) és kisebb zöld (takarékos).
+  // o.parts (csak a rig használja, f-mozgo.js): { body, door, pivots } – a tartály fedele a gombokkal külön, a hátsó élén (pivots.door, X körül forgasd, felfelé negatív).
   function toilet(K, o){
-    o = o || {}; const P = pal(K, o), m = K.model(), old = o.cistern !== 'dual', c = cer(P), st = steel(P), gr = dark(P);
+    o = o || {}; const P = pal(K, o), m = K.model(), old = o.cistern !== 'dual', c = cer(P), st = steel(P), gr = dark(P), dp = [0, 1.26, -0.545], lid = o.parts ? K.model() : m, ld = o.parts ? dp : [0, 0, 0];
     m.add(block(K, 0.36, 0.5, 0.5, 0.05), { color:c, t:[0, 0, -0.1] });
     m.add(block(K, 0.56, 0.32, 0.8, 0.08), { color:c, t:[0, 0.42, 0.1] });
     m.add(block(K, 0.58, 0.06, 0.84, 0.06), { color:shade(P), t:[0, 0.74, 0.1] });
     m.add(slab(K, 0.34, 0.012, 0.5), { color:deep(P), t:[0, 0.8, 0.14] });
     m.add(block(K, 0.58, 0.58, 0.28, 0.04), { color:c, t:[0, 0.62, -0.385] });
-    m.add(block(K, 0.62, 0.06, 0.32, 0.03), { color:shade(P), t:[0, 1.2, -0.385] });
+    lid.add(block(K, 0.62, 0.06, 0.32, 0.03), { color:shade(P), t:[0 - ld[0], 1.2 - ld[1], -0.385 - ld[2]] });
     if(old){
-      m.add(up(K, 0.075, 0.075, 0.04, 8), { color:st, t:[0, 1.26, -0.385] });
+      lid.add(up(K, 0.075, 0.075, 0.04, 8), { color:st, t:[0 - ld[0], 1.26 - ld[1], -0.385 - ld[2]] });
       m.add([0.56, 0.38, 0.22].map(y => shift(ico(K, 0.045, 0).map(t => t.map(p => [p[0] * 0.8, p[1] * 1.3, p[2] * 0.8])), 0.33, y, -0.385)).flat(), { color:wat(P) });
       m.add(up(K, 0.14, 0.14, 0.012, 8), { color:wat(P), t:[0.37, 0, -0.385] });
     } else {
-      m.add(slab(K, 0.2, 0.04, 0.14), { color:gr, t:[-0.11, 1.26, -0.385] });
-      m.add(slab(K, 0.12, 0.04, 0.14), { color:P.leaf, t:[0.15, 1.26, -0.385] });
+      lid.add(slab(K, 0.2, 0.04, 0.14), { color:gr, t:[-0.11 - ld[0], 1.26 - ld[1], -0.385 - ld[2]] });
+      lid.add(slab(K, 0.12, 0.04, 0.14), { color:P.leaf, t:[0.15 - ld[0], 1.26 - ld[1], -0.385 - ld[2]] });
     }
+    if(o.parts) return { body:m, door:lid, pivots:{ door:dp } };
     return m;
   }
 

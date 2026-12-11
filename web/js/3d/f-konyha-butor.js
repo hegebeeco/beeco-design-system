@@ -32,11 +32,16 @@
     return m;
   }
   // felsőszekrény (2,0 × 0,6 × 0,9): test, modulonként ajtó és fogantyú. Az origó az alja (a játékban y = 2,9-re kerül). Elemszám w = 2-nél 5.
+  // o.parts (csak a rig használja, f-mozgo.js): { body, doors:[{ model, pivot, side }], pivots } – a test belseje üres (a rig tölti), az ajtók külön, a zsanérjukhoz mérve (side: -1 bal, 1 jobb zsanér).
   function wallCabinet(K, o){
-    o = o || {}; const P = pal(K, o), c = color(P, o.color, null) || sage(P), m = K.model(), w = o.w || 2, d = 0.6, h = 0.9, n = Math.max(1, Math.round(w / 0.9)), cw = (w - 0.04) / n;
-    m.add(block(K, w, h, d - 0.05, 0.02), { color:mix(c, F().INK, 0.1), t:[0, 0, -0.025] });
+    o = o || {}; const P = pal(K, o), c = color(P, o.color, null) || sage(P), m = K.model(), w = o.w || 2, d = 0.6, h = 0.9, n = Math.max(1, Math.round(w / 0.9)), cw = (w - 0.04) / n, doors = [];
+    if(!o.parts) m.add(block(K, w, h, d - 0.05, 0.02), { color:mix(c, F().INK, 0.1), t:[0, 0, -0.025] });
     for(let i = 0; i < n; i++){ const x = -w / 2 + 0.02 + cw * (i + 0.5);
+      if(o.parts){ const side = i % 2 ? 1 : -1, pv = [x + side * (cw - 0.03) / 2, 0.03, d / 2 - 0.05], dd = K.model();     // páros: bal zsanér, páratlan: jobb
+        dd.add(block(K, cw - 0.03, h - 0.06, 0.05, 0.01), { color:c, t:[x - pv[0], 0, 0.025] }); dd.add(slab(K, 0.04, 0.2, 0.04), { color:soft(P), t:[x + (i % 2 ? -1 : 1) * (cw / 2 - 0.1) - pv[0], 0.1 - pv[1], d / 2 + 0.03 - pv[2]] });
+        doors.push({ model:dd, pivot:pv, side }); continue; }
       m.add(block(K, cw - 0.03, h - 0.06, 0.05, 0.01), { color:c, t:[x, 0.03, d / 2 - 0.05 + 0.025] }); m.add(slab(K, 0.04, 0.2, 0.04), { color:soft(P), t:[x + (i % 2 ? -1 : 1) * (cw / 2 - 0.1), 0.1, d / 2 + 0.03] }); }
+    if(o.parts) return { body:m, doors, pivots:{ doors:doors.map(q => q.pivot) }, color:c, n, cw, w };
     return m;
   }
 

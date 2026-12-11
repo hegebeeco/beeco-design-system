@@ -67,14 +67,18 @@
 
   // ================= MIKRÓ ÉS KÁVÉFŐZŐ =================
   // mikrohullámú sütő (0,75 × 0,45 × 0,5): balra ablak, jobbra panel kijelzővel és gombokkal. opts.on: az ablak meleg fényű, a kijelző zöld. Elemszám: 10 (test, keret, üveg, panel, kijelző, 2 gomb, fogantyú, 2 láb).
+  // o.parts (csak a rig használja, f-mozgo.js): { body, door, pivots } – a test belseje üres (a rig tölti), az ablakos ajtó külön, a bal zsanérjához mérve (pivots.door, Y körül forgasd).
   function microwave(K, o){
     o = o || {}; const P = pal(K, o), c = color(P, o.color, null) || offWhite(P), m = K.model(), fz = 0.25, y = 0.03;
-    m.add(block(K, 0.75, 0.42, 0.5, 0.025), { color:c, t:[0, y, 0] }); m.add(slab(K, 0.46, 0.3, 0.02), { color:P.graphite, t:[-0.14, y + 0.06, fz + 0.002] });
-    m.add(slab(K, 0.4, 0.24, 0.02), { color:o.on ? warm(P) : glass(P), t:[-0.14, y + 0.09, fz + 0.012] }); m.add(slab(K, 0.17, 0.36, 0.02), { color:steel(P, 0.15), t:[0.275, y + 0.03, fz + 0.002] });
+    const dp = o.parts ? [-0.37, y + 0.06, fz] : [0, 0, 0], dm = o.parts ? K.model() : m;
+    if(!o.parts) m.add(block(K, 0.75, 0.42, 0.5, 0.025), { color:c, t:[0, y, 0] });
+    dm.add(slab(K, 0.46, 0.3, 0.02), { color:P.graphite, t:[-0.14 - dp[0], y + 0.06 - dp[1], fz + 0.002 - dp[2]] });
+    dm.add(slab(K, 0.4, 0.24, 0.02), { color:o.on ? warm(P) : glass(P), t:[-0.14 - dp[0], y + 0.09 - dp[1], fz + 0.012 - dp[2]] }); m.add(slab(K, 0.17, 0.36, 0.02), { color:steel(P, 0.15), t:[0.275, y + 0.03, fz + 0.002] });
     m.add(slab(K, 0.12, 0.06, 0.02), { color:o.on ? P.leafLight : P.graphite, t:[0.275, y + 0.3, fz + 0.012] });
     for(const k of [0.17, 0.08]) m.add(slab(K, 0.11, 0.045, 0.02), { color:P.cream, t:[0.275, y + k, fz + 0.012] });
-    m.add(slab(K, 0.03, 0.3, 0.05), { color:P.graphite, t:[0.12, y + 0.06, fz + 0.025] });
+    dm.add(slab(K, 0.03, 0.3, 0.05), { color:P.graphite, t:[0.12 - dp[0], y + 0.06 - dp[1], fz + 0.025 - dp[2]] });
     for(const x of [-0.3, 0.3]) m.add(slab(K, 0.1, 0.03, 0.1), { color:P.graphite, t:[x, 0, 0.1] });
+    if(o.parts) return { body:m, door:dm, pivots:{ door:dp }, color:c };
     return m;
   }
   // kávéfőző (0,35 × 0,55 × 0,4): talp, hátul oszlop, fönt a főzőfej, alatta kancsó üvegből kávéval. opts.on: a fej lámpája világít. Elemszám: 8.

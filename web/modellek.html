@@ -171,6 +171,15 @@
 <script src="js/3d/f-pince5.js"></script>
 <script src="js/3d/f-pince6.js"></script>
 <script src="js/3d/f-pince7.js"></script>
+<script src="js/3d/f-mozgo.js"></script>
+<script src="js/3d/f-halo.js"></script>
+<script src="js/3d/f-halo2.js"></script>
+<script src="js/3d/f-eloszoba.js"></script>
+<script src="js/3d/f-gyerek.js"></script>
+<script src="js/3d/f-gyerek2.js"></script>
+<script src="js/3d/f-gyerek3.js"></script>
+<script src="js/3d/f-lakas-diszlet.js"></script>
+<script src="js/3d/f-lakas-diszlet2.js"></script>
 <script src="js/3d/katalogus.js"></script>
 <script src="js/3d/katalogus-f-kert.js"></script>
 <script src="js/3d/katalogus-f-epulet.js"></script>
@@ -181,6 +190,9 @@
 <script src="js/3d/katalogus-f-pince.js"></script>
 <script src="js/3d/katalogus-f-padlas.js"></script>
 <script src="js/3d/katalogus-f-pince2.js"></script>
+<script src="js/3d/katalogus-f-halo.js"></script>
+<script src="js/3d/katalogus-f-gyerek.js"></script>
+<script src="js/3d/katalogus-f-lakas-diszlet.js"></script>
 <script src="js/3d/orbit.js"></script>
 <script src="js/pics.js"></script>
 <script>
@@ -265,7 +277,7 @@
     for(const [b, i] of items){ const on = i === it; b.setAttribute('aria-current', on);
       if(on && focusList === false && nav.scrollHeight > nav.clientHeight + 4) nav.scrollTop = b.offsetTop - nav.clientHeight / 2; }
     $('#name').textContent = it.name; $('#desc').textContent = it.desc; $('#call').textContent = call;
-    $('#how').textContent = F ? howToF(va.call, native, built, native && /háztartás|F kert|F utca|F közkert|F bolt|F madár|F pince|F padlás/.test(it.group)) : howTo(va.call);
+    $('#how').textContent = F ? howToF(va.call, native, built, native && /háztartás|F kert|F utca|F közkert|F bolt|F madár|F pince|F padlás|F háló/.test(it.group)) : howTo(va.call);
     $('#style').querySelectorAll('button').forEach(b => { b.setAttribute('aria-checked', b.dataset.style === (F ? 'F' : 'B')); b.disabled = native && b.dataset.style === 'B'; });
     $('#styleNote').hidden = !F; $('#styleNote').textContent = native ? 'Ez a tárgy F stílusban készült (javaslat).' : 'Meglévő tárgy F-be öltöztetve: kevesebb oldal, Méz és olíva paletta, F fény. A játékokon ez semmit nem változtat.';
     // változatok
