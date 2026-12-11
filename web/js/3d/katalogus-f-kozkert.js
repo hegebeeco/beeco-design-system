@@ -2,7 +2,7 @@
 //  3D MODELL-KATALÓGUS – F közkert (Méz és olíva): a „Fenntartható otthonom” közösségi kertjének (permakultúra) modelljei
 //
 //  A katalogus.js UTÁN töltődik be, és a listájához fűz (MODEL_CATALOG.LIST + GROUPS).
-//  Builderek: 3d/f-kozkert.js, f-kozkert2.js (a toolShed az f-kert-viz.js rainBarrel-jét is hívja). Az opciók leírása a builder-fájlok fejléc-kommentjében.
+//  Builderek: 3d/f-kozkert.js, f-kozkert2.js, f-kozkert3.js (a toolShed az f-kert-viz.js rainBarrel-jét is hívja). Az opciók leírása a builder-fájlok fejléc-kommentjében.
 // ============================================================
 (function(root){
   const node = typeof module !== 'undefined' && module.exports;
@@ -26,6 +26,8 @@
     it('kozkert-szerszamkamra', 'Szerszámkamra esővízhordóval', '4,1 × 2,3 × 1,7: fa kamra félnyeregtetővel, ajtó, szerszámok a falon; ereszcsatorna és lefolyó a +X oldali esővízhordóba.', [fv('Alap', 'toolShed')]),
     it('kozkert-hirdetotabla', 'Hirdetőtábla', '1,9 × 2,25 × 0,5: két oszlop, nyeregtető, parafa-tábla színes cédulákkal (szöveg nélkül).', [fv('Alap', 'noticeBoard')]),
     it('kozkert-kozosasztal', 'Közös asztal két paddal', '3,6 × 0,85 × 2,15: deszkalapos hosszú asztal, két pad (±Z). food:false elhagyja a tálakat és az almát.', [fv('Terítve', 'communityTable'), fv('Üres', 'communityTable', '{ food:false }')]),
-    it('kozkert-giliszta', 'Gilisztakomposztáló', '1,0 × 1,25 × 0,7: három egymásra rakott fa láda lábakon, csapos gyűjtőláda és vödör. open:true = fedél felnyitva, komposzt, héj, giliszták.', [fv('Zárt', 'wormBin'), fv('Nyitott', 'wormBin', '{ open:true }')])
+    it('kozkert-giliszta', 'Gilisztakomposztáló', '1,0 × 1,25 × 0,7: három egymásra rakott fa láda lábakon, csapos gyűjtőláda és vödör. open:true = fedél felnyitva, komposzt, héj, giliszták.', [fv('Zárt', 'wormBin'), fv('Nyitott', 'wormBin', '{ open:true }')]),
+    it('kozkert-pergola', 'Pergola futónövénnyel', '5,2 × 2,6 × 4,2 (oszlopok 5,0 × 3,8-as téglalapban): fa pergola kő-alapkockás oszlopokkal, két gerendával és kilenc árnyékoló léccel, dús lombtetővel; alatta üres (asztal, pad a játékból). vine 0…1: szőlő levélfoltjai és fürtjei; 0 = csupasz fa.',
+      [fv('Futónövénnyel', 'pergola', '{ vine:0.85 }'), fv('Dúsan', 'pergola', '{ vine:1 }'), fv('Csupasz', 'pergola', '{ vine:0 }')])
   );
 })(typeof window !== 'undefined' ? window : globalThis);
