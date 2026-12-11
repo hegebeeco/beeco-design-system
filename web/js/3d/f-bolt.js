@@ -8,7 +8,7 @@
 //    ('glass:1' áttetsző üveggel; mögötte kirakat-pad befőttesüvegekkel és vászonzsákokkal), lábazat, ferde csíkos vászon előtető (1,3 kinyúlás), üres cégtábla-mező az ajtó fölött.
 //  shopShell opts: w (12), d (10: a homlokfaltól a hátfalig), h (3,6: a BELSŐ belmagasság; a tető teteje h + 0,2, a parapet h + 0,4 – a shopFront h = 4 alapjával egyezik). Oldal- és hátfal, lapos tető attikával, padló (felső éle y = 0,08),
 //    mennyezeti gerendák, hátul ajtó az udvarra (x = 3,05, 1,0 széles). A falak belül ugyanolyan világosak, mint kívül. A homlokfalat a shopFront adja (a héj z −0,3-nál ér hozzá).
-//  bulkSilos opts: n (5, 4–6). A HÁTLAP a z = 0 síkban, a berendezés +Z felé nyúlik; szélesség n · 0,42 + 0,12, y 0,95 … 2,4. Falitartó deszkán n henger (a teli magasságú 'glass:1' cső mögött/benn a tartalom: rizs, bab, zab, lencse), tölcsér, kifolyó, kar, alatta tálca-polc.
+//  bulkSilos opts: n (5, 4–6), fills (a tartalmak: színek vagy tónus-nevek – rice, beans, oats, lentil, nut, coffee, muesli –, ciklikusan; alap: rice, beans, oats, lentil). A HÁTLAP a z = 0 síkban, a berendezés +Z felé nyúlik; szélesség n · 0,42 + 0,12, y 0,95 … 2,4. Falitartó deszkán n henger (a teli magasságú 'glass:1' cső mögött/benn a tartalom: rizs, bab, zab, lencse), tölcsér, kifolyó, kar, alatta tálca-polc.
 //  tareScale: 0,42 × 0,36 alapon mérleg (kijelző = üres sötétzöld színfolt) + egy üvegedény rizzsel. Pultra tehető, a talpa y = 0.
 //  Közös segédek: F_MODELS.bolt (nem builder, nem felsorolható) – az f-bolt2.js is ezt használja.
 //  Elemszám (model.add): homlokzat 8 · héj 7 · silók 8 · mérleg 6 – az azonos színű hasábok egy tömbbe gyűjtve. Betöltési sorrend: 3d/f-modellek.js és f-epulet.js UTÁN. Node-ban require is elég.
@@ -25,7 +25,7 @@
   const tones = P => { const INK = F().INK, timber = mix(mix(P.wood, P.soil, 0.62), INK, 0.12);
     return { wall:mix(P.leaf, P.cream, 0.74), plinth:mix(P.stone, P.graphite, 0.5), timber, timberLight:mix(timber, P.cream, 0.4), top:mix(P.wood, P.stone, 0.5), floor:mix(mix(P.soil, P.graphite, 0.5), 0x1c1814, 0.3), roof:mix(P.cream, P.stone, 0.3),
       cream:P.cream, olive:mix(P.forest, P.graphite, 0.3), metal:mix(P.graphite, P.stone, 0.12), steel:mix(P.stone, P.graphite, 0.3), screen:mix(P.leaf, INK, 0.6),
-      rice:mix(P.cream, P.stone, 0.4), beans:mix(mix(P.red, P.soil, 0.55), INK, 0.1), oats:mix(P.wood, P.soil, 0.25), lentil:mix(P.leaf, P.soil, 0.5) }; };
+      rice:mix(P.cream, P.stone, 0.4), nut:mix(P.soil, P.cream, 0.42), coffee:mix(mix(P.soil, INK, 0.5), P.trunk, 0.3), muesli:mix(mix(P.soil, P.cream, 0.62), P.leaf, 0.12), beans:mix(mix(P.red, P.soil, 0.55), INK, 0.1), oats:mix(P.wood, P.soil, 0.25), lentil:mix(P.leaf, P.soil, 0.5) }; };
   // a pile-hoz: álló henger (a talpa y-on), X körül forgatott / Y körül forgatott háromszög-lista, döntött hasáb, vászonzsák, befőttesüveg
   const cyl = (K, p, c, rT, rB, x, y, z, h, seg) => p.tris(c, shift(up(K, rT, rB, h, seg || 8), x, y, z));
   const rotX = (tris, a, py, pz) => { const c = Math.cos(a), s = Math.sin(a); return tris.map(t => t.map(q => [q[0], q[1] * c - q[2] * s + py, q[1] * s + q[2] * c + pz])); };
@@ -85,11 +85,11 @@
 
   // ================= ADAGOLÓ-SILÓSOR =================
   function bulkSilos(K, o){
-    o = o || {}; const P = pal(K, o), T = tones(P), n = Math.max(4, Math.min(6, Math.round(o.n || 5))), W = n * 0.42 + 0.12, m = K.model(), p = pile(K), fills = [T.rice, T.beans, T.oats, T.lentil];
+    o = o || {}; const P = pal(K, o), T = tones(P), n = Math.max(4, Math.min(6, Math.round(o.n || 5))), W = n * 0.42 + 0.12, m = K.model(), p = pile(K), fills = Array.isArray(o.fills) && o.fills.length ? o.fills.map(c => typeof c === 'string' ? (T[c] != null ? T[c] : T.rice) : c) : [T.rice, T.beans, T.oats, T.lentil];
     p.box(T.timber, -W / 2, W / 2, 0.95, 2.4, 0, 0.04); p.box(T.metal, -W / 2 + 0.03, W / 2 - 0.03, 1.8, 1.88, 0.04, 0.08); p.box(T.metal, -W / 2 + 0.03, W / 2 - 0.03, 1.22, 1.3, 0.04, 0.08);   // hátlap + két tartósín
     p.box(T.timber, -W / 2, W / 2, 1.0, 1.05, 0.0, 0.5);                                      // tálca-polc a kifolyók alatt
     for(let i = 0; i < n; i++){ const x = -W / 2 + 0.06 + 0.21 + i * 0.42, z = 0.2;
-      cyl(K, p, fills[i % 4], 0.125, 0.125, x, 1.6, z, 0.5, 8); cyl(K, p, G, 0.145, 0.145, x, 1.55, z, 0.7, 8);                       // tartalom + áttetsző cső
+      cyl(K, p, fills[i % fills.length], 0.125, 0.125, x, 1.6, z, 0.5, 8); cyl(K, p, G, 0.145, 0.145, x, 1.55, z, 0.7, 8);                       // tartalom + áttetsző cső
       cyl(K, p, T.metal, 0.15, 0.15, x, 2.25, z, 0.05, 8); cyl(K, p, T.metal, 0.145, 0.045, x, 1.38, z, 0.17, 8); cyl(K, p, T.metal, 0.035, 0.035, x, 1.26, z, 0.12, 6);   // fedő, tölcsér, kifolyó
       p.box(T.metal, x - 0.015, x + 0.015, 1.4, 1.44, z, z + 0.16); }                         // kar
     return p.flush(m);
