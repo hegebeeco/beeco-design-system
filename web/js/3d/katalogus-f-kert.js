@@ -2,7 +2,7 @@
 //  3D MODELL-KATALÓGUS – F kert (Méz és olíva): a Fenntartható otthonom kertjének modelljei
 //
 //  A katalogus.js UTÁN töltődik be, és a listájához fűz (MODEL_CATALOG.LIST + GROUPS) – így a katalogus.js nem nő tovább.
-//  Builderek: 3d/f-kert-novenyek.js, f-kert-novenyek2.js, f-kert-elohely.js, f-kert-viz.js, f-kert-ko.js, f-kert-butor.js, f-kert-targyak.js, f-kert-tarolas.js
+//  Builderek: 3d/f-kert-novenyek.js, f-kert-novenyek2.js, f-kert-elohely.js, f-kert-viz.js, f-kert-ko.js, f-kert-butor.js, f-kert-targyak.js, f-kert-tarolas.js, f-kert-allatok.js
 //  (JAVASLAT – docs/jatek-iranyelvek.md 4–4a., 7.). A tétel formája és a fv() ugyanaz, mint a katalogus.js-ben; az opciók leírása a builder-fájlok fejléc-kommentjében.
 //  Betöltés: böngészőben a katalogus.js után (web/modellek.html), Node-ban a require maga is behúzza a katalogus.js-t (tests/check-3d.js).
 // ============================================================
@@ -81,6 +81,11 @@
     it('kert-fatarolo', 'Tűzifa-tároló (ponyva / fészer)', '2,0 × 1,5 × 1,0. state: tarp = fa a földön, ponyva alatt; shed = fedett, oldalt nyitott, elemelt tároló, rendezett hasábokkal („tuzifa_szaraz”).', [fv('Ponyva alatt', 'woodStore', "{ state:'tarp' }"), fv('Fedett tároló', 'woodStore', "{ state:'shed' }")]),
     it('kert-burkolat', 'Burkolat (tömör / vízáteresztő)', 'Alap 3,2 × 3,2 (w, d). state: concrete = tömör lap, csak lefolyórés; permeable = hézagos lapok, fű a hézagban.', [fv('Tömör beton', 'paving', "{ state:'concrete' }"), fv('Vízáteresztő', 'paving', "{ state:'permeable' }")]),
     it('kert-esocso', 'Esőcsatorna-lefolyó (falra)', 'FALRA szerelt, az origó a hátlap közepe, y −2,0 (talaj) … +1,75 (ereszcsatorna). state: drain = a betonlapra vezet; lawn = a zöld felé fordított könyök, kavicságy.', [fv('Betonra vezet', 'downpipe', "{ state:'drain' }"), fv('Gyepre vezet', 'downpipe', "{ state:'lawn' }")]),
-    it('kert-lepoko', 'Lépőkő', 'Ø 0,65 × 0,09. v: 0 = hatszög, 1 = négyszög, 2 = lapított kő.', [fv('Hatszög', 'pathStone', '{ v:0 }'), fv('Négyszög', 'pathStone', '{ v:1 }'), fv('Lapított kő', 'pathStone', '{ v:2 }')])
+    it('kert-lepoko', 'Lépőkő', 'Ø 0,65 × 0,09. v: 0 = hatszög, 1 = négyszög, 2 = lapított kő.', [fv('Hatszög', 'pathStone', '{ v:0 }'), fv('Négyszög', 'pathStone', '{ v:1 }'), fv('Lapított kő', 'pathStone', '{ v:2 }')]),    // ---------------- Állatok (f-kert-allatok.js) ----------------
+    it('kert-sun', 'Sün (áll / összegömbölyödve)', 'Valós méret: 0,24 hosszú × 0,12 magas (a gömb ≈ 0,12–0,14). Sötétbarna tüske-gúlák világosabb csúccsal, világos pofa, sötét orr-pötty. curl: true = összegömbölyödve. Egytömb.', [fv('Áll', 'hedgehog'), fv('Összegömbölyödve', 'hedgehog', '{ curl:true }')]),
+    it('kert-beka', 'Béka (ülő)', 'Valós méret: 0,10 hosszú × 0,058 magas. Zöld hát, világos has, szemdudor. parts: true → { body, legs, pivots:{ legs } } (a hátsó lábpár a csípő-pivothoz mérve, X körül forgatható).', [fv('Alap', 'frog')]),
+    it('kert-meh', 'Háziméh', 'Valós méret: 0,016 hosszú × 0,027 szárnyfesztáv. Okker–grafit csíkos potroh, szőrös tor, áttetsző szárnyak. parts: true → { body, wingL, wingR, pivots } (Z körül csapkodtatható).', [fv('Alap', 'bee')]),
+    it('kert-lepke', 'Nappali lepke (négy faj)', 'Szárnyfesztáv ≈ 0,057, laposan kitárt. kind: admiral (atalanta), brimstone (citromlepke), blue (boglárka), white (káposztalepke). parts: true → { body, wingL, wingR, pivots }.',
+      [fv('Atalanta', 'butterfly', "{ kind:'admiral' }"), fv('Citromlepke', 'butterfly', "{ kind:'brimstone' }"), fv('Boglárka', 'butterfly', "{ kind:'blue' }"), fv('Káposztalepke', 'butterfly', "{ kind:'white' }")])
   );
 })(typeof window !== 'undefined' ? window : globalThis);
