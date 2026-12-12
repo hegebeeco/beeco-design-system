@@ -8,7 +8,7 @@
 //  jarSwapShelf opts: w (1,2). 1,2 × 0,4 × 0,95: alacsony polc „üvegcsere”: hozd be / vidd el a tiszta befőttesüveget – három szinten vegyes üres üvegek (lekerekített, kis és nagy), alul fa láda, elöl üres cédula-folt. Elemszám ~45.
 //  spiceRack opts: w (1,4). 1,4 × 0,22 × 1,9: falipolc – négy szinten sok kis fűszeres üvegcse (paprika, kömény, bors, zöld, fehér), teásdobozok, papírzacskó-tartó, fém kanalak kampón. Elemszám ~70.
 //  gondola opts: theme ('kitchen' | 'bath', 'kitchen'), w (2,2), sign (true: kétoldalas krétatábla-jelző a tetején, kis szöveg nélküli piktogrammal: befőttesüveg / fogkefe). 2,2 × 0,8 × 1,1 (a jelzővel 1,31): kétoldalas, alacsony kínáló sziget, két szinten fa tálcákban/ládákban.
-//    kitchen = konyha és tárolás: befőttesüvegek, méhviaszos kendők, rozsdamentes kulacsok, ételhordók, zöldséges hálózsákok, fa evőeszköz. bath = fürdőszoba: samponszappanok, szilárd dezodor, bambusz fogkefék pohárban, fogpor üvegben, mosható korongok, biztonsági borotva, fa fésű.
+//    kitchen = konyha és tárolás: befőttesüvegek, méhviaszos kendők, textilszalvéták (egyik gyűrűben), rozsdamentes kulacsok, ételhordók, zöldséges hálózsákok, fa evőeszköz. bath = fürdőszoba: samponszappanok, szilárd dezodor, bambusz fogkefék pohárban, fogpor üvegben, mosható korongok, biztonsági borotva, fa fésű.
 //  Az áttetsző üveg a 'glass:1' szerep. A közös segédek az f-bolt.js-ben (F_MODELS.bolt); ez a fájl bővíti: F_MODELS.bolt.tones3 (színek), .picto (jelző-piktogramok). Betöltési sorrend: 3d/f-modellek.js, f-epulet.js, f-bolt.js UTÁN.
 // ============================================================
 (function(root){
@@ -116,6 +116,8 @@
         for(let k = 0; k < 3; k++) net(k % 2 ? T.cream : T.cream, tx(1) - 0.12 + k * 0.12, yU + 0.04, 0.14 + (k % 2) * 0.08, 0.06, 0.2);                                               // zöldséges hálózsákok
         cyl(K, q, G, 0.05, 0.05, tx(2) - 0.1, yU + 0.04, 0.12, 0.15, 5); for(let k = 0; k < 4; k++) lean(K, q, T.timberLight, 0.016, 0.22, 0.008, 0.12 * (k - 1.5) / 2, 0.5 * (k - 1.5), tx(2) - 0.1, yU + 0.05, 0.12);   // fa evőeszköz a pohárban
         q.box(T.timberLight, tx(2) + 0.04, tx(2) + 0.065, yU + 0.04, yU + 0.05, 0.06, 0.26); q.box(T.timberLight, tx(2) + 0.09, tx(2) + 0.115, yU + 0.04, yU + 0.05, 0.06, 0.26);  // fekvő fakanalak
+        for(let k = 0; k < 3; k++) q.box([T.cream, T.wrapGreen, T.wrapRed][k], tx(2) + 0.17 + k * 0.004, tx(2) + 0.29 + k * 0.004, yU + 0.04 + k * 0.012, yU + 0.052 + k * 0.012, 0.12, 0.22);   // összehajtott textilszalvéták (a termékkártya horgonya: szalveta)
+        lie(K, q, T.cream, 0.016, 0.1, 6, tx(2) + 0.17, yU + 0.056, 0.29, 'x'); lie(K, q, T.olive, 0.02, 0.022, 6, tx(2) + 0.21, yU + 0.056, 0.29, 'x');   // feltekert szalvéta szalvétagyűrűben
         for(const [k, r, hh] of [[0, 0.07, 0.24], [1, 0.055, 0.19]]) cyl(K, q, G, r * 1.04, r * 1.04, lx(0) - 0.08 + k * 0.15, yLs, 0.2, hh, 5);                                           // üres befőttesüvegek
         cyl(K, q, T.olive, 0.075, 0.075, lx(0) - 0.08, yLs + 0.24, 0.2, 0.02, 5);
         for(let k = 0; k < 3; k++){ const c = [T.bottleA, T.bottleB, T.bottleC][k], x = lx(1) - 0.1 + k * 0.1, z = 0.18 + (k % 2) * 0.05; cyl(K, q, c, 0.036, 0.036, x, yLs, z, 0.26, 5); cyl(K, q, T.metal, 0.03, 0.03, x, yLs + 0.26, z, 0.03, 5); }   // kulacsok

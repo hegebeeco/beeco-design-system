@@ -3,13 +3,18 @@
 //
 //  Állapot: JAVASLAT – Kristóf kérése: „legyenek élethűbbek a termékek”. A polcok (f-bolt3 gondola, f-bolt5 flourBins / liquidShelf / homeIsland) a közös részleteket innen kérik (B.prod, a hívás pillanatában); a bemutató-párok a kártya „színpad”-nézetéhez valók (a világban nem állnak).
 //  Lépték: 1 egység = 1 méter, Y fel, talp y = 0, az eleje +Z. Felirat, logó, márkanév, méz-sárga, textúra, kontúr nincs: a címke üres színfolt, a fényes műanyagot világosabb lap (csillanás-sáv) jelzi, az üveg a 'glass:1' szerep (látható tartalommal és szinttel).
-//  productPair(K, { id, side }) – id: teszta | sampon | fogapolas | szorp | szivoszal | papir; side: 'eco' | 'usual' | 'both' (alap: both; both esetén a két tárgy 0,12 m résnyire áll egymástól, a pár közepe az origó).
+//  productPair(K, { id, side }) – id: teszta | sampon | fogapolas | szorp | szivoszal | papir | kulacs | szalveta | kehely | zsak | szappan; side: 'eco' | 'usual' | 'both' (alap: both; both esetén a két tárgy 0,12 m résnyire áll egymástól, a pár közepe az origó).
 //    teszta     eco: befőttesüveg kimért pennével + fa kimérő-lapát · usual: áttetsző műanyag tasak, hegesztett varrat, színes címkefolt, penne-vel
 //    sampon     eco: szilárd samponszappan fém tégelyben (a fedő mellé támasztva, papírcímkével) · usual: műanyag flakon pattintós kupakkal, címkével
 //    fogapolas  eco: bambusz fogkefék pohárban (19 cm, sörte-tömb) · usual: kétszínű műanyag fogkefe buborékcsomagolásban, kartonlappal
 //    szorp      eco: csatos (billenőfedeles) üveg kimért szörppel · usual: PET palack csavarkupakkal, biztonsági gyűrűvel, címkegyűrűvel
 //    szivoszal  eco: két fém szívószál + tisztítókefe vászontasakban · usual: egyszer használatos csíkos papírszívószál-csomag kartondobozban
 //    papir      eco: papírba csomagolt (hajtogatott), kissé szürkés újrahasznosított WC-papír + egy bontott tekercs · usual: fehér tekercsek fóliában (8-as csomag, fényes)
+//    kulacs     eco: két rozsdamentes kulacs (0,5 l és 0,35 l, festett markolatsáv, hordfüles kupak) · usual: két PET-palackos ásványvíz (0,5 l, címkegyűrű, csavarkupak, biztonsági gyűrű)
+//    szalveta   eco: három összehajtott textilszalvéta + egy szalvétagyűrűbe fogott, feltekert · usual: két papírszalvéta-csomag fóliában (hegesztett végek, színes címkesáv)
+//    kehely     eco: két menstruációs kehely (kehely-forma, üreges) + vászon tárolótasak húzózsinórral · usual: eldobható betétek kartondobozban, kinyitott fedéllel, egyedi csomagolású betétek kilógnak
+//    zsak       eco: zsinóros textil bevásárlózsák (fehér-drapp), benne almák · usual: vékony nejlonzacskó-tekercs, kihúzott fólia, gyűrött zacskó
+//    szappan    eco: szilárd szappan fa, rácsos szappantartón + egy másik szappan · usual: tusfürdő műanyag flakonban, pattintós kupakkal, üres címkével
 //  Mért háromszög (alap, both): lásd a katalógus (check-3d) – mind ≤ 2000. Közös részletek (F_MODELS.bolt.prod): penne, fusilli, bottle (szörpös üveg), bar (samponszappan), brush (bambusz fogkefe), straw (fém szívószál), roll (WC-papír tekercs, hüvellyel).
 //  Betöltési sorrend: 3d/f-modellek.js, f-epulet.js, f-bolt.js, f-bolt3.js UTÁN (f-bolt5 után). Node-ban require is elég.
 // ============================================================
@@ -18,14 +23,14 @@
   const FM = root.F_MODELS || (node ? require('./f-modellek.js') : null), F = () => root.F_STYLE || (node ? require('./f-stilus.js') : null);
   if(!FM) throw new Error('f-bolt6.js: előbb a 3d/f-modellek.js töltődjön be');
   if(!(FM.bolt && FM.bolt.tones3) && node) require('./f-bolt3.js');
-  const { pal, shift, up, rng, block } = FM.shape, B = FM.bolt, { cyl, G, pile, tones3, rotX, rotY, rotZ, scaled, carry } = B;
+  const { pal, shift, up, rng, block, ico } = FM.shape, B = FM.bolt, { cyl, G, pile, tones3, rotX, rotY, rotZ, scaled, carry, sack } = B;
   const mix = (a, b, k) => F().mix(a, b, k), H = Math.PI / 2;
   // forgástest a (x, y, z) talppontra, opcionálisan lapítva; részek-lista (szín, háromszögek) elforgatva (X, majd Y körül) és letéve; kúpos lap-hasáb gyűrűkből [y, fél-szél, fél-mély]
   const lat = (K, p, c, prof, seg, x, y, z, sx, sz) => p.tris(c, shift(sx || sz ? scaled(K.lathe(prof, seg), sx || 1, 1, sz || 1) : K.lathe(prof, seg), x, y, z));
   const place = (p, parts, ax, ay, x, y, z) => { for(const [c, t] of parts) p.tris(c, shift(rotY(rotX(t, ax || 0, 0, 0), ay || 0, 0, 0), x, y, z)); return p; };
   const taper = (K, rings) => K.hull(rings.flatMap(([y, hw, hd]) => [[-hw, y, -hd], [hw, y, -hd], [-hw, y, hd], [hw, y, hd]]));
   const tones6 = P => { const T = tones3(P); return Object.assign({}, T, { silver:mix(T.steel, P.white, 0.5), white:mix(P.cream, P.white, 0.7), grey:mix(P.cream, T.steel, 0.3), blue:P.binBlue, blueLight:mix(P.binBlue, P.white, 0.45),
-    orange:mix(P.red, P.orange, 0.2), red:P.red, syrup:mix(P.red, P.soil, 0.15), pasta:T.kraft, foil:mix(P.white, T.steel, 0.12) }); };
+    orange:mix(P.red, P.orange, 0.2), red:P.red, syrup:mix(P.red, P.soil, 0.15), pasta:T.kraft, foil:mix(P.white, T.steel, 0.12), linen:mix(P.cream, T.kraft, 0.22), apple:mix(P.red, P.graphite, 0.2), appleGreen:mix(P.leaf, P.cream, 0.2) }); };
 
   // ================= KÖZÖS TERMÉKRÉSZLETEK (a polcok is ezt használják) =================
   const prod = {
@@ -96,13 +101,73 @@
       q.tris(G, block(K, w * 4 + 0.012, h + 0.004, w * 2 + 0.012, 0.01)); for(const s of [-1, 1]){ q.box(G, s * (w * 2 + 0.006), s * (w * 2 + 0.026), 0.012, 0.09, -0.07, 0.07); for(const z of [-0.05, -0.016, 0.016, 0.05]) q.box(T.white, s * (w * 2 + 0.012) - 0.002, s * (w * 2 + 0.022) + 0.002, 0.014, 0.088, z - 0.004, z + 0.004); }
       q.box(T.blue, -0.12, 0.12, 0.018, 0.082, w + 0.0065, w + 0.009); q.box(T.cream, -0.07, 0.07, 0.03, 0.054, w + 0.009, w + 0.011); q.box(T.white, -0.22, -0.2, 0.01, 0.092, w + 0.0065, w + 0.0085); } };
 
+  // fekvő henger az x tengely mentén (középpontja x, y, z), opcionálisan elforgatva az Y tengely körül
+  const lieX = (K, p, c, r, L, x, y, z, seg, ay) => p.tris(c, shift(rotY(rotZ(K.cylinder(r, r, L, seg || 6), H, 0, 0), ay || 0, 0, 0), x, y, z));
+  // letört élű lap-hasáb, talpa y-on, elforgatva az Y tengely körül
+  const slab = (K, p, c, w, h, d, ch, x, y, z, ay) => p.tris(c, shift(rotY(block(K, w, h, d, ch), ay || 0, 0, 0), x, y, z));
+
+  V.kulacs = { hw:[0.072, 0.072],
+    eco(K, q, T){ const bot = (x, r, h, band, cap) => {                                                                                                                         // rozsdamentes kulacs: test, váll, nyak; festett markolatsáv (üres színfolt), hordfüles kupak
+        lat(K, q, T.silver, [[r * 0.74, 0], [r, 0.008], [r, h], [r * 0.86, h + 0.02], [r * 0.43, h + 0.034], [r * 0.43, h + 0.04]], 8, x, 0, 0); lat(K, q, band, [[r * 1.03, 0.012], [r * 1.03, h * 0.42]], 8, x, 0, 0);
+        cyl(K, q, cap, r * 0.5, r * 0.5, x, h + 0.034, 0, 0.026, 8); for(const s of [-1, 1]) q.box(cap, x + s * r * 0.45 - 0.002, x + s * r * 0.45 + 0.002, h + 0.06, h + 0.082, -0.003, 0.003); q.box(cap, x - r * 0.45, x + r * 0.45, h + 0.078, h + 0.086, -0.003, 0.003); };
+      bot(-0.035, 0.035, 0.15, T.olive, T.olive); bot(0.04, 0.03, 0.115, T.cream, T.cream); },
+    usual(K, q, T){ const pet = (x, r, h, label) => {                                                                                                                          // PET-palack: áttetsző test, benne víz, címkegyűrű + üres folt, bordák, csavarkupak biztonsági gyűrűvel
+        lat(K, q, T.blueLight, [[r * 0.93, 0.012], [r * 0.93, h * 0.9]], 8, x, 0, 0); lat(K, q, G, [[r * 0.78, 0], [r, 0.014], [r, h], [r * 0.82, h + 0.025], [r * 0.42, h + 0.044], [r * 0.4, h + 0.05]], 8, x, 0, 0);
+        lat(K, q, label, [[r * 1.04, h * 0.3], [r * 1.04, h * 0.62]], 8, x, 0, 0); q.box(T.cream, x - 0.016, x + 0.016, h * 0.38, h * 0.54, r * 1.04 + 0.0008, r * 1.04 + 0.003); q.box(T.white, x - r * 0.8, x - r * 0.6, h * 0.66, h * 0.9, r * 0.98, r * 0.98 + 0.002);
+        for(const y of [h * 0.1, h * 0.8]) lat(K, q, G, [[r * 1.035, y], [r * 1.035, y + 0.006]], 8, x, 0, 0);
+        cyl(K, q, label, r * 0.42, r * 0.42, x, h + 0.044, 0, 0.022, 6); cyl(K, q, G, r * 0.5, r * 0.5, x, h + 0.038, 0, 0.004, 6); };
+      pet(-0.036, 0.033, 0.14, T.blue); pet(0.037, 0.033, 0.14, T.soapGreen); } };
+
+  V.szalveta = { hw:[0.12, 0.11],
+    eco(K, q, T){ [[T.cream, 0.0, 0.0, 0.2, 0.12, 0.05], [T.soapGreen, 0.004, 0.012, 0.195, 0.118, -0.04], [T.soapRose, -0.003, 0.024, 0.2, 0.12, 0.09]].forEach(([c, x, y, w, d, a]) => slab(K, q, c, w, 0.012, d, 0.003, x, y, -0.03, a));   // három összehajtott textilszalvéta
+      q.box(T.olive, -0.09, 0.09, 0.0365, 0.0395, -0.036, -0.032); lieX(K, q, T.cream, 0.0195, 0.12, 0, 0.0195, 0.095, 6); lieX(K, q, T.olive, 0.0255, 0.03, 0, 0.0255, 0.095, 6);               // szegő-csík a tetején; szalvétagyűrűbe fogott, feltekert szalvéta
+      for(const s of [-1, 1]) lieX(K, q, T.soapGreen, 0.0165, 0.004, s * 0.062, 0.0195, 0.095, 6); },
+    usual(K, q, T){ const pack = (c, x, y, z, a) => { const w = 0.17, h = 0.065, d = 0.17;                                                                                              // papírszalvéta-csomag fóliában: fehér paplap, áttetsző fólia, hegesztett (bordázott) végek, színes sáv + üres folt
+        q.tris(T.white, shift(rotY(block(K, w - 0.004, h - 0.006, d - 0.004, 0.004), a, 0, 0), x, y + 0.003, z)); q.tris(G, shift(rotY(block(K, w + 0.008, h, d + 0.008, 0.006), a, 0, 0), x, y, z));
+        for(const s of [-1, 1]){ q.tris(G, shift(rotY(K.box(0.02, h * 0.8, d * 0.7), a, 0, 0), x + Math.cos(a) * s * (w / 2 + 0.014), y + h / 2, z - Math.sin(a) * s * (w / 2 + 0.014)));
+          for(const k of [-2, -1, 0, 1, 2]) q.tris(T.white, shift(rotY(K.box(0.0022, h * 0.7, 0.004), a, 0, 0), x + Math.cos(a) * s * (w / 2 + 0.014) + Math.sin(a) * k * 0.022, y + h / 2, z - Math.sin(a) * s * (w / 2 + 0.014) + Math.cos(a) * k * 0.022)); }
+        q.tris(c, shift(rotY(K.box(0.15, 0.002, 0.07), a, 0, 0), x, y + h + 0.0008, z)); q.tris(T.cream, shift(rotY(K.box(0.07, 0.002, 0.032), a, 0, 0), x, y + h + 0.0022, z)); };
+      pack(T.soapRose, 0, 0, 0.012, 0.08); pack(T.soapGreen, 0.004, 0.066, -0.01, -0.14); } };
+
+  V.kehely = { hw:[0.105, 0.1],
+    eco(K, q, T){ const cup = (c, x, z, s) => lat(K, q, c, [[0.013, 0], [0.0045, 0.011], [0.0045, 0.02], [0.013, 0.032], [0.022, 0.046], [0.022, 0.062], [0.0195, 0.062], [0.0195, 0.047], [0.007, 0.03], [0, 0.028]].map(([r, y]) => [r * s, y * s]), 8, x, 0, z);   // menstruációs kehely: talp-szár, harang, üreges, vastag perem
+      cup(T.soapRose, 0.04, 0.07, 1.1); cup(T.soapGreen, 0.085, 0.04, 0.95); cup(T.soapGreen, 0.06, 0.1, 0.95);
+      q.tris(T.cream, shift(taper(K, [[0, 0.048, 0.02], [0.055, 0.052, 0.024], [0.088, 0.046, 0.021], [0.108, 0.023, 0.015]]), -0.05, 0, -0.01)); q.tris(T.linen, shift(taper(K, [[0.108, 0.023, 0.015], [0.12, 0.029, 0.02], [0.135, 0.034, 0.024]]), -0.05, 0, -0.01));   // vászon tárolótasak: hasas test, összehúzott nyak, szétnyíló száj
+      q.box(T.olive, -0.07, -0.03, 0.04, 0.066, 0.0235, 0.0265); for(const z of [-1, 1]) q.box(T.olive, -0.073, -0.027, 0.104, 0.11, -0.01 + z * 0.0165 - 0.0015, -0.01 + z * 0.0165 + 0.0015); for(const x of [-1, 1]) q.box(T.olive, -0.05 + x * 0.0245 - 0.0015, -0.05 + x * 0.0245 + 0.0015, 0.104, 0.11, -0.0265, 0.0065);   // húzózsinór, üres folt
+      q.box(T.olive, -0.038, -0.034, 0.07, 0.106, 0.0055, 0.0085); q.box(T.olive, -0.06, -0.056, 0.074, 0.106, 0.0055, 0.0085); },                                              // a zsinór lógó végei
+    usual(K, q, T){ const w = 0.19, h = 0.06, d = 0.115;                                                                                                                         // eldobható betét: karton doboz (fehér, rózsaszín sáv + üres folt), nyitott fedél, egyedi csomagolású betétek kilógnak
+      q.tris(T.white, block(K, w, h, d, 0.004)); q.box(T.soapRose, -w / 2 - 0.0005, w / 2 + 0.0005, 0.012, 0.04, d / 2 - 0.0008, d / 2 + 0.0016); q.box(T.cream, -0.05, 0.05, 0.018, 0.034, d / 2 + 0.0016, d / 2 + 0.0034);
+      q.box(T.grey, -w / 2 + 0.006, w / 2 - 0.006, h - 0.002, h + 0.0005, -d / 2 + 0.006, d / 2 - 0.006);
+      [[-0.066, T.soapRose], [-0.036, T.white], [-0.006, T.soapGreen], [0.024, T.soapRose], [0.054, T.white]].forEach(([x, c], i) => { q.box(c, x - 0.0075, x + 0.0075, h - 0.004, h + 0.034 + (i % 2) * 0.008, -0.03, 0.03); q.box(T.cream, x - 0.0085, x + 0.0085, h + 0.012, h + 0.024, -0.012, 0.012); });
+      q.tris(T.white, shift(rotX(shift(K.box(w, 0.006, d), 0, 0.003, d / 2), -1.7, h, -d / 2), 0, 0, 0)); q.tris(T.soapRose, shift(rotX(shift(K.box(w, 0.0062, 0.03), 0, 0.003, 0.0), -1.7, h, -d / 2 + 0.0), 0, 0, 0)); } };
+
+  V.zsak = { hw:[0.14, 0.13],
+    eco(K, q, T){ q.tris(T.linen, taper(K, [[0, 0.13, 0.055], [0.15, 0.14, 0.065], [0.24, 0.125, 0.056], [0.3, 0.062, 0.04]])); q.tris(T.cream, taper(K, [[0.3, 0.062, 0.04], [0.33, 0.078, 0.054], [0.37, 0.092, 0.064]]));   // textil bevásárlózsák: hasas test, összehúzott nyak, szétnyíló, gyűrt száj
+      q.box(T.board, -0.086, 0.086, 0.369, 0.372, -0.058, 0.058); q.box(T.olive, -0.045, 0.045, 0.1, 0.17, 0.0615, 0.068);                                                                  // sötét belső + üres színfolt a zsák elején
+      for(const z of [-1, 1]) q.box(T.olive, -0.07, 0.07, 0.296, 0.306, z * 0.0445 - 0.003, z * 0.0445 + 0.003); for(const x of [-1, 1]) q.box(T.olive, x * 0.0665 - 0.003, x * 0.0665 + 0.003, 0.296, 0.306, -0.0445, 0.0445);   // húzózsinór a nyaknál
+      q.box(T.olive, 0.02, 0.026, 0.2, 0.3, 0.0445, 0.049); q.box(T.olive, 0.036, 0.042, 0.21, 0.3, 0.0445, 0.049); q.box(T.olive, 0.016, 0.044, 0.198, 0.208, 0.0445, 0.049);              // zsinór lógó végei, csomó
+      for(const [x, y, z, c, r] of [[-0.04, 0.378, -0.008, T.apple, 0.04], [0.04, 0.384, 0.008, T.appleGreen, 0.038], [-0.002, 0.372, 0.026, T.apple, 0.036]]) q.tris(c, shift(scaled(ico(K, r, 0), 1, 0.92, 1), x, y, z)); },   // almák a zsákban
+    usual(K, q, T){ const R = rng(11);                                                                                                                                           // nejlonzacskó-tekercs: áttetsző fólia, kartonhüvely, kihúzott lap perforációval, gyűrött zacskó
+      lieX(K, q, G, 0.06, 0.22, -0.01, 0.06, -0.07, 10, 1.0); lieX(K, q, T.cream, 0.03, 0.25, -0.01, 0.06, -0.07, 6, 1.0);   // tekercs + kartonhüvely (kilátszik a végein)
+      q.box(G, -0.1, 0.1, 0, 0.003, -0.02, 0.2); q.box(T.white, -0.1, 0.1, 0.0028, 0.0036, -0.02, -0.016); for(let k = -4; k <= 4; k++) q.box(T.white, k * 0.022 - 0.004, k * 0.022 + 0.004, 0.0028, 0.0042, 0.196, 0.202);                       // kihúzott lap, perforációs vonal
+      for(const [x, z, s] of [[0.0, 0.11, 1.4], [-0.05, 0.13, 1.1], [0.06, 0.1, 1.0]]){ const pts = []; for(let i = 0; i < 9; i++){ const a = i / 9 * Math.PI * 2; pts.push([x + Math.cos(a) * 0.06 * s * (0.8 + R() * 0.4), 0.003 + R() * 0.03 * s, z + Math.sin(a) * 0.05 * s * (0.8 + R() * 0.4)]); } pts.push([x, 0.04 * s, z]); q.tris(G, K.hull(pts)); }   // gyűrött zacskó
+      q.box(T.white, -0.02, 0.0, 0.02, 0.03, 0.086, 0.094); q.box(T.white, 0.03, 0.036, 0.014, 0.034, 0.1, 0.112); } };
+
+  V.szappan = { hw:[0.075, 0.04],
+    eco(K, q, T){ q.box(T.timberLight, -0.07, 0.07, 0, 0.012, -0.045, -0.035); q.box(T.timberLight, -0.07, 0.07, 0, 0.012, 0.035, 0.045); for(let k = 0; k < 6; k++) q.box(T.timberLight, -0.065 + k * 0.026, -0.05 + k * 0.026, 0.012, 0.02, -0.045, 0.045);   // fa szappantartó: két talpléc, rácsos lécek
+      slab(K, q, T.soapBrown, 0.085, 0.026, 0.056, 0.007, 0.0, 0.02, 0.0, 0.15); q.box(T.cream, -0.014, 0.014, 0.0462, 0.0482, -0.018, 0.018);                                        // szilárd szappan, üres papír-folt
+      slab(K, q, T.soapGreen, 0.06, 0.022, 0.04, 0.006, 0.052, 0.0, 0.1, -0.3); },
+    usual(K, q, T){ const prof = [[0.027, 0], [0.034, 0.012], [0.034, 0.12], [0.03, 0.148], [0.019, 0.166], [0.019, 0.172]];                                                        // tusfürdő: lapított műanyag flakon, pattintós (billenő fedelű) kupak, üres címke
+      lat(K, q, T.soapBlue, prof, 8, 0, 0, 0, 1, 0.62); lat(K, q, T.cream, [[0.0353, 0.04], [0.0353, 0.1]], 8, 0, 0, 0, 1, 0.62); q.box(T.olive, -0.019, 0.019, 0.1, 0.116, 0.0215, 0.0235); q.box(T.cream, -0.013, 0.013, 0.05, 0.08, 0.0215, 0.0235);
+      q.box(T.white, -0.028, -0.023, 0.02, 0.12, 0.0204, 0.0222); lat(K, q, T.white, [[0.022, 0.17], [0.022, 0.19], [0.019, 0.2]], 8, 0, 0, 0, 1, 0.8); q.box(T.silver, -0.012, 0.012, 0.172, 0.18, -0.019, -0.012); q.box(T.silver, -0.008, 0.008, 0.2, 0.204, 0, 0.019); } };
+
   function productPair(K, o){
     o = o || {}; const P = pal(K, o), T = tones6(P), id = V[o.id] ? o.id : 'teszta', v = V[id], side = o.side === 'eco' || o.side === 'usual' ? o.side : 'both', m = K.model(), p = pile(K);
     if(side !== 'both'){ v[side](K, p, T); return p.flush(m); }
     const xe = -(v.hw[0] + 0.06), xu = v.hw[1] + 0.06, mid = (xe - v.hw[0] + xu + v.hw[1]) / 2;
     carry(K, p, q => v.eco(K, q, T), t => shift(t, xe - mid, 0, 0)); carry(K, p, q => v.usual(K, q, T), t => shift(t, xu - mid, 0, 0)); return p.flush(m);
   }
-  productPair.ids = ['teszta', 'sampon', 'fogapolas', 'szorp', 'szivoszal', 'papir'];
+  productPair.ids = ['teszta', 'sampon', 'fogapolas', 'szorp', 'szivoszal', 'papir', 'kulacs', 'szalveta', 'kehely', 'zsak', 'szappan'];
   FM.productPair = productPair;
   if(node) module.exports = FM;
 })(typeof window !== 'undefined' ? window : globalThis);
