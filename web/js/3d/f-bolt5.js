@@ -14,8 +14,8 @@
   const FM = root.F_MODELS || (node ? require('./f-modellek.js') : null), F = () => root.F_STYLE || (node ? require('./f-stilus.js') : null);
   if(!FM) throw new Error('f-bolt5.js: előbb a 3d/f-modellek.js töltődjön be');
   if(!(FM.bolt && FM.bolt.tones3) && node) require('./f-bolt3.js');
-  const { pal, shift, up, ico, rng } = FM.shape, B = FM.bolt, { cyl, tilt, sack, jar, G, pile, tones3, tray, lie, lean, vial, picto, scaled, rotX, rotY, rotZ, carry } = B;
-  const mix = (a, b, k) => F().mix(a, b, k);
+  const { pal, shift, up, ico, rng, block } = FM.shape, B = FM.bolt, { cyl, tilt, sack, jar, G, pile, tones3, tray, lie, lean, vial, picto, scaled, rotX, rotY, rotZ, carry } = B;
+  const mix = (a, b, k) => F().mix(a, b, k), pr = () => B.prod || (node ? (require('./f-bolt6.js'), B.prod) : null);   // az élethű termékrészletek az f-bolt6.js-ben (hívás pillanatában kérjük)
 
   // a kínálat új színei (a bolt tónusaiból; méz-sárga nincs)
   const tones5 = P => { const T = tones3(P); return Object.assign({}, T, {
@@ -23,7 +23,6 @@
     rose:T.paprika, sage:T.soapGreen, sky:mix(P.binBlue, P.cream, 0.55), tin:T.metal, dark:T.board, paper:T.rice, kraftDark:T.kraft,
     red:mix(P.red, P.soil, 0.15), orange:mix(P.orange, P.soil, 0.12), green:T.soapGreen }); };
   const blob = (K, p, c, r, sx, sy, sz, x, y, z, d) => p.tris(c, shift(scaled(ico(K, r, d == null ? 1 : d), sx, sy, sz), x, y, z));          // lapított gömb: kupac, tuft
-  const bottle = (K, p, c, x, y, z, r, h, seg) => p.tris(c, shift(K.lathe([[r, 0], [r, h * 0.58], [r * 0.45, h * 0.84], [r * 0.45, h]], seg || 6), x, y, z));   // palack: kerek test, vállal, hosszú nyak
   const label = (p, T, x, y, z, w, h) => p.box(T.cream, x - w / 2, x + w / 2, y, y + h, z, z + 0.012);                                              // üres címke-folt
 
   // ================= KIMÉRŐ HORDÓK =================
@@ -42,11 +41,14 @@
         p.box(T.grits, x - hw + 0.03, x + hw - 0.03, y0 + 0.02, fy, 0.03, D - 0.03); blob(K, p, T.grits, 0.21, 1, 0.42, 0.9, x, fy, z - 0.02, 1);
         for(let k = 0; k < 6; k++) blob(K, p, T.grits, 0.022, 1, 0.8, 1, x - 0.16 + R() * 0.32, fy + 0.07 + R() * 0.03, z - 0.14 + R() * 0.24, 0);
         lean(K, p, T.timberLight, 0.03, 0.24, 0.012, 0.95, 0, x - 0.17, fy - 0.02, z + 0.08); p.box(T.timberLight, x - 0.21, x - 0.13, fy + 0.16, fy + 0.18, z + 0.14, z + 0.25); }
-      else if(i === 2){                                                                                                                             // tészta: penne-csövek, masnik, spagetti
-        p.box(T.pasta, x - hw + 0.03, x + hw - 0.03, y0 + 0.02, fy - 0.04, 0.03, D - 0.03);
-        for(let k = 0; k < 16; k++){ const a = R() * 3, b = R() * 3.1; p.tris(T.pasta, shift(rotZ(rotX(up(K, 0.02, 0.02, 0.08, 5), a, 0, 0), b, 0, 0), x - 0.2 + R() * 0.4, fy - 0.03 + R() * 0.06, 0.06 + R() * 0.32)); }
-        for(const [dx, dz] of [[-0.1, 0.34], [0.12, 0.3], [0.02, 0.38]]){ const bx = x + dx; p.box(T.pasta, bx - 0.035, bx + 0.035, fy + 0.02, fy + 0.04, dz - 0.025, dz + 0.025); p.box(T.pasta, bx - 0.012, bx + 0.012, fy + 0.02, fy + 0.05, dz - 0.03, dz + 0.03); }   // masni (farfalle)
-        for(let k = 0; k < 9; k++) lean(K, p, T.pasta, 0.008, 0.46, 0.008, (R() - 0.5) * 0.18, (R() - 0.5) * 2, x - 0.17 + k * 0.042, fy - 0.03, 0.1 + R() * 0.12); }   // spagetti (a hordóból kiálló szálak)
+      else if(i === 2){                                                                                                                             // tészta: kupac, rajta penne (ferdén vágott cső) és fusilli (csavart), kiálló spagetti, masni-tészta, kimérő-lapát
+        const PR = pr(), my = fy - 0.07, hgt = (dx, dz) => 0.088 * Math.sqrt(Math.max(0, 1 - (dx / 0.2415) ** 2 - (dz / 0.1995) ** 2));
+        p.box(T.grits, x - hw + 0.03, x + hw - 0.03, y0 + 0.02, my, 0.03, D - 0.03); blob(K, p, T.grits, 0.21, 1.15, 0.42, 0.95, x, my, z - 0.02, 1);
+        for(let k = 0; k < 26; k++){ const a = R() * 6.28, rr = Math.sqrt(R()) * 0.19, dx = Math.cos(a) * rr, dz = Math.sin(a) * rr * 0.85; PR.penne(K, p, T.pasta, x + dx, my + hgt(dx, dz) + 0.004, z - 0.02 + dz, (R() - 0.5) * 0.5, R() * 3.1); }
+        for(let k = 0; k < 5; k++){ const dx = 0.05 + k * 0.032, dz = ((k * 5) % 3 - 1) * 0.06; PR.fusilli(K, p, T.pasta, x + dx - 0.02, my + hgt(dx, dz) + 0.006, z - 0.02 + dz, 0, R() * 3.1); }
+        for(const [dx, dz] of [[-0.1, 0.34], [0.12, 0.3], [0.02, 0.38]]){ const bx = x + dx; p.box(T.pasta, bx - 0.035, bx + 0.035, fy + 0.0, fy + 0.02, dz - 0.025, dz + 0.025); p.box(T.pasta, bx - 0.012, bx + 0.012, fy + 0.0, fy + 0.03, dz - 0.03, dz + 0.03); }   // masni (farfalle)
+        for(let k = 0; k < 7; k++) lean(K, p, T.pasta, 0.006, 0.46, 0.006, (R() - 0.5) * 0.18, (R() - 0.5) * 2, x - 0.17 + k * 0.05, my - 0.01, 0.1 + R() * 0.12);   // spagetti (a hordóból kiálló szálak)
+        lean(K, p, T.timberLight, 0.03, 0.26, 0.012, 0.95, 0, x + 0.17, fy - 0.04, z + 0.08); p.box(T.timberLight, x + 0.13, x + 0.21, fy + 0.16, fy + 0.18, z + 0.14, z + 0.26); }   // kimérő-lapát
       else {                                                                                                                                        // só (bal) és cukor (jobb) egy osztott hordóban
         p.box(T.timberLight, x - 0.012, x + 0.012, y0 + 0.02, top, 0.03, D - 0.03);
         p.box(T.salt, x - hw + 0.03, x - 0.012, y0 + 0.02, fy, 0.03, D - 0.03); blob(K, p, T.salt, 0.13, 1, 0.5, 1, x - 0.14, fy, z - 0.03, 1);
@@ -70,7 +72,7 @@
     p.box(T.timberLight, hw - 0.2, hw - 0.06, yt, yt + 0.02, 0.1, 0.3); for(const dx of [0.04, 0.09]) lie(K, p, T.timberLight, 0.007, 0.16, 4, hw - 0.19 + dx, yt + 0.03, 0.2, 'z');   // kis tálka két fa kenővel
     // középen: szörpös palackok + két szörp-adagoló csappal
     const ym = ys[1] + 0.04, syr = [T.red, T.orange, T.green, T.paprika, T.red];
-    for(let i = 0; i < 5; i++){ const x = -hw + 0.12 + i * 0.1; bottle(K, p, syr[i], x, ym, 0.15 + (i % 2) * 0.06, 0.036, 0.26, 6); cyl(K, p, T.timber, 0.017, 0.017, x, ym + 0.26, 0.15 + (i % 2) * 0.06, 0.03, 5); }
+    for(let i = 0; i < 5; i++) pr().bottle(K, p, T, -hw + 0.12 + i * 0.1, ym, 0.15 + (i % 2) * 0.06, 0.036, 0.25 + (i % 3) * 0.015, syr[i], T.metal, 5);   // szörpös üvegek: szörp-szint, áttetsző váll és nyak, kupak, üres címkesáv
     for(const [x, c] of [[0.24, T.red], [0.5, T.green]]){ const z = 0.2;
       cyl(K, p, T.metal, 0.09, 0.09, x, ym, z, 0.03, 8); jar(K, p, T, x, ym + 0.03, z, 0.09, 0.3, c, 8, true);                                    // talp + üveg adagoló (alul szörp, fölül áttetsző) + fedő
       cyl(K, p, T.metal, 0.014, 0.014, x, ym + 0.07, z + 0.09, 0.03, 5); lie(K, p, T.metal, 0.012, 0.07, 5, x, ym + 0.08, z + 0.07, 'z'); p.box(T.metal, x - 0.024, x + 0.024, ym + 0.09, ym + 0.105, z + 0.11, z + 0.14); }   // csap
@@ -138,15 +140,17 @@
     };
     const home = q => {                                                                                                                                              // másik oldal: szívószál, tárolótasak | papír
       half(q, L0, M - 0.02); half(q, M + 0.02, R0); const yu1 = yU + 0.04, yl1 = yL + 0.02;
-      cyl(K, q, G, 0.055, 0.055, -0.6, yu1, zc, 0.17, 5);                                                                                                                // üveg a fém szívószálaknak
-      for(let k = 0; k < 6; k++) lean(K, q, T.steel, 0.009, 0.26, 0.009, (R() - 0.5) * 0.2, (k - 2.5) * 0.9, -0.6 + (k - 2.5) * 0.012, yu1 + 0.01, zc);
+      cyl(K, q, G, 0.05, 0.05, -0.6, yu1, zc, 0.15, 6);                                                                                                                  // üveg a fém szívószálaknak: 6 fényes fém szívószál (21,5 cm), mellette a tisztítókefe
+      for(let k = 0; k < 6; k++) pr().straw(K, q, T.steel, -0.6 + (k - 2.5) * 0.01, yu1 + 0.008, zc, (R() - 0.5) * 0.24, (k - 2.5) * 0.9);
+      lie(K, q, T.steel, 0.0025, 0.2, 4, -0.5, yu1 + 0.003, zc + 0.09, 'x'); q.box(T.dark, -0.5, -0.46, yu1, yu1 + 0.012, zc + 0.084, zc + 0.096);
       for(let k = 0; k < 4; k++) lie(K, q, T.kraftDark, 0.008, 0.2, 4, -0.46, yu1 + 0.008 + (k > 2 ? 0.016 : 0), zc - 0.07 + (k % 3) * 0.035, 'x'); q.box(T.olive, -0.4, -0.38, yu1, yu1 + 0.04, zc - 0.08, zc + 0.04);   // bambusz szívószálak kötegben, zsinórral
      
       for(let k = 0; k < 4; k++){ const x = -0.62 + k * 0.1, c = [T.sage, T.rose, T.sky, T.cream][k]; lean(K, q, c, 0.085, 0.17, 0.028, -0.08, 0, x, yl1, zc + (k % 2) * 0.04); lean(K, q, T.metal, 0.085, 0.014, 0.03, -0.08, 0, x, yl1 + 0.158, zc + (k % 2) * 0.04 + 0.012); }   // álló szilikon tárolótasakok, cipzársávval
 
       // papír: WC-papír piramis, zsebkendő, papírtörlő; lent nagy kraft csomagok
-      const roll = (x, y, z) => { cyl(K, q, T.paper, 0.052, 0.052, x, y, z, 0.1, 6); cyl(K, q, T.kraft, 0.054, 0.054, x, y + 0.03, z, 0.04, 6); };                              // egy tekercs kraft papírgyűrűvel
-      for(let k = 0; k < 3; k++) roll(0.1 + k * 0.112, yu1, zc); for(let k = 0; k < 2; k++) roll(0.156 + k * 0.112, yu1 + 0.1, zc); roll(0.212, yu1 + 0.2, zc);
+      const pack = (x, y) => { const w = 0.115, h = 0.1; q.tris(T.kraft, shift(block(K, w * 2, h, w * 2, 0.008), x, y, zc)); q.box(T.cream, x - 0.03, x + 0.03, y + 0.001, y + h + 0.0015, zc - w - 0.0015, zc + w + 0.0015);   // papírba csomagolt 2 × 2 tekercs: ragasztott varrat, üres papír-gyűrű
+        q.box(T.paper, x - 0.1, x + 0.1, y + h - 0.0015, y + h + 0.0015, zc - 0.004, zc + 0.004); for(const sx of [-1, 1]) q.box(T.paper, x + sx * w - 0.0015, x + sx * w + 0.0015, y + 0.02, y + 0.08, zc - 0.05, zc + 0.05); };
+      pack(0.2, yu1); pack(0.2, yu1 + 0.1); pr().roll(K, q, T.paper, T.dark, 0.17, yu1 + 0.2, zc - 0.03);                                                                   // két csomag egymáson + egy bontott tekercs (belső hüvellyel)
       q.box(T.kraft, 0.39, 0.53, yu1, yu1 + 0.09, zc - 0.06, zc + 0.06); q.box(T.dark, 0.42, 0.5, yu1 + 0.09, yu1 + 0.094, zc - 0.012, zc + 0.012); blob(K, q, T.cream, 0.03, 1.4, 0.9, 0.6, 0.46, yu1 + 0.1, zc, 0);   // zsebkendő-doboz résszel és kikandikáló zsebkendővel
       for(let k = 0; k < 1; k++){ const x = 0.6 + k * 0.1; cyl(K, q, T.paper, 0.045, 0.045, x, yu1, zc, 0.13, 6); cyl(K, q, T.kraft, 0.047, 0.047, x, yu1 + 0.05, zc, 0.04, 6); }                    // papírtörlő-tekercsek
       for(let k = 0; k < 2; k++){ const x = 0.2 + k * 0.33; q.box(T.kraft, x - 0.14, x + 0.14, yl, yl + 0.14, zc - 0.08, zc + 0.08); q.box(T.cream, x - 0.142, x + 0.142, yl + 0.05, yl + 0.09, zc - 0.082, zc + 0.082); q.box(T.green, x - 0.05, x + 0.05, yl + 0.14, yl + 0.145, zc - 0.03, zc + 0.03); }   // nagy kraft csomagok, üres szalag-folt

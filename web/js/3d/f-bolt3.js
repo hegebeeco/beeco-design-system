@@ -17,7 +17,7 @@
   if(!FM) throw new Error('f-bolt3.js: előbb a 3d/f-modellek.js töltődjön be');
   if(!FM.bolt && node) require('./f-bolt.js');
   const { pal, shift, up, ico } = FM.shape, B = FM.bolt, { tones, cyl, rotX, rotY, tilt, sack, carry, G, pile } = B;
-  const mix = (a, b, k) => F().mix(a, b, k);
+  const mix = (a, b, k) => F().mix(a, b, k), pr = () => B.prod || (node ? (require('./f-bolt6.js'), B.prod) : null);   // az élethű termékrészletek az f-bolt6.js-ben (hívás pillanatában kérjük)
   const rotZ = (tris, a, px, py) => { const c = Math.cos(a), s = Math.sin(a); return tris.map(t => t.map(q => [q[0] * c - q[1] * s + px, q[0] * s + q[1] * c + py, q[2]])); };
   const scaled = (tris, sx, sy, sz) => tris.map(t => t.map(q => [q[0] * sx, q[1] * sy, q[2] * sz]));
 
@@ -122,11 +122,12 @@
         const lb = (x, z) => { q.box(T.metal, x - 0.08, x + 0.08, yLs, yLs + 0.07, z - 0.08, z + 0.08); q.box(T.cream, x - 0.075, x + 0.075, yLs + 0.07, yLs + 0.095, z - 0.075, z + 0.075); q.box(T.metal, x - 0.08, x + 0.08, yLs + 0.095, yLs + 0.165, z - 0.08, z + 0.08); q.box(T.olive, x - 0.07, x + 0.07, yLs + 0.165, yLs + 0.19, z - 0.07, z + 0.07); };
         lb(lx(2), 0.17); cyl(K, q, T.metal, 0.07, 0.07, lx(3) - 0.07, yLs, 0.15, 0.14, 5); cyl(K, q, T.olive, 0.075, 0.075, lx(3) - 0.07, yLs + 0.14, 0.15, 0.03, 5); cyl(K, q, G, 0.05, 0.05, lx(3) + 0.1, yLs, 0.2, 0.2, 5);   // ételhordók
       } else {
-        for(let r = 0; r < 2; r++) for(let k = 0; k < 3; k++) q.box([T.soapGreen, T.soapRose, T.cream, T.soapBlue][(k + r) % 4], tx(0) - 0.15 + k * 0.1, tx(0) - 0.06 + k * 0.1, yU + 0.04 + r * 0.035, yU + 0.075 + r * 0.035, 0.08, 0.15);   // samponszappanok
-        for(let k = 0; k < 3; k++) q.box([T.soapBrown, T.soapGreen, T.soapRose][k], tx(0) - 0.16 + k * 0.11, tx(0) - 0.07 + k * 0.11, yU + 0.04, yU + 0.075, 0.2, 0.27);
+        q.tris(T.metal, shift(K.lathe([[0, yU + 0.04], [0.042, yU + 0.04], [0.042, yU + 0.068], [0.037, yU + 0.068], [0.037, yU + 0.046], [0, yU + 0.046]], 5), tx(0) - 0.07, 0, 0.12));   // samponszappan: nyitott fémtégely, benne ovális szappan, papírcímke-csík; mellette két szappan egymáson
+        pr().bar(K, q, T.soapGreen, tx(0) - 0.07, yU + 0.046, 0.12, 0.5); q.box(T.cream, tx(0) - 0.078, tx(0) - 0.062, yU + 0.0685, yU + 0.0715, 0.1, 0.14);
+        pr().bar(K, q, T.soapRose, tx(0) + 0.07, yU + 0.04, 0.12, 0.2); pr().bar(K, q, T.soapBrown, tx(0) + 0.07, yU + 0.067, 0.125, -0.3);
         for(let k = 0; k < 3; k++){ const x = tx(1) - 0.1 + k * 0.07; cyl(K, q, k % 2 ? T.olive : T.cream, 0.023, 0.023, x, yU + 0.04, 0.2, 0.1, 5); cyl(K, q, T.metal, 0.025, 0.025, x, yU + 0.14, 0.2, 0.03, 5); }   // szilárd dezodorok
-        cyl(K, q, G, 0.05, 0.05, tx(2) - 0.12, yU + 0.04, 0.13, 0.12, 5);                                                                                                               // pohár bambusz fogkefékkel
-        for(let k = 0; k < 4; k++){ const ax = 0.16 * ((k % 3) - 1), ay = 1.1 * k; lean(K, q, T.timberLight, 0.015, 0.2, 0.012, ax, ay, tx(2) - 0.12, yU + 0.05, 0.13); lean(K, q, [T.olive, T.soapBlue, T.soapRose, T.soapGreen][k], 0.017, 0.04, 0.014, ax, ay, tx(2) - 0.12 + 0.2 * Math.sin(ay) * Math.sin(ax) * 0, yU + 0.25, 0.13); }
+        cyl(K, q, G, 0.05, 0.05, tx(2) - 0.12, yU + 0.04, 0.13, 0.12, 6);                                                                                                  // pohár bambusz fogkefékkel (19 cm: nyél, fej, sörte-tömb)
+        for(let k = 0; k < 3; k++) pr().brush(K, q, T.timberLight, [T.olive, T.soapBlue, T.soapRose][k], -0.1 + 0.1 * k, 1.1 + k * 2.1, tx(2) - 0.12 + (k - 1) * 0.012, yU + 0.046, 0.13);
         cyl(K, q, T.cream, 0.05, 0.05, tx(2) + 0.1, yU + 0.04, 0.2, 0.05, 6);                                                                                                           // mosható korongok kupacban
         for(let k = 0; k < 2; k++) vial(K, q, T, lx(0) - 0.08 + k * 0.14, yLs, 0.2, 0.04, 0.12, k ? T.salt : T.cream, [T.timber, T.olive][k], 5);                                         // fogpor üvegben
         q.box(T.timber, lx(1) - 0.16, lx(1) + 0.16, yLs, yLs + 0.04, 0.14, 0.22); for(let k = 0; k < 3; k++){ const x = lx(1) - 0.1 + k * 0.1; q.box(T.metal, x - 0.007, x + 0.007, yLs + 0.04, yLs + 0.15, 0.17, 0.187); q.box(T.metal, x - 0.025, x + 0.025, yLs + 0.15, yLs + 0.165, 0.15, 0.2); }   // biztonsági borotvák
