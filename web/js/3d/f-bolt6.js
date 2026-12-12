@@ -15,6 +15,7 @@
 //    kehely     eco: két menstruációs kehely (kehely-forma, üreges) + vászon tárolótasak húzózsinórral · usual: eldobható betétek kartondobozban, kinyitott fedéllel, egyedi csomagolású betétek kilógnak
 //    zsak       eco: zsinóros textil bevásárlózsák (fehér-drapp), benne almák · usual: vékony nejlonzacskó-tekercs, kihúzott fólia, gyűrött zacskó
 //    szappan    eco: szilárd szappan fa, rácsos szappantartón + egy másik szappan · usual: tusfürdő műanyag flakonban, pattintós kupakkal, üres címkével
+//  streetBoard(K, { kind }) – utcai A-tábla (krétás állótábla): két felül csuklós, fa keretes 0,6 × 0,9 m-es lap, sötétzöld krétamező mindkét oldalon, szöveg nélküli piktogrammal. kind: pin (térképtű + 4 pötty, alap) | wheat | drop | bread | toothbrush | jar | gift. Talp y = 0, az A közepe az origó, a két lap ±Z felé néz; kb. 0,6 × 0,9 × 0,5 m.
 //  Mért háromszög (alap, both): lásd a katalógus (check-3d) – mind ≤ 2000. Közös részletek (F_MODELS.bolt.prod): penne, fusilli, bottle (szörpös üveg), bar (samponszappan), brush (bambusz fogkefe), straw (fém szívószál), roll (WC-papír tekercs, hüvellyel).
 //  Betöltési sorrend: 3d/f-modellek.js, f-epulet.js, f-bolt.js, f-bolt3.js UTÁN (f-bolt5 után). Node-ban require is elég.
 // ============================================================
@@ -169,5 +170,26 @@
   }
   productPair.ids = ['teszta', 'sampon', 'fogapolas', 'szorp', 'szivoszal', 'papir', 'kulacs', 'szalveta', 'kehely', 'zsak', 'szappan'];
   FM.productPair = productPair;
+  // ================= UTCAI A-TÁBLA =================
+  // krétás állótábla: két felül csuklós, fa keretes sötétzöld krétamező-lap (mindkét oldalon látszik), rajta szöveg nélküli térképtű + pöttyök
+  function streetBoard(K, o){
+    o = o || {}; const P = pal(K, o), T = tones6(P), kind = ['pin', 'wheat', 'drop', 'bread', 'toothbrush', 'jar', 'gift'].includes(o.kind) ? o.kind : 'pin', m = K.model(), p = pile(K);
+    const L = 0.9, hw = 0.3, t = 0.24, fb = 0.045, zf = 0.05, disc = (q, c, cx, cy, r, seg, z0, z1) => { const pts = []; for(let i = 0; i < seg; i++){ const a = (i + 0.5) / seg * Math.PI * 2; for(const z of [z0, z1]) pts.push([cx + Math.cos(a) * r, cy + Math.sin(a) * r, z]); } q.tris(c, K.hull(pts)); };
+    const panel = q => {
+      q.box(T.timber, -hw, hw, -fb, 0, 0, zf); q.box(T.timber, -hw, hw, -L, -L + 0.06, 0, zf); q.box(T.timber, -hw, -hw + fb, -L + 0.06, -fb, 0, zf); q.box(T.timber, hw - fb, hw, -L + 0.06, -fb, 0, zf);   // keret
+      q.box(T.board, -hw + fb, hw - fb, -L + 0.06, -fb, 0.012, 0.04);                                                                                                                              // krétamező
+      if(kind === 'pin'){
+        const cx = 0, cy = -0.34, r = 0.1, pts = []; for(let i = 0; i < 8; i++){ const a = i / 8 * Math.PI * 2; for(const z of [0.04, 0.052]) pts.push([cx + Math.cos(a) * r, cy + Math.sin(a) * r, z]); } for(const z of [0.04, 0.052]) pts.push([cx, cy - 0.215, z]);
+        q.tris(T.chalk, K.hull(pts)); disc(q, T.board, cx, cy, 0.04, 6, 0.0515, 0.0545);                                                                                                                // térképtű: gömbfej + hegy, üres lyuk
+        for(const [x, y, rr] of [[-0.17, -0.66, 0.026], [-0.06, -0.7, 0.02], [0.07, -0.67, 0.024], [0.17, -0.71, 0.018]]) disc(q, T.chalk, x, y, rr, 6, 0.04, 0.05);   // kis pöttyök (boltok)
+      } else B.picto(K, q, T, kind, 0, -0.4, 0.04, 0.75, 1);
+      q.box(T.timber, -hw + 0.02, -hw + 0.08, -L - 0.02, -L, 0, zf); q.box(T.timber, hw - 0.08, hw - 0.02, -L - 0.02, -L, 0, zf);                                                                 // lábkorcok
+    };
+    const yh = (L + 0.02) * Math.cos(t);
+    carry(K, p, panel, tr => shift(rotX(tr, -t, 0, 0), 0, yh, 0)); carry(K, p, panel, tr => shift(rotY(rotX(tr, -t, 0, 0), Math.PI, 0, 0), 0, yh, 0));
+    p.box(T.metal, -hw + 0.04, hw - 0.04, yh - 0.02, yh + 0.012, -0.03, 0.03);                                                                                                                       // felső csukló-léc
+    return p.flush(m);
+  }
+  FM.streetBoard = streetBoard;
   if(node) module.exports = FM;
 })(typeof window !== 'undefined' ? window : globalThis);

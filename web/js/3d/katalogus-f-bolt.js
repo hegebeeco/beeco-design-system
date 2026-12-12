@@ -2,7 +2,7 @@
 //  3D MODELL-KATALÓGUS – F bolt (Méz és olíva): a csomagolásmentes bolt homlokzata, héja és berendezése
 //
 //  A katalogus.js UTÁN töltődik be, és a listájához fűz (MODEL_CATALOG.LIST + GROUPS), a katalogus-f-epulet.js mintájára.
-//  Builderek: 3d/f-bolt.js (shopFront, shopShell, bulkSilos, tareScale), 3d/f-bolt2.js (jarShelf, refillStation, produceCrates, shopCounter, returnCrates, packagedGoods), 3d/f-bolt3.js (basketStand, jarSwapShelf, spiceRack, gondola), 3d/f-bolt5.js (flourBins, liquidShelf, giftShelf, homeIsland), 3d/f-bolt6.js (productPair – bemutató-párok), 3d/f-bolt4.js (householdShelf, breadRack, dairyFridge, sectionBoard). Az opciók leírása a builder-fájlok fejléc-kommentjében.
+//  Builderek: 3d/f-bolt.js (shopFront, shopShell, bulkSilos, tareScale), 3d/f-bolt2.js (jarShelf, refillStation, produceCrates, shopCounter, returnCrates, packagedGoods), 3d/f-bolt3.js (basketStand, jarSwapShelf, spiceRack, gondola), 3d/f-bolt5.js (flourBins, liquidShelf, giftShelf, homeIsland), 3d/f-bolt6.js (productPair – bemutató-párok, streetBoard – utcai A-tábla), 3d/f-bolt4.js (householdShelf, breadRack, dairyFridge, sectionBoard). Az opciók leírása a builder-fájlok fejléc-kommentjében.
 //  (JAVASLAT – a Fenntartható otthonom szomszéd boltja; valódi bolt neve, logója nincs, a cégtábla üres folt.)
 // ============================================================
 (function(root){
@@ -41,6 +41,8 @@
     it('hutopult', 'Bolt – hűtőpult (nyitott ajtókerettel)', 'Az ajtókeretben tej és joghurt visszaváltós üvegben, tojás tálcán, vaj, sajt. w.', [fv('Alap', 'dairyFridge')]),
     it('tabla', 'Bolt – részleg-tábla', 'Falra akasztott krétatábla-jelző, üres sötétzöld mező szöveg nélküli piktogrammal. kind: wheat, drop, bread, toothbrush, jar, gift; w, y.',
       [fv('Búza', 'sectionBoard', '{ kind:\'wheat\' }'), fv('Csepp', 'sectionBoard', '{ kind:\'drop\' }'), fv('Kenyér', 'sectionBoard', '{ kind:\'bread\' }'), fv('Fogkefe', 'sectionBoard', '{ kind:\'toothbrush\' }'), fv('Ajándék', 'sectionBoard', '{ kind:\'gift\' }')]),
+    it('utcatabla', 'Bolt – utcai A-tábla (krétás állótábla)', 'Járdára kitett kétoldalas A-tábla: két felül csuklós, fa keretes lap (kb. 0,6 × 0,9 m), sötétzöld krétamező mindkét oldalon, szöveg nélküli térképtű-piktogrammal és négy kis pöttyel (boltok). A bejárat mellé; koppintásra a boltlista kártyája nyílik. kind: pin (alap), wheat, drop, bread, toothbrush, jar, gift.',
+      [fv('Térképtű (alap)', 'streetBoard'), fv('Búza', 'streetBoard', '{ kind:\'wheat\' }')]),
     it('kimerohordo', 'Bolt – kimérő hordók (liszt, dara, tészta, só–cukor)', 'A silósor alá tehető: négy nyitott fa hordó – liszt (fehér kúp, lapát), dara (kerek drapp kupac), tészta (penne, masni, kiálló spagetti), só és cukor osztott hordóban (kockacukor-piramis). n: 3–5.', [fv('Négy hordó', 'flourBins'), fv('Három', 'flourBins', '{ n:3 }')]),
     it('folyekonypolc', 'Bolt – folyékony kimérő falipolc (magkrém, szörp)', 'Falipolc: pumpás magkrém-üvegek, szörpös palackok, két szörp-adagoló csappal, lent két fekvő hordó csappal és üres csatos üvegek. w.', [fv('Alap', 'liquidShelf')]),
     it('ajandekpolc', 'Bolt – ajándéksarok (gyertya, könyv, utalvány)', 'Falipolc: gyertyák (üveg, henger, szál, bádogdoboz), könyvek üres gerinccel, ajándékutalvány-kártyák kosárban, boríték, masnis ajándékdobozok. w.', [fv('Alap', 'giftShelf')]),
