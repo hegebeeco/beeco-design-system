@@ -46,6 +46,8 @@
     else if(kind === 'jar'){ flat(shift(K.box(0.26, 0.3, 0.012), 0, -0.04, 0), c); flat(shift(K.box(0.3, 0.06, 0.012), 0, 0.17, 0), c); flat(shift(K.box(0.2, 0.05, 0.012), 0, 0.11, 0), T.board); }
     else if(kind === 'gift'){ flat(shift(K.box(0.34, 0.24, 0.012), 0, -0.07, 0), c); flat(shift(K.box(0.38, 0.07, 0.012), 0, 0.1, 0), c); for(const [x, y, ww, hh] of [[0, 0.0, 0.05, 0.42]]) p.tris(T.board, shift(K.box(ww * s, hh * s, 0.012), cx, cy + y * s, 0).map(t => t.map(q => [q[0], q[1], z + e * 1.8 * (q[2] > 0 ? 1 : 0.2)])));
       for(const sd of [-1, 1]) flat(rotZ(K.box(0.05, 0.14, 0.012), sd * 0.9, sd * 0.07, 0.2), c); }
+    else if(kind === 'bolt'){ const poly = pts => flat(K.hull(pts.flatMap(([x, y]) => [[x, y, 0], [x, y, 1]])), c);   // villám (energia): három síkidom, letört élekkel
+      poly([[0.0, 0.32], [0.15, 0.32], [0.03, 0.01], [-0.12, 0.01]]); poly([[-0.17, 0.03], [0.13, 0.03], [0.13, -0.03], [-0.17, -0.03]]); poly([[-0.04, 0.0], [0.14, 0.0], [-0.07, -0.34]]); }
     else if(kind === 'bread'){ flat(scaled(ico(K, 0.22, 1), 1.25, 0.8, 0.06), c); for(const x of [-0.12, 0, 0.12]) flat(rotZ(K.box(0.025, 0.14, 0.012), 0.5, x, 0.05).map(t => t.map(q => [q[0], q[1], q[2] + 0.004])), T.board); }
     return p;
   }

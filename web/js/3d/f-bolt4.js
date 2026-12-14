@@ -6,7 +6,7 @@
 //  householdShelf opts: w (1,5). 1,5 × 0,4 × 1,9: falipolc – szilárd mosogatószappan fa tálkán, mosogatókefék ládában, luffa-szivacsok, összehajtott textil törlőkendők, szódabikarbóna és citromsav üvegben, ecet palackban, alul kannák. Elemszám ~60.
 //  breadRack opts: w (1,4). 1,4 × 0,5 × 1,7: háromszintes falállvány kosarakban kenyér (cipó, bagett), péksütemény; alul vászonzsákok. Elemszám ~55.
 //  dairyFridge opts: w (1,5). 1,5 × 0,7 × 1,9: hűtőpult kinyitott (levett) üvegajtókkal – csak az ajtókeret áll, így az áru látszik: tej és joghurt visszaváltós üvegben, tojás tálcán (saját dobozba), vaj, sajt. Elemszám ~55.
-//  sectionBoard opts: kind ('wheat' | 'drop' | 'bread' | 'toothbrush' | 'jar' | 'gift', 'wheat'), w (1,0), y (2,1: a tábla alja). 1,0 × 0,04 × 0,6: falra akasztott krétatábla-jelző, üres sötétzöld mező egy szöveg nélküli piktogrammal (búza, csepp, kenyér, fogkefe, befőttesüveg, ajándékdoboz). Elemszám ~20.
+//  sectionBoard opts: kind ('wheat' | 'drop' | 'bread' | 'toothbrush' | 'jar' | 'gift' | 'bolt', 'wheat'), w (1,0), y (2,1: a tábla alja). 1,0 × 0,04 × 0,6: falra akasztott krétatábla-jelző, üres sötétzöld mező egy szöveg nélküli piktogrammal (búza, csepp, kenyér, fogkefe, befőttesüveg, ajándékdoboz, villám). Elemszám ~20.
 //  Az áttetsző üveg a 'glass:1' szerep. A közös segédek az f-bolt.js-ben és az f-bolt3.js-ben (F_MODELS.bolt). Betöltési sorrend: 3d/f-modellek.js, f-epulet.js, f-bolt.js, f-bolt3.js UTÁN. Node-ban require is elég.
 // ============================================================
 (function(root){
@@ -70,7 +70,7 @@
 
   // ================= RÉSZLEG-TÁBLA =================
   function sectionBoard(K, o){
-    o = o || {}; const P = pal(K, o), T = tones3(P), kind = ['wheat', 'drop', 'bread', 'toothbrush', 'jar', 'gift'].includes(o.kind) ? o.kind : 'wheat', w = o.w || 1.0, h = 0.6 * w, y0 = o.y == null ? 2.1 : o.y, hw = w / 2, m = K.model(), p = pile(K);
+    o = o || {}; const P = pal(K, o), T = tones3(P), kind = ['wheat', 'drop', 'bread', 'toothbrush', 'jar', 'gift', 'bolt'].includes(o.kind) ? o.kind : 'wheat', w = o.w || 1.0, h = 0.6 * w, y0 = o.y == null ? 2.1 : o.y, hw = w / 2, m = K.model(), p = pile(K);
     p.box(T.timber, -hw, hw, y0, y0 + 0.04, 0, 0.04); p.box(T.timber, -hw, hw, y0 + h - 0.04, y0 + h, 0, 0.04); p.box(T.timber, -hw, -hw + 0.04, y0 + 0.04, y0 + h - 0.04, 0, 0.04); p.box(T.timber, hw - 0.04, hw, y0 + 0.04, y0 + h - 0.04, 0, 0.04);
     p.box(T.board, -hw + 0.04, hw - 0.04, y0 + 0.04, y0 + h - 0.04, 0.005, 0.03);
     picto(K, p, T, kind, 0, y0 + h / 2, 0.03, 0.95 * w, 1);
