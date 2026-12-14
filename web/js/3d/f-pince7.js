@@ -6,6 +6,7 @@
 //  Falra szerelt (z = 0 a fal síkja): wallClock 0,72 × 0,17 × 0,72 (X × Z × Y; ORIGÓ = az óra közepe, a játékban kb. y = 3,2) · fuseBox 0,64 × 0,3 × 1,3 (ORIGÓ = a doboz közepe, kb. y = 2,6; a doboz y −0,4 … +0,4, a védőcső fölfelé y +0,4 … +0,93)
 //  · fireExtinguisher 0,4 × 0,35 × 0,95 (ORIGÓ = a test alja a fal síkjában, a játékban kb. y = 0,9). Padlón álló: floorDrain 0,6 × 0,6 × 0,06 (talp y = 0) · bucketMop 0,64 × 0,64 × 2,26 (talp y = 0; a nyél −Z felé dől: a fal a z = −0,35 síkban áll)
 //  · ironingBoard nyitva 2,4 × 0,9 × 2,06 (a vasaló a deszkán) – folded: falnak döntve, 1,4 × 0,5 × 2,4 (a deszka a z ≈ 0 falnál támaszkodik, az alja z ≈ +0,4; a vasaló mellette a padlón, talpán; X −0,35 … +1,06).
+//  Fűtés és hűtés (a fájl végén): heatPump (kültéri egység, talp y = 0) · heatingTimer { program } (falra szerelt) · portableAc { on, hose, wall } (padlón álló) – részletek a builderek fölött.
 //  opts: ironingBoard { folded }. A többinek nincs opciója. Elemszám: wallClock 9 · fuseBox 10 · fireExtinguisher 11 · floorDrain 8 · bucketMop 8 · ironingBoard 12 / 7.
 //  Betöltési sorrend: 3d/f-modellek.js UTÁN (a segédeit használja: F_MODELS.shape). Node-ban require is elég.
 // ============================================================
@@ -105,6 +106,48 @@
     return m;
   }
 
-  Object.assign(FM, { wallClock, fuseBox, fireExtinguisher, floorDrain, bucketMop, ironingBoard });
+  // ================= FŰTÉS ÉS HŰTÉS (Fenntartható otthonom, 2026-12-14: hőszivattyú, kazánvezérlés, mobil klíma) =================
+  // heatPump: a levegős hőszivattyú kültéri egysége (talp y = 0, a fal a z = 0 síkban, az eleje +Z): két talp, fehér ház, bal oldalt kerek ventilátor-rács, jobbra szervizfedél, a csövek a falba futnak.
+  function heatPump(K){
+    const P = pal(K), m = K.model(), dk = dark(P), wh = white(P), st = steel(P), cx = -0.35, cy = 0.81;
+    m.add([-0.72, 0.72].map(x => box(K, 0.14, 0.16, 0.62, x, 0, 0.36)).flat(), { color:dk });                       // talp-konzolok
+    m.add(block(K, 1.9, 1.3, 0.66, 0.03).map(t => t.map(p => [p[0], p[1] + 0.16, p[2] + 0.36])), { color:wh });    // ház
+    m.add(disc(K, 0.5, 0.03, cx, cy, 0.69), { color:dk });                                                         // rács-keret
+    m.add(disc(K, 0.44, 0.02, cx, cy, 0.71), { color:mix(dk, P.cream, 0.3) });                                    // a ventilátor mögötte
+    m.add([box(K, 0.88, 0.03, 0.02, cx, cy - 0.015, 0.74), box(K, 0.03, 0.88, 0.02, cx, cy - 0.44, 0.74)].flat(), { color:dk });   // rács-küllők
+    m.add(disc(K, 0.08, 0.03, cx, cy, 0.74), { color:st });                                                        // agy
+    m.add([1.05, 1.15, 1.25].map(y => box(K, 0.6, 0.03, 0.015, 0.55, y, 0.7)).flat(), { color:mix(wh, dk, 0.35) });   // szervizfedél bordái
+    rod(m, K, [0.95, 0.5, 0.25], [1.1, 0.5, 0.25], 0.05, 6, dk); rod(m, K, [1.1, 0.5, 0.25], [1.1, 0.5, 0], 0.05, 6, dk);   // szigetelt cső a falba
+    return m;
+  }
+  // heatingTimer: a kazán fali vezérlője (0,32 × 0,24 × 0,05; origó = a hátlap közepe, z = 0 a fal). opts.program: hat lépcsős zöld sáv (éjjel, napközben lejjebb) ↔ alapból egyetlen narancs sáv (mindig ugyanannyi).
+  function heatingTimer(K, o){
+    o = o || {}; const P = pal(K), m = K.model(), dk = dark(P), wh = white(P), bg = mix(dk, F().INK, 0.4);
+    m.add(K.chamferBox(0.32, 0.24, 0.05, 0.012), { color:wh, t:[0, 0, 0.025] });
+    m.add(box(K, 0.2, 0.1, 0.01, -0.04, -0.01, 0.055), { color:bg });                                            // kijelző
+    if(o.program) m.add([0.03, 0.065, 0.065, 0.035, 0.065, 0.03].map((h, i) => box(K, 0.026, h, 0.008, -0.123 + i * 0.033, 0.005, 0.063)).flat(), { color:P.leafLight });
+    else m.add(box(K, 0.18, 0.065, 0.008, -0.04, 0.005, 0.063), { color:P.orange });
+    m.add(disc(K, 0.038, 0.02, 0.105, 0.03, 0.05), { color:steel(P) });                                          // tekerő
+    m.add([-0.1, -0.04, 0.02].map(x => box(K, 0.04, 0.025, 0.015, x, -0.095, 0.055)).flat(), { color:dk });       // gombok
+    return m;
+  }
+  // portableAc: mobil (egycsöves) klíma (0,8 × 0,62 × 1,52; talp y = 0, az eleje +Z, a kivezető cső hátul, −Z felé). opts.on: kék kijelző, nyitott kifúvó-lamellák · opts.hose: a cső
+  // ablak-adapterének magassága (pl. 2,6), opts.wall: a fal síkja a hátlap mögött (alapból 0,6) – a cső hátul kifut, felmegy a falon az adapterig.
+  function portableAc(K, o){
+    o = o || {}; const P = pal(K), m = K.model(), dk = dark(P), wh = white(P), soft = mix(wh, dk, 0.25), W = o.wall || 0.6;
+    m.add([-1, 1].flatMap(sx => [-1, 1].map(sz => box(K, 0.1, 0.08, 0.1, sx * 0.3, 0, sz * 0.22))).flat(), { color:dk });   // görgők
+    m.add(block(K, 0.8, 1.42, 0.62, 0.04).map(t => t.map(p => [p[0], p[1] + 0.08, p[2]])), { color:wh });       // test
+    m.add([0, 1, 2, 3, 4].map(i => box(K, 0.56, 0.025, 0.015, 0, 0.3 + i * 0.1, 0.315)).flat(), { color:soft });   // beszívó rács
+    m.add(box(K, 0.3, 0.1, 0.015, 0, 1.18, 0.315), { color:mix(dk, F().INK, 0.4) });                             // kijelző
+    if(o.on) m.add(box(K, 0.12, 0.05, 0.01, -0.05, 1.205, 0.325), { color:P.water });
+    m.add(box(K, 0.6, 0.02, 0.36, 0, 1.5, 0.05), { color:dk });                                                  // kifúvó nyílás
+    m.add([0, 1, 2, 3].map(i => bake(K, box(K, 0.58, 0.025, 0.07, 0, 0, 0), { r:[o.on ? -35 : 0, 0, 0] }).map(t => t.map(p => [p[0], p[1] + 1.52, p[2] - 0.08 + i * 0.09]))).flat(), { color:soft });
+    if(o.hose){ const H = o.hose, z = -W + 0.12;
+      rod(m, K, [0, 0.95, -0.31], [0, 1.1, z], 0.08, 8, soft); rod(m, K, [0, 1.1, z], [0, H - 0.1, z], 0.08, 8, soft);
+      m.add(box(K, 0.5, 0.16, 0.04, 0, H - 0.12, -W + 0.02), { color:wh }); }                                     // ablak-adapter
+    return m;
+  }
+
+  Object.assign(FM, { wallClock, fuseBox, fireExtinguisher, floorDrain, bucketMop, ironingBoard, heatPump, heatingTimer, portableAc });
   if(node) module.exports = FM;
 })(typeof window !== 'undefined' ? window : globalThis);

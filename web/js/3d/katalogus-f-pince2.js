@@ -1,7 +1,7 @@
 // ============================================================
 //  3D MODELL-KATALÓGUS – F pince II. (Méz és olíva): szelektív sarok és közmű-apróságok
 //
-//  A katalogus.js UTÁN töltődik be, és a listájához fűz (MODEL_CATALOG.LIST + GROUPS). Builderek: 3d/f-pince6.js (szelektív sarok), 3d/f-pince7.js (falióra, biztosítéktábla, poroltó, padlólefolyó, vödör, vasalódeszka).
+//  A katalogus.js UTÁN töltődik be, és a listájához fűz (MODEL_CATALOG.LIST + GROUPS). Builderek: 3d/f-pince6.js (szelektív sarok), 3d/f-pince7.js (falióra, biztosítéktábla, poroltó, padlólefolyó, vödör, vasalódeszka, hőszivattyú, kazánvezérlő, mobil klíma).
 //  Lépték: 1 egység = 0,5 m. Falra szerelt / falnak döntött tárgynál a fal a −Z oldalon; az opciók leírása a builder-fájlok fejléc-kommentjében.
 // ============================================================
 (function(root){
@@ -23,5 +23,8 @@
     it('bucketmop', 'Vödör felmosóval', '0,6 × 0,6 × 2,25 (talp y = 0): víz-kék vödör acél füllel, benne a felmosófej, a nyél a fal felé (−Z) dől. Díszlet.', [fv('Alap', 'bucketMop')]),
     it('ironingboard', 'Vasalódeszka vasalóval (nyitva ↔ összecsukva)', 'Nyitva 2,4 × 0,8 × 1,85: két A-láb, orrú lap, a vasaló a lapon. folded:true: a deszka a falnak dőlve (−Z a fal), a vasaló a padlón. Díszlet.',
       [fv('Nyitva', 'ironingBoard'), fv('Összecsukva, falnak döntve', 'ironingBoard', '{ folded:true }')]),
+    it('heatpump', 'Hőszivattyú kültéri egysége', '1,9 × 0,7 × 1,46 (talp y = 0, a fal a z = 0 síkban): fehér ház két talpon, kerek ventilátor-rács, szervizfedél, a falba futó szigetelt cső. Játéktárgy (Fenntartható otthonom: futes_mod).', [fv('Alap', 'heatPump')]),
+    it('heatingtimer', 'Kazánvezérlő (kézi ↔ programozható)', '0,32 × 0,24 × 0,05 (falra szerelt, origó = a hátlap közepe): kijelző egyetlen narancs sávval (mindig ugyanannyi) ↔ hat lépcsős zöld sávval (időprogram), tekerő, gombok. Játéktárgy (vezerles).', [fv('Kézi', 'heatingTimer'), fv('Programozható', 'heatingTimer', '{ program:true }')]),
+    it('portableac', 'Mobil klíma kivezető csővel (megy ↔ áll)', '0,8 × 0,62 × 1,52 (talp y = 0, az eleje +Z): fehér test görgőkön, beszívó rács, kijelző, kifúvó lamellák; a cső hátul a falon fut fel az ablak-adapterig. Játéktárgy (klima).', [fv('Megy', 'portableAc', '{ on:true, hose:2.6 }'), fv('Áll', 'portableAc', '{ hose:2.6 }')]),
   );
 })(typeof window !== 'undefined' ? window : globalThis);
