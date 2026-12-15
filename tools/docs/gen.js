@@ -236,12 +236,12 @@ function sablonAlap(ctx) {
         + `1. Csomagold ki a mappát, és nyisd meg a sablonok/ alatti HTML-fájlt Chrome-ban vagy Edge-ben.\r\n`
         + `2. Kattints a szövegre, és írd át. A szövegek mintaszövegek${id === 'partner' ? ' – a partneri sablonok helyőrzők („Minta – korrigálandó”), a végleges változatot a beeco adja' : ''}.\r\n`
         + `3. Mentés: Nyomtatás → Mentés PDF-ként. A lap pontosan a kimeneti méret (pl. 1080 × 1080 px, A4). A PDF-et a Canva és a Figma szerkeszthetően megnyitja.\r\n\r\n`
-        + `Betűk: Lalezar és Open Sans (SIL Open Font License 1.1) – a ds/web/assets/fonts mappában. A WOFF2 fájlok csak weboldalhoz valók; a Lalezar-Regular.ttf tervezőprogramba (Figma, Canva, Word) telepíthető. Az Open Sans TTF-je még nincs a készletben.\r\n`
+        + `Betűk: Lalezar és Open Sans (SIL Open Font License 1.1) – a ds/web/assets/fonts mappában. A WOFF2 fájlok csak weboldalhoz valók; a TTF fájlok tervezőprogramba (Figma, Canva, Word) telepíthetők. A licencszöveg: OFL-Lalezar.txt és OFL-OpenSans.txt, a betűkkel együtt add tovább.\r\n`
         + `A beeco logója és méhecskéi belső használatúak; külső anyagban csak a beeco jóváhagyásával jelenhetnek meg.\r\n`
         + `Forrás: a beeco Brand Book (hegebeeco/beeco-design-system).\r\n`, 'utf8')],
       ...fajlok.concat(['sablon.css', 'sablon.js']).map(f => [`${m}/sablonok/${f}`, Buffer.from(kitoltott[f] || '', 'utf8')]),
       ...['dist/css/beeco-tokens.css', 'dist/css/beeco-fonts.css'].map(f => [`${m}/ds/${f}`, r(f)]),
-      ...fs.readdirSync(path.join(ROOT, 'web/assets/fonts')).filter(f => /\.(woff2|ttf)$|-OFL\.txt$/.test(f)).map(f => [`${m}/ds/web/assets/fonts/${f}`, r(`web/assets/fonts/${f}`)]),
+      ...fs.readdirSync(path.join(ROOT, 'web/assets/fonts')).filter(f => /\.(woff2|ttf)$|^OFL-.+\.txt$/.test(f)).map(f => [`${m}/ds/web/assets/fonts/${f}`, r(`web/assets/fonts/${f}`)]),
       ...c.kepek.map(k => [`${m}/ds/web/assets/brand/${k}.webp`, r(`web/assets/brand/${k}.webp`)]),
     ];
     if (c.logok) {

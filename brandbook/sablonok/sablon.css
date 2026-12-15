@@ -143,6 +143,8 @@ html.is-elonezet .sb-hely { box-shadow: none; }
 .sb-dia-fej .sb-cim { font-size: var(--bc-fs-2xl); }
 .sb-dia-test { flex: 1; display: grid; grid-template-columns: 1.3fr 1fr; gap: var(--bc-sp-5); align-items: start; padding-top: var(--bc-sp-2); }
 .sb-dia-lab { display: flex; align-items: center; justify-content: space-between; font-size: var(--bc-fs-xs); color: var(--bc-graphite); }
+/* A deckekben minden konténer szögletes (Kristóf szabálya, docs/prezentacio.md 5/10) – csak a diákon; a poszt, plakát marad */
+.sb-dia .sb-felcim, .sb-dia .sb-cta, .sb-dia .sb-kartya, .sb-dia .sb-foto, .sb-dia .sb-hely-jel, .sb-dia .sb-pont li::before { border-radius: 0; }
 
 /* ============ A4 plakát ============ */
 .sb-plakat { padding: var(--bc-sp-6); gap: var(--bc-sp-4); }
