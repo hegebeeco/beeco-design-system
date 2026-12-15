@@ -45,13 +45,14 @@
         "**Lelkesedés:** teljes mértékben lelkes."
       ],
       "forras": ["beeco brandbook v2 (belső márkadokumentum, 2026) – 3. Márkaszemélyiség és hangvétel"] },
-    { "t": "hivatalos", "cim": "Tegezünk mindenkit",
+    { "t": "hivatalos", "cim": "Közösségben tegezünk, intézménynél magázunk",
       "elemek": [
-        "Mindenkit tegezünk – egymást, a partnereinket és az ügyfeleinket is, ha közönségként szólítjuk meg őket. Formális eseményen, udvariasságból, magázódunk.",
+        "**Közösségi csatornákon** (app, social, önkéntesek, lakossági anyag) mindenkit tegezünk – egymást és a közönségünket is.",
+        "**Intézményi csatornákon** (önkormányzat, cég, befektető, sajtó, B2B ajánlat és deck) magázunk. Formális eseményen is, udvariasságból.",
         "Megszólítások: **Kaptárs**, **Rajtárs**, **Ökomuki** (lakossági); partner felé: **Partner** vagy **Rajtárs**.",
         "A „beeco” folyó szövegben és címben is kisbetűs."
       ],
-      "forras": ["Arculati kézikönyv és stratégia (DesignBook_V1, 2023) – hangvétel", "beeco brandbook v2 (belső márkadokumentum, 2026) – 3. Márkaszemélyiség és hangvétel – Megszólítások"] },
+      "forras": ["Arculati kézikönyv és stratégia (DesignBook_V1, 2023) – hangvétel", "beeco brandbook v2 (belső márkadokumentum, 2026) – 3. Márkaszemélyiség és hangvétel – Megszólítások", "Kristóf döntése, 2026-12-15 (megszólítás csatornánként; docs/prezentacio.md)"] },
 
     { "t": "h2", "x": "Szóvicc – mikor igen, mikor nem" },
     { "t": "szabaly", "cim": "A szóvicc fűszer",

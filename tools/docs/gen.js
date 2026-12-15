@@ -181,7 +181,11 @@ function letoltSor(href, nev, le, ctx, src, letolt = true) {
 const LETOLT_BRAND = [
   ['Logó', [['logo.webp', 'web/assets/brand/logo.webp', 'világos háttérre'], ['logo-sotet.webp', 'web/assets/brand/logo-sotet.webp', 'sötét háttérre'], ['ikon-512.png', 'web/assets/brand/ikon-512.png', 'app- és profilkép']]],
   ['Méhecskék', [['bee-happy.webp', 'web/assets/brand/bee-happy.webp', 'házigazda'], ['bee-cheer.webp', 'web/assets/brand/bee-cheer.webp', 'szurkoló'], ['bee-super.webp', 'web/assets/brand/bee-super.webp', 'futár'], ['bee-phone.webp', 'web/assets/brand/bee-phone.webp', 'hírvivő']]],
-  ['Betűk', [['Lalezar (TTF)', 'web/assets/fonts/Lalezar-Regular.ttf', 'címbetű, telepíthető Figmába, Canvába, Wordbe – SIL Open Font License 1.1'], ['Lalezar (WOFF2)', 'web/assets/fonts/lalezar-latin.woff2', 'címbetű weboldalhoz (latin) – SIL Open Font License 1.1'], ['Open Sans (WOFF2)', 'web/assets/fonts/opensans-latin.woff2', 'szövegbetű weboldalhoz (latin) – SIL Open Font License 1.1']]],
+  ['Prezentáció', [['beeco-sablon.potx', 'dist/ppt/beeco-sablon.potx', 'PowerPoint-sablon: 16 elrendezés, mintadiák a szabályokkal – előtte telepítsd a TTF betűket (lent)'], ['OLVASS.md', 'dist/ppt/OLVASS.md', 'telepítés és használat lépésről lépésre']]],
+  ['Betűk', [['Lalezar (TTF)', 'web/assets/fonts/Lalezar-Regular.ttf', 'címbetű, telepíthető Figmába, Canvába, Wordbe, PowerPointba – SIL Open Font License 1.1'],
+    ['Open Sans (TTF, normál)', 'web/assets/fonts/OpenSans-Regular.ttf', 'szövegbetű, telepíthető – SIL Open Font License 1.1'], ['Open Sans (TTF, dőlt)', 'web/assets/fonts/OpenSans-Italic.ttf', 'SIL Open Font License 1.1'],
+    ['Open Sans (TTF, félkövér)', 'web/assets/fonts/OpenSans-SemiBold.ttf', 'SIL Open Font License 1.1'], ['Open Sans (TTF, vastag)', 'web/assets/fonts/OpenSans-Bold.ttf', 'SIL Open Font License 1.1'],
+    ['Open Sans (TTF, vastag dőlt)', 'web/assets/fonts/OpenSans-BoldItalic.ttf', 'SIL Open Font License 1.1'], ['Lalezar (WOFF2)', 'web/assets/fonts/lalezar-latin.woff2', 'címbetű weboldalhoz (latin) – SIL Open Font License 1.1'], ['Open Sans (WOFF2)', 'web/assets/fonts/opensans-latin.woff2', 'szövegbetű weboldalhoz (latin) – SIL Open Font License 1.1']]],
 ];
 const LETOLT_DS = [
   ['Tokenek', [['beeco-tokens.css', 'dist/css/beeco-tokens.css', 'CSS-változók (web)'], ['tokens.json', 'dist/tokens.json', 'minden érték, gépi formában'], ['webflow-valtozok.json', 'dist/weboldal/webflow-valtozok.json', 'Webflow-változók'], ['beeco_tokens.dart', 'dist/dart/beeco_tokens.dart', 'Flutter (mobil app)'], ['preset.cjs', 'dist/tailwind/preset.cjs', 'Tailwind-preset (partner)'], ['_beeco.scss', 'dist/scss/_beeco.scss', 'SCSS (admin)']]],
@@ -291,7 +295,8 @@ reg('*', 'letoltesek', (b, ctx) => {
   const kert = b.csoportok ? lista.filter(([c]) => b.csoportok.includes(c)) : lista;
   if (b.csoportok) for (const c of b.csoportok) if (!lista.some(([n]) => n === c)) ctx.hibak.push(`${ctx.oldal}: letoltesek: a „${c}” csoport ezen az oldalon nincs (${lista.map(([n]) => n).join(', ')})`);
   return kert.map(([cim, l]) => `${hx(ctx, L, cim, `letoltes-${cim}`)}<ul class="bb-letolt" role="list">${l.map(([n, src, le]) => {
-    const h = site === 'brand' ? `assets/${src.replace(/^web\/assets\//, '')}` : (ctx.ki.tukor(src), `${TUKOR}/${src}`);
+    // a Brand Book a web/assets alatti fájlokat az assets/ mappába másolja; minden más (pl. dist/ppt) a tükörbe kerül
+    const h = site === 'brand' && src.startsWith('web/assets/') ? `assets/${src.replace(/^web\/assets\//, '')}` : (ctx.ki.tukor(src), `${TUKOR}/${src}`);
     return letoltSor(h, n, le, ctx, src);
   }).join('')}</ul>`).join('');
 });
