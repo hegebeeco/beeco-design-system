@@ -18,6 +18,9 @@
     { "t": "p", "x": "Ez {{szam:sablonok-social}} szerkeszthető HTML-sablon (a címdia és a tartalomdia egy fájlban van, a névjegy előlapja és hátlapja is). A csomag letöltése lent és a [Letöltések](letoltesek.html) oldalon van. A partneri sablonok a [Partnerarculat](partnerarculat.html) oldalon vannak." },
     { "t": "h3", "x": "Mindet egyben" },
     { "t": "gen", "nev": "sablonletoltes", "csoport": "social" },
+    { "t": "h2", "x": "Prezentáció (PowerPoint)" },
+    { "t": "p", "x": "Előadáshoz, sales- és partneri deckhez a PowerPoint-sablont használd: a beeco színei és betűi a témában vannak, 16 elrendezés (cím, fejezet, tartalom, számok, grafikon, táblázat, kép, zárás, sötét változatok), a mintadiák jegyzeteiben a szabályok. **Előbb telepítsd a betűket** (Lalezar és Open Sans, TTF), különben a PowerPoint helyettesíti őket. A deckben minden doboz szögletes, a záródián a logó alatt a záró fotó van." },
+    { "t": "gen", "nev": "letoltesek", "csoportok": ["Prezentáció"] },
     { "t": "hianyzik", "cim": "Ami még nincs",
       "elemek": [
         "Canva- vagy Figma-változat a sablonokból (addig: PDF-ként menthető, és a Canva megnyitja)",
@@ -32,11 +35,11 @@
         "**beeco** – kisbetűvel ([Logó](logo.html)).",
         "Logó csak a [Letöltések](letoltesek.html) fájljaiból, torzítás nélkül.",
         "Képernyőn vagy plakáton legfeljebb egy méhecske és egy szóvicc ([Méhecske és illusztráció](meh-illusztracio.html), [Hang és személyiség](marka-hang.html)).",
-        "Tegeződés, rövid mondatok; szám csak forrással.",
+        "Megszólítás: közösségi anyagban tegeződés, intézményi anyagban (önkormányzat, cég, befektető, sajtó, B2B) magázás. Rövid mondatok; szám csak forrással.",
         "Méz a hangsúly – egy fő gomb vagy egy kiemelés ([Szín](szin.html)).",
         "Külső (partneri, nyilvános) anyagot a beeco hagy jóvá."
       ],
-      "forras": ["Pozíció, Hang és személyiség oldal", "docs/termek-arculat.md"] },
+      "forras": ["Pozíció, Hang és személyiség oldal", "docs/termek-arculat.md", "docs/prezentacio.md (megszólítás, Kristóf, 2026-12-15)"] },
     { "t": "dodont", "cim": "Egy plakát, kétféleképpen", "allapot": "szabaly",
       "forras": ["Pozíció, Hang és személyiség oldal", "tokens/hangnem.json"],
       "parok": [

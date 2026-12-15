@@ -104,4 +104,4 @@ A helyőrzők neve stabil (a PowerPoint *Kijelölés* ablaktábláján is ezt l�
   mesterek a Figmából jönnek (grafikai katalógus, 4. lépés) – utána az építő automatikusan azokat használhatja.
 * A címke (felcím, CTA) a PowerPointban szerkesztéskor igazodik a szöveg hosszához; megnyitáskor a mintaszélességgel áll.
 * A sablon Google Slidesra nincs optimalizálva (Kristóf döntése: csak PowerPoint).
-* Letöltés a Brand Bookból: még nincs bekötve (a `docs-site/brand/sablonok.json` oldalra egy letöltőgomb kellene).
+* Letöltés: a Brand Book *Social- és irodai sablonok* oldalán és a *Letöltések* oldalon (a „Prezentáció” csoport; a TTF betűk a „Betűk” alatt).

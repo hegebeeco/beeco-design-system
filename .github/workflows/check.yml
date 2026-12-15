@@ -12,12 +12,12 @@ jobs:
     # alap: dist, types, weboldal, AI.md friss, API-őr, kontraszt, párosság, játékbőr, repó-higiénia, docs (a komponens-önteszt nélkül)
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
         with:
           fetch-depth: 0   # az API-őr a legutóbbi v* címkéhez mér (tools/api-check.js)
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v5
         with:
-          node-version: 20
+          node-version: 22
           cache: npm
       - name: Függőségek
         run: npm ci
@@ -31,15 +31,15 @@ jobs:
       matrix:
         resz: [1, 2, 3]
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
         with:
-          node-version: 20
+          node-version: 22
           cache: npm
       - name: Függőségek
         run: npm ci
       - name: Chromium (gyorsítótárból, ha van)
-        uses: actions/cache@v4
+        uses: actions/cache@v5
         with:
           path: ~/.cache/ms-playwright
           key: playwright-${{ runner.os }}-${{ hashFiles('package-lock.json') }}
