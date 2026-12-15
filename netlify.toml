@@ -1,5 +1,6 @@
-# beeco BRAND BOOK – Netlify (25. javaslat: két külön oldal). Ez az aktív konfig a beeco-brandbook Netlify-oldalon.
-# A Design System külön oldal (beeco-design-system.netlify.app), annak konfigja: netlify.docs-ds.toml.
+# beeco BRAND BOOK – Netlify-konfig (25. javaslat: két külön oldal). Építő: tools/docs-brand.js (npm run docs:build).
+# MEGSZŰNT OLDAL: a hozzá tartozó beeco-brandbook.netlify.app 2026-12-15-én megszűnt (szándékos törlés); a konfig az újraépítéshez maradt a repóban.
+# A Design System külön oldal volt (beeco-design-system.netlify.app, szintén megszűnt 2026-12-15-én), konfigja: netlify.docs-ds.toml.
 # Jelszó: BRANDBOOK_JELSZO (+ nem kötelező BRANDBOOK_TITOK) a Netlify környezeti változói között – soha nem a repóban.
 # Az oldalak közti linkekhez: DOCS_DS_URL (abszolút cím) és a Netlify-ban beállított környezeti változók.
 [build]

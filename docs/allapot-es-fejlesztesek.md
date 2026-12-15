@@ -2,11 +2,13 @@
 
 Állapotfelmérés és fejlesztési javaslatok a két új oldalra (25. és 26. javaslat), a 1.54.0 kiadás után. A számok a helyben épített kimenetből és az ellenőrzésekből valók; ahol nem mértünk, ott ezt jelezzük.
 
+> **Frissítés, 2026-12-15:** a `beeco-brandbook.netlify.app` és a `beeco-design-system.netlify.app` oldal **megszűnt** (szándékos törlés). Mindkettő újraépíthető a repóból (`npm run docs:build`; konfig: `netlify.toml`, `netlify.docs-ds.toml`), ezért a motor, a tartalom és a konfigok megmaradnak. Az alábbi felmérés a 2026-10-08-i helyzetet rögzíti: az „élő” és „éles” szavak a régi oldalakra vonatkoznak.
+
 ## 1. Összkép
 
 | | Régi Brand Book | Brand Book (új) | Design System (új) |
 |---|---|---|---|
-| Cím | beeco-brandbook.netlify.app | ugyanitt, az új építővel | beeco-design-system.netlify.app |
+| Cím | beeco-brandbook.netlify.app (megszűnt 2026-12-15-én) | ugyanitt, az új építővel (megszűnt 2026-12-15-én) | beeco-design-system.netlify.app (megszűnt 2026-12-15-én) |
 | Hozzáférés | jelszó | jelszó (új belépőoldal) | nyitott |
 | Karakter | termékbőr | játékbőr (Méhsejt-diorama) | termékbőr |
 | Oldalak | 27, ebből 10 nem volt a menüben | 17 tartalmi oldal, 5 főpont | 84 tartalmi oldal, 8 főpont (54 komponensoldal, 8 kategóriaoldal) |
@@ -15,7 +17,7 @@
 | Keresőtétel | 382 | ~250 | ~1515 (komponens-változatok és propok is) |
 | Csomagolt CSS | 22 egymás utáni import | 168 KB | 315 KB |
 
-Éles állapot: a Design System él és kézzel feltöltött. A Brand Book új változata a PR (hegebeeco/beeco-design-system#17) merge-ével áll át; előnézete a deploy-preview-17 címen van.
+Éles állapot (2026-10-08): a Design System él és kézzel feltöltött. A Brand Book új változata a PR (hegebeeco/beeco-design-system#17) merge-ével áll át; előnézete a deploy-preview-17 címen van.
 
 ## 2. Ami jól működik (mérve)
 
@@ -46,7 +48,7 @@
 
 ### Azonnal (kis erőfeszítés, nagy hatás)
 1. **A PR merge-e, a v1.54.0 címke, a Brand Book átállása.** (Kristóf)
-2. **A DS-oldal összekötése a GitHub repóval** a Netlify felületén, `netlify.docs-ds.toml` konfig-útvonallal; addig minden DS-módosítás kézi feltöltés.
+2. **A DS-oldal összekötése a GitHub repóval** a Netlify felületén, `netlify.docs-ds.toml` konfig-útvonallal; addig minden DS-módosítás kézi feltöltés. *(Tárgytalan: az oldal 2026-12-15-én megszűnt.)*
 3. **Fogyasztók frissítése 1.54.0-ra:** a sötét `danger` és `ink-muted` javítás minden terméket érint (admin 1.43.1, partner 1.38.0 elmarad; a Kaptár 1.53.0).
 4. **A „Hiányzik” blokkok lezárása döntéssel**, nem szöveggel: logó SVG, fotóbank, Korrigálandó szövegek.
 
@@ -68,7 +70,7 @@
 ### Kockázatok
 - A DS-oldal 21 MB (15 MB az élő tesztlapok JS-e); mobilhálózaton lassú lehet. A tesztlapok külön, lusta betöltéssel kiszervezhetők.
 - A Brand Book játékbőre és a DS termékbőre két karakter; a közös fejléc, a keresés és a tipográfia tartja össze. Ha a UX/UI csapat ezt zavarónak találja, a Brand Book skinje cserélhető (a motor skin-paraméteres).
-- A DS-oldal kézi feltöltése elavulhat, amíg nincs összekötve a repóval.
+- A DS-oldal kézi feltöltése elavulhat, amíg nincs összekötve a repóval. *(Tárgytalan: az oldal 2026-12-15-én megszűnt.)*
 - A webflow-os animációk (rise, stamp, lift) az 1.54.0-ban életre kelnek (a `--bc-t-*` időváltozók ms-ra oldódnak): élesbe külön jóváhagyással.
 
 ## 5. Döntések, amik Kristófra várnak

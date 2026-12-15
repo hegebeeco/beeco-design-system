@@ -57,7 +57,7 @@ Tesztlap (`termek/tesztlapok/<komponens>.html`) minden állapottal és a széls�
 
 ## 6. Beépítés egy projektbe
 ```bash
-npm install github:hegebeeco/beeco-design-system#v<VERSION>   # a mostani címke: a repó VERSION fájlja / dokumentációs oldal Telepítés
+npm install github:hegebeeco/beeco-design-system#v<VERSION>   # a mostani címke: a repó VERSION fájlja; a telepítés leírása: docs-site/ds/telepites.json
 npx beeco-ds-lint --init        # racsni: a mostani állapot felírva
 ```
 CSS: `import '@beeco/design-system/termek.css'` · SCSS: `@use '@beeco/design-system/dist/scss/beeco' as bc;` ·
