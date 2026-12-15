@@ -3,6 +3,33 @@
 *Kristóf döntései, 2026-10-01: egy közös design system a teljes beeco-márkához; közös atomok, két bőr;
 egy forrás, generált kimenetek; sötét mód tokenszinten; sorrend: DS-repó → admin → partner (→ app: Bence).*
 
+## Hol mit találsz – csatornánként
+
+**Egy forrás, sok kimenet.** Minden csatorna ugyanazokból a tokenekből (`tokens/`) kapja a színt, a betűt és a méretet.
+A repóban csak a *közös arculat* él; az egyes termékek kódja és a konkrét anyagok tartalma a saját helyén marad
+(lásd a táblázat alatt). Így egy színváltozás egy helyen történik, és a build minden csatornába átviszi.
+
+| Csatorna | Mit kap a DS-ből | Hol van a repóban | Ki használja | Leírás |
+|---|---|---|---|---|
+| **Mobilapp (Flutter)** | színek, szerepek világos/sötét, betű, térköz | `dist/dart/beeco_tokens.dart` (generált) | Bence – bemásolja az app repójába | `docs/app-atallas.md` |
+| **Admin, partner-felület** | tokenek + kész elemek (gomb, űrlap, kártya, táblázat…) | `dist/scss`, `dist/tailwind`, `dist/css`, `dist/react` (generált), `termek/css/` | fejlesztők – git-függőség címkével | `docs/komponensek.md`, 4. fejezet |
+| **Weboldal (beeco.hu, Webflow)** | Webflow-változók, engedett paletta | `dist/weboldal/` (generált), `weboldal/` (oldalankénti CSS/JS) | Kristóf a Webflow Designerben, Claude a Webflow MCP-vel | `docs/weboldal.md`, `docs/web-ds.md` |
+| **Prezentáció (PowerPoint)** | téma, 16 elrendezés, mintadiák, betűk | `dist/ppt/` (generált: `tools/ppt-build.js`), betűk: `web/assets/fonts/` | az egész csapat – sales-, partner-, befektetői deck | `docs/prezentacio.md` |
+| **Közösségi média és iroda** | kitölthető HTML-sablonok: poszt 1:1 és 4:5, story 9:16, LinkedIn, plakát A4, e-mail-aláírás, névjegy, 16:9 dia | `brandbook/sablonok/` | marketing, csapat – a Brand Bookból nyitva, PDF/PNG-be mentve | Brand Book: *Social- és irodai sablonok* (`docs-site/brand/sablonok.json`) |
+| **Partneri anyagok** | partneri plakát, poszt, ajtómatrica, egyoldalas összefoglaló (közös logóval) | `brandbook/sablonok/partner-*.html` | partnerkapcsolat – külső partnernek csak a beeco jóváhagyásával | Brand Book: *Partneri gyorscsomag* |
+| **Webjátékok** | játékbőr (Méhsejt-diorama), matricák, 3D készlet, sablon | `web/`, `sablon/` (+ `KIT-FILES.json`) | a játék-repók, `kit-sync` másolja | `docs/arculat.md` |
+| **Grafikák (méhek, logó, madarak)** | egy rajz = egy `id`, státusz, szerep, fájl | `grafika/katalogus.json`, `web/assets/brand/` | minden csatorna innen választ (a PPT-építő is) | új rajz előbb a Figmában, aztán ide |
+| **Brand Book és DS-oldal** | a szabályok és a fenti anyagok bemutatása | `docs-site/brand/`, `docs-site/ds/` | csapat, partnerek (a Brand Book jelszóval védett) | `npm run docs:build` |
+
+**Ami NEM ide tartozik (hogy ne keveredjen össze):**
+* **A termékek kódja** – a Flutter app, az admin, a partner-felület a saját repójában él; a DS-ből csak a tokeneket és az elemeket veszi át.
+* **A weboldal tartalma** – a szöveg és az oldalak a Webflow-ban vannak; itt csak a stílus és az ellenőrzés.
+* **Konkrét deckek, posztok, ajánlatok** – a kész anyag a csapat Drive-jába kerül, nem ide. A repó nyilvános: árak, partnerajánlatok,
+  befektetői és pénzügyi adatok, magánszemély elérhetősége soha nem kerülhet bele.
+* **Személyes fotók** (pl. a záródia fotója) – a csapat közös mappájában; a sablonban csak a helyük van.
+
+Új csatorna (pl. Google Slides, Canva) = új sor ebben a táblázatban + saját kimenet a `dist/`-ben vagy a `brandbook/sablonok/`-ban, saját ellenőrzéssel.
+
 ## 1. Egy mondatban
 
 Minden beeco-felület – játék, mobilapp, admin, partner-felület, web – **ugyanazokból az atomokból** épül (színek, betűk,
