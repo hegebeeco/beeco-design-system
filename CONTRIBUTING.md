@@ -1,6 +1,6 @@
 # Közreműködés – első PR-ed a beeco design systemhez
 
-Ez a rövid útmutató az új önkéntes fejlesztőnek és tervezőnek szól. A szabályok teljes szövege a [dokumentációs oldalon](https://beeco-design-system.netlify.app/elso-nap.html) és a `docs/` mappában van; itt csak a sorrend áll.
+Ez a rövid útmutató az új önkéntes fejlesztőnek és tervezőnek szól. A szabályok teljes szövege a `docs/` mappában és a dokumentációs oldal forrásában (`docs-site/ds/`, például az [Első nap](docs-site/ds/elso-nap.json)) van; itt csak a sorrend áll. A régi, önálló Brand Book- és Design System-oldal 2026-12-15-én megszűnt, a repó a forrás. A kész oldalt helyben építheted meg: `npm run docs:build`, majd nyisd meg a `_site/ds/index.html` fájlt.
 
 ## 1. Indulás (5 perc)
 
@@ -20,7 +20,7 @@ npm run check:egy -- <tesztlap | Komponens>     # például: npm run check:egy -
 
 1. **Először a meglévőt keresd:** DS React-komponens, aztán `bc-` CSS-elem, aztán a projekt saját komponense.
 2. **Új elem, új változat vagy új szabály csak jóváhagyással kerül be.** Javaslatlapot írj a `docs/javaslatok/_sablon.md` alapján. Ami nem kell javaslat: hibajavítás, a meglévő elem tokenhez igazítása, teszt és dokumentáció bővítése.
-3. **Csak tokent vagy szerepet használj** (`var(--bc-ink)`, nem `#000`; `var(--bc-sp-4)`, nem `16px`). A [Szótár](https://beeco-design-system.netlify.app/szotar.html) megmondja, mi a bőr, a szerep és a token.
+3. **Csak tokent vagy szerepet használj** (`var(--bc-ink)`, nem `#000`; `var(--bc-sp-4)`, nem `16px`). A [Szótár](docs-site/ds/szotar.json) megmondja, mi a bőr, a szerep és a token.
 
 ## 3. Komponens-recept (jóváhagyott elemhez)
 

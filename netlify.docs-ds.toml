@@ -1,6 +1,7 @@
 # beeco DESIGN SYSTEM – ÚJ docs-oldal (két oldal, 25. javaslat). NEM AKTÍV, jelszókapu NINCS (nyitott oldal).
-# Élesítés (Kristóf, külön „igen”): új Netlify-oldal, a konfig útvonala erre a fájlra mutasson.
-# A Brand Book címe: DOCS_BRAND_URL (abszolút, pl. https://beeco-brandbook.netlify.app/) – a fejléc „Brand Book” linkjéhez.
+# MEGSZŰNT OLDAL: a beeco-design-system.netlify.app (és a beeco-brandbook.netlify.app) 2026-12-15-én megszűnt; a konfig az újraépítéshez maradt a repóban.
+# Újraélesítés (Kristóf, külön „igen”): új Netlify-oldal, a konfig útvonala erre a fájlra mutasson.
+# A Brand Book címe: DOCS_BRAND_URL (abszolút cím, pl. https://example.com/brand/) – a fejléc „Brand Book” linkjéhez.
 [build]
   command = "node tools/docs-ds.js"
   publish = "_site/ds"
