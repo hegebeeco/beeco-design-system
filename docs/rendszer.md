@@ -5,13 +5,19 @@ egy forrás, generált kimenetek; sötét mód tokenszinten; sorrend: DS-repó �
 
 ## Hol mit találsz – csatornánként
 
+**Két repó, szinkronban** (Kristóf döntése, 2026-12-15): *ami az app, az a Flutter DS-ben él* (`hegebeeco/beeco-ds-flutter`,
+privát: Flutter-elemek, téma, képernyősablonok, DS-labor), *minden más ebben a nyilvános repóban*. A kettőt a tokenek kötik
+össze: a Flutter DS a színeket, betűket és térközöket mindig ennek a repónak a legfrissebb kiadásából veszi
+(`tool/sync_tokens.dart`), és az ottani `tokens-sync` CI-őr piros, ha lemaradt. Új kiadás után tehát a Flutter DS-ben is
+le kell futtatni a szinkront (ez Bencével együtt megy).
+
 **Egy forrás, sok kimenet.** Minden csatorna ugyanazokból a tokenekből (`tokens/`) kapja a színt, a betűt és a méretet.
 A repóban csak a *közös arculat* él; az egyes termékek kódja és a konkrét anyagok tartalma a saját helyén marad
 (lásd a táblázat alatt). Így egy színváltozás egy helyen történik, és a build minden csatornába átviszi.
 
 | Csatorna | Mit kap a DS-ből | Hol van a repóban | Ki használja | Leírás |
 |---|---|---|---|---|
-| **Mobilapp (Flutter)** | színek, szerepek világos/sötét, betű, térköz | `dist/dart/beeco_tokens.dart` (generált) | Bence – bemásolja az app repójába | `docs/app-atallas.md` |
+| **Mobilapp (Flutter)** | színek, szerepek világos/sötét, betű, térköz | `dist/dart/beeco_tokens.dart` (generált) → a Flutter DS (`hegebeeco/beeco-ds-flutter`) szinkronnal veszi át; az app elemei ott élnek | Bence – a Flutter DS-csomagon át | `docs/app-atallas.md`, a Flutter DS README-je |
 | **Admin, partner-felület** | tokenek + kész elemek (gomb, űrlap, kártya, táblázat…) | `dist/scss`, `dist/tailwind`, `dist/css`, `dist/react` (generált), `termek/css/` | fejlesztők – git-függőség címkével | `docs/komponensek.md`, 4. fejezet |
 | **Weboldal (beeco.hu, Webflow)** | Webflow-változók, engedett paletta | `dist/weboldal/` (generált), `weboldal/` (oldalankénti CSS/JS) | Kristóf a Webflow Designerben, Claude a Webflow MCP-vel | `docs/weboldal.md`, `docs/web-ds.md` |
 | **Prezentáció (PowerPoint)** | téma, 16 elrendezés, mintadiák, betűk | `dist/ppt/` (generált: `tools/ppt-build.js`), betűk: `web/assets/fonts/` | az egész csapat – sales-, partner-, befektetői deck | `docs/prezentacio.md` |
@@ -23,6 +29,7 @@ A repóban csak a *közös arculat* él; az egyes termékek kódja és a konkré
 
 **Ami NEM ide tartozik (hogy ne keveredjen össze):**
 * **A termékek kódja** – a Flutter app, az admin, a partner-felület a saját repójában él; a DS-ből csak a tokeneket és az elemeket veszi át.
+* **Az app Flutter-elemei** – a `hegebeeco/beeco-ds-flutter` repóban (ide csak a közös tokenek tartoznak).
 * **A weboldal tartalma** – a szöveg és az oldalak a Webflow-ban vannak; itt csak a stílus és az ellenőrzés.
 * **Konkrét deckek, posztok, ajánlatok** – a kész anyag a csapat Drive-jába kerül, nem ide. A repó nyilvános: árak, partnerajánlatok,
   befektetői és pénzügyi adatok, magánszemély elérhetősége soha nem kerülhet bele.
