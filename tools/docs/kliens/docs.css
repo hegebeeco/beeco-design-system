@@ -181,14 +181,15 @@ mark { color: var(--bc-on-accent); background: var(--bc-accent); border-radius: 
 .bb-demo-meh img { width: 56px; height: 56px; object-fit: contain; }
 
 /* ---- logó (Brand) ---- */
-.bb-logok { display: grid; gap: var(--bc-sp-4); grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); margin: var(--bc-sp-4) 0; }
+.bb-logok { display: grid; gap: var(--bc-sp-4); grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); margin: var(--bc-sp-4) 0; }
 .bb-logo { display: flex; flex-direction: column; align-items: center; gap: var(--bc-sp-3); margin: 0; padding: var(--bc-sp-6) var(--bc-sp-4) var(--bc-sp-4); border: var(--bc-bw-base) solid var(--bc-line); border-radius: var(--bc-r-l); }
 .bb-logo img { width: 12rem; max-width: 100%; height: auto; }
 .bb-logo figcaption { font-size: var(--bc-fs-s); text-align: center; }
 /* a logó rögzített hátterű bemutatója: a háttér a logó célkörnyezete, nem a téma (ezért primitív) */
 .bb-logo.is-vilagos { color: var(--bc-black); background: var(--bc-cream); }
+.bb-logo.is-mez { color: var(--bc-black); background: var(--bc-honey); }
 .bb-logo.is-sotet { color: var(--bc-cream); background: var(--bc-night); }
-.bb-logo.is-vilagos code { background: var(--bc-white); color: var(--bc-black); }
+.bb-logo.is-vilagos code, .bb-logo.is-mez code { background: var(--bc-white); color: var(--bc-black); }
 .bb-logo.is-sotet code { background: var(--bc-night-surface); color: var(--bc-cream); }
 .bb-dd-vizual .bb-logo { padding: var(--bc-sp-4); border: 0; }
 .bb-logo-ok, .bb-logo-hiba { width: 10rem; max-width: 100%; height: auto; }

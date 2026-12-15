@@ -1,8 +1,8 @@
 {
  "_readme": "A brand book sablonjai (9. fejezet, Partnereknek). Egy sor = egy előnézet-kártya. file: a sablon HTML-je (brandbook/sablonok/), lap: hányadik lapja (több lapos fájlnál), w×h: a kimeneti méret aránya. A build kimásolja a mappát, a {{hex:<szín>}} és {{verzio}} helyére a tokenek értékét írja, és ZIP-csomagot készít (csoportonként).",
  "csomagok": {
-  "social": { "file": "beeco-sablonok.zip", "mappa": "beeco-sablonok", "cim": "Social- és irodai sablonok", "kepek": ["logo", "logo-sotet", "bee-happy", "bee-cheer", "bee-super", "bee-phone"] },
-  "partner": { "file": "beeco-partner-csomag.zip", "mappa": "beeco-partner-csomag", "cim": "Partneri gyorscsomag", "kepek": ["logo", "logo-sotet", "bee-happy", "bee-cheer"], "logok": true }
+  "social": { "file": "beeco-sablonok.zip", "mappa": "beeco-sablonok", "cim": "Social- és irodai sablonok", "kepek": ["logo", "logo-sotet", "logo-egyszinu", "bee-happy", "bee-cheer", "bee-super", "bee-phone"] },
+  "partner": { "file": "beeco-partner-csomag.zip", "mappa": "beeco-partner-csomag", "cim": "Partneri gyorscsomag", "kepek": ["logo", "logo-sotet", "logo-egyszinu", "bee-happy", "bee-cheer"], "logok": true }
  },
  "sablonok": [
   { "id": "poszt-1x1", "csoport": "social", "file": "poszt-1x1.html", "w": 1080, "h": 1080, "cim": "Közösségi poszt 1:1", "meret": "1080 × 1080 px", "hol": "Instagram, Facebook hírfolyam", "leiras": "Tipp, hír, felhívás: egy cím, egy-két mondat, egy CTA." },

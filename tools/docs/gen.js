@@ -179,7 +179,7 @@ function letoltSor(href, nev, le, ctx, src, letolt = true) {
   return `<li><a class="bc-btn is-secondary" href="${esc(href)}"${letolt ? ' download' : ' rel="noopener"'}>${ic(letolt ? 'letolt' : 'tovabb')}${esc(nev)}</a><span>${esc(le)}${k ? ` · ${k} KB` : ''}</span></li>`;
 }
 const LETOLT_BRAND = [
-  ['Logó', [['logo.webp', 'web/assets/brand/logo.webp', 'világos háttérre'], ['logo-sotet.webp', 'web/assets/brand/logo-sotet.webp', 'sötét háttérre'], ['ikon-512.png', 'web/assets/brand/ikon-512.png', 'app- és profilkép']]],
+  ['Logó', [['logo.webp', 'web/assets/brand/logo.webp', 'világos háttérre'], ['logo-sotet.webp', 'web/assets/brand/logo-sotet.webp', 'sötét háttérre'], ['logo-egyszinu.webp', 'web/assets/brand/logo-egyszinu.webp', 'méz háttérre'], ['logo-egyszinu.svg', 'web/assets/brand/logo-egyszinu.svg', 'méz háttérre, vektoros'], ['ikon-512.png', 'web/assets/brand/ikon-512.png', 'app- és profilkép']]],
   ['Méhecskék', [['bee-happy.webp', 'web/assets/brand/bee-happy.webp', 'házigazda'], ['bee-cheer.webp', 'web/assets/brand/bee-cheer.webp', 'szurkoló'], ['bee-super.webp', 'web/assets/brand/bee-super.webp', 'futár'], ['bee-phone.webp', 'web/assets/brand/bee-phone.webp', 'hírvivő']]],
   ['Prezentáció', [['beeco-sablon.potx', 'dist/ppt/beeco-sablon.potx', 'PowerPoint-sablon: 16 elrendezés, mintadiák a szabályokkal – előtte telepítsd a TTF betűket (lent)'], ['OLVASS.md', 'dist/ppt/OLVASS.md', 'telepítés és használat lépésről lépésre']]],
   ['Betűk', [['Lalezar (TTF)', 'web/assets/fonts/Lalezar-Regular.ttf', 'címbetű, telepíthető Figmába, Canvába, Wordbe, PowerPointba – SIL Open Font License 1.1'],
@@ -231,7 +231,7 @@ function sablonAlap(ctx) {
   }
   // a sablonok a ../repo/ alatt keresik a tokeneket, a betűket és a képeket
   ctx.ki.tukor('dist/css/beeco-tokens.css'); ctx.ki.tukor('dist/css/beeco-fonts.css'); ctx.ki.tukor('web/assets/fonts');
-  for (const k of new Set(Object.values(SABLON.csomagok).flatMap(c => c.kepek).concat(['logo', 'logo-sotet']))) ctx.ki.tukor(`web/assets/brand/${k}.webp`);
+  for (const k of new Set(Object.values(SABLON.csomagok).flatMap(c => c.kepek).concat(['logo', 'logo-sotet', 'logo-egyszinu']))) ctx.ki.tukor(`web/assets/brand/${k}.webp`);
   const r = rel => fs.readFileSync(path.join(ROOT, rel));
   for (const [id, c] of Object.entries(SABLON.csomagok)) {
     const m = c.mappa, fajlok = [...new Set(SABLON.sablonok.filter(s => s.csoport === id).map(s => s.file))];
@@ -249,7 +249,7 @@ function sablonAlap(ctx) {
       ...c.kepek.map(k => [`${m}/ds/web/assets/brand/${k}.webp`, r(`web/assets/brand/${k}.webp`)]),
     ];
     if (c.logok) {
-      sor.push(...['logo', 'logo-sotet'].map(k => [`${m}/logo/${k}.webp`, r(`web/assets/brand/${k}.webp`)]));
+      sor.push(...['logo', 'logo-sotet', 'logo-egyszinu'].map(k => [`${m}/logo/${k}.webp`, r(`web/assets/brand/${k}.webp`)]));
       sor.push([`${m}/szinek.txt`, Buffer.from(`beeco színek (design system v${VERSION})\r\n`
         + ['honey', 'cream', 'black', 'butter', 'night'].map(n => `${NEV_HU[n] || n}\t${hex(n)}\t--bc-${n}`).join('\r\n')
         + `\r\n\r\nA méz az egyetlen hangsúlyszín – rajta a szöveg mindig fekete. Vektoros logó: hamarosan.\r\n`, 'utf8')]);
@@ -489,11 +489,12 @@ reg('ds', 'valtozasok', (b) => {
 }, 'fejlesztői változásnapló');
 
 // ---------- Brand Book ----------
+// Méz háttéren az egyszínű logó áll (Kristóf döntése, 2026-12-14; Javaslat 51).
 // Sötét háttéren a színes logó áll egy fehér hatszög-jelvényben (Kristóf döntése, 2026-10-26); a jelvény újrahasználható: .bb-logo-jelveny (docs.css)
-reg('brand', 'logo', () => `<div class="bb-logok"><figure class="bb-logo is-vilagos"><img src="assets/brand/logo.webp" alt="beeco logó, világos háttérre" width="240" height="147" loading="lazy"><figcaption>Világos háttérre: <code>logo.webp</code></figcaption></figure><figure class="bb-logo is-sotet"><span class="bb-logo-jelveny"><img class="bb-logo-ok" src="assets/brand/logo.webp" alt="A beeco színes logója fehér hatszög-jelvényben, sötét háttéren" width="160" height="98" loading="lazy"></span><figcaption>Sötét háttérre: a színes logó fehér hatszög-jelvényben</figcaption></figure></div>`, BRAND_MIERT);
+reg('brand', 'logo', () => `<div class="bb-logok"><figure class="bb-logo is-vilagos"><img src="assets/brand/logo.webp" alt="beeco logó, világos háttérre" width="240" height="147" loading="lazy"><figcaption>Világos háttérre: <code>logo.webp</code></figcaption></figure><figure class="bb-logo is-mez"><img src="assets/brand/logo-egyszinu.webp" alt="beeco logó, egyszínű változat méz háttérre" width="240" height="147" loading="lazy"><figcaption>Méz háttérre: <code>logo-egyszinu.webp</code></figcaption></figure><figure class="bb-logo is-sotet"><span class="bb-logo-jelveny"><img class="bb-logo-ok" src="assets/brand/logo.webp" alt="A beeco színes logója fehér hatszög-jelvényben, sötét háttéren" width="160" height="98" loading="lazy"></span><figcaption>Sötét háttérre: a színes logó fehér hatszög-jelvényben</figcaption></figure></div>`, BRAND_MIERT);
 /** Védőtér-ábra: a logó körül a logó magasságának fele (Kristóf döntése, 2026-10-08) – a szaggatott keret a védőtér határa. */
 reg('brand', 'logoVedoter', () => `<figure class="bb-vedoter-abra"><div class="bb-vedoter-zona" role="img" aria-label="A beeco logó a védőtérrel: minden oldalon a logó magasságának fele marad üresen"><img src="assets/brand/logo.webp" alt="" width="240" height="147" loading="lazy"><span class="bb-vedoter-meret is-fent" aria-hidden="true">½ h</span><span class="bb-vedoter-meret is-bal" aria-hidden="true">½ h</span></div><figcaption>Védőtér: a logó körül minden oldalon a <strong>logó magasságának fele</strong> (½ h) üres. A szaggatott vonal a védőtér határa – ezen belül ne legyen szöveg, kép vagy másik logó.</figcaption></figure>`, BRAND_MIERT);
-reg('brand', 'partnerlogok', (b, ctx) => G.logo.fn(b, ctx) + `<ul class="bb-letolt bb-sablon-logok" role="list">${[['logo.webp', 'világos háttérre'], ['logo-sotet.webp', 'sötét háttérre']].map(([f, le]) => letoltSor(`assets/brand/${f}`, f, le, ctx, `web/assets/brand/${f}`)).join('')}</ul>`, BRAND_MIERT);
+reg('brand', 'partnerlogok', (b, ctx) => G.logo.fn(b, ctx) + `<ul class="bb-letolt bb-sablon-logok" role="list">${[['logo.webp', 'világos háttérre'], ['logo-sotet.webp', 'sötét háttérre'], ['logo-egyszinu.webp', 'méz háttérre']].map(([f, le]) => letoltSor(`assets/brand/${f}`, f, le, ctx, `web/assets/brand/${f}`)).join('')}</ul>`, BRAND_MIERT);
 reg('brand', 'partnerszinek', (b, ctx) => `<ul class="bb-swatches" role="list">${['honey', 'cream', 'black', 'butter', 'night'].filter(n => core.color[n]).map(n => swatch(n, ctx)).join('')}</ul>`, BRAND_MIERT);
 const SZEREP_NEV = { hazigazda: 'házigazda', futar: 'futár', szurkolo: 'szurkoló', piheno: 'pihenő', gondolkodo: 'gondolkodó', hirvivo: 'hírvivő', halas: 'hálás', kacsinto: 'kacsintó', szomoru: 'szomorú', tevekeny: 'tevékeny' };
 reg('brand', 'hangszerepek', (b, ctx) => {
