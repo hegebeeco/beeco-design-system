@@ -74,7 +74,8 @@ A helyőrzők neve stabil (a PowerPoint *Kijelölés* ablaktábláján is ezt l�
 9. **Partner és nyilvánosság:** a márkagrafika (logó, méhek) külső partner anyagában csak a beeco jóváhagyásával;
    magánszemély elérhetősége csak az ő engedélyével kerülhet diára.
 10. **Szögletes konténerek:** minden doboz, kártya, címke és gomb szögletes – nincs lekerekített sarok, kör vagy kerek
-   pirula (a `check-ppt` csak téglalapot és vonalat enged a sablonban).
+   pirula (a `check-ppt` csak téglalapot és vonalat enged a sablonban). Ugyanez él a Brand Book HTML-diasablonjában
+   (`brandbook/sablonok/dia.html`, a `sablon.css` `.sb-dia` szabálya); a poszt- és plakátsablon nem érintett.
 11. **Záródia:** a logó alatt **mindig** a záró fotó van (a méhjelmezes biciklis felvonulás képe), a `foto` képhelyőrzőbe.
    A fotó nincs a nyilvános sablonban: a csapat közös mappájából kerül a deckbe.
 12. **Telefonos képernyő:** sima képernyőkép, telefonkeret (mockup) nélkül.
@@ -102,7 +103,5 @@ A helyőrzők neve stabil (a PowerPoint *Kijelölés* ablaktábláján is ezt l�
 * A méhek forrásképe 320 px széles (`web/assets/brand/`); a dián 2–3 hüvelyken nagy vetítőn kissé lágy. A nagy felbontású
   mesterek a Figmából jönnek (grafikai katalógus, 4. lépés) – utána az építő automatikusan azokat használhatja.
 * A címke (felcím, CTA) a PowerPointban szerkesztéskor igazodik a szöveg hosszához; megnyitáskor a mintaszélességgel áll.
-* A Brand Book HTML-diasablonja (`brandbook/sablonok/dia.html`) még lekerekített kártyát és pirulát használ; a PowerPoint-sablon
-  már a szögletes szabályt követi. Az összehangolás külön lépés (Kristóf döntése kell).
 * A sablon Google Slidesra nincs optimalizálva (Kristóf döntése: csak PowerPoint).
 * Letöltés a Brand Bookból: még nincs bekötve (a `docs-site/brand/sablonok.json` oldalra egy letöltőgomb kellene).
