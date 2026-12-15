@@ -64,6 +64,8 @@ async function main() {
     for (const m of t.matchAll(/<a:buFont typeface="([^"]*)"/g)) if (m[1] !== 'Arial') hiba(`${f}: a felsorolásjel betűje ${m[1]} (Arial kell, hogy mindenhol meglegyen)`);
     if (/lang="(?!hu-HU)[^"]*"/.test(t)) hiba(`${f}: nem magyar nyelvű szöveg (lang ≠ hu-HU)`);
     if (/\b(lorem|ipsum|TODO)\b|\bx{3,}\b/i.test(t.replace(/<[^>]+>/g, ' '))) hiba(`${f}: helykitöltő szöveg (lorem / TODO / xxx)`);
+    // szögletes konténerek (Kristóf szabálya): csak téglalap és vonal – nincs lekerekített sarok, kör, kerek pirula
+    for (const m of t.matchAll(/<a:prstGeom prst="([^"]+)"/g)) if (!['rect', 'line'].includes(m[1])) hiba(`${f}: nem szögletes alakzat (${m[1]}) – a deckben minden doboz szögletes`);
     if (f.startsWith('ppt/charts/')) continue;   // a grafikon betűmérete a c: névtérben van, a sz ott is pont × 100
     if (f.startsWith('ppt/slideMasters/')) continue;  // a mester otherStyle-ja a PowerPoint alapja (pl. táblázat-cella), nem a sablon szövege
     for (const m of t.matchAll(/\ssz="(\d+)"/g)) if (+m[1] < minSz) hiba(`${f}: ${+m[1] / 100} pt betű – a legkisebb ${minSz / 100} pt (12 px)`);
@@ -71,6 +73,13 @@ async function main() {
   for (const [f, t] of Object.entries(xml)) {
     if (!f.startsWith('ppt/charts/')) continue;
     for (const m of t.matchAll(/<a:defRPr[^>]*\ssz="(\d+)"/g)) if (+m[1] < minSz) hiba(`${f}: ${+m[1] / 100} pt grafikon-felirat – a legkisebb ${minSz / 100} pt`);
+  }
+
+  // 4/b) a záródián a logó alatt mindig ott a záró fotó helye (képhelyőrző „foto”)
+  for (const [f, t] of Object.entries(xml)) {
+    if (!/^ppt\/slideLayouts\/[^/]+\.xml$/.test(f)) continue;
+    const nev = (t.match(/<p:cSld name="([^"]+)"/) || [])[1] || '';
+    if (nev.startsWith('Zárás') && !(t.match(/<p:sp>(?:(?!<\/p:sp>)[\s\S])*<\/p:sp>/g) || []).some(sp => /\sname="foto"/.test(sp) && /<p:ph\s[^>]*type="pic"/.test(sp))) hiba(`${f} (${nev}): hiányzik a záró fotó képhelyőrzője („foto”)`);
   }
 
   // 5) a telepítendő betűk és licencük

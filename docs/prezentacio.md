@@ -36,7 +36,7 @@ beágyazása a fájlba*). Mindkét betű licence engedi a beágyazást (`fsType 
 | # | Elrendezés | Mire | Helyőrzők (név) |
 |---|---|---|---|
 | 1 | Üres | bármi, háttérszín: `bg` | – |
-| 2 | Cím | nyitódia | `felcim` (mézes pirula), `cim`, `alcim`, `eloado`, `datum` |
+| 2 | Cím | nyitódia | `felcim` (mézes címke), `cim`, `alcim`, `eloado`, `datum` |
 | 3 | Fejezet | fejezetelválasztó mézes háttéren | `szam`, `cim`, `alcim` |
 | 4 | Tartalom + kiemelés | a fő tartalomdia: ≤ 4 pont + mézes kártya | `cim`, `pontok`, `kiemeles_cim`, `kiemeles` |
 | 5 | Csak cím | saját ábra, folyamat, kártyák | `cim` |
@@ -47,7 +47,7 @@ beágyazása a fájlba*). Mindkét betű licence engedi a beágyazást (`fsType 
 | 10 | Kép + szöveg | kép a jobb félen, kifutóan | `kep`, `cim`, `szoveg` |
 | 11 | Teljes kép | hangulat, fejezetkezdés | `kep`, `cim`, `szoveg` |
 | 12 | Méhes kiemelés | egy mondat, idézet, tipp | `kiemeles`, `ki_mondta` |
-| 13 | Zárás | köszönet, elérhetőség, egy teendő | `cim`, `szoveg`, `cta` (mézes gomb) |
+| 13 | Zárás | köszönet, elérhetőség, egy teendő; a logó alatt a záró fotó | `foto`, `cim`, `szoveg`, `cta` (mézes gomb) |
 | 14–16 | Cím / Fejezet / Zárás – sötét | sötét terem, esti esemény | mint a világosnál |
 
 A helyőrzők neve stabil (a PowerPoint *Kijelölés* ablaktábláján is ezt látod): egy későbbi generátor erre hivatkozhat.
@@ -66,10 +66,19 @@ A helyőrzők neve stabil (a PowerPoint *Kijelölés* ablaktábláján is ezt l�
 6. **Szám csak forrással.** A `Nagy számok`, `Grafikon` és `Táblázat` elrendezésben külön `forras` helyőrző van.
    Fenntarthatósági állítás (CO2, megtakarítás, hatás) csak ellenőrizhető, forrással alátámasztott adattal; ha nincs adat,
    ne találj ki számot.
-7. **Méh:** csak mosolygós méh (a grafikai katalógusból, aktív, nem tiltott tétel; a mérges méh tiltott).
-8. **Szöveg:** magyarul, tegezve, barátságosan, kioktatás nélkül. A sablon nyelve magyar, így a helyesírás-ellenőrzés is.
+7. **Kevés méh:** a deckben csak a **szuperhős** (`bee-inbox-motivation`, Hős méh) és a **sima méh** (`bee-simple`)
+   szerepel; babaméh és más méh nem. A mérges méh tiltott. Az építő más méhet nem enged be (`ENGEDETT_MEHEK`).
+8. **Szöveg és megszólítás:** magyarul, barátságosan, kioktatás nélkül. **Intézményi anyagban** (önkormányzat, cég,
+   befektető, sajtó, B2B) **magázunk**, **közösségi anyagban tegezünk**. A szlogen: „Beezz a rajban!” (angolul:
+   „Join the swarm.”). A sablon nyelve magyar, így a helyesírás-ellenőrzés is.
 9. **Partner és nyilvánosság:** a márkagrafika (logó, méhek) külső partner anyagában csak a beeco jóváhagyásával;
    magánszemély elérhetősége csak az ő engedélyével kerülhet diára.
+10. **Szögletes konténerek:** minden doboz, kártya, címke és gomb szögletes – nincs lekerekített sarok, kör vagy kerek
+   pirula (a `check-ppt` csak téglalapot és vonalat enged a sablonban).
+11. **Záródia:** a logó alatt **mindig** a záró fotó van (a méhjelmezes biciklis felvonulás képe), a `foto` képhelyőrzőbe.
+   A fotó nincs a nyilvános sablonban: a csapat közös mappájából kerül a deckbe.
+12. **Telefonos képernyő:** sima képernyőkép, telefonkeret (mockup) nélkül.
+13. **Sales-deck:** tartalmas és önmagában is érthető legyen – az is értse, aki előadó nélkül lapozza át.
 
 ## 6. Hogyan készül (fejlesztőknek)
 
@@ -80,7 +89,7 @@ A helyőrzők neve stabil (a PowerPoint *Kijelölés* ablaktábláján is ezt l�
   (szín-szerepek világos/sötét, sarok, keret, árnyék, puha árnyék), `grafika/katalogus.json` (a logó és a méhek id
   alapján – kivezetendő vagy tiltott rajzot az építő nem enged).
 * **Eszköz:** `pptxgenjs` írja a diákat; az utómunka (JSZip) teszi rá, amit a pptxgenjs nem tud: a téma színei és betűi,
-  a mester felsorolásjele (méz négyzet), a helyőrzők neve, igazítása, belső margója és kicsinyítése, a mézes pirula,
+  a mester felsorolásjele (méz négyzet), a helyőrzők neve, típusa (kép, táblázat), igazítása, belső margója és kicsinyítése, a mézes címke,
   a magyar nyelv, a `.potx` tartalomtípus, az egyszer tárolt logó, a mintadiák öröklése. A kép WebP-ből PNG lesz (`sharp`),
   mert a régebbi PowerPoint nem ismeri a WebP-t.
 * **Determinisztikus:** rögzített dátum és azonosítók – ugyanabból a forrásból bájtra ugyanaz a fájl, így a git csak
@@ -92,6 +101,8 @@ A helyőrzők neve stabil (a PowerPoint *Kijelölés* ablaktábláján is ezt l�
 
 * A méhek forrásképe 320 px széles (`web/assets/brand/`); a dián 2–3 hüvelyken nagy vetítőn kissé lágy. A nagy felbontású
   mesterek a Figmából jönnek (grafikai katalógus, 4. lépés) – utána az építő automatikusan azokat használhatja.
-* A pirula (felcím, CTA) a PowerPointban szerkesztéskor igazodik a szöveg hosszához; megnyitáskor a mintaszélességgel áll.
+* A címke (felcím, CTA) a PowerPointban szerkesztéskor igazodik a szöveg hosszához; megnyitáskor a mintaszélességgel áll.
+* A Brand Book HTML-diasablonja (`brandbook/sablonok/dia.html`) még lekerekített kártyát és pirulát használ; a PowerPoint-sablon
+  már a szögletes szabályt követi. Az összehangolás külön lépés (Kristóf döntése kell).
 * A sablon Google Slidesra nincs optimalizálva (Kristóf döntése: csak PowerPoint).
 * Letöltés a Brand Bookból: még nincs bekötve (a `docs-site/brand/sablonok.json` oldalra egy letöltőgomb kellene).

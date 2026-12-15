@@ -28,7 +28,16 @@ Mindkettő ingyenes (SIL Open Font License 1.1). A fájlok: [`web/assets/fonts/`
 * Új dia: **Kezdőlap → Új dia** → válassz elrendezést. Elrendezés cseréje: **Kezdőlap → Elrendezés**.
 * Állandó sablonnak: mentsd a `.potx`-et a *Dokumentumok → Egyéni Office-sablonok* mappába – utána a *Fájl → Új → Személyes* alatt is ott lesz.
 
-## 3. Az elrendezések (16)
+## 3. A legfontosabb szabályok
+
+* Minden doboz, kártya és gomb **szögletes** (nincs lekerekített sarok, kör).
+* **Kevés méh:** csak a szuperhős és a sima méh (a sablonban már benne vannak); babaméh és más méh nem.
+* **Záródia:** a logó alatt mindig a záró fotó (méhjelmezes biciklis felvonulás) – a helyőrző ikonjával szúrd be.
+* **Megszólítás:** intézményi anyagban (önkormányzat, cég, befektető, sajtó, B2B) magázunk, közösségi anyagban tegezünk.
+* Telefonos képernyő: sima képernyőkép, keret nélkül. Sales-deck: tartalmas, előadó nélkül is érthető.
+* Szám és fenntarthatósági állítás csak forrással.
+
+## 4. Az elrendezések (16)
 
 1. Üres
 2. Cím
@@ -47,7 +56,7 @@ Mindkettő ingyenes (SIL Open Font License 1.1). A fájlok: [`web/assets/fonts/`
 15. Fejezet – sötét
 16. Zárás – sötét
 
-## 4. Színek (a téma színei – a PowerPoint színválasztójában a felső sor)
+## 5. Színek (a téma színei – a PowerPoint színválasztójában a felső sor)
 
 | Hely | Szín | Hex |
 |---|---|---|

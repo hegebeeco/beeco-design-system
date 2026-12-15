@@ -77,7 +77,7 @@ const FONT_TEST = core.font.body[0];     // Open Sans – minden más
 
 /* ---------- keret, sarok, árnyék ---------- */
 const KERET = PT(termek.border.base);                      // 2 px → 2,5 pt
-const SAROK = IN(termek.radius.m);                          // 8 px
+// A deckekben minden konténer szögletes (Kristóf szabálya): nincs lekerekített sarok, kör vagy kerek pirula.
 const arnyek = meret => {                                   // kemény, átlós, elmosás nélkül – kiemelt elem
   const [x] = termek.shadow[meret];
   return { type: 'outer', angle: 45, blur: 0, offset: PT(x) * Math.SQRT2, color: V.shadow, opacity: 1 };
@@ -88,10 +88,13 @@ const puhaArnyek = () => ({                                 // shadowSoft – ne
 });
 
 /* ---------- képek a grafikai katalógusból ---------- */
+// Kevés méh: a deckekben csak a szuperhős (Hős méh) és a sima méh szerepel, babaméh és más méh nem.
+const ENGEDETT_MEHEK = ['bee-inbox-motivation', 'bee-simple'];
 function kep(id) {
   const t = katalogus.items.find(x => x.id === id);
   if (!t) throw new Error(`Nincs ilyen rajz a katalógusban: ${id}`);
   if (t.forbidden || t.status !== 'aktiv') throw new Error(`A(z) ${id} nem használható (tiltott vagy kivezetendő)`);
+  if (t.family === 'bee' && !ENGEDETT_MEHEK.includes(id)) throw new Error(`A deckben csak ${ENGEDETT_MEHEK.join(' és ')} szerepelhet, ${id} nem`);
   const web = t.aliases && t.aliases.web;
   if (!web) throw new Error(`A(z) ${id} rajznak nincs fájlja a repóban (aliases.web)`);
   return { id, fajl: path.join(ROOT, web), alt: t.hu };
@@ -100,9 +103,7 @@ const KEPEK = {
   logo: kep('logo'),
   logoSotet: kep('logo-dark'),
   hazigazda: kep('bee-simple'),             // címdia (Házigazda)
-  hos: kep('bee-inbox-motivation'),         // fejezet (Hős méh)
-  kalauz: kep('bee-eco-compass'),           // méhes kiemelés (Ökoiránytűs méh)
-  szurkolo: kep('bee-baby'),                // zárás (Szurkoló)
+  hos: kep('bee-inbox-motivation'),         // fejezet és méhes kiemelés (Hős méh = a szuperhős)
   mintaFoto: kep('bird-render-barn-swallow'), // csak a mintadiák „fotója”
 };
 
@@ -143,7 +144,7 @@ function elrendezesek(pres, meretek) {
     helyorzo('cim', 'title', M.x, fejY, TARTALOM_W - kisLogoW - sp(5), fejH, cimStilus(V.ink, fs_('2xl'), { valign: 'bottom', fit: 'shrink' }), 'Egy dia, egy gondolat'),
   ];
   const forras = (y) => helyorzo('forras', 'body', M.x, y, TARTALOM_W - 100, 18, testStilus(V.inkSoft, fs_('xs'), { valign: 'bottom' }), 'Forrás: honnan származik az adat? (szám csak forrással)');
-  const kartya = (x, y, w, h, szin, arny) => alakzat(R.roundRect, x, y, w, h, { fill: { color: szin }, line: { color: V.line, width: KERET }, rectRadius: SAROK, shadow: arny });
+  const kartya = (x, y, w, h, szin, arny) => alakzat(R.rect, x, y, w, h, { fill: { color: szin }, line: { color: V.line, width: KERET }, shadow: arny });
   const pirula = (nev, x, y, w, h, hatter, szin, meret, prompt, font) => helyorzo(nev, 'body', x, y, w, h,
     (font === 'cim' ? cimStilus : testStilus)(szin, meret, { bold: font !== 'cim', valign: 'middle', align: 'left', margin: [sp(3) * 1.25, sp(3) * 1.25, 0, 0], _pirula: hatter }), prompt);
 
@@ -166,7 +167,7 @@ function elrendezesek(pres, meretek) {
     };
   };
 
-  // 3–4. FEJEZET – mézes (világos) / éjszakai (sötét) háttér, szám a körben (.sb-lepes-szam)
+  // 3–4. FEJEZET – mézes (világos) / éjszakai (sötét) háttér, szám a szögletes dobozban
   const fejezet = (sotet) => {
     const hatter = sotet ? S.bg : V.accent, ink = sotet ? S.ink : V.onAccent;
     const korW = 96, korY = 150;
@@ -175,7 +176,7 @@ function elrendezesek(pres, meretek) {
       objects: [
         ...(sotet ? [kepElem(KEPEK.logoSotet, M.x, M.top, 80, meretek.logo)] : []),
         kepElem(KEPEK.hos, W - M.x - 220, (H - 220 * meretek.hos.h / meretek.hos.w) / 2, 220, meretek.hos),
-        alakzat(R.ellipse, M.x, korY, korW, korW, { fill: { color: sotet ? S.accent : V.surface }, line: { color: V.line, width: KERET }, shadow: arnyek('l') }),
+        alakzat(R.rect, M.x, korY, korW, korW, { fill: { color: sotet ? S.accent : V.surface }, line: { color: V.line, width: KERET }, shadow: arnyek('l') }),
         helyorzo('szam', 'body', M.x, korY, korW, korW, cimStilus(sotet ? S.onAccent : V.ink, fs_('3xl'), { align: 'center', valign: 'middle', lineSpacingMultiple: 1 }), '1'),
         helyorzo('cim', 'title', M.x, korY + korW + sp(5), 420, 110, cimStilus(ink, fs_('3xl'), { fit: 'shrink' }), 'A fejezet címe'),
         helyorzo('alcim', 'body', M.x, korY + korW + sp(5) + 110, 420, 40, testStilus(sotet ? S.inkSoft : V.ink, fs_('m')), 'Egy mondat: miről szól ez a rész?'),
@@ -191,7 +192,7 @@ function elrendezesek(pres, meretek) {
       title: 'Tartalom + kiemelés', background: { color: V.bg },
       objects: [
         ...fejlec(),
-        helyorzo('pontok', 'body', M.x, testY, balW, lablecY - testY - sp(3), testStilus(V.ink, fs_('m'), { paraSpaceAfter: 8 }), 'Legfeljebb négy pont – rövid, ige elöl, tegezve'),
+        helyorzo('pontok', 'body', M.x, testY, balW, lablecY - testY - sp(3), testStilus(V.ink, fs_('m'), { paraSpaceAfter: 8 }), 'Legfeljebb négy pont – rövid, ige elöl'),
         kartya(jobbX, testY, jobbW, kH, V.surfaceAccent, arnyek('m')),
         helyorzo('kiemeles_cim', 'body', jobbX + sp(5), testY + sp(5), jobbW - 2 * sp(5), 44, cimStilus(V.ink, fs_('xl')), 'Ami fontos'),
         helyorzo('kiemeles', 'body', jobbX + sp(5), testY + sp(5) + 52, jobbW - 2 * sp(5), kH - 2 * sp(5) - 52, testStilus(V.ink, fs_('m')), 'Egy mondat, amit a közönség megjegyez'),
@@ -224,7 +225,7 @@ function elrendezesek(pres, meretek) {
     const objs = [...fejlec()];
     [1, 2, 3].forEach(i => {
       const x = M.x + (i - 1) * (kW + kozW);
-      objs.push(alakzat(R.roundRect, x, kY, kW, kH, { fill: { color: V.surface }, line: { color: V.line, width: KERET }, rectRadius: SAROK, shadow: puhaArnyek() }));
+      objs.push(alakzat(R.rect, x, kY, kW, kH, { fill: { color: V.surface }, line: { color: V.line, width: KERET }, shadow: puhaArnyek() }));
       objs.push(helyorzo(`szam${i}`, 'body', x + sp(5), kY + sp(5), kW - 2 * sp(5), 64, cimStilus(V.ink, fs_('3xl'), { valign: 'middle', lineSpacingMultiple: 1, fit: 'shrink' }), 'Szám'));
       objs.push(helyorzo(`szam${i}_mi`, 'body', x + sp(5), kY + sp(5) + 72, kW - 2 * sp(5), kH - 2 * sp(5) - 72, testStilus(V.ink, fs_('m')), 'Mit jelent a szám? (egység, időszak)'));
     });
@@ -285,14 +286,14 @@ function elrendezesek(pres, meretek) {
     ],
   });
 
-  // 13. MÉHES KIEMELÉS – egy mondat vagy idézet, mellette az Ökoiránytűs méh
+  // 13. MÉHES KIEMELÉS – egy mondat vagy idézet, mellette a szuperhős méh
   const mehes = () => {
     const mW = 190, mX = M.x, kX = M.x + mW + sp(7), kW = W - M.x - kX, kY = 110, kH = 210;
     return {
       title: 'Méhes kiemelés', background: { color: V.surfaceAccent },
       objects: [
         kepElem(KEPEK.logo, W - M.x - kisLogoW, M.top, kisLogoW, meretek.logo),
-        kepElem(KEPEK.kalauz, mX, (H - mW * meretek.kalauz.h / meretek.kalauz.w) / 2, mW, meretek.kalauz),
+        kepElem(KEPEK.hos, mX, (H - mW * meretek.hos.h / meretek.hos.w) / 2, mW, meretek.hos),
         kartya(kX, kY, kW, kH, V.surface, arnyek('l')),
         helyorzo('kiemeles', 'body', kX + sp(6), kY + sp(6), kW - 2 * sp(6), kH - 2 * sp(6) - 30, cimStilus(V.ink, fs_('2xl'), { valign: 'middle', fit: 'shrink' }), 'Egy mondat, ami megmarad'),
         helyorzo('ki_mondta', 'body', kX + sp(6), kY + kH - sp(6) - 22, kW - 2 * sp(6), 22, testStilus(V.inkSoft, fs_('s'), { valign: 'bottom' }), 'Ki mondta? · forrás'),
@@ -300,17 +301,24 @@ function elrendezesek(pres, meretek) {
     };
   };
 
-  // 14–15. ZÁRÁS (világos és sötét) – köszönet, elérhetőség, fő teendő (CTA, .sb-cta)
+  // 14–15. ZÁRÁS (világos és sötét) – bal oldalt a logó, ALATTA a záró fotó (Kristóf szabálya: a méhjelmezes
+  // biciklis felvonulás fotója); jobb oldalt köszönet, elérhetőség és a fő teendő (CTA). Méh itt nincs.
   const zaras = (sotet) => {
-    const c = sotet ? S : V, mW = 200;
+    const c = sotet ? S : V;
+    const logoW = 104, logoH = logoW * meretek.logo.h / meretek.logo.w;
+    const fX = M.x, fY = M.top + logoH + sp(5), fW = 330, fH = H - M.bottom - fY;
+    const jX = fX + fW + sp(8), jW = W - M.x - jX, jY = fY + 20;
     return {
       title: sotet ? 'Zárás – sötét' : 'Zárás', background: { color: c.bg },
       objects: [
-        kepElem(sotet ? KEPEK.logoSotet : KEPEK.logo, M.x, M.top, 104, meretek.logo),
-        kepElem(KEPEK.szurkolo, W - M.x - mW, (H - mW * meretek.szurkolo.h / meretek.szurkolo.w) / 2, mW, meretek.szurkolo),
-        helyorzo('cim', 'title', M.x, 150, 460, 80, cimStilus(c.ink, fs_('3xl'), { fit: 'shrink' }), 'Köszönjük!'),
-        helyorzo('szoveg', 'body', M.x, 150 + 80 + sp(3), 460, 60, testStilus(c.inkSoft, fs_('l')), 'Elérhetőség: e-mail, web – és egy mondat a folytatásról'),
-        Object.assign(pirula('cta', M.x, 150 + 80 + sp(3) + 60 + sp(5), 120, 40, c.accent, c.onAccent, fs_('l'), 'beeco.hu', 'cim'), {}),
+        kepElem(sotet ? KEPEK.logoSotet : KEPEK.logo, M.x, M.top, logoW, meretek.logo),
+        alakzat(R.rect, fX, fY, fW, fH, { fill: { color: V.foto }, line: { type: 'none' } }),
+        { text: { text: 'Záró fotó: méhjelmezes biciklis felvonulás', options: doboz(fX + sp(5), fY, fW - 2 * sp(5), fH, testStilus(V.fotoInk, fs_('s'), { align: 'center', valign: 'middle' })) } },
+        helyorzo('foto', 'pic', fX, fY, fW, fH, testStilus(V.fotoInk, fs_('s'), { align: 'center', valign: 'middle' }), 'Záró fotó beszúrása: kattints az ikonra'),
+        alakzat(R.rect, fX, fY, fW, fH, { fill: { type: 'none' }, line: { color: sotet ? c.accent : V.line, width: KERET } }),
+        helyorzo('cim', 'title', jX, jY, jW, 80, cimStilus(c.ink, fs_('3xl'), { fit: 'shrink' }), 'Köszönjük!'),
+        helyorzo('szoveg', 'body', jX, jY + 80 + sp(3), jW, 84, testStilus(c.inkSoft, fs_('l')), 'Elérhetőség: név, e-mail, web – és egy mondat a folytatásról'),
+        pirula('cta', jX, jY + 80 + sp(3) + 84 + sp(5), 120, 40, c.accent, c.onAccent, fs_('l'), 'beeco.hu', 'cim'),
       ],
     };
   };
@@ -338,18 +346,18 @@ function mintadiak(pres, meretek) {
   dia('Cím', ALAP, { felcim: 'Minta · Előadás', cim: 'Az előadás címe ide kerül', alcim: 'Alcím: egy mondat arról, mit visz haza a közönség.', eloado: 'Minta Előadó · szerepkör', datum: 'Minta dátum · helyszín' },
     'Címdia. A felcím (mézes címke) egy-két szó: az előadás típusa vagy témája. A cím legfeljebb két sor. A méhecske és a logó a sablon része, nem kell mozgatni.\nSötét háttér kell (pl. sötét terem, este)? Válaszd a „Cím – sötét” elrendezést.');
   dia('Fejezet', ALAP, { szam: '1', cim: 'A fejezet címe', alcim: 'Egy mondat: miről szól ez a rész?' },
-    'Fejezetelválasztó: 3–4 fejezetnél hosszabb előadásnál segít eligazodni. A szám a körben 1-től megy.');
-  dia('Tartalom + kiemelés', ALAP, { cim: 'Egy dia, egy gondolat', pontok: ['Első pont – rövid, egy sorban.', 'Második pont – ige elöl, tegezve.', 'Harmadik pont – legfeljebb négy pont diánként.'], kiemeles_cim: 'Ami fontos', kiemeles: 'Egy mondat, amit a közönség megjegyez. Szám csak forrással.' },
-    'A beeco tartalomdiája: bal oldalt legfeljebb négy pont, jobb oldalt egy kiemelés a mézes kártyán. Ha több mondanivalód van, bontsd két diára.\nSzöveg: barátságos, tegező, kioktatás nélkül. Fenntarthatósági állítás (CO2, megtakarítás) csak ellenőrizhető forrással.');
+    'Fejezetelválasztó: 3–4 fejezetnél hosszabb előadásnál segít eligazodni. A szám a dobozban 1-től megy.');
+  dia('Tartalom + kiemelés', ALAP, { cim: 'Egy dia, egy gondolat', pontok: ['Első pont – rövid, egy sorban.', 'Második pont – ige elöl, a közönséghez illő megszólítással.', 'Harmadik pont – legfeljebb négy pont diánként.'], kiemeles_cim: 'Ami fontos', kiemeles: 'Egy mondat, amit a közönség megjegyez. Szám csak forrással.' },
+    'A beeco tartalomdiája: bal oldalt legfeljebb négy pont, jobb oldalt egy kiemelés a mézes kártyán. Ha több mondanivalód van, bontsd két diára.\nSzöveg: barátságos, kioktatás nélkül. Megszólítás: intézményi anyagban (önkormányzat, cég, befektető, sajtó, B2B) magázunk, közösségi anyagban tegezünk. Sales-deck: tartalmas és önmagában is érthető legyen (előadó nélkül is). Fenntarthatósági állítás (CO2, megtakarítás) csak ellenőrizhető forrással.');
   const s4 = dia('Csak cím', ALAP, { cim: 'Szabad terület saját ábrához' },
-    'Csak cím: ide jön minden, ami nem fér a többi elrendezésbe (folyamatábra, idővonal, saját kártyák). Használd a téma színeit (Kezdőlap → betűszín: a sablon színei), a keretet és az árnyékot a mintakártyáról másold (Formátum másolása).');
+    'Csak cím: ide jön minden, ami nem fér a többi elrendezésbe (folyamatábra, idővonal, saját kártyák, telefonos képernyő). Használd a téma színeit (Kezdőlap → betűszín: a sablon színei), a keretet és az árnyékot a mintakártyáról másold (Formátum másolása).\nMinden doboz szögletes: ne használj lekerekített téglalapot, kört vagy kerek gombot. Az app képernyője sima képernyőkép, telefonkeret nélkül.');
   // minta: három lépés kártyán – a DS kártya- és lépésszám-mintájával
   const lepesek = ['Feladat kiválasztása', 'Csapat összehívása', 'Eredmény megosztása'];
   const lW = 196, lKoz = 24, lY = 150;
   lepesek.forEach((t, i) => {
     const x = 48 + i * (lW + lKoz);
-    s4.addShape(pres.ShapeType.roundRect, Object.assign(doboz(x, lY, lW, 150), { fill: { color: V.surface }, line: { color: V.line, width: KERET }, rectRadius: SAROK, shadow: puhaArnyek(), objectName: `lepes-${i + 1}-kartya` }));
-    s4.addShape(pres.ShapeType.ellipse, Object.assign(doboz(x + 24, lY + 24, 44, 44), { fill: { color: V.accent }, line: { color: V.line, width: KERET }, objectName: `lepes-${i + 1}-kor` }));
+    s4.addShape(pres.ShapeType.rect, Object.assign(doboz(x, lY, lW, 150), { fill: { color: V.surface }, line: { color: V.line, width: KERET }, shadow: puhaArnyek(), objectName: `lepes-${i + 1}-kartya` }));
+    s4.addShape(pres.ShapeType.rect, Object.assign(doboz(x + 24, lY + 24, 44, 44), { fill: { color: V.accent }, line: { color: V.line, width: KERET }, objectName: `lepes-${i + 1}-doboz` }));
     s4.addText(String(i + 1), Object.assign(doboz(x + 24, lY + 24, 44, 44), { fontFace: FONT_CIM, fontSize: fs_('xl'), color: V.onAccent, align: 'center', valign: 'middle', margin: 0, isTextBox: true, objectName: `lepes-${i + 1}-szam` }));
     s4.addText(t, Object.assign(doboz(x + 24, lY + 84, lW - 48, 44), { fontFace: FONT_TEST, fontSize: fs_('m'), bold: true, color: V.ink, valign: 'top', margin: 0, isTextBox: true, objectName: `lepes-${i + 1}-szoveg` }));
   });
@@ -387,15 +395,15 @@ function mintadiak(pres, meretek) {
     'Teljes kép: hangulatdia vagy fejezetkezdés. A felirat-kártya rövid: hol, mikor, ki (és a fotó szerzője).');
   sTK.addImage({ placeholder: 'kep', path: KEPEK.mintaFoto.png, altText: 'Minta kép: ' + KEPEK.mintaFoto.alt, ...doboz(0, 0, W, H), sizing: { type: 'cover', w: IN(W), h: IN(H) } });
   dia('Méhes kiemelés', KEPSZ, { kiemeles: 'Egy mondat, ami megmarad – idézet, tipp vagy tanulság.', ki_mondta: 'Minta Név · szerepkör' },
-    'Méhes kiemelés: egy mondat, idézet vagy tipp. Idézetnél mindig ott a név és a forrás. A méhecske a sablon része – csak mosolygós méh szerepelhet.');
-  dia('Zárás', KEPSZ, { cim: 'Köszönjük!', szoveg: 'Kérdésed van? Írj nekünk – és töltsd le a beeco appot.', cta: 'beeco.hu' },
-    'Zárás: köszönet, elérhetőség és EGY teendő a közönségnek (a mézes gomb). Magánszemély elérhetősége csak az ő engedélyével kerülhet ide.');
+    'Méhes kiemelés: egy mondat, idézet vagy tipp. Idézetnél mindig ott a név és a forrás. A méhecske a sablon része. Kevés méh: a deckben csak a szuperhős és a sima méh szerepel (babaméh és más méh nem).');
+  dia('Zárás', KEPSZ, { cim: 'Köszönjük!', szoveg: 'Beezz a rajban! Kapcsolat: Minta Név · e-mail · telefon', cta: 'beeco.hu' },
+    'Zárás: köszönet, elérhetőség és EGY teendő a közönségnek (a mézes gomb). A logó alatt mindig a záró fotó van: a méhjelmezes biciklis felvonulás képe – a helyőrző ikonjával szúrd be (a fotó nincs a nyilvános sablonban, a csapat közös mappájából vedd).\nMagánszemély elérhetősége csak az ő engedélyével kerülhet ide. Angol deckben a szlogen: „Join the swarm.”');
 
   pres.addSection({ title: SOTET });
   dia('Cím – sötét', SOTET, { felcim: 'Minta · Előadás', cim: 'Az előadás címe sötét háttéren', alcim: 'Sötét teremben vagy esti eseményen ez kíméli a szemet.', eloado: 'Minta Előadó · szerepkör', datum: 'Minta dátum · helyszín' },
     'Sötét címdia: a termékbőr sötét módjának színeivel (éjszakai háttér, krém betű, a méz marad).');
   dia('Fejezet – sötét', SOTET, { szam: '2', cim: 'Sötét fejezetelválasztó', alcim: 'Egy mondat: miről szól ez a rész?' }, 'Sötét fejezetelválasztó.');
-  dia('Zárás – sötét', SOTET, { cim: 'Köszönjük!', szoveg: 'Kérdésed van? Írj nekünk – és töltsd le a beeco appot.', cta: 'beeco.hu' }, 'Sötét zárólap.');
+  dia('Zárás – sötét', SOTET, { cim: 'Köszönjük!', szoveg: 'Beezz a rajban! Kapcsolat: Minta Név · e-mail · telefon', cta: 'beeco.hu' }, 'Sötét zárólap: a logó alatt itt is a záró fotó.');
   return C;
 }
 
@@ -446,13 +454,13 @@ function elrendezesXml(xml, reg) {
     s = s.replace(/<a:bodyPr[^>]*?(\/>|>[\s\S]*?<\/a:bodyPr>)/, bodyPr);
     // 2) felsorolás: a listás helyőrző a mester pontjait örökli; a többinél nincs pont
     if (LISTAK.includes(nev)) s = s.replace(/ indent="0" marL="0"/g, '').replace(/<a:buNone\/>/g, '');
-    // 3) pirula (felcím, CTA): kerek méz alap, fekete keret; a CTA kemény árnyékot kap (kiemelt elem)
+    // 3) címke (felcím, CTA): szögletes méz alap, fekete keret; a CTA kemény árnyékot kap (kiemelt elem)
     if (o._pirula) {
       const arny = nev === 'cta' ? `<a:effectLst><a:outerShdw dist="${Math.round(PT(termek.shadow.m[0]) * Math.SQRT2 * EMU_PT)}" dir="2700000" algn="tl" rotWithShape="0"><a:srgbClr val="${V.shadow}"/></a:outerShdw></a:effectLst>` : '';
       s = s.replace(/<a:prstGeom prst="rect">[\s\S]*?<\/a:prstGeom>\s*(<a:noFill\/>)?\s*(<a:ln>\s*<\/a:ln>|<a:ln\/>)?/,
-        `<a:prstGeom prst="roundRect"><a:avLst><a:gd name="adj" fmla="val 50000"/></a:avLst></a:prstGeom>` +
+        `<a:prstGeom prst="rect"><a:avLst/></a:prstGeom>` +
         `<a:solidFill><a:srgbClr val="${o._pirula}"/></a:solidFill><a:ln w="${Math.round(KERET * EMU_PT)}"><a:solidFill><a:srgbClr val="${V.line}"/></a:solidFill></a:ln>${arny}`);
-      if (!s.includes('prst="roundRect"')) throw new Error(`A pirula (${nev}) alakja nem cserélődött`);
+      if (!s.includes(`<a:srgbClr val="${o._pirula}"/></a:solidFill><a:ln`)) throw new Error(`A címke (${nev}) kitöltése nem került be`);
     }
     return s;
   });
@@ -530,6 +538,27 @@ async function epit() {
     const h = crypto.createHash('sha1').update(await zip.file(f).async('nodebuffer')).digest('hex');
     if (elso[h]) csere[f] = elso[h]; else elso[h] = f;
   }
+  // A pptxgenjs a kép- és táblázat-helyőrző típusát (pic, tbl) nem írja ki – idx szerint pótoljuk az elrendezésen és a diákon is,
+  // így a PowerPointban a helyőrző a kép (ill. táblázat) beszúrását kínálja, és a beszúrt kép kitölti a helyet.
+  // Az idx elrendezésenként számoz (ugyanaz a szám más elrendezésben más helyőrző), ezért a térkép elrendezés-fájl szerinti.
+  const phTipus = {};   // 'slideLayoutN.xml' → idx → pic / tbl
+  for (const f of fajlok.filter(f => /^ppt\/slideLayouts\/slideLayout\d+\.xml$/.test(f))) {
+    const x = await zip.file(f).async('string');
+    const r = reg[(x.match(/<p:cSld name="([^"]*)"/) || [])[1]];
+    if (!r) continue;
+    for (const sp_ of x.match(/<p:sp>(?:(?!<\/p:sp>)[\s\S])*?<\/p:sp>/g) || []) {
+      const n = (sp_.match(/<p:cNvPr id="\d+" name="([^"]*)"/) || [])[1], idx = (sp_.match(/<p:ph\s[^>]*?idx="(\d+)"/) || [])[1];
+      if (idx && r[n] && ['pic', 'tbl'].includes(r[n].type)) (phTipus[path.basename(f)] = phTipus[path.basename(f)] || {})[idx] = r[n].type;
+    }
+  }
+  const phTipusPotlas = (xml, elrendezes) => xml.replace(/<p:ph(\s[^>]*?)\/?>/g, (m, attr) => {
+    const idx = (attr.match(/idx="(\d+)"/) || [])[1], t = (phTipus[elrendezes] || {})[idx];
+    return t && !/\stype="/.test(attr) ? m.replace('<p:ph', `<p:ph type="${t}"`) : m;
+  });
+  const diaElrendezese = async f => {   // a dia rels-fájlja mondja meg, melyik elrendezésre épül
+    const rels = await zip.file(f.replace(/slides\/(slide\d+\.xml)$/, 'slides/_rels/$1.rels')).async('string');
+    return path.basename((rels.match(/Target="[^"]*slideLayouts\/(slideLayout\d+\.xml)"/) || [])[1] || '');
+  };
   const ki = new JSZip();
   for (const f of fajlok) {
     if (csere[f]) continue;
@@ -550,7 +579,8 @@ async function epit() {
       tartalom = mesterXml(tartalom);
     } else if (/^ppt\/slideLayouts\/slideLayout\d+\.xml$/.test(f)) {
       const nev = (tartalom.match(/<p:cSld name="([^"]*)"/) || [])[1];
-      tartalom = nev === 'DEFAULT' ? uresXml(tartalom) : elrendezesXml(tartalom, reg[nev] || (() => { throw new Error('Ismeretlen elrendezés: ' + nev); })());
+      tartalom = nev === 'DEFAULT' ? uresXml(tartalom) : elrendezesXml(tartalom, reg[nev] || (() => { throw new Error('Ismeretlen elrendezés: ' + nev); })())
+      tartalom = phTipusPotlas(tartalom, path.basename(f));
     } else if (f === 'ppt/presentation.xml') {
       // a szakaszok azonosítója a nevükből (a pptxgenjs véletlen GUID-ot ad → minden építés más fájl lenne)
       tartalom = tartalom.replace(/<p14:section name="([^"]*)" id="\{[^}]*\}"/g, (m, nev) => {
@@ -558,7 +588,7 @@ async function epit() {
         return `<p14:section name="${nev}" id="{${h.slice(0, 8)}-${h.slice(8, 12)}-${h.slice(12, 16)}-${h.slice(16, 20)}-${h.slice(20, 32)}}"`;
       });
     } else if (/^ppt\/slides\/slide\d+\.xml$/.test(f)) {
-      tartalom = diaXml(tartalom);
+      tartalom = phTipusPotlas(diaXml(tartalom), await diaElrendezese(f));
     } else if (f === 'docProps/core.xml') {
       const d = DATUM.toISOString().replace(/\.\d+Z$/, 'Z');
       tartalom = tartalom.replace(/(<dcterms:created[^>]*>)[^<]*/, `$1${d}`).replace(/(<dcterms:modified[^>]*>)[^<]*/, `$1${d}`);
@@ -602,11 +632,20 @@ Mindkettő ingyenes (SIL Open Font License 1.1). A fájlok: [\`web/assets/fonts/
 * Új dia: **Kezdőlap → Új dia** → válassz elrendezést. Elrendezés cseréje: **Kezdőlap → Elrendezés**.
 * Állandó sablonnak: mentsd a \`.potx\`-et a *Dokumentumok → Egyéni Office-sablonok* mappába – utána a *Fájl → Új → Személyes* alatt is ott lesz.
 
-## 3. Az elrendezések (${nevek.length})
+## 3. A legfontosabb szabályok
+
+* Minden doboz, kártya és gomb **szögletes** (nincs lekerekített sarok, kör).
+* **Kevés méh:** csak a szuperhős és a sima méh (a sablonban már benne vannak); babaméh és más méh nem.
+* **Záródia:** a logó alatt mindig a záró fotó (méhjelmezes biciklis felvonulás) – a helyőrző ikonjával szúrd be.
+* **Megszólítás:** intézményi anyagban (önkormányzat, cég, befektető, sajtó, B2B) magázunk, közösségi anyagban tegezünk.
+* Telefonos képernyő: sima képernyőkép, keret nélkül. Sales-deck: tartalmas, előadó nélkül is érthető.
+* Szám és fenntarthatósági állítás csak forrással.
+
+## 4. Az elrendezések (${nevek.length})
 
 ${nevek.map((n, i) => `${i + 1}. ${n}`).join('\n')}
 
-## 4. Színek (a téma színei – a PowerPoint színválasztójában a felső sor)
+## 5. Színek (a téma színei – a PowerPoint színválasztójában a felső sor)
 
 | Hely | Szín | Hex |
 |---|---|---|
