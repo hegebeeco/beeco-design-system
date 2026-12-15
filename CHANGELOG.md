@@ -11,7 +11,7 @@ A kit verziószáma a `VERSION` fájlban van, **szemantikus verziózással** (F�
 a játékokban `node ~/CLAUDE/beeco-jatek-kit/tools/kit-sync.js .` (ez beírja a projekt `KIT-VERZIO` fájljába az új verziót).
 Hol tart egy játék? `node ~/CLAUDE/beeco-jatek-kit/tools/kit-sync.js <projekt> --check` – kiírja a projekt és a kit verzióját.
 
-## Készül
+## 1.62.0 – 2026-12-15
 
 * **PPT-sablon a Brand Bookban + megszólítás csatornánként + CI-karbantartás** (2026-12-15, Kristóf kérése; MELLÉK): (1) a Brand Book *Social- és irodai sablonok* oldalán új „Prezentáció (PowerPoint)” rész letöltéssel, a *Letöltések* oldalon „Prezentáció” csoport (`beeco-sablon.potx`, `OLVASS.md`), a „Betűk” alatt az Open Sans TTF-ek is (a Brand Book a `web/assets` kívüli fájlt a tükörbe teszi – `tools/docs/gen.js`); (2) a *Hang és személyiség* oldal szabálya: közösségi csatornán tegezünk, intézményin (önkormányzat, cég, befektető, sajtó, B2B) magázunk (Kristóf döntése), a sablonok ellenőrzőlistája is ezt mondja; (3) GitHub Actions a Node 24-es főverziókra (`checkout@v5`, `setup-node@v5`, `cache@v5`, `upload-artifact@v6`), a CI Node 20 → 22 (a Node 20 támogatása lejárt).
 * **Két DS-repó, szinkronban** (2026-12-15, Kristóf döntése; MELLÉK, csak dokumentáció): ami az app, az a Flutter DS-ben (`hegebeeco/beeco-ds-flutter`), minden más ebben a nyilvános repóban; a Flutter DS a tokeneket a legfrissebb kiadásból szinkronizálja, a lemaradást az ottani `tokens-sync` CI-őr jelzi. Leírás: `docs/rendszer.md` „Hol mit találsz”.
