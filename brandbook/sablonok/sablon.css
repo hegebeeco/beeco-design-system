@@ -196,8 +196,9 @@ html.is-elonezet .sb-hely { box-shadow: none; }
 .sb-ossz-logok { display: flex; gap: var(--bc-sp-3); }
 .sb-ossz-logok figure { margin: 0; flex: 1; display: grid; justify-items: center; gap: var(--bc-sp-1); padding: var(--bc-sp-3); border-radius: var(--bc-r-s); font-size: var(--bc-fs-xs); }
 .sb-ossz-logok figure.is-vilagos { background: var(--bc-cream); border: var(--bc-bw-hair) solid var(--bc-silver); }
+.sb-ossz-logok figure.is-mez { background: var(--bc-honey); }
 .sb-ossz-logok figure.is-sotet { background: var(--bc-night); color: var(--bc-cream); }
-.sb-ossz-logok img { width: 96px; height: auto; }
+.sb-ossz-logok img { width: 100%; max-width: 96px; height: auto; }
 .sb-szinek { list-style: none; padding: 0 !important; display: grid; grid-template-columns: repeat(5, 1fr); gap: var(--bc-sp-2); }
 .sb-szin { display: grid; gap: 2px; font-size: var(--bc-fs-xs); }
 .sb-szin-folt { display: block; height: 40px; border: var(--bc-bw-base) solid var(--bc-black); border-radius: var(--bc-r-s); }

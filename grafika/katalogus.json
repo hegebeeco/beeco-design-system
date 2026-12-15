@@ -2434,6 +2434,25 @@
     "flutter"
    ],
    "status": "aktiv"
+  },
+  {
+   "id": "logo-mono",
+   "family": "logo",
+   "hu": "beeco logó méz háttérre, egyszínű",
+   "en": "beeco single-colour logo for honey backgrounds",
+   "forbidden": false,
+   "license": "beeco-marka",
+   "origin": {
+    "kind": "figma"
+   },
+   "aliases": {
+    "web": "web/assets/brand/logo-egyszinu.webp"
+   },
+   "outputs": [
+    "web"
+   ],
+   "status": "aktiv",
+   "note": "A hivatalos vektoros logó (Figma-export) részeiből: kitöltött betűk és a méh foltja (Javaslat 51). Vektoros mester: web/assets/brand/logo-egyszinu.svg; a WebP ebből készült."
   }
  ]
 }

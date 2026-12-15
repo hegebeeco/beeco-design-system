@@ -11,6 +11,10 @@ A kit verziószáma a `VERSION` fájlban van, **szemantikus verziózással** (F�
 a játékokban `node ~/CLAUDE/beeco-jatek-kit/tools/kit-sync.js .` (ez beírja a projekt `KIT-VERZIO` fájljába az új verziót).
 Hol tart egy játék? `node ~/CLAUDE/beeco-jatek-kit/tools/kit-sync.js <projekt> --check` – kiírja a projekt és a kit verzióját.
 
+## Készül
+
+* **Egyszínű logó méz háttérre** (Kristóf döntése, 2026-12-14; Javaslat 51; MELLÉK): új fájlok a `web/assets/brand/` alatt: `logo-egyszinu.svg` (vektoros mester) és `logo-egyszinu.webp` (512 × 313, a `logo.webp`-vel azonos vászon). A Brand Book *Logó*, *Letöltések* és *Partnerarculat* oldala, a social- és a partnercsomag is a három változatot adja. Új katalógus-tétel: `logo-mono`. A témával magától váltó logóelem nem változott.
+
 ## 1.62.0 – 2026-12-15
 
 * **PPT-sablon a Brand Bookban + megszólítás csatornánként + CI-karbantartás** (2026-12-15, Kristóf kérése; MELLÉK): (1) a Brand Book *Social- és irodai sablonok* oldalán új „Prezentáció (PowerPoint)” rész letöltéssel, a *Letöltések* oldalon „Prezentáció” csoport (`beeco-sablon.potx`, `OLVASS.md`), a „Betűk” alatt az Open Sans TTF-ek is (a Brand Book a `web/assets` kívüli fájlt a tükörbe teszi – `tools/docs/gen.js`); (2) a *Hang és személyiség* oldal szabálya: közösségi csatornán tegezünk, intézményin (önkormányzat, cég, befektető, sajtó, B2B) magázunk (Kristóf döntése), a sablonok ellenőrzőlistája is ezt mondja; (3) GitHub Actions a Node 24-es főverziókra (`checkout@v5`, `setup-node@v5`, `cache@v5`, `upload-artifact@v6`), a CI Node 20 → 22 (a Node 20 támogatása lejárt).
