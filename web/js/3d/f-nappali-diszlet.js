@@ -46,24 +46,25 @@
   // ================= ÁLLÓLÁMPA =================
   // állólámpa (0,6 × 0,6 × 3,4): nyolcszögű talp, vékony szár, kúpos búra. opts.on: a búra világít (meleg, krémbe hajló narancs; ki: tört krém). A játékban nincs külön pontfény: a búra maga mutatja.
   function floorLamp(K, o){
-    o = o || {}; const P = pal(K, o), m = K.model(), on = !!o.on, shade = on ? mix(P.orange, P.cream, 0.42) : mix(P.stone, P.cream, 0.5);
-    m.add(up(K, 0.22, 0.26, 0.06, 8), { color:soft(P) });
-    m.add(up(K, 0.03, 0.035, 2.85, 6), { color:mix(wood(P), P.soil, 0.3), t:[0, 0.06, 0] });
-    m.add(up(K, 0.2, 0.3, 0.55, 8), { color:shade, t:[0, 2.85, 0] });
-    m.add(up(K, 0.17, 0.17, 0.03, 8), { color:on ? mix(P.cream, P.orange, 0.15) : mix(shade, F().INK, 0.18), t:[0, 2.86, 0] });
+    o = o || {}; const P = pal(K, o), m = K.model(), on = !!o.on, shade = on ? mix(P.orange, P.cream, 0.42) : mix(P.stone, P.cream, 0.5), pole = mix(wood(P), P.soil, 0.3), bulb = on ? mix(P.cream, P.orange, 0.15) : mix(shade, F().INK, 0.18);
+    m.add(up(K, 0.27, 0.3, 0.05, 8), { color:soft(P) }); m.add(up(K, 0.1, 0.17, 0.06, 8), { color:soft(P), t:[0, 0.05, 0] });          // nehéz, lépcsős talp
+    m.add(up(K, 0.042, 0.052, 2.8, 6), { color:pole, t:[0, 0.11, 0] });                                                               // vastagabb szár
+    m.add(K.lathe([[0.3, 2.85], [0.2, 3.4], [0.175, 3.4], [0.27, 2.87], [0.3, 2.85]], 8), { color:shade });                           // fölül nyitott ernyő
+    m.add(up(K, 0.27, 0.27, 0.02, 8), { color:bulb, t:[0, 2.88, 0] }); m.add(shift(ico(K, 0.09, 0), 0, 3.08, 0), { color:bulb });    // fényszóró lap + izzó
+    m.add(up(K, 0.05, 0.05, 0.1, 6), { color:pole, t:[0, 2.9, 0] });                                                                  // foglalat
+    m.add(up(K, 0.008, 0.008, 0.48, 4), { color:pole, t:[0.2, 2.4, 0] }); m.add(shift(ico(K, 0.03, 0), 0.2, 2.38, 0), { color:soft(P) });   // húzózsinór gombbal
     return m;
   }
 
   // ================= SZOBANÖVÉNY =================
   // szobanövény cserépben (0,6 × 0,6 × 1,2): terrakotta cserép, föld, hajló törzs és öt nagy, lapított levél két zöldben. opts.seed: a levelek állása.
   function roomPlant(K, o){
-    o = o || {}; const P = pal(K, o), R = rng(o.seed || 5), m = K.model(), g1 = mix(P.leaf, P.cream, 0.15), g2 = mix(P.forest, P.leaf, 0.4);
-    const leaf = (x, y, z, rz, ry) => FM.shape.bake(K, ico(K, 0.2, 0).map(t => t.map(p => [p[0] * 0.55, p[1] * 1.15, p[2] * 0.3])), { r:[0, ry, rz] }).map(t => t.map(p => [p[0] + x, p[1] + y, p[2] + z]));
-    const L = [[0.1, 1.0, 0.0, -8, 0, g1], [-0.2, 0.86, 0.1, 38, 40, g2], [0.26, 0.82, -0.08, -42, 20, g1], [-0.04, 0.66, 0.2, 14, 80, g2], [0.04, 0.7, -0.22, -20, 0, g2]];
-    m.add(K.lathe([[0, 0], [0.17, 0], [0.24, 0.4], [0.2, 0.4], [0.14, 0.04]], 8), { color:mix(P.orange, P.cream, 0.55) });
-    m.add(up(K, 0.2, 0.2, 0.03, 8), { color:P.soil, t:[0, 0.36, 0] });
-    m.add(up(K, 0.03, 0.04, 0.6, 6), { color:P.trunk, t:[0, 0.38, 0] });
-    for(const c of [g1, g2]) m.add(L.filter(l => l[5] === c).flatMap(([x, y, z, rz, ry]) => leaf(x, y + (R() - 0.5) * 0.04, z, rz, ry)), { color:c });
+    o = o || {}; const P = pal(K, o), R = rng(o.seed || 5), m = K.model(), g1 = mix(P.leaf, P.cream, 0.15), g2 = mix(P.forest, P.leaf, 0.4), leaf = FM.shape.leaf;
+    FM.shape.plantPot(m, K, { r:0.24, h:0.4, color:mix(P.orange, P.cream, 0.55), soil:P.soil });                                         // peremes cserép alátéttel, földdel
+    m.add(up(K, 0.025, 0.04, 0.595, 6), { color:P.trunk, t:[0, 0.405, 0] });
+    // levelek a száron: [magasság, irány°, emelkedés°, hossz, szélesség, szín] – nyeles, középen hajtott, a csúcsuk lehajlik
+    const L = [[0.99, 20, 78, 0.19, 0.12, g1], [0.9, 90, 24, 0.37, 0.2, g2], [0.82, -90, 30, 0.34, 0.2, g1], [0.74, 0, 40, 0.31, 0.19, g2], [0.67, 180, 40, 0.3, 0.19, g1], [0.6, 50, 14, 0.3, 0.18, g1], [0.55, -130, 14, 0.3, 0.18, g2], [0.78, 140, 48, 0.26, 0.17, g2], [0.86, -40, 52, 0.26, 0.16, g1]];
+    for(const [y, yaw, pitch, len, w, c] of L) m.add(leaf(K, len, w, { droop:len * 0.16, wide:0.4 }), { color:c, r:[-pitch - (R() - 0.5) * 6, yaw, 0], t:[0, y, 0] });
     return m;
   }
 

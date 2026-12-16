@@ -84,10 +84,12 @@
   // ================= TÉLI GUMIK =================
   // n (alap 4, 1–6) autógumi toronyban, matt sötét; a legfelső gumiban acél felni, középen tárcsa.
   function tyreStack(K, o){
-    o = o || {}; const P = pal(K, o), m = K.model(), n = Math.max(1, Math.min(6, o.n || 4)), ty = mix(F().INK, 0, 0.45), st = steel(P), h = 0.38;
-    for(let i = 0; i < n; i++) m.add(K.torus(0.5, 0.2, 12, 5), { color:ty, t:[0, 0.19 + i * h, 0] });
-    m.add(shift(up(K, 0.36, 0.36, 0.05, 8), 0, 0.19 + (n - 1) * h - 0.04, 0), { color:st });
-    m.add(shift(up(K, 0.1, 0.1, 0.07, 8), 0, 0.19 + (n - 1) * h + 0.01, 0), { color:dark(P) });
+    o = o || {}; const P = pal(K, o), m = K.model(), n = Math.max(1, Math.min(6, o.n || 4)), ty = mix(P.graphite, F().INK, 0.3), wall = mix(ty, P.stone, 0.22), st = steel(P), h = 0.38, top = 0.19 + (n - 1) * h;
+    for(let i = 0; i < n; i++) m.add(K.torus(0.5, 0.2, 12, 5), { color:ty, r:[0, i * 22.5, 0], t:[0, 0.19 + i * h, 0] });                // semleges gumiszín, rétegenként elfordítva
+    m.add(shift(K.torus(0.4, 0.035, 8, 4), 0, top + 0.158, 0), { color:wall });                                                          // az oldalfal pereme a legfelsőn
+    m.add(shift(up(K, 0.36, 0.36, 0.05, 8), 0, top - 0.04, 0), { color:st });                                                            // felni
+    m.add(shift(up(K, 0.2, 0.26, 0.03, 8), 0, top + 0.01, 0), { color:wall }); m.add(shift(up(K, 0.08, 0.08, 0.04, 8), 0, top + 0.04, 0), { color:dark(P) });   // domború közép + kerékagy
+    m.add([0, 1, 2, 3, 4].flatMap(i => shift(up(K, 0.025, 0.025, 0.02, 5), Math.cos(i * 1.2566) * 0.15, top + 0.04, Math.sin(i * 1.2566) * 0.15)), { color:dark(P) });   // öt kerékcsavar
     return m;
   }
 

@@ -45,6 +45,8 @@
     if(o.hot){ m.add(up(K, 0.22, 0.2, 0.2, 8), { color:P.red, t:[0.18, 1.89, -0.1] }); m.add(up(K, 0.23, 0.23, 0.03, 8), { color:P.graphite, t:[0.18, 2.09, -0.1] });
       for(const [x, y] of [[0.1, 2.2], [0.24, 2.3]]) m.add(FM.shape.up(K, 0.025, 0.045, 0.12, 6), { color:P.cream, t:[x, y, -0.1] }); }
     else m.add(block(K, 0.4, 0.12, 0.26, 0.02), { color:P.orange, t:[0.1, 1.89, -0.1] });
+    m.add(slab(K, W - 0.06, 0.09, 0.03), { color:P.graphite, t:[0, split - gap - 0.02, fz - 0.05] });                                // árnyékvonal a fiók és az ajtó között
+    m.add(slab(K, W - 0.1, 0.1, 0.02), { color:P.graphite, t:[0, 0.06, fz - t + 0.01] }); for(const y of [0.085, 0.125]) m.add(slab(K, W - 0.32, 0.014, 0.024), { color:c, t:[0, y, fz - t + 0.011] });   // lábazati szellőzőrács
     // fagyasztó fiókja elöl, fogantyúval; lábak
     m.add(block(K, W - 0.02, split - 0.2 - gap, t, 0.03), { color:c, t:[0, 0.18, fz - t / 2] });
     m.add(slab(K, W - 0.3, 0.06, 0.06), { color:P.graphite, t:[0, split - 0.2, fz + 0.02] });

@@ -58,16 +58,16 @@
   }
 
   function beachBallRig(K, o){
-    const P = pal(K, o), T = tones(P), R = 0.2, C = [T.terra, T.cream, mix(P.water, P.graphite, 0.3), T.cream, T.orange, T.cream], by = new Map(), lat = [90, 60, 20, -20, -60, -90];
+    const P = pal(K, o), T = tones(P), R = 0.2, blue = mix(P.water, P.graphite, 0.3), C = [T.terra, T.cream, blue, T.cream, T.orange, T.cream, blue, T.cream], by = new Map(), lat = [90, 62, 30, 0, -30, -62, -90], N = C.length, W = 360 / N;   // 8 cikk × 6 sáv = 80 lap; a két sarki sapka krém
     const pt = (la, lo) => { const a = la * Math.PI / 180, b = lo * Math.PI / 180; return [Math.cos(a) * Math.sin(b) * R, Math.sin(a) * R, Math.cos(a) * Math.cos(b) * R]; };
     const out = t => { const [a, b, c] = t, n = [(b[1] - a[1]) * (c[2] - a[2]) - (b[2] - a[2]) * (c[1] - a[1]), (b[2] - a[2]) * (c[0] - a[0]) - (b[0] - a[0]) * (c[2] - a[2]), (b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0])];
       return n[0] * (a[0] + b[0] + c[0]) + n[1] * (a[1] + b[1] + c[1]) + n[2] * (a[2] + b[2] + c[2]) > 0 ? t : [a, c, b]; };   // kifelé néző lapirány
-    for(let k = 0; k < 6; k++){ const l0 = k * 60, l1 = l0 + 60, T6 = [];
-      for(let i = 0; i < 5; i++){ const a = lat[i], b = lat[i + 1];
-        if(i === 0) T6.push(out([pt(90, l0), pt(b, l1), pt(b, l0)])); else if(i === 4) T6.push(out([pt(-90, l0), pt(a, l0), pt(a, l1)]));
+    for(let k = 0; k < N; k++){ const l0 = k * W, l1 = l0 + W, T6 = [], cap = [];
+      for(let i = 0; i < 6; i++){ const a = lat[i], b = lat[i + 1];
+        if(i === 0) cap.push(out([pt(90, l0), pt(b, l1), pt(b, l0)])); else if(i === 5) cap.push(out([pt(-90, l0), pt(a, l0), pt(a, l1)]));
         else T6.push(out([pt(a, l0), pt(a, l1), pt(b, l1)]), out([pt(a, l0), pt(b, l1), pt(b, l0)])); }
-      by.set(k, T6); }
-    const sph = K.model(), cols = new Map(); by.forEach((t, k) => cols.set(C[k], (cols.get(C[k]) || []).concat(t)));
+      by.set(k, T6); by.set('cap' + k, cap); }
+    const sph = K.model(), cols = new Map(); by.forEach((t, k) => { const c = typeof k === 'string' ? T.cream : C[k]; cols.set(c, (cols.get(c) || []).concat(t)); });
     cols.forEach((t, c) => sph.add(t, { color:c }));
     return { body:K.model(), parts:[{ id:'ball', model:sph, pivot:[0, R, 0], kind:'spin', axis:'x', to:1 }] };
   }

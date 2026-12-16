@@ -23,11 +23,11 @@
 
   function wallClock(K){
     const P = pal(K), m = K.model(), dk = dark(P);
-    m.add(disc(K, 0.36, 0.1, 0, 0, 0), { color:dk });                                                 // keret
-    m.add(disc(K, 0.31, 0.02, 0, 0, 0.1), { color:P.cream });                                         // számlap
-    m.add([0, 90, 180, 270].map(a => bake(K, box(K, 0.04, 0.07, 0.01, 0, 0.19, 0.12), { r:[0, 0, a] })).flat(), { color:dk });   // négy jel
-    m.add(hand(K, 0.17, 0.035, 100, 0.125), { color:dk }); m.add(hand(K, 0.26, 0.025, -35, 0.135), { color:dk });   // kis- és nagymutató
-    m.add(disc(K, 0.035, 0.03, 0, 0, 0.14), { color:P.red });
+    m.add(disc(K, 0.36, 0.08, 0, 0, 0), { color:dk }); m.add(disc(K, 0.335, 0.025, 0, 0, 0.08), { color:mix(dk, P.stone, 0.45) });   // tok + lépcsős perem
+    m.add(disc(K, 0.3, 0.018, 0, 0, 0.095), { color:P.cream });                                                                    // számlap
+    m.add(Array.from({ length:12 }, (_, i) => bake(K, i % 3 ? box(K, 0.018, 0.04, 0.008, 0, 0.225, 0.113) : box(K, 0.036, 0.075, 0.008, 0, 0.19, 0.113), { r:[0, 0, i * 30] })).flat(), { color:dk });   // 12 jel: négy nagy, nyolc kicsi
+    m.add(hand(K, 0.15, 0.04, 100, 0.123), { color:dk }); m.add(hand(K, 0.25, 0.024, -35, 0.131), { color:dk });                   // kis- és nagymutató
+    m.add(hand(K, 0.26, 0.01, 160, 0.139).concat(hand(K, 0.07, 0.02, -20, 0.139), disc(K, 0.032, 0.022, 0, 0, 0.143)), { color:P.red });   // piros másodpercmutató ellensúllyal + középkupak
     return m;
   }
 

@@ -36,7 +36,7 @@
   function car(K, o){
     o = o || {}; const P = pal(K, o), S = F(), T = streetTones(K), w = o.w || 3.4, L = o.d || 8.2, h = o.h || 2.6, sedan = o.kind !== 'hatch', u = L / 8.2, hs = h / 2.6, hw = w / 2 - 0.04;
     const body = apart(mix(mix(num(o.color, 0x5D7A96), P.graphite, 0.12), P.stone, 0.1), T.road, 15), m = K.model(), p = pile(K);
-    const C = { glass:mix(P.water, S.INK, 0.72), tire:mix(P.graphite, S.INK, 0.55), rim:mix(P.stone, P.graphite, 0.12), trim:mix(P.graphite, S.INK, 0.35), lamp:P.cream, tail:mix(P.red, S.INK, 0.12) };
+    const C = { glass:mix(P.water, S.INK, 0.8), tire:mix(P.graphite, S.INK, 0.55), rim:mix(P.stone, P.graphite, 0.12), trim:mix(P.graphite, S.INK, 0.35), lamp:P.cream, tail:mix(P.red, S.INK, 0.12), seam:mix(body, S.INK, 0.42) };
     const Z = z => z * u, Y = y => y * hs;
     const ring = (z, y0, y1, k) => [[-1, 0], [1, 0], [-1, 1], [1, 1]].flatMap(([s, top]) => [[s * hw * k, Y(top ? y1 - 0.2 : y0 + 0.12), Z(z)]]).concat([[-hw * k * 0.84, Y(y1), Z(z)], [hw * k * 0.84, Y(y1), Z(z)], [-hw * k, Y(y0), Z(z)], [hw * k, Y(y0), Z(z)]]);
     const rings = [[-4.1, 0.55, 1.16, 0.8], [-3.8, 0.38, 1.5, 0.95], [-3.3, 0.38, 1.77, 1], [3.3, 0.38, 1.72, 1], [3.85, 0.4, 1.44, 0.93], [4.1, 0.5, 1.2, 0.82]];
@@ -50,11 +50,20 @@
       p.box(C.lamp, Math.min(s * 0.62, s * 1.12), Math.max(s * 0.62, s * 1.12), Y(0.9), Y(1.08), Z(4.06), Z(4.13));                                              // fényszóró
       p.box(C.tail, Math.min(s * 0.62, s * 1.12), Math.max(s * 0.62, s * 1.12), Y(0.94), Y(1.12), Z(-4.13), Z(-4.06));                                                             // hátsó lámpa
     }
-    p.box(C.trim, -0.5, 0.5, Y(0.84), Y(1.05), Z(4.07), Z(4.12)); p.box(C.trim, -1.22, 1.22, Y(0.4), Y(0.7), Z(3.84), Z(4.14)); p.box(C.trim, -1.22, 1.22, Y(0.4), Y(0.7), Z(-4.14), Z(-3.84));   // rács, lökhárítók
+    p.box(C.trim, -0.5, 0.5, Y(0.84), Y(1.05), Z(4.07), Z(4.12)); p.box(C.trim, -1.22, 1.22, Y(0.4), Y(0.7), Z(3.84), Z(4.125)); p.box(C.trim, -1.22, 1.22, Y(0.4), Y(0.7), Z(-4.125), Z(-3.84));   // rács, lökhárítók
+    p.box(C.lamp, -0.4, 0.4, Y(0.46), Y(0.64), Z(4.125), Z(4.14)); p.box(C.lamp, -0.4, 0.4, Y(0.46), Y(0.64), Z(-4.14), Z(-4.125));                                                     // rendszámtáblák
+    for(const s of [-1, 1]){ const X = (a, b) => [Math.min(s * a, s * b), Math.max(s * a, s * b)], side = (c, z0, z1, y0, y1) => p.box(c, ...X(hw - 0.01, hw + 0.014), Y(y0), Y(y1), Z(z0), Z(z1));
+      for(const z of [1.78, -0.1, -1.86]) side(C.seam, z - 0.022, z + 0.022, 0.52, 1.56);                                                                                                // ajtóvonalak
+      side(C.trim, -1.9, 1.9, 0.392, 0.5); for(const z of [1.2, -0.72]) side(C.lamp, z, z + 0.34, 1.3, 1.37);                                                                            // küszöb, kilincsek
+      p.box(body, ...X(hw * 0.84, hw + 0.075), Y(1.57), Y(1.8), Z(1.72), Z(1.98)); p.box(C.trim, ...X(hw * 0.86, hw + 0.07), Y(1.6), Y(1.77), Z(1.7), Z(1.72));                         // visszapillantó tükör
+      m.add(hull(K, [[0.795, 1.58], [0.715, 2.1], [0.568, 2.488]].flatMap(([k, y]) => [-0.22, 0.06].flatMap(z => [[s * hw * k, Y(y), Z(z)], [s * hw * (k - 0.06), Y(y), Z(z)]]))), { color:body });   // B oszlop az üvegen
+    }
     const wr = 0.6 * clamp(hs, 0.8, 1.2), cx = hw - 0.15;
     for(const sx of [-1, 1]) for(const sz of [-1, 1]){
       const cyl = (r, wd, c) => p.tris(c, place(K.cylinder(r, r, wd, 8), q => [sx * cx + q[1], wr + 0.02 + q[0], sz * Z(2.6) + q[2]]).map(t => [t[0], t[2], t[1]]));   // a henger Y tengelye az X-re fordítva (tükrözés: a körüljárás megfordul)
-      cyl(wr, 0.42, C.tire); cyl(wr * 0.57, 0.46, C.rim);
+      cyl(wr, 0.42, C.tire); cyl(wr * 0.62, 0.436, C.rim); cyl(wr * 0.47, 0.444, C.trim); cyl(wr * 0.17, 0.46, C.rim);                                                                 // gumi, felni, sötét tárcsa, kerékagy
+      const wx = sx * cx, wy = wr + 0.02, wz = sz * Z(2.6), a = wr * 0.5, b = wr * 0.085;
+      p.box(C.rim, wx - 0.226, wx + 0.226, wy - b, wy + b, wz - a, wz + a); p.box(C.rim, wx - 0.226, wx + 0.226, wy - a, wy + a, wz - b, wz + b);                                       // küllők (kereszt)
     }
     return p.flush(m);
   }
@@ -66,13 +75,15 @@
     const bark = mix(P.trunk, P.stone, 0.12), cy = H - Rc * 0.95, grate = mix(P.graphite, S.INK, 0.2), p = pile(K);
     for(const s of [-1, 1]){ p.box(grate, -0.75, 0.75, 0, 0.1, s * 0.7 - 0.05, s * 0.7 + 0.05); p.box(grate, s * 0.7 - 0.05, s * 0.7 + 0.05, 0, 0.1, -0.65, 0.65); }
     p.flush(m); m.add(up(K, 0.62, 0.62, 0.05, 8), { color:P.soil });
-    m.add(up(K, 0.3 * k + 0.1, 0.62, 0.8, 8), { color:bark }); m.add(up(K, 0.2 * k + 0.12, 0.3 * k + 0.1, cy - 0.7, 8), { color:bark, t:[0, 0.8, 0] });
+    m.add(up(K, 0.4 * k + 0.1, 0.62, 0.8, 8), { color:bark }); m.add(up(K, 0.26 * k + 0.12, 0.4 * k + 0.1, cy - 0.7, 8), { color:bark, t:[0, 0.8, 0] });
     const dir = [[0.55, -0.2], [-0.5, 0.22], [0.12, 0.55], [-0.15, -0.5]], reach = Rc * (winter ? 0.7 : 0.45);
     const br = (a, b, r) => { const t = K.model(); rod(t, K, a, b, r, 6, 0xFFFFFF); return [...t.groups().values()].flat(); };
-    m.add(dir.flatMap(([x, z], i) => br([0, H * 0.45, 0], [x * reach, cy + Rc * (winter ? 0.5 : 0.1), z * reach], 0.2 * k + 0.05)).concat(winter ? dir.flatMap(([x, z]) => [-1, 1].flatMap(e => [br([x * reach, cy + Rc * 0.5, z * reach], [x * reach * 1.5 - e * z * Rc * 0.5, cy + Rc * 0.95, z * reach * 1.5 + e * x * Rc * 0.5], 0.1), br([x * reach * 1.25 - e * z * Rc * 0.25, cy + Rc * 0.72, z * reach * 1.25 + e * x * Rc * 0.25], [x * reach * 2 - e * z * Rc * 0.75, cy + Rc * 1.25, z * reach * 2 + e * x * Rc * 0.75], 0.05)].flat())) : []), { color:bark });
+    m.add(dir.flatMap(([x, z], i) => br([0, H * 0.45, 0], [x * reach, cy + Rc * (winter ? 0.5 : 0.1), z * reach], 0.26 * k + 0.05)).concat(winter ? dir.flatMap(([x, z]) => [-1, 1].flatMap(e => [br([x * reach, cy + Rc * 0.5, z * reach], [x * reach * 1.5 - e * z * Rc * 0.5, cy + Rc * 0.95, z * reach * 1.5 + e * x * Rc * 0.5], 0.1), br([x * reach * 1.25 - e * z * Rc * 0.25, cy + Rc * 0.72, z * reach * 1.25 + e * x * Rc * 0.25], [x * reach * 2 - e * z * Rc * 0.75, cy + Rc * 1.25, z * reach * 2 + e * x * Rc * 0.75], 0.05)].flat())) : []), { color:bark });
     if(!winter){
       const tone = spring ? [mix(P.leaf, P.forest, 0.35), mix(P.cream, P.red, 0.36), mix(P.cream, P.red, 0.14)] : [P.forest, season === 'osz' ? P.forest : mix(P.leaf, P.forest, 0.25), P.leaf];
       CROWN.forEach(([r, x, y, z], i) => mass(m, K, r * Rc, tone[y > 0.4 ? 2 : i % 3 === 1 ? 1 : 0], x * Rc, cy + y * Rc, z * Rc, 0.85, R));
+      CROWN.forEach(([r, x, y, z]) => { if(y > 0.4) return; const q = r * Rc, d = Math.hypot(x, z) || 1;                           // világos csomók a sötét oldaltömbök vállán (a tömb befoglaló méretén belül)
+        m.add(bake(K, FM.shape.ico(K, q * 0.45, 0), { r:[R() * 172, R() * 172, R() * 172] }), { color:tone[2], s:[1, 0.85, 1], t:[x * Rc + x / d * q * 0.45, cy + y * Rc + q * 0.85 * 0.55, z * Rc + z / d * q * 0.45] }); });
     }
     return m;
   }

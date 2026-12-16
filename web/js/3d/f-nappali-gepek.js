@@ -25,12 +25,16 @@
   // ================= TV =================
   // lapos TV (1,9 × 0,5 × 1,3) két lábbal: sötét keret, a képernyő (kikapcsolva szinte fekete; bekapcsolva halvány ég és egy zöld domb), alul a készenléti fénypont. Az eleje +Z; a talp y = 0, a panel y 0,2 … 1,3.
   function tv(K, o){
-    o = o || {}; const P = pal(K, o), m = K.model(), on = !!o.on, W = 1.9, H = 1.1, y0 = 0.2, c = mix(P.graphite, F().INK, 0.45);
-    m.add(block(K, W, H, 0.1, 0.03), { color:c, t:[0, y0, -0.02] });
-    m.add(slab(K, W - 0.14, H - 0.14, 0.02), { color:on ? mix(P.water, P.cream, 0.55) : mix(c, F().INK, 0.6), t:[0, y0 + 0.07, 0.04] });
-    if(on) m.add(slab(K, W - 0.14, 0.3, 0.01), { color:mix(P.leaf, P.cream, 0.2), t:[0, y0 + 0.07, 0.05] });
-    m.add([-1, 1].flatMap(s => shift(slab(K, 0.1, y0 + 0.02, 0.3), s * 0.62, 0, -0.02)), { color:c });
-    m.add(slab(K, 0.12, 0.05, 0.04), { color:o.standby && !on ? P.red : c, t:[0.78, y0 + 0.008, 0.05] });
+    o = o || {}; const P = pal(K, o), m = K.model(), on = !!o.on, W = 1.9, H = 1.1, y0 = 0.2, c = mix(P.graphite, F().INK, 0.3), back = mix(P.graphite, F().INK, 0.55), scr = on ? mix(P.water, P.cream, 0.55) : mix(P.graphite, F().INK, 0.8);
+    m.add(block(K, W, H, 0.07, 0.02), { color:c, t:[0, y0, 0] });                                                    // keskeny káva
+    m.add(slab(K, W - 0.08, H - 0.14, 0.012), { color:scr, t:[0, y0 + 0.1, 0.036] });                                // képernyő: fönt és oldalt vékony káva, alul áll
+    if(on) m.add(slab(K, W - 0.08, 0.3, 0.01), { color:mix(P.leaf, P.cream, 0.2), t:[0, y0 + 0.1, 0.045] });
+    else m.add([[[-0.9, 1.24, 0.046], [-0.9, 0.84, 0.046], [-0.4, 1.24, 0.046]]], { color:mix(scr, P.stone, 0.16) });   // fényfolt a kikapcsolt üvegen
+    m.add(block(K, 1.1, 0.62, 0.09, 0.03), { color:back, t:[0, y0 + 0.2, -0.075] });                                 // a hátlap domborulata
+    m.add(slab(K, 0.22, y0 + 0.06, 0.07), { color:back, t:[0, 0.03, -0.07] });                                       // nyak
+    m.add(block(K, 0.86, 0.035, 0.3, 0.012), { color:c, t:[0, 0, -0.02] });                                          // talp
+    m.add(slab(K, 0.14, 0.016, 0.008), { color:mix(c, P.stone, 0.45), t:[0, y0 + 0.042, 0.036] });                   // márkajel
+    m.add(slab(K, 0.08, 0.035, 0.01), { color:o.standby && !on ? P.red : back, t:[0.82, y0 + 0.033, 0.036] });       // készenléti lámpa
     return m;
   }
 

@@ -94,8 +94,8 @@
   }
   // virág: szár és egy kis fej. opts.color = színszerep ('blossom', 'honey', 'red', 'orange') vagy szám
   function flower(K, o){
-    const P = pal(K, o), m = K.model();
-    m.add(up(K, 0.015, 0.015, 0.3, 6), { color:P.leaf }); m.add(shift(ico(K, 0.085, 0), 0, 0.33, 0), { color:color(P, o && o.color, 'blossom') });
+    const P = pal(K, o), m = K.model(), c = color(P, o && o.color, 'blossom'), lf = s => [[[0, 0.08, 0], [s * 0.035, 0.11, 0.022], [s * 0.066, 0.19, 0]], [[0, 0.08, 0], [s * 0.066, 0.19, 0], [s * 0.035, 0.11, -0.022]]];
+    m.add(up(K, 0.012, 0.014, 0.31, 4), { color:P.leaf }); m.add([lf(1), lf(-1)].flat().flatMap(t => [t, [t[0], t[2], t[1]]]), { color:P.leaf }); m.add(up(K, 0.07, 0.022, 0.07, 6), { color:c, t:[0, 0.3, 0] }); m.add(shift(ico(K, 0.036, 0), 0, 0.37, 0), { color:c === P.honey ? P.trunk : P.honey });   // szár, két levél (mindkét oldaluk látszik), sziromkehely, közép
     return m;
   }
   // gomba: szár és hétoldalú kalap

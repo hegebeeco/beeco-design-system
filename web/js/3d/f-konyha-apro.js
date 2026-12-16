@@ -19,13 +19,16 @@
   // ================= FŰSZERNÖVÉNY CSERÉPBEN =================
   // opts.kind: 'basil' (alapból; három lombtömb, zsálya tónus) · 'rosemary' (három ferde, fás szár és két kisebb zsályás bokor).
   function herbPot(K, o){
-    o = o || {}; const P = pal(K, o), m = K.model(), sage = mix(P.leaf, P.cream, 0.3), sageLt = mix(P.leaf, P.cream, 0.55);
-    m.add(up(K, 0.12, 0.09, 0.15, 8), { color:mix(P.orange, P.cream, 0.55) });                                                          // cserép
+    o = o || {}; const P = pal(K, o), m = K.model(), sage = mix(P.leaf, P.cream, 0.3), sageLt = mix(P.leaf, P.cream, 0.55), leaf = FM.shape.leaf;
+    FM.shape.plantPot(m, K, { r:0.12, h:0.15, color:mix(P.orange, P.cream, 0.55), soil:P.soil });                                       // peremes cserép alátéttel, földdel
     if(o.kind === 'rosemary'){
       m.add([[-0.05, 8, -14], [0.04, -6, 10], [0, 0, 0]].flatMap(([x, rx, rz], i) => shift(up(K, 0.012, 0.025, 0.2 + i * 0.03, 6), 0, 0, 0).map(t => t.map(p => rot(p, rx, rz, x)))), { color:wood(P), t:[0, 0.15, 0] });
       m.add([[-0.06, 0.28, 0.0, 0.05], [0.05, 0.31, 0.02, 0.05], [0, 0.35, -0.01, 0.045]].flatMap(([x, y, z, r]) => shift(ico(K, r, 0), x, y - 0.15, z)), { color:sage, t:[0, 0.15, 0] });
-    } else
-      m.add([[-0.06, 0.04, 0.02, 0.075], [0.06, 0.03, -0.02, 0.07], [0, 0.1, 0.0, 0.08]].flatMap(([x, y, z, r]) => shift(ico(K, r, 0).map(t => t.map(p => [p[0], p[1] * 0.85, p[2]])), x, y, z)), { color:sageLt, t:[0, 0.17, 0] });
+    } else {                                                                                                                             // bazsalikom: három levélörv a száron, fölfelé egyre kisebb és meredekebb
+      m.add(up(K, 0.01, 0.013, 0.098, 4), { color:sage, t:[0, 0.152, 0] });
+      for(const [y, n, L, W, pitch, a0, c] of [[0.165, 4, 0.105, 0.075, 22, 0, sage], [0.205, 4, 0.095, 0.07, 42, 45, sageLt], [0.245, 2, 0.08, 0.06, 66, 20, sageLt]])
+        for(let i = 0; i < n; i++) m.add(leaf(K, L, W, { droop:L * 0.12 }), { color:c, r:[-pitch, a0 + i * 360 / n, 0], t:[0, y, 0] });
+    }
     return m;
   }
   const rot = (p, rx, rz, x) => { const a = rz * Math.PI / 180, b = rx * Math.PI / 180; let [px, py, pz] = p; [px, py] = [px * Math.cos(a) - py * Math.sin(a), px * Math.sin(a) + py * Math.cos(a)]; [py, pz] = [py * Math.cos(b) - pz * Math.sin(b), py * Math.sin(b) + pz * Math.cos(b)]; return [px + x, py, pz]; };

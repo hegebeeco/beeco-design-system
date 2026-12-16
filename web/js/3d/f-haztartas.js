@@ -22,13 +22,20 @@
   // ================= TAKARÍTÁS, VASALÁS, HAJ =================
   // szánkós porszívó: test két nagy kerékkel, gégecső, szívócső, szívófej
   function vacuum(K, o){
-    const P = pal(K, o), c = color(P, o && o.color, 'honey'), m = K.model();
-    m.add(block(K, 0.6, 0.44, 0.9, 0.12), { color:c, t:[0, 0.06, 0] }); m.add(block(K, 0.4, 0.1, 0.46, 0.04), { color:dark(c), t:[0, 0.47, -0.12] });
-    for(const x of [-0.32, 0.32]) m.add(K.cylinder(0.2, 0.2, 0.08, 8), { color:P.graphite, r:[0, 0, 90], t:[x, 0.2, -0.2] });
-    m.add(K.cylinder(0.06, 0.06, 0.08, 6), { color:P.graphite, r:[0, 0, 90], t:[0, 0.06, 0.3] });
-    chain(m, K, [[0, 0.32, 0.42], [0, 0.7, 0.72], [0, 1.25, 0.9], [0, 1.6, 1.02]], 0.055, P.graphite);
-    rod(m, K, [0, 1.6, 1.02], [0, 0.07, 1.86], 0.035, 6, grey(P, 0.3));
-    m.add(block(K, 0.56, 0.08, 0.2, 0.02), { color:P.graphite, t:[0, 0, 1.9] });
+    const P = pal(K, o), c = color(P, o && o.color, 'honey'), m = K.model(), g = P.graphite, tube = grey(P, 0.3);
+    m.add(block(K, 0.6, 0.44, 0.9, 0.12), { color:c, t:[0, 0.06, 0] }); m.add(block(K, 0.4, 0.1, 0.46, 0.04), { color:dark(c), t:[0, 0.47, -0.12] });   // test + fedél
+    m.add(block(K, 0.62, 0.1, 0.3, 0.03), { color:g, t:[0, 0.12, 0.31] });                                                                             // ütközősáv elöl
+    chain(m, K, [[0, 0.55, -0.32], [0, 0.67, -0.22], [0, 0.67, 0.0], [0, 0.55, 0.08]], 0.028, g);                                                      // hordfül
+    for(let i = 0; i < 3; i++) m.add(K.box(0.2, 0.012, 0.028), { color:g, t:[-0.07, 0.574, -0.31 + i * 0.06] });                                       // kifúvórács
+    m.add(up(K, 0.045, 0.045, 0.025, 6), { color:P.red, t:[0.12, 0.57, 0.02] });                                                                       // bekapcsológomb
+    for(const x of [-0.32, 0.32]){ m.add(K.cylinder(0.2, 0.2, 0.08, 8), { color:g, r:[0, 0, 90], t:[x, 0.2, -0.2] }); m.add(K.cylinder(0.09, 0.09, 0.084, 6), { color:tube, r:[0, 0, 90], t:[x, 0.2, -0.2] }); }   // kerék + dísztárcsa
+    m.add(K.cylinder(0.06, 0.06, 0.08, 6), { color:g, r:[0, 0, 90], t:[0, 0.06, 0.3] });
+    rod(m, K, [0, 0.3, 0.4], [0, 0.4, 0.48], 0.075, 6, tube);                                                                                          // tömlőcsatlakozó
+    chain(m, K, [[0, 0.32, 0.42], [0, 0.7, 0.72], [0, 1.25, 0.9], [0, 1.6, 1.02]], 0.055, g);                                                          // gégecső
+    rod(m, K, [0, 1.58, 1.02], [0, 1.4, 1.14], 0.05, 6, dark(c)); rod(m, K, [0, 1.4, 1.14], [0, 0.8, 1.46], 0.042, 6, tube); rod(m, K, [0, 0.8, 1.46], [0, 0.07, 1.86], 0.032, 6, tube);   // markolat + kétrészes szívócső
+    rod(m, K, [0, 0.84, 1.44], [0, 0.76, 1.48], 0.05, 6, g);                                                                                           // a toldás gyűrűje
+    m.add(block(K, 0.56, 0.08, 0.2, 0.02), { color:g, t:[0, 0, 1.9] }); m.add(block(K, 0.14, 0.1, 0.14, 0.02), { color:tube, t:[0, 0.02, 1.84] });   // szívófej + csukló
+    m.add(K.box(0.5, 0.02, 0.012), { color:tube, t:[0, 0.05, 2.0] });                                                                                 // a szívófej első csíkja
     return m;
   }
   // robotporszívó: lapos korong ütközőperemmel és lézeres toronnyal; on → zöld jelzőfény

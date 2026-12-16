@@ -55,7 +55,8 @@
     o = o || {}; const P = pal(K, o), n = o.count || 5, sp = o.spread || 0.35, m = K.model(), pts = tuftsPos(n, sp * 2.1, sp * 2.1), hs = i => 0.38 + (i * 3 % 4) * 0.07;
     m.add(rods(K, pts.map(([x, z], i) => [[x * 0.6, 0.02, z * 0.6], [x, hs(i), z], 0.014]), 4), { color:P.leaf });
     m.add(pack(K, t => pts.slice(0, 3).forEach(([x, z], i) => t.add(up(K, 0, 0.05, 0.3 + i * 0.05, 4), { color:0xFFFFFF, r:[(i - 1) * 18, i * 120, 0], t:[x * 0.5, 0, z * 0.5] }))), { color:P.forest });
-    [P.cream, P.red, violet(P), pink(P)].forEach((c, j) => { const l = pts.map(([x, z], i) => [x, hs(i) + 0.05, z]).filter((_, i) => i % 4 === j); if(l.length) m.add(balls(K, l, 0.075), { color:c }); });
+    [P.cream, P.red, violet(P), pink(P)].forEach((c, j) => { const l = pts.map(([x, z], i) => [x, hs(i), z]).filter((_, i) => i % 4 === j); if(l.length) m.add(l.flatMap(([x, y, z]) => shift(up(K, 0.064, 0.02, 0.06, 5), x, y, z)), { color:c }); });   // sziromkelyhek
+    m.add(pts.flatMap(([x, z], i) => shift(up(K, 0.026, 0.026, 0.022, 4), x, hs(i) + 0.052, z)), { color:P.honey });                                                              // a virágok közepe
     return m;
   }
 

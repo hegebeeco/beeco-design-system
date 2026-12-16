@@ -186,5 +186,5 @@ F_STYLE.withSeason('osz')                                  // készlet őszi lom
 
 **Új F tárgy:** builder a `3d/f-modellek.js`-be (`function nev(K, o)`), a színek a `pal(K, o)` szerepeiből; a katalógusban
 `style:'F'` (jelenetnél `scene:true`). Ha a fájl betelt (≤ 200 sor), új fájl bővítse az `F_MODELS`-t, mint a `3d/f-haztartas.js`
-(a közös segédek: `F_MODELS.shape`; a `f-modellek.js` után töltsd be). Kapcsolható tárgynál `opts.on` mutassa az állapotot a tárgyon. **Nyitott:** a mozgás szabálya az irányelvekben eldőlt (2026-12-07: pattan/billen/ugrik jelentéssel, rugós állapotváltás, a növény kinő, a tárgy lehuppan, csak a főszereplő lélegzik), de a készletben még nincs kódja; Ági jóváhagyása; mérés valódi telefonon.
+(a közös segédek: `F_MODELS.shape`; a `f-modellek.js` után töltsd be). Ismétlődő részek (küllős kerék, peremes cserép alátéttel, hajtott levél): `3d/f-parts.js` → `F_MODELS.shape.spokeWheel / plantPot / leaf`; rögtön a `f-modellek.js` után töltsd be, és hívás közben érd el (`FM.shape.leaf`), ne betöltéskor. Kapcsolható tárgynál `opts.on` mutassa az állapotot a tárgyon. **Nyitott:** a mozgás szabálya az irányelvekben eldőlt (2026-12-07: pattan/billen/ugrik jelentéssel, rugós állapotváltás, a növény kinő, a tárgy lehuppan, csak a főszereplő lélegzik), de a készletben még nincs kódja; Ági jóváhagyása; mérés valódi telefonon.
 

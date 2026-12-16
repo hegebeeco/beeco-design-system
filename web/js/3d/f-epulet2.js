@@ -29,7 +29,11 @@
     for(const x of xs) p.box(wood, x - 0.12, x + 0.12, h - 0.55, h - 0.25, -d / 2 + 0.1, d / 2 - 0.1);
     for(const z of zs) p.box(wood, -w / 2 - 0.1, w / 2 + 0.1, h - 0.25, h - 0.09, z - 0.09, z + 0.09);
     for(const s of [-1, 1]) p.box(wood, -w / 2 - 0.25, w / 2 + 0.25, h - 0.3, h + 0.04, s * (d / 2 + 0.03) - 0.06, s * (d / 2 + 0.03) + 0.06);
-    m.add(K.box(w + 0.5, 0.12, d + 0.3), { color:sheet, t:[0, h - 0.03, 0] });
+    for(const x of xs) zs.forEach((z, i) => { for(const s of [-1, 1]) if(!(s < 0 && i === 0) && !(s > 0 && i === n - 1)) m.add(K.box(0.1, 0.1, 0.95), { color:wood, r:[-s * 45, 0, 0], t:[x, h - 0.9, z + s * 0.34] }); });   // könyökfák az oszlop és a szelemen között
+    m.add(K.box(w + 0.37, 0.09, d + 0.3), { color:sheet, t:[0.055, h - 0.045, 0] });                                             // tetőlemez; a −X szélén az ereszcsatorna fut
+    const nr = Math.max(4, Math.round(d / 0.75)), ridge = mix(sheet, P.cream, 0.22);
+    for(let i = 0; i < nr; i++){ const z = -d / 2 - 0.15 + (d + 0.3) * (i + 0.5) / nr; p.box(ridge, -w / 2 - 0.13, w / 2 + 0.24, h, h + 0.035, z - 0.07, z + 0.07); }   // a trapézlemez bordái
+    p.box(post, -w / 2 - 0.245, -w / 2 - 0.13, h - 0.16, h - 0.04, -d / 2 + 0.03, d / 2 - 0.03); p.box(post, -w / 2 - 0.24, -w / 2 - 0.14, 0, h - 0.16, zs[n - 1] - 0.05, zs[n - 1] + 0.05);   // ereszcsatorna + lefolyócső
     return p.flush(m);
   }
 

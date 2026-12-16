@@ -24,17 +24,26 @@
   // kerékpár oldalnézetben (X mentén): sötét gumi, világos felnitárcsa, színes váz (cső-rudak), kormány, nyereg, lánctányér. flat: a hátsó gumi lapított és szélesebb, a felni leér (a kerék „félig lefújt”)
   function bike(K, o){
     o = o || {}; const P = pal(K, o), T = tones(P), m = K.model(), fr = color(P, o.color, null) || mix(P.water, P.graphite, 0.55), tyre = mix(P.graphite, F().INK, 0.3), rim = lightConcrete(P, 0.6), ry = o.flat ? 0.31 : 0.35;
-    const wheel = (x, y, flat) => {
-      m.add(K.torus(0.3, 0.05, 8, 5), { color:tyre, r:[90, 0, 0], s:flat ? [1.18, 1.4, 0.78] : [1, 1, 1], t:[x, y, 0] });
-      m.add(K.cylinder(flat ? 0.19 : 0.27, flat ? 0.19 : 0.27, 0.03, 8), { color:rim, r:[90, 0, 0], t:[x, y - (flat ? 0.04 : 0), 0] });
-    };
+    const wheel = (x, y, flat) => FM.shape.spokeWheel(m, K, [x, y, 0], { r:0.35, tube:0.05, tyre, rim:flat ? null : rim, spoke:rim, hub:T.metal, s:flat ? [1.18, 1.4, 0.78] : null, spokeR:flat ? 0.2 : 0.25, th:0.016, w:0.1 });
     wheel(-0.55, ry, o.flat); wheel(0.55, 0.35, false);
     const bb = [-0.08, 0.3, 0], seat = [-0.3, 0.82, 0], head = [0.4, 0.82, 0], rear = [-0.55, ry, 0], front = [0.55, 0.35, 0];
-    rod(m, K, bb, seat, 0.03, 6, fr); rod(m, K, seat, head, 0.03, 6, fr); rod(m, K, bb, [0.42, 0.7, 0], 0.03, 6, fr);
-    rod(m, K, bb, rear, 0.025, 6, fr); rod(m, K, seat, rear, 0.025, 6, fr); rod(m, K, [0.42, 0.74, 0], front, 0.028, 6, fr);
-    rod(m, K, head, [0.37, 1.0, 0], 0.03, 6, tyre); rod(m, K, [0.37, 1.0, -0.2], [0.37, 1.0, 0.2], 0.03, 6, tyre);
-    rod(m, K, seat, [-0.32, 0.92, 0], 0.03, 6, tyre); m.add(K.chamferBox(0.26, 0.06, 0.12, 0.015), { color:tyre, t:[-0.32, 0.96, 0] });
-    m.add(K.cylinder(0.1, 0.1, 0.03, 8), { color:T.metal, r:[90, 0, 0], t:[bb[0], bb[1], 0.06] });
+    rod(m, K, bb, seat, 0.03, 6, fr); rod(m, K, seat, head, 0.03, 6, fr); rod(m, K, bb, [0.42, 0.7, 0], 0.03, 6, fr); rod(m, K, [0.435, 0.64, 0], [0.39, 0.9, 0], 0.036, 6, fr);   // váz + fejcső
+    for(const z of [-0.055, 0.055]){                                                                                                    // a kereket két oldalról fogó villák
+      rod(m, K, [bb[0], bb[1], z * 0.6], [rear[0], rear[1], z], 0.018, 5, fr); rod(m, K, [seat[0], seat[1] - 0.04, z * 0.5], [rear[0], rear[1], z], 0.016, 5, fr);
+      rod(m, K, [0.43, 0.68, z], [front[0], front[1], z], 0.02, 5, fr);
+    }
+    for(const [cx, cy, a0] of [[-0.55, ry, 45], [0.55, 0.35, 55]]) for(let i = 0; i < 3; i++){                                           // sárvédők (három lapból hajló ív)
+      const d = a0 + i * 40, a = d * Math.PI / 180; m.add(K.box(0.27, 0.014, 0.068), { color:fr, r:[0, 0, d + 90], t:[cx + Math.cos(a) * 0.385, cy + Math.sin(a) * 0.385, 0] });
+    }
+    rod(m, K, head, [0.37, 1.0, 0], 0.03, 6, tyre); rod(m, K, [0.37, 1.0, -0.14], [0.37, 1.0, 0.14], 0.02, 6, T.metal);                 // kormányszár, kormány
+    for(const s of [-1, 1]) rod(m, K, [0.37, 1.0, s * 0.12], [0.37, 1.0, s * 0.2], 0.03, 6, tyre);                                       // markolatok
+    rod(m, K, seat, [-0.32, 0.92, 0], 0.025, 6, T.metal);
+    m.add(K.hull([[-0.45, 0.93, -0.075], [-0.45, 0.93, 0.075], [-0.45, 0.985, -0.06], [-0.45, 0.985, 0.06], [-0.18, 0.95, -0.02], [-0.18, 0.95, 0.02], [-0.18, 0.985, -0.015], [-0.18, 0.985, 0.015]]), { color:tyre });   // nyereg: hátul széles, elöl keskeny
+    m.add(K.cylinder(0.1, 0.1, 0.02, 8), { color:T.metal, r:[90, 0, 0], t:[bb[0], bb[1], 0.065] });                                      // lánckerék
+    for(const s of [-1, 1]){ const e = [bb[0] + s * 0.09, bb[1] - s * 0.13, s * 0.085];                                                  // hajtókar + pedál
+      rod(m, K, [bb[0], bb[1], s * 0.085], e, 0.014, 5, T.metal); m.add(K.box(0.11, 0.026, 0.085), { color:tyre, t:[e[0], e[1], s * 0.14] }); }
+    for(const dy of [0.085, -0.085]) rod(m, K, [bb[0], bb[1] + dy, 0.065], [rear[0], rear[1] + dy * 0.4, 0.065], 0.008, 4, tyre);       // lánc
+    m.add(K.box(0.05, 0.06, 0.07), { color:P.cream, t:[0.47, 0.86, 0] });                                                                // első lámpa
     return m;
   }
 

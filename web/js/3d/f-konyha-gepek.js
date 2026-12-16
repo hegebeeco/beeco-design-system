@@ -23,9 +23,11 @@
   // Elemszám: 5 (test, 2 fül, fedő, gomb) + 1 (leves, fedő nélkül) + 2 (gőz).
   function pot(K, o){
     o = o || {}; const P = pal(K, o), c = color(P, o.color, null) || steel(P, 0.3), m = K.model(), lid = o.lid !== false, R = 0.25, H = 0.3;
-    m.add(K.lathe([[0, 0], [R - 0.02, 0], [R, 0.03], [R, H], [R - 0.03, H], [R - 0.03, 0.06], [0, 0.06]], 8), { color:c });
-    for(const x of [-1, 1]) m.add(block(K, 0.14, 0.04, 0.07, 0.01), { color:P.graphite, t:[x * (R + 0.06), 0.22, 0] });
-    if(lid){ m.add(up(K, 0.12, R + 0.01, 0.08, 8), { color:F().mix(c, P.cream, 0.25), t:[0, H, 0] }); m.add(up(K, 0.03, 0.045, 0.05, 6), { color:P.graphite, t:[0, H + 0.08, 0] }); }
+    m.add(K.lathe([[0, 0], [R - 0.035, 0], [R - 0.008, 0.035], [R - 0.008, H - 0.03], [R + 0.01, H - 0.03], [R + 0.01, H], [R - 0.03, H], [R - 0.03, 0.06], [0, 0.06]], 8), { color:c });   // letört alj, kihajló perem
+    for(const x of [-1, 1]){ for(const z of [-0.065, 0.065]) m.add(K.box(0.1, 0.026, 0.03), { color:P.graphite, t:[x * (R + 0.045), 0.225, z] });                 // hurkos fül: két szár + fogó
+      m.add(K.box(0.032, 0.034, 0.16), { color:P.graphite, t:[x * (R + 0.104), 0.225, 0] }); }
+    if(lid){ const lc = F().mix(c, P.cream, 0.25); m.add(up(K, R + 0.005, R + 0.005, 0.016, 8), { color:lc, t:[0, H, 0] }); m.add(up(K, 0.1, R - 0.035, 0.05, 8), { color:lc, t:[0, H + 0.016, 0] });   // lépcsős fedő: perem + kupola
+      m.add(up(K, 0.02, 0.026, 0.03, 6), { color:P.graphite, t:[0, H + 0.066, 0] }); m.add(up(K, 0.042, 0.048, 0.024, 6), { color:P.graphite, t:[0, H + 0.096, 0] }); }                       // gomb: nyak + korong
     else m.add(up(K, R - 0.035, R - 0.035, 0.015, 8), { color:F().mix(P.orange, P.cream, 0.4), t:[0, 0.22, 0] });
     if(o.hot) [[0.04, 0.52], [-0.04, 0.68]].forEach(([x, y]) => m.add(ico(K, 0.07, 0), { color:P.cream, t:[x, y - (lid ? 0 : 0.08), 0] }));
     return m;
@@ -47,8 +49,8 @@
   // bögre: hengeres test, belül ital, oldalt füle. opts.color: a bögre színe (alapból piros, tört krémmel). Elemszám: 3 (test, ital, fül).
   function mug(K, o){
     o = o || {}; const P = pal(K, o), c = color(P, o.color, null) || F().mix(P.red, P.cream, 0.35), m = K.model();
-    m.add(K.lathe([[0, 0], [0.065, 0], [0.075, 0.015], [0.075, 0.15], [0.06, 0.15], [0.06, 0.03], [0, 0.03]], 8), { color:c }); m.add(up(K, 0.058, 0.058, 0.01, 8), { color:P.trunk, t:[0, 0.115, 0] });
-    m.add(block(K, 0.06, 0.1, 0.03, 0.008), { color:c, t:[0.1, 0.03, 0] });
+    m.add(K.lathe([[0, 0], [0.058, 0], [0.066, 0.012], [0.075, 0.15], [0.065, 0.15], [0.057, 0.025], [0, 0.025]], 8), { color:c }); m.add(up(K, 0.062, 0.06, 0.01, 8), { color:P.trunk, t:[0, 0.118, 0] });   // felfelé táguló, vékony falú test + ital
+    for(const y of [0.045, 0.115]) m.add(K.box(0.06, 0.02, 0.026), { color:c, t:[0.095, y, 0] }); m.add(K.box(0.02, 0.09, 0.026), { color:c, t:[0.12, 0.08, 0] });                                   // nyitott, C alakú fül
     return m;
   }
 
@@ -58,10 +60,15 @@
   function hood(K, o){
     o = o || {}; const P = pal(K, o), c = color(P, o.color, null) || steel(P, 0.2), m = K.model(), W = 1.0, D = 0.6, z0 = -D / 2 + 0.18;
     const P8 = [[-W / 2, 0.02, -D / 2], [W / 2, 0.02, -D / 2], [-W / 2, 0.02, D / 2], [W / 2, 0.02, D / 2], [-0.22, 0.35, z0 - 0.18], [0.22, 0.35, z0 - 0.18], [-0.22, 0.35, z0 + 0.18], [0.22, 0.35, z0 + 0.18]];
-    m.add(K.hull(P8), { color:c }); m.add(block(K, 0.44, 0.5, 0.36, 0.02), { color:F().mix(c, P.cream, 0.2), t:[0, 0.35, z0] });
+    const lite = F().mix(c, P.cream, 0.2);
+    m.add(K.hull(P8.map(p => [p[0] * (p[1] < 0.1 ? 0.97 : 1), p[1] < 0.1 ? 0.09 : p[1], p[1] < 0.1 ? p[2] * 0.95 : p[2]])), { color:c }); m.add(block(K, W, 0.09, D - 0.026, 0.012), { color:lite, t:[0, 0.02, -0.008] });   // ernyő + alsó peremkeret
+    m.add(block(K, 0.44, 0.5, 0.36, 0.02), { color:lite, t:[0, 0.35, z0] }); m.add(slab(K, 0.46, 0.035, 0.362), { color:c, t:[0, 0.6, z0 + 0.007] });                                     // kémény + toldás-gyűrű
     m.add(slab(K, W - 0.1, 0.02, D - 0.1), { color:P.graphite, t:[0, 0, 0] });
+    for(const z of [-0.2, -0.13, -0.06]) m.add(slab(K, W - 0.26, 0.012, 0.035), { color:steel(P, 0.5), t:[0, -0.006, z] });                                                       // szűrőrács lamellái
     for(const x of [-0.3, 0.3]) m.add(slab(K, 0.18, 0.03, 0.1), { color:o.on ? warm(P) : steel(P, 0.5), t:[x, -0.01, 0.1] });
-    m.add(slab(K, 0.3, 0.025, 0.02), { color:P.graphite, t:[0, 0.07, D / 2 - 0.02] });
+    m.add(slab(K, 0.4, 0.05, 0.012), { color:P.graphite, t:[0, 0.04, D / 2 - 0.016] });                                                                                          // kapcsolósáv
+    for(const x of [-0.13, -0.05, 0.03]) m.add(slab(K, 0.045, 0.026, 0.012), { color:lite, t:[x, 0.052, D / 2 - 0.012] });                                                        // három gomb
+    m.add(slab(K, 0.03, 0.026, 0.012), { color:o.on ? warm(P) : steel(P, 0.5), t:[0.14, 0.052, D / 2 - 0.012] });                                                                // jelzőlámpa
     return m;
   }
 

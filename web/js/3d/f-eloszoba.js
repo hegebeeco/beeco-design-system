@@ -43,7 +43,7 @@
   }
   function shoeCabinetRig(K, o){
     o = o || {}; const P = pal(K, o), T = T0(P), W = o.w || 1.0, D = 0.5, body = K.model(), flap = K.model(), pv = [0, 0.12, D / 2], b = put(body), f = put(flap, pv), tilt = -12;
-    b(box(K, W - 0.1, 0.12, D - 0.1, 0, 0, 0), T.woodDark);                                                           // talp
+    b([-1, 1].flatMap(s => [-1, 1].map(q => box(K, 0.07, 0.09, 0.07, s * (W / 2 - 0.075), 0, q * (D / 2 - 0.075)))).flat().concat(box(K, W - 0.1, 0.03, D - 0.1, 0, 0.09, 0)), T.woodDark);   // négy láb + fenéklap
     b([-1, 1].map(s => box(K, 0.05, 0.72, D, s * (W / 2 - 0.025), 0.12, 0)).flat(), T.wood);                          // két oldal
     b(box(K, W, 0.06, D + 0.02, 0, 0.84, 0.01), T.inset); b(box(K, W - 0.1, 0.72, 0.03, 0, 0.12, -D / 2 + 0.03), T.woodDark);   // lap, hátlap
     b([0.3, 0.58].map(y => bake(K, K.box(W - 0.1, 0.03, D - 0.1), { r:[tilt, 0, 0], t:[0, y, 0] })).flat(), T.wood);   // két ferde polc
@@ -51,7 +51,9 @@
     [0.3, 0.58].forEach((y, r) => [-1, 0, 1].forEach((xi, i) => [-1, 1].forEach(s => { const q = shoe(K, 0.12, 0.32, 0.12, 0, xi * (W * 0.28) + s * 0.08, y + 0.015, 0, tilt); const k = names[r * 3 + i]; sh.sole.push(...q.sole); sh[k].push(...q.top); })));
     [-1, 1].forEach((s, i) => { const q = shoe(K, 0.14, 0.38, 0.14, i ? -14 : 12, -W * 0.22 + s * 0.09, 0, D / 2 + 0.3, 0); sh.sole.push(...q.sole); sh.terra.push(...q.top); });   // egy pár a padlón elöl
     b(sh.sole, T.graphite); b(sh.terra, T.terra); b(sh.cream, T.cream); b(sh.sage, T.sage);
-    f(box(K, W - 0.02, 0.71, 0.04, 0, 0.125, 0.235), T.inset); f(box(K, 0.32, 0.04, 0.05, 0, 0.7, 0.275), T.terra);       // ajtó + fogantyú
+    f(box(K, W - 0.02, 0.71, 0.04, 0, 0.125, 0.235), T.inset); f(box(K, W - 0.03, 0.022, 0.012, 0, 0.469, 0.255), T.woodDark);   // billenő front, középen hézaggal: két rekesz
+    f([0.16, 0.525].map(y => box(K, W - 0.18, 0.2, 0.012, 0, y, 0.257)).flat(), T.wood);                                    // a két rekesz betétlapja
+    f([0.4, 0.765].map(y => box(K, 0.3, 0.03, 0.04, 0, y, 0.275)).flat(), T.terra);                                         // két fogantyú
     return { body, parts:[{ id:'flap', model:flap, pivot:pv, kind:'rot', axis:'x', to:45 }] };
   }
   const shoeCabinet = (K, o) => FM.assembleRig(shoeCabinetRig(K, o), o && o.open);

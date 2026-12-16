@@ -14,12 +14,14 @@
   const node = typeof module !== 'undefined' && module.exports;
   const FM = root.F_MODELS || (node ? require('./f-modellek.js') : null), F = () => root.F_STYLE || (node ? require('./f-stilus.js') : null);
   if(!FM) throw new Error('f-kert-novenyek.js: előbb a 3d/f-modellek.js töltődjön be');
-  const { pal, shift, up, rod, ico, mass, rng } = FM.shape, deg = r => r * 180 / Math.PI;
+  const { pal, shift, up, rod, ico, mass, rng, bake } = FM.shape, deg = r => r * 180 / Math.PI;
   const mix = (a, b, k) => F().mix(a, b, k), INK = () => F().INK;
   const pack = (K, f) => { const t = K.model(); f(t, 0xFFFFFF); return [...t.groups().values()].flat(); };                               // egy színű tárgycsoport: egyetlen elem
   const rods = (K, list, seg) => pack(K, t => list.forEach(([a, b, r]) => rod(t, K, a, b, r, seg || 5, 0xFFFFFF)));
   const balls = (K, list, r, d) => list.flatMap(p => shift(ico(K, p[3] || r, d || 0), p[0], p[1], p[2]));
   const pink = P => mix(P.cream, P.red, 0.36);
+  // kis lombcsomó a [sugár, x, y, z] tömb külső-felső vállán: a tömb befoglaló méretén belül marad, de megtöri a sima gömböt
+  const tuft = (m, K, c, [q, x, y, z], sq, R) => { const d = Math.hypot(x, z) || 1; m.add(bake(K, ico(K, q * 0.45, 0), { r:[R() * 172, R() * 172, R() * 172] }), { color:c, s:[1, sq, 1], t:[x + x / d * q * 0.45, y + q * sq * 0.55, z + z / d * q * 0.45] }); };
 
   // ---------------- FÁK: közös mag. Koronatömbök [sugár, x, y, z] a koronasugár (Rc) arányában, y a korona közepétől; sq = lapítás; dy = a korona közepe ennyivel (Rc-ben) a csúcs alatt
   const TREES = {
@@ -37,12 +39,13 @@
     const cy = H - Rc * sp.dy, birch = kind === 'birch', winter = season === 'tel', spring = season === 'tavasz';
     const bark = birch ? mix(P.stone, P.cream, 0.1) : P.trunk;
     const tone = [spring ? mix(P.leaf, P.forest, 0.35) : P.forest, spring ? pink(P) : season === 'osz' ? P.forest : mix(P.leaf, P.forest, 0.25), spring ? mix(P.cream, P.red, 0.14) : P.leaf];   // sötét (fő tömeg) · közép · fény; őszön a narancs lomb csak az sötétebb árnyalatban válik el a fűtől
-    m.add(up(K, sp.tw * k * 0.55, sp.tw * k, cy + 0.1, 7), { color:bark });
-    const dir = [[1, 0], [-.5, .87], [-.5, -.87], [.7, .7], [-.8, -.2]], reach = Rc * (winter ? 0.55 : 0.35);
-    m.add(rods(K, dir.slice(0, winter ? 5 : 3).map(([x, z], i) => [[0, cy * (0.7 - i * 0.03), 0], [x * reach, cy + Rc * (winter ? 0.55 : 0.1), z * reach], sp.tw * k * (winter ? 0.4 : 0.5)]), 6), { color:P.trunk });
+    m.add(up(K, sp.tw * k * 0.55, sp.tw * k, cy + 0.1, 7), { color:bark }); m.add(up(K, sp.tw * k * 0.96, sp.tw * k * 1.55, 0.3 * k, 7), { color:bark });   // törzs + kiszélesedő gyökérnyak
+    const dir = [[1, 0], [-.5, .87], [-.5, -.87], [.7, .7], [-.8, -.2]], reach = Rc * (winter ? 0.55 : 0.42);   // nyáron a három főág a lomb alatt, láthatóan ágazik el
+    m.add(rods(K, dir.slice(0, winter ? 5 : 3).map(([x, z], i) => [[0, cy * (winter ? 0.7 - i * 0.03 : 0.46 - i * 0.05), 0], [x * reach, cy + Rc * (winter ? 0.55 : 0.1), z * reach], sp.tw * k * (winter ? 0.4 : 0.36)]), 6), { color:P.trunk });
     if(winter) m.add(rods(K, dir.map(([x, z], i) => [[x * reach, cy + Rc * 0.55, z * reach], [x * reach * 1.6, cy + Rc * 0.95, z * reach * 1.6], 0.04 * k]), 4), { color:P.trunk });
     if(birch) m.add(pack(K, t => dir.slice(0, 3).forEach(([x, z], i) => t.add(up(K, sp.tw * k * 0.58, sp.tw * k * 0.62, 0.1 * k, 7), { color:0xFFFFFF, t:[0, 0.6 + i * 0.8 + R() * 0.2, 0] }))), { color:P.graphite });
     if(!winter) sp.b.forEach(([r, x, y, z], i) => mass(m, K, r * Rc, tone[y > 0.4 ? 2 : (i % 3 === 1 ? 1 : 0)], x * Rc, cy + y * Rc, z * Rc, sp.sq, R));
+    if(!winter) sp.b.forEach(([r, x, y, z]) => { if(y <= 0.4) tuft(m, K, tone[2], [r * Rc, x * Rc, cy + y * Rc, z * Rc], sp.sq, R); });   // világos csomók a sötét oldaltömbök vállán
     const spots = sp.b.concat(sp.b).map(([r, x, y, z], i) => { const a = 0.5 + (i * 1.7) % 2.2; return [x * Rc + Math.cos(a) * r * Rc * 1.0, cy + (y - 0.3 * r) * Rc, z * Rc + Math.sin(a) * r * Rc * 1.0]; });   // a gyümölcs a tömbök kamera felé néző, külső-alsó felületén ül
     const fruit = o.fruit == null ? !!sp.fr && (season === '' || season === 'nyar' || season === 'osz') : o.fruit && !winter;
     if(fruit && sp.fr) m.add(balls(K, spots, (kind === 'cherry' ? 0.12 : 0.19) * k), { color:sp.fr === 'red' ? P.red : sp.fr === 'plum' ? mix(P.red, INK(), 0.58) : mix(P.leafLight, P.wood, 0.5) });
@@ -71,7 +74,10 @@
   function shrub(K, o){
     o = o || {}; const S = F(), P = pal(K, o), R = rng(o.seed || 9), kind = o.kind || 'green', m = K.model();
     const dk = mix(P.forest, INK(), 0.2), md = mix(P.leaf, P.forest, kind === 'green' ? 0.7 : 0.8);   // tónus-lépcső: a bokor a fűnél ≥ 15 L*-gal sötétebb
-    for(const [r, c, x, y, z] of [[0.46, dk, 0, 0.4, 0], [0.38, md, 0.42, 0.34, 0.1], [0.36, dk, -0.4, 0.3, -0.1], [0.3, md, 0.05, 0.72, 0.04]]) mass(m, K, r, c, x, y, z, 0.85, R);
+    const B = [[0.46, dk, 0, 0.4, 0], [0.38, md, 0.42, 0.34, 0.1], [0.36, dk, -0.4, 0.3, -0.1], [0.3, md, 0.05, 0.72, 0.04], [0.2, md, -0.12, 0.18, 0.24]], lt = mix(P.leaf, P.forest, 0.42);
+    for(const [r, c, x, y, z] of B) mass(m, K, r, c, x, y, z, 0.85, R);
+    for(const [r, , x, y, z] of B.slice(0, 3)) tuft(m, K, lt, [r, x, y, z], 0.85, R);                                              // világosabb csomók a tetején
+    m.add(rods(K, [[0.5, 0.3], [-0.52, 0.22], [0.2, 0.42]].map(([x, z]) => [[x * 0.5, 0.03, z * 0.5], [x * 1.1, 0.3, z * 0.9], 0.022]), 5), { color:P.trunk });   // ágas alj
     const spots = [[0.2, 0.52, 0.42], [-0.3, 0.46, 0.34], [0.55, 0.42, 0.3], [0.05, 0.9, 0.2], [-0.55, 0.38, 0.12], [0.35, 0.68, 0.32], [-0.1, 0.62, 0.42], [0.62, 0.55, -0.1]];
     if(kind === 'rose'){ m.add(balls(K, spots.slice(0, 6), 0.1), { color:P.red }); m.add(balls(K, spots.slice(6), 0.09), { color:P.cream }); }
     if(kind === 'berry') m.add(balls(K, spots, 0.07), { color:mix(P.red, INK(), 0.6) });

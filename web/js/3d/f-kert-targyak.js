@@ -74,13 +74,17 @@
   // ================= TÖMLŐDOB =================
   // tömlődob: két gyűrűs karimájú dob a Z tengelyen, zöld tömlő-tekercs, kar tekerővel, lelógó tömlővég; négy ferde láb
   function hoseReel(K, o){
-    const P = pal(K, o), T = tones(P), m = K.model(), hose = mix(P.leaf, P.forest, 0.45), cy = 0.4;
-    for(const s of [-1, 1]) for(const zs of [-1, 1]) rod(m, K, [s * 0.28, 0.02, zs * 0.22], [0, cy, zs * 0.22], 0.03, 6, T.frame);
-    for(const zs of [-1, 1]) m.add(K.torus(0.31, 0.04, 8, 5), { color:T.metal, r:[90, 0, 0], t:[0, cy, zs * 0.19] });
-    m.add(K.cylinder(0.3, 0.3, 0.34, 8), { color:hose, r:[90, 0, 0], t:[0, cy, 0] });
-    m.add(K.cylinder(0.07, 0.07, 0.5, 6), { color:T.frame, r:[90, 0, 0], t:[0, cy, 0] });
+    const P = pal(K, o), T = tones(P), m = K.model(), hose = mix(P.leaf, P.forest, 0.45), core = mix(hose, F().INK, 0.3), cy = 0.4;
+    for(const zs of [-1, 1]){ for(const s of [-1, 1]) rod(m, K, [s * 0.28, 0.02, zs * 0.22], [0, cy, zs * 0.22], 0.03, 6, T.frame);    // A-lábak + talpléc
+      rod(m, K, [-0.3, 0.025, zs * 0.22], [0.3, 0.025, zs * 0.22], 0.025, 5, T.frame);
+      m.add(K.torus(0.3, 0.035, 8, 4), { color:T.metal, r:[90, 0, 0], t:[0, cy, zs * 0.175] });                                       // oldaltárcsa: perem + két küllő
+      for(const a of [0, 90]) m.add(K.box(0.56, 0.04, 0.02), { color:T.metal, r:[0, 0, a + 22.5], t:[0, cy, zs * 0.175] }); }
+    m.add(K.cylinder(0.2, 0.2, 0.32, 8), { color:core, r:[90, 0, 0], t:[0, cy, 0] });                                                  // a dob a feltekert tömlővel: sötét mag + négy menet
+    for(const z of [-0.115, -0.038, 0.038, 0.115]) m.add(K.torus(0.2, 0.038, 8, 4), { color:hose, r:[90, 0, 0], t:[0, cy, z] });
+    m.add(K.cylinder(0.05, 0.05, 0.5, 6), { color:T.frame, r:[90, 0, 0], t:[0, cy, 0] });                                              // tengely + hajtókar
     rod(m, K, [0, cy, 0.26], [0.2, cy + 0.08, 0.26], 0.025, 5, T.frame); m.add(K.cylinder(0.04, 0.04, 0.08, 6), { color:T.frame, r:[90, 0, 0], t:[0.2, cy + 0.08, 0.3] });
-    rod(m, K, [0.3, cy - 0.1, 0.12], [0.3, 0.05, 0.12], 0.035, 6, hose); rod(m, K, [0.3, 0.05, 0.12], [0.27, 0.03, 0.24], 0.035, 6, hose);
+    rod(m, K, [0.2, cy - 0.12, 0.1], [0.31, 0.06, 0.1], 0.032, 6, hose); rod(m, K, [0.31, 0.06, 0.1], [0.31, 0.04, -0.04], 0.032, 6, hose);   // a lelógó tömlővég
+    m.add(K.box(0.05, 0.05, 0.11), { color:P.orange, t:[0.31, 0.045, -0.09] }); m.add(K.box(0.035, 0.09, 0.04), { color:P.orange, r:[25, 0, 0], t:[0.31, 0.075, -0.07] });   // szórófej markolattal
     return m;
   }
 
@@ -100,11 +104,12 @@
   // kerti lámpa: kúpos talp, sötét oszlop, gyűrű, gömbbúra, kalap. opts.on: a gömb krém és alatta lágy, krémes fényfolt a talajon (nem méz); ki: sötét füstüveg-gömb, nincs folt
   function gardenLamp(K, o){
     o = o || {}; const P = pal(K, o), T = tones(P), m = K.model();
-    m.add(up(K, 0.1, 0.12, 0.1, 6), { color:T.metal });
-    m.add(up(K, 0.032, 0.04, 0.96, 6), { color:T.frame, t:[0, 0.1, 0] });
-    m.add(up(K, 0.08, 0.08, 0.05, 6), { color:T.frame, t:[0, 0.96, 0] });
-    m.add(shift(ico(K, 0.13, 1), 0, 1.1, 0), { color:o.on ? P.cream : mix(P.stone, P.graphite, 0.6) });
-    m.add(up(K, 0, 0.14, 0.12, 7), { color:T.frame, t:[0, 1.18, 0] });
+    m.add(up(K, 0.1, 0.125, 0.06, 6), { color:T.metal }); m.add(up(K, 0.06, 0.085, 0.06, 6), { color:T.metal, t:[0, 0.06, 0] });       // lépcsős talp
+    m.add(up(K, 0.04, 0.05, 0.86, 6), { color:T.frame, t:[0, 0.12, 0] });                                                             // vastagabb oszlop
+    m.add(up(K, 0.11, 0.06, 0.05, 6), { color:T.frame, t:[0, 0.96, 0] });                                                             // lámpatartó tányér
+    m.add(shift(ico(K, 0.105, 1), 0, 1.1, 0), { color:o.on ? P.cream : mix(P.stone, P.graphite, 0.6) });                              // búra
+    for(const [x, z] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) m.add(K.box(0.016, 0.2, 0.016), { color:T.frame, t:[x * 0.105, 1.1, z * 0.105] });   // a búra négy pálcás kosara
+    m.add(up(K, 0.03, 0.14, 0.085, 7), { color:T.frame, t:[0, 1.19, 0] }); m.add(up(K, 0.012, 0.022, 0.025, 5), { color:T.frame, t:[0, 1.275, 0] });   // kalap + csúcsdísz
     if(o.on) m.add(up(K, 0.5, 0.5, 0.012, 8), { color:mix(P.grass, P.cream, 0.7), t:[0, 0.004, 0] });
     return m;
   }
