@@ -28,7 +28,8 @@ const icons = new Set([...fs.readFileSync(path.join(ROOT, 'react', 'src', 'input
   .matchAll(/export const (Ic[A-Za-z0-9]+)/g)].map((m) => m[1]));
 
 const ALLOWED = [/^react$/, /^@radix-ui\/react-[a-z-]+$/, /^class-variance-authority$/,
-  /^@beeco\/design-system\/react$/, /^@\/lib\/utils$/, /^@\/lib\/ui-labels$/];
+  /^@beeco\/design-system\/react$/, /^@\/lib\/utils$/, /^@\/lib\/ui-labels$/,
+  /^@\/components\/ui\/button$/];
 const NO_DEP = (spec) => spec === 'react' || spec.startsWith('@/') || spec.startsWith('@beeco/');
 const stripComments = (s) => s.replace(/\/\*[\s\S]*?\*\//g, '').replace(/(^|[^:])\/\/.*$/gm, '$1');
 

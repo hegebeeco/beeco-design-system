@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "tooltip",
+  "type": "registry:ui",
+  "title": "Tooltip",
+  "description": "Tooltip – Radix-súgóbuborék a beeco DS bc-tooltip elemével (fordított színek, sötét módban is olvasható).",
+  "dependencies": [
+    "@radix-ui/react-tooltip"
+  ],
+  "files": [
+    {
+      "path": "registry/beeco/ui/tooltip.tsx",
+      "type": "registry:ui",
+      "content": "import * as TooltipPrimitive from '@radix-ui/react-tooltip';\nimport {\n  type ComponentPropsWithoutRef,\n  type ElementRef,\n  forwardRef,\n} from 'react';\n\nimport { cn } from '@/lib/utils';\n\n/*\n * beeco registry – Tooltip: a shadcn/ui API-ja (MIT, © shadcn) Radix-súgóbuborékon, a beeco DS `bc-tooltip` elemével:\n * fordított színek (tinta háttér, háttérszínű betű), sötét módban is olvasható. A feliratot a hívó adja.\n */\n\nconst TooltipProvider = TooltipPrimitive.Provider;\nconst Tooltip = TooltipPrimitive.Root;\nconst TooltipTrigger = TooltipPrimitive.Trigger;\n\nconst TooltipContent = forwardRef<\n  ElementRef<typeof TooltipPrimitive.Content>,\n  ComponentPropsWithoutRef<typeof TooltipPrimitive.Content>\n>(({ className, sideOffset = 4, ...props }, ref) => (\n  <TooltipPrimitive.Portal>\n    <TooltipPrimitive.Content\n      ref={ref}\n      sideOffset={sideOffset}\n      className={cn(\n        // DS gomb-felirat (bc-tooltip): fordított színek (tinta háttér, háttérszínű betű) – sötét módban is olvasható\n        'bc-tooltip',\n        className\n      )}\n      {...props}\n    />\n  </TooltipPrimitive.Portal>\n));\nTooltipContent.displayName = TooltipPrimitive.Content.displayName;\n\nexport { TooltipProvider, Tooltip, TooltipTrigger, TooltipContent };\n"
+    }
+  ]
+}

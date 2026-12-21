@@ -1,6 +1,6 @@
 # Javaslat 53 – shadcn-kompatibilis beeco és Animate UI mozgás
 
-*Állapot: **1. lépés (próba) és 2. lépés (registry) kész helyben** (Kristóf, 2026-12-21: „Mehet a próba”, „Mehet a 2. lépés”); a 3. lépés és a DS-kiadás döntésre vár · készítette: Claude (partner-app munkamenet) · dátum: 2026-12-17, frissítve 2026-12-21*
+*Állapot: **1–2. lépés kiadva (1.63.0), a 3. lépés DS-része az 1.64.0-ban** (Kristóf, 2026-12-21: „Mehet a próba”, „Mehet a 2. lépés”, „Mehet a DS-kiadás”, „a javaslataid elfogadom”) · készítette: Claude (partner-app munkamenet) · dátum: 2026-12-17, frissítve 2026-12-21*
 *Kérés: Kristóf, 2026-12-17 – a partner- és az admin-DS-hez használjuk és „beecosítsuk” a shadcn/ui-t, keressünk hasonló neobrutalista DS-t kapcsolódáshoz, inspirációhoz; az animációkhoz az Animate UI-t, szintén neobrutalista és beeco-alapra finomítva.*
 
 ## Röviden (döntéshez)
@@ -91,6 +91,11 @@ Hol: DS `shadcn-animate-ui` ág (`registry.json`, `registry/beeco/`, `dist/r/`, 
 7. **Licenc:** a shadcn/ui MIT-szövege a `registry/LICENSE-shadcn.md`-ben és a `dist/r/` mellett. Az őr (`check-registry`) csak szintaxist néz – típust a fogyasztó projekt `tsc`-je ellenőriz.
 8. **Ellenőrizve:** DS `check-registry` (import-lista, függőségek, Animate UI tilalom, ismert osztályok és ikonok, nincs beégetett felirat; elültetett hibákkal kipróbálva), partner unit, tsc, lint, build, méret (331/350 kB, változatlan), e2e – a számok a partner változásnaplójában és az átadásban.
 
+## A 3. lépés (2026-12-21, Kristóf: „mehet a maradék is és a javaslataid elfogadom”)
+1. **DS:** a registry 3 új eleme: `tooltip`, `checkbox` (DS `IcOk` pipa), `alert-dialog` (a `button`-ra épül, az import-lista ezért engedi a `@/components/ui/button`-t). A `badge` kimaradt: a partner változatnevei állapotnevek, nem shadcn-nevek.
+2. **Partner:** a 28 kézzel írt `bc-input` mező és a `FormInput` is a közös `Input`-ot használja; a 3 új elem is a registryből jön.
+3. **Admin:** külön munkamenetben, ugyanebből a kiadásból (a partner-munkamenet felajánlja).
+
 ## Szélső esetek (tesztlapon)
 sötét mód · 390 px · csökkentett mozgás · hosszú magyar felirat · tiltott és töltő gomb · billentyűzet (Esc, Tab) · lassú gép (mozgás nem akadhat)
 
@@ -98,6 +103,6 @@ sötét mód · 390 px · csökkentett mozgás · hosszú magyar felirat · tilt
 A Radix-alapok változatlanok; a 44 px, a látható fókusz és a képernyőolvasó-nevek a shadcn-rétegben is kötelezők; a mozgás csökkentett módban áttűnés vagy semmi.
 
 ## Döntés (Kristóf tölti ki)
-- Dátum: …
-- Választott változat: …
-- Megjegyzés / módosítás: …
+- Dátum: 2026-12-21
+- Választott változat: A (a DS marad az egyetlen forrás, shadcn-tokenhíd, `@beeco` registry)
+- Megjegyzés / módosítás: lépésenként jóváhagyva (próba, 2. lépés, kiadás, 3. lépés); Animate UI csak lusta oldalon, a DS-be nem kerül.
