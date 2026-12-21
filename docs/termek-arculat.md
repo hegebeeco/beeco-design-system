@@ -88,7 +88,8 @@ Az app mai 500-as és 800-as vastagsága **eltérés**: a Flutter-átállásnál
 | Mértékegység | `bc-affix` | `<input>` + `<span>Ft</span>` |
 | Jelölő, kapcsoló | `bc-check`, `bc-switch` (`role="switch"`, `aria-checked`) | |
 | Űrlap-rács | `bc-form-grid` (+ `is-wide`), `bc-form-actions` | telefonon egy oszlop |
-| Kártya | `bc-card` + `is-flat` / `is-accent` / `is-quiet` / `is-interactive`, `bc-card-title` | kattintható kártya **`<a>` vagy `<button>`** |
+| Szakasz (alap) | `bc-divided` › `bc-section-head` › `bc-section-title` + tartalom; `bc-card is-bare` | keret nélkül, halvány vonallal – mikor kell mégis doboz: 6/B |
+| Kártya | `bc-card` + `is-flat` / `is-accent` / `is-quiet` / `is-interactive`, `bc-card-title` | csak a 6/B eseteiben; kattintható kártya **`<a>` vagy `<button>`** |
 | Oldalfej | `bc-page-header` | cím + leírás + műveletek |
 | Fülek | `bc-tabs` › `bc-tab` (`role="tab"`, `aria-selected`) | |
 | Felugró ablak | natív `<dialog class="bc-modal">` › `bc-modal-head/-body/-foot` | `showModal()` → Esc és fókusz magától; React-portálnál `bc-scrim` |
@@ -98,7 +99,7 @@ Az app mai 500-as és 800-as vastagsága **eltérés**: a Flutter-átállásnál
 | Töltés | `bc-spinner`, `bc-skeleton` | pörgőnek `role="status"` + `aria-label` |
 | Üres állapot | `bc-empty` | méhecske + egy mondat + egy teendő |
 | Táblázat | `bc-table-wrap` › `bc-table` (+ `is-dense`), `bc-sort`, `.is-num` | rendezés: `aria-sort` a `<th>`-n |
-| Statisztika | `bc-stats` › `bc-stat` › `-label` / `-value` / `-delta is-up/is-down` | szám csak forrásból / valós adatból |
+| Statisztika | `bc-stats` (+ `is-flat`: keret nélkül) › `bc-stat` › `-label` / `-value` / `-delta is-up/is-down` | szám csak forrásból / valós adatból |
 | Váz | `bc-shell` › `bc-sidebar` (`bc-brand`, `bc-nav-group`, `bc-nav-link`) + `bc-main` › `bc-topbar` + `bc-content` | 900 px alatt fiók |
 
 ## 6/A. Gombok: piktogram és igazítás (Kristóf, 2026-10-01)
@@ -118,6 +119,20 @@ Az app mai 500-as és 800-as vastagsága **eltérés**: a Flutter-átállásnál
 * **Szűrők és nézetváltó:** tartalomszélesség (hug) – nem nyúlnak ki a sor végéig.
 * Gépi ellenőrzés: `tools/komp/oldal-meres.js` – „Igazítás” (P2), „Árnyék” (P2) és „Piktogram” (P3) leletek.
 
+## 6/B. Mikor kell doboz? (Kristóf, 2026-12-17 – Javaslat 52)
+*A tartalmat alapból térköz és halvány vonal tagolja, nem keret.*
+* **Doboz (keret + háttér) csak ennek jár:**
+  1. ami **kattintható** egészében (kártya, csempe, sor-gomb);
+  2. ami **lebeg** a tartalom fölött (ablak, fiók, felugró lista, térképpanel, ragadós mentés-sáv);
+  3. ami **figyelmet kér** (hiba, figyelmeztetés, egy kiemelt teendő) – képernyőnként lehetőleg egy;
+  4. ami **önálló darab egy rácsban** (esemény, kupon, partner), és a képernyő-előnézet;
+  5. az **adattábla** saját kerete (köré nem kerül még egy).
+* **Minden más keret nélküli szakasz:** cím (`bc-section-title`) + tartalom. Szakaszok között `bc-divided` (24 px térköz, 1 px `line-soft`, 24 px térköz); összetartozó mezők között csak térköz.
+* **Dobozban doboz nincs.** Ha egy dobozon belül tagolni kell: vonal vagy térköz.
+* **Számok egymás mellett:** `bc-stats is-flat`.
+* A DS sablonjai (FormSection, InfoCard, ChartCard, DetailPage, Dashboard, ListPage) ezt alapból így rajzolják; a régi, keretes kinézet a `framed` prop (FormSection, InfoCard, ChartCard).
+* Gépi ellenőrzés: `tools/komp/oldal-meres.js` – „Doboz” (P3) lelet.
+
 ## 7. Tilos (a `ds-lint` fogja)
 
 - Nyers szín (`#…`, `rgb()`, Tailwind `[#…]`), a Tailwind saját palettája (`bg-gray-100`) – csak szerep.
@@ -125,7 +140,7 @@ Az app mai 500-as és 800-as vastagsága **eltérés**: a Flutter-átállásnál
 - Nyers betűméret, sarok, árnyék, időérték – csak token. 12 px alatti szöveg.
 - `ease-in`; UI-átmenet 300 ms fölött; a fókusz eltüntetése (`outline: none`) `:focus-visible` pótlás nélkül; befelé futó fókuszgyűrű méz háttéren `focus-on-accent` nélkül.
 - Puha árnyék **kattintható** elemen, kemény árnyék **nem kattintható** dobozon (6/A); a `line-soft` mint vezérlő határa.
-- A gombszabály megsértése (6/A); mérges méhecske.
+- A gombszabály megsértése (6/A); doboz a dobozban (6/B); mérges méhecske.
 
 ## 8. Sötét mód
 

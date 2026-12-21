@@ -49,7 +49,7 @@ export function DetailPage(p: DetailPageProps) {
         skeleton={<div className="bc-sablon-skel"><span className="bc-skeleton" /><span className="bc-skeleton" /><span className="bc-skeleton" /></div>}>
         <div className={cx('bc-sablon-cols', Boolean(side) && 'has-side')}>
           <div className="bc-sablon-primary">
-            {summary && <section className="bc-card bc-sablon-summary-block" aria-label="Összegzés">{summary}</section>}
+            {summary && <section className="bc-card is-bare bc-sablon-summary-block" aria-label="Összegzés">{summary}</section>}
             {tabs && tabs.length > 0 && (
               <Tabs items={tabs} label={p.tabsLabel ?? `${subject} részei`} value={p.tab} onValueChange={p.onTabChange} />
             )}

@@ -34,5 +34,5 @@ Jelkép: a méhecske és a méhsejt. Fő szín: **méz** `#FECF39`, az egyetlen 
 Sötétben (1.54.0 óta): `danger` pipacs `#EF6A60`, `ink-muted` ezüst `#C6C6C6`. A teljes táblázat: `docs/termek-arculat.md` 2.
 
 ## Nem alkudható
-Csak tokenek; a gombszabály (egy méz fő gomb, piktogram, igazítás, árnyék): `docs/termek-arculat.md` 6/A; minden állapot (töltés, üres, hiba, siker, tiltott) megtervezve;
+Csak tokenek; tagolás térközzel és halvány vonallal, doboz csak indokolt helyen (`docs/termek-arculat.md` 6/B); a gombszabály (egy méz fő gomb, piktogram, igazítás, árnyék): `docs/termek-arculat.md` 6/A; minden állapot (töltés, üres, hiba, siker, tiltott) megtervezve;
 kontraszt AA; billentyűzettel minden elérhető; mérges méhecske soha.

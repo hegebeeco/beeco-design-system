@@ -2,7 +2,7 @@
 import {
   InfoCard,
   InfoGrid
-} from "../reszek/chunk-ITEMZBB3.js";
+} from "../reszek/chunk-5SSXFGSY.js";
 import "../reszek/chunk-PFNFGQD5.js";
 export {
   InfoCard,

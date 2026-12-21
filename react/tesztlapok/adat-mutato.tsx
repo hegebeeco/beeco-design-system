@@ -22,6 +22,14 @@ function Oldal() {
         <Case id="kpi-rejtve" title="Rejtett érték (1–4 érintett)"><StatTile label="Új rajok" help={S} value={3} n={3} nLabel="érintett" period="2026. 09." /></Case>
         <Case id="kpi-szoveg" title="Szöveges érték (Javaslat 18): hosszú állapot-szó tördelve"><StatTile label="Frissesség" help={S} value={null} text="Frissítésre vár – 214 napja" period="2026. 09." /></Case>
         <Case id="tag" title="Tag (tulajdonság) és StatusBadge (állapot) egymás mellett + szakaszcím kártya nélkül (Javaslat 19)"><h3 className="bc-section-title">Szakaszcím</h3><p className="bc-row"><Tag>Vendéglátás</Tag><Tag>Kiemelt</Tag><StatusBadge tone="success">Aktív</StatusBadge><StatusBadge tone="muted">Lejárt</StatusBadge></p></Case>
+        <Case id="kpi-lapos" title="Lapos számsor (bc-stats is-flat, Javaslat 52)" wide>
+          <div className="bc-stats is-flat">
+            <StatTile label="Beváltások" help={S} value={57} unit="db" delta={{ value: 9, unit: 'db', compare: 'az előző hónaphoz' }} />
+            <StatTile label="Egyedi beváltók" help={S} value={41} unit="fő" />
+            <StatTile label="Kedvencek" help={S} value={36} unit="db" />
+            <StatTile label="Nyitott hibajelzés" help={S} value={null} unit="db" />
+          </div>
+        </Case>
         <Case id="kpi-nincs" title="Nincs adat (—)"><StatTile label="Öntözések" help={S} value={null} unit="alkalom" period="2026. 09." /></Case>
         <Case id="kpi-uj" title="Nincs előző időszak – „új”"><StatTile label="Nyereményjáték-résztvevők" help={S} value={58} unit="fő" delta="new" /></Case>
         <Case id="kpi-nulla" title="Előző érték 0 – a % nem értelmezhető"><StatTile label="Edukatív anyagok" help={S} value={37} unit="db" delta={{ value: 37, unit: '%', compare: 'az előző hónaphoz', fromZero: true }} /></Case>

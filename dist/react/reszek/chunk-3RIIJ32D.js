@@ -53,7 +53,7 @@ function DetailPage(p) {
         ] }),
         children: /* @__PURE__ */ jsxs("div", { className: cx("bc-sablon-cols", Boolean(side) && "has-side"), children: [
           /* @__PURE__ */ jsxs("div", { className: "bc-sablon-primary", children: [
-            summary && /* @__PURE__ */ jsx("section", { className: "bc-card bc-sablon-summary-block", "aria-label": "\xD6sszegz\xE9s", children: summary }),
+            summary && /* @__PURE__ */ jsx("section", { className: "bc-card is-bare bc-sablon-summary-block", "aria-label": "\xD6sszegz\xE9s", children: summary }),
             tabs && tabs.length > 0 && /* @__PURE__ */ jsx(Tabs, { items: tabs, label: p.tabsLabel ?? `${subject} r\xE9szei`, value: p.tab, onValueChange: p.onTabChange }),
             p.children
           ] }),

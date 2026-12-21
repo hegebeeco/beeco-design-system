@@ -478,6 +478,9 @@
     "error": {
      "t": "string | undefined"
     },
+    "framed": {
+     "t": "boolean | undefined"
+    },
     "headingLevel": {
      "t": "2 | 3 | 4 | undefined"
     },
@@ -2094,6 +2097,9 @@
     "description": {
      "t": "ReactNode"
     },
+    "framed": {
+     "t": "boolean | undefined"
+    },
     "title": {
      "t": "string",
      "kotelezo": true
@@ -2640,6 +2646,9 @@
     },
     "footer": {
      "t": "ReactNode"
+    },
+    "framed": {
+     "t": "boolean | undefined"
     },
     "rows": {
      "t": "readonly (InfoRow | [string, ReactNode])[]",
@@ -5677,6 +5686,7 @@
    "bc-filter-err",
    "bc-form-actions",
    "bc-form-grid",
+   "bc-form-section",
    "bc-gallery-empty",
    "bc-gallery-grid",
    "bc-gap",
@@ -6029,6 +6039,7 @@
    "bc-secsw-ic",
    "bc-secsw-item",
    "bc-secsw-wrap",
+   "bc-section-head",
    "bc-section-title",
    "bc-seg",
    "bc-seg-item",

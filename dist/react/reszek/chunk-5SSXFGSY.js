@@ -6,8 +6,8 @@ import {
 // react/src/adat/InfoCard.tsx
 import { jsx, jsxs } from "react/jsx-runtime";
 var ures = (v) => v === null || v === void 0 || v === "" || Array.isArray(v) && v.length === 0;
-function InfoCard({ title, rows, emptyText = "nincs megadva", footer, className }) {
-  return /* @__PURE__ */ jsxs("section", { className: cx("bc-card bc-info", className), "aria-label": title, children: [
+function InfoCard({ title, rows, emptyText = "nincs megadva", footer, framed, className }) {
+  return /* @__PURE__ */ jsxs("section", { className: cx("bc-card bc-info", !framed && "is-bare", className), "aria-label": title, children: [
     title && /* @__PURE__ */ jsx("h3", { className: "bc-card-title", children: title }),
     /* @__PURE__ */ jsx("dl", { children: rows.map((r) => {
       const { label, value, wide } = Array.isArray(r) ? { label: r[0], value: r[1], wide: false } : r;

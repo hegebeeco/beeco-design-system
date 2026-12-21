@@ -34,6 +34,8 @@ export type ChartCardProps = {
      */
     seriesToggle?: boolean;
     headingLevel?: 2 | 3 | 4;
+    /** Keretes kártya (a Javaslat 52 előtti kinézet). Alapból keret nélkül: a grafikonokat térköz és halvány vonal választja el. */
+    framed?: boolean;
     className?: string;
 };
 /**

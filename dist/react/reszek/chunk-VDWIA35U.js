@@ -35,9 +35,9 @@ function ListPage(p) {
   ] }) : void 0;
   let body;
   if (status === "empty") {
-    body = /* @__PURE__ */ jsx("div", { className: "bc-card bc-sablon-state", children: /* @__PURE__ */ jsx(BeeMoment, { pillanat: "ures", sima: p.emptyText, action: p.emptyAction }) });
+    body = /* @__PURE__ */ jsx("div", { className: "bc-card is-bare bc-sablon-state", children: /* @__PURE__ */ jsx(BeeMoment, { pillanat: "ures", sima: p.emptyText, action: p.emptyAction }) });
   } else if (status === "no-results") {
-    body = /* @__PURE__ */ jsx("div", { className: "bc-card bc-sablon-state", children: /* @__PURE__ */ jsx(
+    body = /* @__PURE__ */ jsx("div", { className: "bc-card is-bare bc-sablon-state", children: /* @__PURE__ */ jsx(
       BeeMoment,
       {
         pillanat: "nincs-talalat",

@@ -2,7 +2,7 @@
 import {
   ListPage,
   useDetailParam
-} from "../reszek/chunk-D2RWPIKF.js";
+} from "../reszek/chunk-VDWIA35U.js";
 import "../reszek/chunk-E5UNLYGT.js";
 import "../reszek/chunk-KIIEXD6O.js";
 import "../reszek/chunk-YZ47UMY2.js";

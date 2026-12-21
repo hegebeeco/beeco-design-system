@@ -28,7 +28,7 @@ import "../reszek/chunk-EVIFTV2G.js";
 import "../reszek/chunk-R36BSSST.js";
 import {
   ChartCard
-} from "../reszek/chunk-VTCGGARV.js";
+} from "../reszek/chunk-MAWOYAZQ.js";
 import {
   LineChart
 } from "../reszek/chunk-BG6WBDOP.js";
@@ -78,7 +78,7 @@ import "../reszek/chunk-VID7HW6L.js";
 import {
   InfoCard,
   InfoGrid
-} from "../reszek/chunk-ITEMZBB3.js";
+} from "../reszek/chunk-5SSXFGSY.js";
 import {
   Pagination
 } from "../reszek/chunk-T27L4SAF.js";

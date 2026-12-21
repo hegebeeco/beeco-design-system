@@ -1,7 +1,7 @@
 /* beeco design system – GENERÁLT FÁJL (tools/react-build.js), forrás: react/ */
 import {
   EditPage
-} from "../reszek/chunk-S7552OEM.js";
+} from "../reszek/chunk-CT67JHTU.js";
 import "../reszek/chunk-CHIPK335.js";
 import "../reszek/chunk-E5UNLYGT.js";
 import "../reszek/chunk-YZ47UMY2.js";
@@ -42,7 +42,7 @@ import "../reszek/chunk-HPFGI32X.js";
 import "../reszek/chunk-ITQUDLZT.js";
 import "../reszek/chunk-OI4YENZ6.js";
 import "../reszek/chunk-PQDYV5I5.js";
-import "../reszek/chunk-62WAOM2A.js";
+import "../reszek/chunk-UIMQHE4J.js";
 import "../reszek/chunk-FJDY3Y3Z.js";
 import "../reszek/chunk-DWEUIJ2R.js";
 import "../reszek/chunk-5O2SIOOQ.js";

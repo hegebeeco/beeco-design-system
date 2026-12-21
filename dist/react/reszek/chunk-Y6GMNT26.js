@@ -38,10 +38,10 @@ function Dashboard(p) {
       p.toolbar
     ] }),
     /* @__PURE__ */ jsxs(DataState, { status, what: p.what ?? "az ir\xE1ny\xEDt\xF3pultot", error: p.error, onRetry: p.onRetry, children: [
-      p.moment && /* @__PURE__ */ jsx("div", { className: "bc-card bc-sablon-moment", children: /* @__PURE__ */ jsx(BeeMoment, { inline: true, ...p.moment }) }),
+      p.moment && /* @__PURE__ */ jsx("div", { className: "bc-card is-bare bc-sablon-moment", children: /* @__PURE__ */ jsx(BeeMoment, { inline: true, ...p.moment }) }),
       stats && stats.length > 0 && /* @__PURE__ */ jsxs("section", { "aria-labelledby": `${id}-s`, children: [
         /* @__PURE__ */ jsx("h2", { id: `${id}-s`, className: "bc-sr", children: p.statsTitle ?? "F\u0151 sz\xE1mok" }),
-        /* @__PURE__ */ jsx(Stagger, { className: "bc-stats bc-sablon-stats", children: stats.map(({ id: key, ...s }) => /* @__PURE__ */ jsx("div", { className: "bc-sablon-stat", children: /* @__PURE__ */ jsx(CountedStat, { ...s }) }, key)) })
+        /* @__PURE__ */ jsx(Stagger, { className: "bc-stats is-flat bc-sablon-stats", children: stats.map(({ id: key, ...s }) => /* @__PURE__ */ jsx("div", { className: "bc-sablon-stat", children: /* @__PURE__ */ jsx(CountedStat, { ...s }) }, key)) })
       ] }),
       charts && /* @__PURE__ */ jsxs("section", { "aria-labelledby": `${id}-c`, children: [
         /* @__PURE__ */ jsx("h2", { id: `${id}-c`, className: "bc-sr", children: p.chartsTitle ?? "Grafikonok" }),

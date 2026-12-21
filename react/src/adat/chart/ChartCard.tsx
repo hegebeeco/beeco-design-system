@@ -42,6 +42,8 @@ export type ChartCardProps = {
    */
   seriesToggle?: boolean;
   headingLevel?: 2 | 3 | 4;
+  /** Keretes kártya (a Javaslat 52 előtti kinézet). Alapból keret nélkül: a grafikonokat térköz és halvány vonal választja el. */
+  framed?: boolean;
   className?: string;
 };
 
@@ -84,7 +86,7 @@ export function ChartCard(p: ChartCardProps) {
     if (p.rememberKey) try { localStorage.setItem(KEY(p.rememberKey), open ? 'open' : 'closed'); } catch { /* privát mód: nem jegyezzük meg */ }
   };
   return (
-    <figure className={cx('bc-card', 'bc-chart-card', pal, p.className)} aria-labelledby={`${id}-t`} data-cb={p.cb ? 'true' : undefined}>
+    <figure className={cx('bc-card', 'bc-chart-card', !p.framed && 'is-bare', pal, p.className)} aria-labelledby={`${id}-t`} data-cb={p.cb ? 'true' : undefined}>
       <header className="bc-chart-head">
         <div className="bc-chart-titles">
           <div className="bc-label-row">

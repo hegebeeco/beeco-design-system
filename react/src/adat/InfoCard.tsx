@@ -12,18 +12,20 @@ export type InfoCardProps = {
   emptyText?: string;
   /** Kártya alja: pl. „Szerkesztés” link vagy megjegyzés */
   footer?: ReactNode;
+  /** Keretes kártya (a Javaslat 52 előtti kinézet). Alapból keret nélkül, halvány vonallal. */
+  framed?: boolean;
   className?: string;
 };
 
 const ures = (v: ReactNode) => v === null || v === undefined || v === '' || (Array.isArray(v) && v.length === 0);
 
 /**
- * InfoCard (molekula): címke–érték adatlap egy kártyán (dl/dt/dd). Részletoldalak „Áttekintés” fülére.
+ * InfoCard (molekula): címke–érték adatlap, keret nélkül (dl/dt/dd). Részletoldalak „Áttekintés” fülére.
  * A hosszú szöveg tördelődik, a sortörés megmarad; telefonon a címke az érték fölött van.
  */
-export function InfoCard({ title, rows, emptyText = 'nincs megadva', footer, className }: InfoCardProps) {
+export function InfoCard({ title, rows, emptyText = 'nincs megadva', footer, framed, className }: InfoCardProps) {
   return (
-    <section className={cx('bc-card bc-info', className)} aria-label={title}>
+    <section className={cx('bc-card bc-info', !framed && 'is-bare', className)} aria-label={title}>
       {title && <h3 className="bc-card-title">{title}</h3>}
       <dl>
         {rows.map((r) => {

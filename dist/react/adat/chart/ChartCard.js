@@ -1,7 +1,7 @@
 /* beeco design system – GENERÁLT FÁJL (tools/react-build.js), forrás: react/ */
 import {
   ChartCard
-} from "../../reszek/chunk-VTCGGARV.js";
+} from "../../reszek/chunk-MAWOYAZQ.js";
 import "../../reszek/chunk-BG6WBDOP.js";
 import "../../reszek/chunk-MROZOATQ.js";
 import "../../reszek/chunk-VGMBJGQ3.js";

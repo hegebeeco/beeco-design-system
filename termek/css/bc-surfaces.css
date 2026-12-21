@@ -5,6 +5,8 @@
 .bc-card.is-flat { box-shadow: none; border-width: var(--bc-bw-hair); } /* csak tudatos kivétel: árnyékos dobozba ágyazott lap (Kristóf, 2026-10-01: a felületek árnyékot kapnak) */
 .bc-card.is-accent { background: var(--bc-surface-accent); }
 .bc-card.is-quiet { background: var(--bc-surface-2); } /* halkabb háttér, ugyanaz a keret és halvány árnyék */
+/* Javaslat 52: keret nélküli szakasz – ez az alap minden NEM kattintható tartalomnak. A tagolást térköz és halvány vonal adja (.bc-divided). */
+.bc-card.is-bare { background: none; border: 0; border-radius: 0; box-shadow: none; padding: 0; }
 /* Kattintható kártya: <a> vagy <button> legyen (billentyűzet!) – úgy „kattan”, mint a gomb */
 /* Árnyék-szabály (Kristóf, 2026-10-01): a statikus doboz halvány, elmosott árnyékot kap (--bc-shadow-soft);
    a KATTINTHATÓ kártya kemény, átlós árnyékot – ebből látszik, hogy megnyomható. */
@@ -23,6 +25,10 @@ a.bc-card, button.bc-card { display: block; width: 100%; text-align: left; font:
 .bc-card-title { font-family: var(--bc-font-display); font-size: var(--bc-fs-l); font-weight: 400; margin: 0 0 var(--bc-sp-3); }
 /* Javaslat 19: szakaszcím kártya nélkül (tagolt oldalon) – a kártyacímmel azonos megjelenés */
 .bc-section-title { font-family: var(--bc-font-display); font-size: var(--bc-fs-l); font-weight: 400; margin: 0 0 var(--bc-sp-3); }
+/* Javaslat 52: szakaszfej – cím balra, művelet (link, piktogram-gomb, kapcsoló) jobbra, egy vonalban; telefonon tördel */
+.bc-section-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--bc-sp-2) var(--bc-sp-4); margin: 0 0 var(--bc-sp-3); }
+.bc-section-head > .bc-section-title { margin: 0; }
+.bc-section-head > a:not(.bc-btn) { display: inline-flex; align-items: center; min-height: var(--bc-tap); }
 
 /* Oldalfej: cím + (opcionális) leírás + műveletek jobbra */
 .bc-page-header { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: var(--bc-sp-3) var(--bc-sp-5); margin-bottom: var(--bc-sp-5); }
@@ -56,8 +62,8 @@ a.bc-card, button.bc-card { display: block; width: 100%; text-align: left; font:
 /* Elválasztó */
 .bc-divider { border: 0; border-top: var(--bc-bw-hair) solid var(--bc-line-soft); margin: var(--bc-sp-4) 0; }
 
-/* Elválasztott csoportok (pl. partnerenkénti kupon-csempék): a második csoporttól vékony vonal + térköz (Kristóf, 2026-10-01) */
-.bc-divided { display: grid; gap: var(--bc-sp-5); }
-.bc-divided > * + * { padding-top: var(--bc-sp-5); border-top: var(--bc-bw-base) solid var(--bc-line-soft); }
+/* Elválasztott csoportok: a második csoporttól halvány hajszálvonal + térköz (Kristóf, 2026-10-01; Javaslat 52: 2 px helyett 1 px) */
+.bc-divided { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--bc-sp-5); }
+.bc-divided > * + *, .bc-divided > * + .bc-card.is-bare { padding-top: var(--bc-sp-5); border-top: var(--bc-bw-hair) solid var(--bc-line-soft); }
 @media (hover: hover) and (pointer: fine) { .bc-card.is-link:hover { transform: translate(-2px, -2px); box-shadow: var(--bc-shadow-l); } }
 @media (prefers-reduced-motion: reduce) { .bc-card.is-link:hover { transform: none; } }

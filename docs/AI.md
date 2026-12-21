@@ -21,7 +21,7 @@
 1. Meglévőből dolgozz: DS React-komponens → `bc-` CSS-elem → projekt-komponens → tokenekből. Új elem/változat csak Kristóf jóváhagyásával (`docs/javaslatok/`).
 2. Csak tokenek/szerepek (`var(--bc-ink)`, `bc.$bc-ink`, `text-ink`); nyers szín, px betűméret/sarok/árnyék tilos; a Tailwind alap-palettája nincs.
 3. Név soha nem változik és nem törlődik (token, osztály, export, prop) – csak bővíts. Az `api-check` megfogja.
-4. Szöveg a mézen (`accent`) mindig `on-accent`; kattintható és kiemelt elem: kemény, átlós árnyék (`shadow-s/m/l`), nem kattintható információs doboz: `shadow-soft` (`docs/termek-arculat.md` 6/A).
+4. Szöveg a mézen (`accent`) mindig `on-accent`; kattintható és kiemelt elem: kemény, átlós árnyék (`shadow-s/m/l`), nem kattintható információs doboz: `shadow-soft` (`docs/termek-arculat.md` 6/A). Doboz csak indokolt helyen: alap a keret nélküli szakasz (`bc-divided`, `is-bare`, `bc-stats is-flat`; 6/B).
 5. Lalezar csak cím/szám/gomb, Open Sans minden más; 12 px alatt nincs szöveg.
 6. UI-visszajelzés ≤ 300 ms, `ease-out`; fiók 400 ms; belépő/dekoratív animáció ≤ 900 ms (`t-decor`, `t-hero`), csak token; `ease-in` tilos; csökkentett mozgásnál nincs mozgás.
 7. 44 px érintés, látható `:focus-visible` (kifelé: `outline-offset ≥ 2px`), ikongombon `aria-label`, kattintható elem `<a>`/`<button>`.
@@ -54,7 +54,7 @@ Sor: **Név** `forrás` — fő propok (`*` kötelező, `…attr` = natív attri
 - **Field** `field/Field` — help*, label*:string, count, disabled:bool, error:string, labelFor:bool, notice:string, range:string, required:bool · `.bc-field` · molekula · címke + súgó · mező · tartomány + számláló · hiba/jelzés.
 - **FieldInput** `field/FieldInput` — – · Segéd: a Field-kontextust (id, aria-describedby, invalid) render-függvénnyel adja a mezőnek.
 - **FormActions** `form/FormSection` — – · `.bc-form-actions` · molekula · a jobb oldalon a fő művelet, előtte a mégse; telefonon egymás alatt, teljes szélességben.
-- **FormSection** `form/FormSection` — title*:string, description · `.bc-card` · organizmus · cím + rövid leírás + mezőrács egy kártyán; hosszú űrlap tagolására.
+- **FormSection** `form/FormSection` — title*:string, description, framed:bool · `.bc-card` · organizmus · cím + rövid leírás + mezőrács, keret nélkül; hosszú űrlap tagolására (a szakaszokat halvány vonal választja el).
 - **HelpButton** `field/HelpButton` — label*:string, srLabel:string · `.bc-help-btn` · Súgó gomb (ⓘ) – Kristóf, 2026-10-01: háttér és körvonal nélküli piktogram.
 - **IconButton** `inputs/Button` — danger:bool, …attr · `.bc-icon-btn` · IconButton (atom) – 44×44 px, kötelező aria-label.
 - **NumberField** `inputs/NumberField` — help*, label*:string, onChange*:fn, value*:number | null, clamp:'blur'|'input', count, decimals:number, disabled:bool, error:string, +6, …attr · `.bc-input` · molekula · gépelős számmező magyar formátummal.
@@ -73,7 +73,7 @@ Sor: **Név** `forrás` — fő propok (`*` kötelező, `…attr` = natív attri
 ### 02 Adat és grafikon
 - **BarChart** `adat/chart/BarChart` — data*:ChartData, clipOutlier:bool, height:number, label:string, orientation:'vertical'|'horizontal', valueLabels:bool · `.bc-mark-zero` · molekula · oszlop vagy vízszintes sáv, 0-tól induló tengellyel, kontúrral, negatív értékkel, kiugró- és hiány-kezeléssel.
 - **BulkBar** `adat/DataTableParts` — count*:number, itemLabel*:string, onClear*:fn, max:number, notice:string · `.bc-dt-bulk` · molekula · kijelöléskor a táblázat fölött (1b A), görgetéskor odatapad.
-- **ChartCard** `adat/chart/ChartCard` — data*:ChartData, help*, howToRead*, period*:string, source*, title*:string, unit*:string, cb:bool, emptyAction, +7 · `.bc-card` · organizmus · cím · alcím (egység, időszak) · súgó ⓘ · jelmagyarázat felül · grafikon · „Hogyan olvasd?” (lenyitható, 4b A) · adattábla…
+- **ChartCard** `adat/chart/ChartCard` — data*:ChartData, help*, howToRead*, period*:string, source*, title*:string, unit*:string, cb:bool, emptyAction, +8 · `.bc-card` · organizmus · cím · alcím (egység, időszak) · súgó ⓘ · jelmagyarázat felül · grafikon · „Hogyan olvasd?” (lenyitható, 4b A) · adattábla…
 - **ChartLegend** `adat/chart/ChartLegend` — data*:ChartData, kind*:'bar'|'line', onToggle:fn · `.bc-legend` · Jelmagyarázat a grafikon fölött (4a A): minden szín ÉS alak jelentése, plusz a csíkos sáv (rejtett / hiányzó ≠ 0).
 - **ChartTable** `adat/chart/ChartTable` — caption*:string, data*:ChartData · `.bc-chart-table` · A grafikon adattáblája (3/B): ugyanazok a számok táblázatban – képernyőolvasónak és ellenőrzésnek.
 - **ColumnResizer** `adat/DataTableParts` — header*, label*:string · `.bc-dt-resizer` · atom · oszlopszélesség húzással (egér, érintés) ÉS billentyűzettel (← → 16 px, Home = alapméret).
@@ -85,7 +85,7 @@ Sor: **Név** `forrás` — fő propok (`*` kötelező, `…attr` = natív attri
 - **FilterBar** `adat/FilterBar` — filters*:FilterDef[], onChange*:fn, values*:FilterValues, extra, itemLabel:string, narrowBelow:number, resultCount:number | null, search · `.bc-fb-count` · organizmus · kereső + szűrők + aktív-szűrő címkék + „Szűrők törlése” + találatszám.
 - **GroupedBarChart** `adat/chart/ColumnCharts` — data*:ChartData, height:number, label:string · `.bc-mark-zero` · molekula · két-három szám kategóriánként egymás mellett (pl. létrejött / megoldott hibajegy).
 - **HeatLegend** `adat/chart/HeatLegend` — label*:string, thresholds*:number[], unit*:string, decimals:number, min:number · `.bc-heatkey` · molekula · a DS egyirányú adatskálája (--bc-data-seq-1…5; színtévesztő-barát módban seq-cb) határszámokkal.
-- **InfoCard** `adat/InfoCard` — rows*, emptyText:string, footer, title:string · `.bc-info` · molekula · címke–érték adatlap egy kártyán (dl/dt/dd).
+- **InfoCard** `adat/InfoCard` — rows*, emptyText:string, footer, framed:bool, title:string · `.bc-info` · molekula · címke–érték adatlap, keret nélkül (dl/dt/dd).
 - **InfoGrid** `adat/InfoCard` — – · `.bc-info-grid` · InfoGrid: InfoCard-ok rácsa – a tartalom szélességéhez tördel (min. 320 px oszlop)
 - **LineChart** `adat/chart/LineChart` — data*:ChartData, endLabels:bool, height:number, label:string · `.bc-line-under` · molekula · trend időben, több sorozat.
 - **Pagination** `adat/Pagination` — onPageChange*:fn, page*:number, pageSize*:number, total*:number, itemLabel:string, label:string, onPageSizeChange:fn, pageSizes:number[] · `.bc-pager` · molekula · „1–25 / 312 POI” · ‹ 1 2 … 13 › · oldalméret 10 / 25 / 100.
@@ -225,7 +225,7 @@ Fájlonként a `bc-` gyökérosztályok (a `bc-x-…` alosztályok a gyökér al
 - `bc-forms.css`: `bc-affix` `bc-check` `bc-checkbox` `bc-draft` `bc-dt-check` `bc-error` `bc-field` `bc-fieldset` `bc-form-actions` `bc-form-grid` `bc-help` `bc-input` `bc-label` `bc-schedule` `bc-select` `bc-switch` `bc-textarea`
 - `bc-kieg.css`: `bc-alert` `bc-aud` `bc-badge` `bc-btn` `bc-clamp` `bc-copy` `bc-count` `bc-download` `bc-field` `bc-icon-btn` `bc-input` `bc-kbd` `bc-kdialog` `bc-merge` `bc-modal-body` `bc-moment` `bc-offline` `bc-phone` `bc-preview` `bc-progress` `bc-pv-badge` `bc-pv-body` `bc-pv-btn` `bc-pv-caption` `bc-pv-card` `bc-pv-discount` `bc-pv-featured` `bc-pv-full` `bc-pv-img` `bc-pv-media` `bc-pv-meta` `bc-pv-notch` `bc-pv-notes` `bc-pv-phone` `bc-pv-rows` `bc-pv-screen` `bc-pv-tags` `bc-pv-text` `bc-pv-title` `bc-review` +6
 - `bc-kieg2.css`: `bc-draw` `bc-loc` `bc-map` `bc-vembed` `bc-video`
-- `bc-marka.css`: `bc-honeycomb` `bc-logo`
+- `bc-marka.css`: `bc-honeycomb` `bc-logo` `bc-main`
 - `bc-media-terkep.css`: `bc-alert` `bc-avatar` `bc-btn` `bc-error` `bc-filecard` `bc-heat` `bc-hours-closed` `bc-hours-day` `bc-hours-list` `bc-hours-row` `bc-hours-time` `bc-hours-times` `bc-input` `bc-map` `bc-mcal` `bc-spinner`
 - `bc-media.css`: `bc-alt-thumb` `bc-cropper` `bc-dropzone` `bc-filecard` `bc-gallery-empty` `bc-gallery-grid` `bc-gmenu` `bc-icon-btn` `bc-import` `bc-lightbox` `bc-range` `bc-sr` `bc-steps` `bc-tile` `bc-upbar` `bc-upload` `bc-video`
 - `bc-meh-sprite.css`: `bc-sprite`
@@ -233,9 +233,9 @@ Fájlonként a `bc-` gyökérosztályok (a `bc-x-…` alosztályok a gyökér al
 - `bc-motion.css`: `bc-anim-cheer`° `bc-anim-rise` `bc-anim-shake` `bc-anim-stamp` `bc-anim-tick` `bc-attention`° `bc-dragging`° `bc-hexload` `bc-hexpiece` `bc-lift`° `bc-progress` `bc-stagger` `bc-tab-ink`°
 - `bc-picker.css`: `bc-cal` `bc-chip` `bc-ck` `bc-combo` `bc-date` `bc-day` `bc-icon-btn` `bc-input` `bc-list-note` `bc-listbox` `bc-option` `bc-time`
 - `bc-reteg.css`: `bc-acc` `bc-alert` `bc-card` `bc-cmdk` `bc-crumb` `bc-crumbs` `bc-drawer` `bc-icon-btn` `bc-layer-desc` `bc-layer-titles` `bc-menu` `bc-modal` `bc-nav-head` `bc-nav-icon` `bc-nav-list` `bc-nav-text` `bc-page-head` `bc-row` `bc-scrim` `bc-search` `bc-secsw` `bc-sidebar` `bc-skip` `bc-spinner` `bc-stack` `bc-stage` `bc-tab` `bc-tabs` `bc-title-skeleton` `bc-toast` `bc-toaster` `bc-tooltip` `bc-topbar-end` `bc-topbar-thin`
-- `bc-sablon.css`: `bc-btn` `bc-card` `bc-content` `bc-field` `bc-form-actions` `bc-help-btn` `bc-main` `bc-moment` `bc-page-header` `bc-print-hide` `bc-print-page` `bc-print-show` `bc-row` `bc-sablon` `bc-search` `bc-seg` `bc-shell` `bc-sidebar` `bc-skeleton` `bc-skip` `bc-stat` `bc-stats` `bc-switch` `bc-toaster` `bc-topbar`
+- `bc-sablon.css`: `bc-btn` `bc-card` `bc-chart-card` `bc-content` `bc-field` `bc-form-actions` `bc-form-section` `bc-help-btn` `bc-main` `bc-moment` `bc-page-header` `bc-print-hide` `bc-print-page` `bc-print-show` `bc-row` `bc-sablon` `bc-search` `bc-seg` `bc-shell` `bc-sidebar` `bc-skeleton` `bc-skip` `bc-stat` `bc-stats` `bc-switch` `bc-toaster` `bc-topbar`
 - `bc-shell.css`: `bc-account` `bc-brand` `bc-content` `bc-main` `bc-nav-group` `bc-nav-icon` `bc-nav-link` `bc-nav-list` `bc-nav-text` `bc-shell` `bc-sidebar` `bc-topbar`
-- `bc-surfaces.css`: `bc-card` `bc-divided` `bc-divider`° `bc-lift`° `bc-modal` `bc-page-header` `bc-row` `bc-scrim` `bc-section-title`° `bc-tab` `bc-tabs`
+- `bc-surfaces.css`: `bc-btn` `bc-card` `bc-divided` `bc-divider`° `bc-lift`° `bc-modal` `bc-page-header` `bc-row` `bc-scrim` `bc-section-head`° `bc-section-title`° `bc-tab` `bc-tabs`
 - `bc-utvonal.css`: `bc-badge` `bc-btn` `bc-steps` `bc-ut`
 - `bc-web.css`: `bc-bee` `bc-body`° `bc-card` `bc-display`° `bc-eyebrow`° `bc-figure`° `bc-grid-2`° `bc-grid-3`° `bc-hero`° `bc-howto` `bc-lead`° `bc-link`° `bc-logos`° `bc-panel`° `bc-price`° `bc-quote`° `bc-rating`° `bc-ruled`° `bc-sec`° `bc-source`° `bc-sticker`° `bc-store`° `bc-stores`° `bc-subtitle`° `bc-title`° `bc-web-erkezes`° `bc-web-in`° `bc-web-zum`° `bc-wrap`°
 - Módosítók: `is-*` (pl. `is-ghost`, `is-danger`, `is-flat`, `is-icon`); a teljes lista: `api/api.json` → `css.is`.

@@ -118,15 +118,24 @@ module.exports = function meres(opts) {
   }
 
   // --- Árnyék (Kristóf, 2026-10-01): a felületek és gombok kemény árnyékot kapnak – ha valami (pl. projekt-CSS) leszedi, lelet
-  const ARNYEKOS = '.bc-card:not(.is-flat), .bc-btn:not(.is-ghost):not(:disabled):not([aria-disabled="true"]), .bc-stat, .bc-tile, .bc-pop, .bc-seg, .bc-sablon-bar, .bc-modal, .bc-dt-wrap';
+  const ARNYEKOS = '.bc-card:not(.is-flat):not(.is-bare), .bc-btn:not(.is-ghost):not(:disabled):not([aria-disabled="true"]), .bc-stat, .bc-tile, .bc-pop, .bc-seg, .bc-sablon-bar, .bc-modal, .bc-dt-wrap';
   // Szándékosan lapos (Javaslat 19, 1.43.0-tól a mérés is kihagyja): kártyanézet és kártyába ágyazott (bare) tábla, a DetailPage
   // összegzésének csempéi, és minden felület, ami egy másik árnyékos dobozba van ágyazva („nincs kártya a kártyában”) – a gomb nem ilyen
-  const LAPOS = '.bc-dt.is-cards, .bc-dt.is-bare, .bc-sablon-summary-block';
+  const LAPOS = '.bc-dt.is-cards, .bc-dt.is-bare, .bc-sablon-summary-block, .bc-stats.is-flat';
   const BEAGYAZO = '.bc-card, .bc-modal, .bc-pop, .bc-drawer, .bc-dt-wrap';
   for (const el of document.querySelectorAll(ARNYEKOS)) {
     if (!visible(el) || el.closest(LAPOS)) continue;
     if (!el.matches('.bc-btn') && el.parentElement && el.parentElement.closest(BEAGYAZO) && getComputedStyle(el).boxShadow === 'none') continue;
     if (getComputedStyle(el).boxShadow === 'none') add('Árnyék', 'P2', 'a felületről hiányzik a kemény árnyék', desc(el));
+  }
+
+  // --- Doboz (Javaslat 52; Kristóf, 2026-12-17): keretes, nem kattintható doboz egy másik keretes dobozban
+  // Ablak, lebegő panel és tesztlap-keret nem számít külső doboznak; a kattintható kártya, a jelzés és a táblázat nem számít belsőnek
+  const keretes = (e) => { const s = getComputedStyle(e); return ['Top', 'Right', 'Bottom', 'Left'].every((o) => parseFloat(s[`border${o}Width`]) >= 1 && s[`border${o}Style`] !== 'none'); };
+  for (const el of document.querySelectorAll('.bc-card:not(.is-bare), .bc-stat')) {
+    if (!visible(el) || !keretes(el) || el.matches('a, button, .is-link, .is-interactive, .bc-lift, .is-accent')) continue;
+    const kulso = el.parentElement && el.parentElement.closest('.bc-card:not(.is-bare)');
+    if (kulso && keretes(kulso)) add('Doboz', 'P3', 'doboz a dobozban – térköz vagy halvány vonal kell (.is-bare, .bc-divided, .bc-stats.is-flat)', desc(el));
   }
 
   // --- Piktogram-szabály (Kristóf, 2026-10-01): mentés / törlés / új / szerkesztés / info szöveges gombon legyen piktogram;

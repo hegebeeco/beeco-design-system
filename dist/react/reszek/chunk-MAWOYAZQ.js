@@ -66,7 +66,7 @@ function ChartCard(p) {
     } catch {
     }
   };
-  return /* @__PURE__ */ jsxs("figure", { className: cx("bc-card", "bc-chart-card", pal, p.className), "aria-labelledby": `${id}-t`, "data-cb": p.cb ? "true" : void 0, children: [
+  return /* @__PURE__ */ jsxs("figure", { className: cx("bc-card", "bc-chart-card", !p.framed && "is-bare", pal, p.className), "aria-labelledby": `${id}-t`, "data-cb": p.cb ? "true" : void 0, children: [
     /* @__PURE__ */ jsx("header", { className: "bc-chart-head", children: /* @__PURE__ */ jsxs("div", { className: "bc-chart-titles", children: [
       /* @__PURE__ */ jsxs("div", { className: "bc-label-row", children: [
         /* @__PURE__ */ jsx(H, { className: "bc-chart-title", id: `${id}-t`, children: title }),

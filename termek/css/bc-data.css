@@ -25,6 +25,9 @@ th[aria-sort="descending"] .bc-sort::after { content: "▼"; font-size: .7em; }
 .bc-stat-delta.is-up { color: var(--bc-success-ink); }
 .bc-stat-delta.is-down { color: var(--bc-danger-ink); }
 .bc-stats { display: grid; gap: var(--bc-sp-4); grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 1fr)); }
+/* Javaslat 52: lapos számsor – a csempéknek nincs kerete és árnyéka; mindegyik fölött halvány vonal, így tördelve is rendben van */
+.bc-stats.is-flat { gap: var(--bc-sp-4) var(--bc-sp-5); }
+.bc-stats.is-flat .bc-stat { background: none; border: 0; border-top: var(--bc-bw-hair) solid var(--bc-line-soft); border-radius: 0; box-shadow: none; padding: var(--bc-sp-3) 0 0; }
 
 /* Lapozó */
 .bc-pager { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--bc-sp-3); padding: var(--bc-sp-3) 0; font-size: var(--bc-fs-s); color: var(--bc-ink-soft); }

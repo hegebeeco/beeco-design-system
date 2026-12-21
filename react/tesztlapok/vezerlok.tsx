@@ -31,8 +31,35 @@ function Oldal() {
               <TextField label="Partner neve" help="Így jelenik meg az appban." maxLength={60} minLength={3} required />
               <TextField label="Weboldal" help="Teljes cím https://-sel; az app innen nyitja meg." type="url" maxLength={200} placeholder="https://" />
             </FormSection>
+            <FormSection title="Kapcsolat" description="A második szakasz fölött halvány vonal van, keret nincs (Javaslat 52).">
+              <TextField label="Telefonszám" help="Ezen a számon érnek el a vásárlók." maxLength={20} />
+              <TextField label="E-mail" help="Erre a címre írhatnak a vásárlók." type="email" maxLength={100} />
+            </FormSection>
             <FormActions><Button variant="secondary">Mégse</Button><Button type="submit" icon={<IcSave />}>Mentés</Button></FormActions>
           </form>
+        </Case>
+        <Case id="form-keretes" title="FormSection keretben (framed) – csak ha indokolt" wide>
+          <FormSection framed title="Keretes szakasz">
+            <TextField label="Megjegyzés" help="Csak a csapat látja." maxLength={120} />
+          </FormSection>
+        </Case>
+      </Grid>
+      <Grid title="Keret nélküli szakaszok (Javaslat 52)">
+        <Case id="tagolt" title="bc-divided + bc-section-head: térköz és halvány vonal, doboz nélkül" wide>
+          <div className="bc-divided">
+            <section aria-labelledby="tagolt-1">
+              <div className="bc-section-head"><h3 className="bc-section-title" id="tagolt-1">Időpont</h3><IconButton aria-label="Időpont szerkesztése"><Toll /></IconButton></div>
+              <p>2026. december 31., 10:00–13:00</p>
+            </section>
+            <section aria-labelledby="tagolt-2">
+              <div className="bc-section-head"><h3 className="bc-section-title" id="tagolt-2">Egy nagyon hosszú szakaszcím, ami telefonon biztosan két sorba törik</h3><a href="#tagolt-2">Részletek</a></div>
+              <p>Budapest, Ráday utca 12.</p>
+            </section>
+            <section className="bc-card is-bare" aria-labelledby="tagolt-3">
+              <h3 className="bc-section-title" id="tagolt-3">Keret nélküli kártya (is-bare)</h3>
+              <p>A meglévő kártya kerete egy módosítóval elhagyható.</p>
+            </section>
+          </div>
         </Case>
       </Grid>
     </>
