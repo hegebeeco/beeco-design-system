@@ -13,6 +13,7 @@ Hol tart egy játék? `node ~/CLAUDE/beeco-jatek-kit/tools/kit-sync.js <projekt>
 
 ## Készül
 
+* **shadcn-híd és mozgás-preset – próba** (Javaslat 53, Kristóf: „Mehet a próba”, 2026-12-21; MELLÉK, csak bővítés, opt-in): `@beeco/design-system/css/shadcn.css` (a shadcn/ui CSS-változói a beeco-szerepekre, `--radius` = `--bc-r-m`, `--chart-1..5` = adatpaletta), `@beeco/design-system/tailwind-shadcn` (Tailwind 3-as preset a beeco preset után: `bg-primary`, `text-muted-foreground`, `border-input`, `ring-ring`…), `@beeco/design-system/motion` (`beecoMotion`: a `--bc-t-*`/`--bc-ease-*` másodpercben, túllövés nélküli rugó, `reducedMotion: 'user'`, Animate UI-tempó 0,67). Névütközés: a shadcn `accent` is a méz marad (a beeco-név nem változhat), csak az `accent-foreground` új. A meglévő fogyasztókat nem érinti, amíg nem importálják.
 * **Egyszínű logó méz háttérre** (Kristóf döntése, 2026-12-14; Javaslat 51; MELLÉK): új fájlok a `web/assets/brand/` alatt: `logo-egyszinu.svg` (vektoros mester) és `logo-egyszinu.webp` (512 × 313, a `logo.webp`-vel azonos vászon). A Brand Book *Logó*, *Letöltések* és *Partnerarculat* oldala, a social- és a partnercsomag is a három változatot adja. Új katalógus-tétel: `logo-mono`. A témával magától váltó logóelem nem változott.
 
 ## 1.62.0 – 2026-12-15

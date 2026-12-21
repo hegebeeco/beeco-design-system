@@ -51,6 +51,11 @@
     "./termek/*": "./termek/css/*",
     "./scss": "./dist/scss/_beeco.scss",
     "./tailwind": "./dist/tailwind/preset.cjs",
+    "./tailwind-shadcn": "./dist/tailwind/shadcn.cjs",
+    "./motion": {
+      "types": "./dist/motion.d.ts",
+      "import": "./dist/motion.mjs"
+    },
     "./tailwind-merge": {
       "types": "./dist/tailwind/twmerge.d.ts",
       "import": "./dist/tailwind/twmerge.mjs"

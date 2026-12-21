@@ -305,6 +305,79 @@ function buildHangnem() {
   return `// ${HEAD}\n// A méhes pillanatok szövegei – forrás: tokens/hangnem.json\nexport default ${JSON.stringify({ szerepek: h.szerepek, pillanatok: h.pillanatok }, null, 2)} as const;\n`;
 }
 
+/* ---------- 10. shadcn-híd és mozgás-preset (Javaslat 53, próba) ----------
+   Opt-in: a shadcn/ui elemek a saját neveiket használják (bg-primary, text-muted-foreground, border-input, ring-ring…).
+   A híd ezeket a beeco-szerepekre képezi; a szerepek sötét módban maguktól váltanak, ezért a híd egy helyen él.
+   Névütközés: a shadcn `accent` halvány rámutatási háttér, a beeco `accent` a méz. A beeco-név nem változhat, ezért a
+   shadcn-elemek kiemelése (szellemgomb, menüsor) is mézes lesz; új csak az `accent-foreground` (= on-accent).
+   '#név' = primitív (core.color), minden más szerep (theme-termek.json) – a build megáll, ha nem létezik. */
+const SHADCN = {
+  background: 'bg', foreground: 'ink',
+  card: 'surface', 'card-foreground': 'ink',
+  popover: 'surface', 'popover-foreground': 'ink',
+  primary: 'accent', 'primary-foreground': 'on-accent',
+  secondary: 'surface-2', 'secondary-foreground': 'ink',
+  muted: 'surface-2', 'muted-foreground': 'ink-soft',
+  accent: 'accent', 'accent-foreground': 'on-accent',
+  destructive: 'danger', 'destructive-foreground': '#black', // a DS veszély-gombja is fekete tintát kap (bc-controls.css)
+  border: 'line', input: 'line', ring: 'focus',
+  sidebar: 'surface', 'sidebar-foreground': 'ink', 'sidebar-primary': 'accent', 'sidebar-primary-foreground': 'on-accent',
+  'sidebar-accent': 'accent-soft', 'sidebar-accent-foreground': 'ink', 'sidebar-border': 'line', 'sidebar-ring': 'focus',
+};
+const shadcnVar = (v) => {
+  const prim = v.startsWith('#');
+  const n = prim ? v.slice(1) : v;
+  if (prim ? !core.color[n] : !termek.color.light[n]) throw new Error(`shadcn-híd: ismeretlen ${prim ? 'primitív' : 'szerep'}: ${n}`);
+  return `--bc-${n}`;
+};
+const SHADCN_CHARTS = 5;
+function buildShadcnCss() {
+  const L = [`/* ${HEAD} */`,
+    '/* shadcn/ui → beeco híd (Javaslat 53). Opt-in: @import "@beeco/design-system/css/shadcn.css". Teljes színértékek (a shadcn v4-es',
+    '   alakja); a Tailwind 3-as projektek a @beeco/design-system/tailwind-shadcn presetet is kérik. Sötét mód: a beeco-szerepek váltanak. */',
+    ':root {'];
+  for (const [k, v] of Object.entries(SHADCN)) L.push(`  --${k}: var(${shadcnVar(v)});`);
+  for (let i = 1; i <= SHADCN_CHARTS; i++) L.push(`  --chart-${i}: var(--bc-data-cat-${i});`);
+  L.push('  --radius: var(--bc-r-m);', '}', '');
+  return L.join('\n');
+}
+function buildShadcnTailwind() {
+  // a beeco preset után: presets: [beecoPreset, beecoShadcn]. A már létező beeco-nevet (accent) nem írja felül.
+  // `presets: []` kötelező: nélküle a Tailwind a saját alapbeállítását is betölti mögé, és az felülírja a beeco-színeket.
+  const colors = {};
+  for (const [k, v] of Object.entries(SHADCN)) if (!termek.color.light[k]) colors[k] = `rgb(var(${shadcnVar(v)}-rgb) / <alpha-value>)`;
+  for (let i = 1; i <= SHADCN_CHARTS; i++) colors[`chart-${i}`] = `var(--bc-data-cat-${i})`;
+  return `// ${HEAD}\n// shadcn/ui-nevek a beeco-szerepekre (Javaslat 53). Használat: presets: [beecoPreset, beecoShadcn]\nmodule.exports = ${JSON.stringify({ presets: [], theme: { extend: { colors } } }, null, 2)};\n`;
+}
+// Mozgás-preset JS-ből (Motion/Animate UI): ugyanazok a számok, mint a --bc-t-* és --bc-ease-* tokenek
+function buildMotion() {
+  const bez = (s) => s.match(/cubic-bezier\(([^)]+)\)/)[1].split(',').map(Number);
+  const camel = (k) => k.replace(/-(\w)/g, (_, c) => c.toUpperCase());
+  const m = {
+    duration: Object.fromEntries(Object.entries(core.duration).filter(([k]) => !k.startsWith('_')).map(([k, v]) => [k, v / 1000])),
+    ease: Object.fromEntries(Object.entries(core.easing).filter(([k]) => !k.startsWith('_')).map(([k, v]) => [camel(k), bez(v)])),
+    // UI-mozgás: rugó túllövés nélkül (bounce 0, „papír” hatás), a base időtartammal
+    spring: { type: 'spring', bounce: 0, duration: core.duration.base / 1000 },
+    tween: { type: 'tween', ease: bez(core.easing.out), duration: core.duration.base / 1000 },
+    reducedMotion: 'user',
+    // Animate UI 2.5.1: a leghosszabb UI-mozgása 450 ms → ×0,67 ≈ 300 ms (a beeco felső korlátja); csökkentett mozgásnál ki
+    animateUi: { tempo: 0.67, reducedMotion: 'user' },
+  };
+  return `// ${HEAD}\n// Mozgás-preset (Javaslat 53): másodpercben, Motion-kompatibilis alakban. Forrás: tokens/core.json duration, easing.\nexport const beecoMotion = ${JSON.stringify(m, null, 2)};\nexport default beecoMotion;\n`;
+}
+const MOTION_DTS = `// ${HEAD}
+export type BeecoEase = [number, number, number, number];
+export declare const beecoMotion: {
+  duration: Record<'fast' | 'base' | 'slow' | 'press' | 'decor' | 'hero', number>;
+  ease: Record<'out' | 'inOut' | 'drawer' | 'bounce', BeecoEase>;
+  spring: { type: 'spring'; bounce: number; duration: number };
+  tween: { type: 'tween'; ease: BeecoEase; duration: number };
+  reducedMotion: 'user';
+  animateUi: { tempo: number; reducedMotion: 'user' };
+};
+export default beecoMotion;
+`;
+
 const OUT = {
   'react/src/meh/hangnem.gen.ts': buildHangnem(),
   'dist/css/beeco-tokens.css': buildCss(),
@@ -315,6 +388,10 @@ const OUT = {
   'dist/tailwind/twmerge.d.ts': TWMERGE_DTS,
   'dist/dart/beeco_tokens.dart': buildDart(),
   'dist/tokens.json': buildJson(),
+  'dist/css/shadcn.css': buildShadcnCss(),
+  'dist/tailwind/shadcn.cjs': buildShadcnTailwind(),
+  'dist/motion.mjs': buildMotion(),
+  'dist/motion.d.ts': MOTION_DTS,
 };
 const check = process.argv.includes('--check');
 let stale = 0;

@@ -1,6 +1,6 @@
 # Javaslat 53 – shadcn-kompatibilis beeco és Animate UI mozgás
 
-*Állapot: **javaslat** · készítette: Claude (partner-app munkamenet) · dátum: 2026-12-17*
+*Állapot: **A változat 1. lépése (próba) jóváhagyva** (Kristóf, 2026-12-21: „Mehet a próba”), a próba kész, a 2. lépés döntésre vár · készítette: Claude (partner-app munkamenet) · dátum: 2026-12-17, frissítve 2026-12-21*
 *Kérés: Kristóf, 2026-12-17 – a partner- és az admin-DS-hez használjuk és „beecosítsuk” a shadcn/ui-t, keressünk hasonló neobrutalista DS-t kapcsolódáshoz, inspirációhoz; az animációkhoz az Animate UI-t, szintén neobrutalista és beeco-alapra finomítva.*
 
 ## Röviden (döntéshez)
@@ -8,11 +8,11 @@
 2. **A partner `components/ui` mappája már shadcn-szerkezetű** (Radix + `cva` + `tailwind-merge`). Az **admin nem használ Tailwindet** (Bootstrap, PrimeFlex, Headless UI maradvány, mellette 184 DS-import) → az admin a DS React-csomagon keresztül kapja meg, nem shadcn-CLI-vel.
 3. **Javaslat (A):** a DS marad az egyetlen forrás; kap egy **shadcn-tokenhidat**, egy **`@beeco` shadcn-registryt** és shadcn-nevű változat-aliasokat. Nem írunk újra semmit, és nem kell Tailwind-váltás.
 4. **Animate UI:** a mozgást a Radix-alapokra teszi. Licence **„MIT + Commons Clause”**: az appjainkban szabadon használható, de az elemek kódját nem adhatjuk tovább. Ezért **nem másoljuk a publikus DS-be**; az appok függőségként telepítik, a DS csak a beeco-mozgáspresetet adja.
-5. **Méret:** a teljes Motion kb. 33 kB, a partner induló csomagjában ~19 kB tartalék van (331/350 kB). Csak `LazyMotion` + `m` (kb. 5 kB induláskor, a mozgásfunkciók utólag töltődnek) fér bele.
+5. **Méret (a próbában mérve):** az Animate UI a teljes Motion-komponenst használja (nem a `LazyMotion` + `m` párost), ezért egy őt használó oldal kb. 45–57 kB gzip mozgáskódot hoz. Lustán betöltött oldalon elfér; a keretben (menü, ablak, értesítés) a 350 kB-os induló korlátot túllépné – ott a DS CSS-mozgása marad.
 6. **Neobrutalista rokonok:** mindegyik MIT; inspirációnak és mintának használjuk őket, futásidőben nem függünk tőlük (lásd a táblát).
 7. **Ami biztosan beeco marad:** 8 px sarok, Lalezar a címen, számon és gombon, méz fő gomb `on-accent` szöveggel, kemény árnyék csak kattinthatón, keret nélküli szakaszok (Javaslat 52), 44 px, ≤ 300 ms ease-out, magyar feliratok.
 
-**Kristóf dönt:** A változat + az 1. lépés (próba) mehet-e?
+**Kristóf dönt:** ~~A változat + az 1. lépés (próba)~~ – jóváhagyva 2026-12-21, kész (lásd „A próba eredménye”). Most: mehet-e a 2. lépés (`@beeco` registry 5 elemmel, egy partner-oldal átállítva)?
 
 <details><summary>Változatok</summary>
 
@@ -66,6 +66,18 @@ MIT-kódrészlet átvételekor a fájl elején forrásmegjelölés.
 
 Modell: terv és licenc Opus, a próba és az elemek Sonnet, gépies átállítás Haiku.
 </details>
+
+## A próba eredménye (2026-12-21)
+Hol: partner `shadcn-animate-ui-trial` ág, `/proba/shadcn` (belépés nélkül, nem kerül be a partnerappba); DS `shadcn-animate-ui` ág. Csak helyben, semmi nincs feltöltve.
+
+1. **Tokenhíd kész** (`css/shadcn.css`, `tailwind-shadcn` preset, `motion` preset – mind a tokenekből generálva, opt-in, a meglévő fogyasztókat nem érinti). Buktató, amit a próba fogott meg: a második presetnek `presets: []` kell, különben a Tailwind alapbeállítása felülírja a beeco-színeket.
+2. **Az eredeti shadcn-kód a híddal beeco-*színű*, de nem beeco-*kinézetű*:** puha, keret és kemény árnyék nélküli gombok, Open Sans a gombon. A `text-primary` (link-változat) méz szöveg krém háttéren – olvashatatlan. A dialógus `bg-black/80` háttere nem jelenik meg (a beeco preset szándékosan nem ismer nyers színt). → A registry-elemeket beecosítani kell; a nyers shadcn-kód nem tehető be változatlanul.
+3. **A shadcn-hívás + DS-kinézet (a registry-elem alakja) működik:** ugyanaz a `variant`/`size`/`asChild`, alatta `bc-btn`/`bc-card` – világos/sötét, 390 px rendben.
+4. **Animate UI (fülek, lenyíló) beeco-tempóval:** fül csúszása 165 ms (0,3 px túllövés), lenyíló 216 ms; csökkentett mozgásnál azonnali. Licenc elolvasva (MIT + Commons Clause): termékben szabad, az elemek eredeti formában nem adhatók tovább, a szerzői megjegyzés marad → a DS-be nem kerül.
+5. **Méret:** induló JS 308 → 309 kB; a próbaoldal saját darabja 54 kB gzip (Motion + Animate UI + Radix). Külön tanulság: a csomagok telepítésekor az ismétlődő Radix-példányok összevonása (dedupe) önmagában 331 → 308 kB-ot hozott ugyanazon a commiton.
+6. **Ellenőrizve:** tsc 0, lint 0, build, méretkorlát, konzolhiba 0, kilógás 0 (1280/390, világos/sötét), ablak: fókusz bent, Esc zár. **Nem futott:** e2e (a próba nem termékfunkció), független validátor/reviewer (a 2. lépésnél kötelező), valódi telefon.
+
+**Javaslat a 2. lépéshez:** registry-elemek a 3. pont alakjában (shadcn-hívás, DS-kinézet); Animate UI csak lusta oldalakon, a keretben a DS CSS-mozgása; a Radix-dedupe külön, gyors nyereségként.
 
 ## Szélső esetek (tesztlapon)
 sötét mód · 390 px · csökkentett mozgás · hosszú magyar felirat · tiltott és töltő gomb · billentyűzet (Esc, Tab) · lassú gép (mozgás nem akadhat)

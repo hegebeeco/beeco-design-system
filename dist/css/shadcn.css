@@ -1,0 +1,38 @@
+/* beeco design system – GENERÁLT FÁJL, ne szerkeszd kézzel. Forrás: tokens/*.json, eszköz: tools/tokens-build.js */
+/* shadcn/ui → beeco híd (Javaslat 53). Opt-in: @import "@beeco/design-system/css/shadcn.css". Teljes színértékek (a shadcn v4-es
+   alakja); a Tailwind 3-as projektek a @beeco/design-system/tailwind-shadcn presetet is kérik. Sötét mód: a beeco-szerepek váltanak. */
+:root {
+  --background: var(--bc-bg);
+  --foreground: var(--bc-ink);
+  --card: var(--bc-surface);
+  --card-foreground: var(--bc-ink);
+  --popover: var(--bc-surface);
+  --popover-foreground: var(--bc-ink);
+  --primary: var(--bc-accent);
+  --primary-foreground: var(--bc-on-accent);
+  --secondary: var(--bc-surface-2);
+  --secondary-foreground: var(--bc-ink);
+  --muted: var(--bc-surface-2);
+  --muted-foreground: var(--bc-ink-soft);
+  --accent: var(--bc-accent);
+  --accent-foreground: var(--bc-on-accent);
+  --destructive: var(--bc-danger);
+  --destructive-foreground: var(--bc-black);
+  --border: var(--bc-line);
+  --input: var(--bc-line);
+  --ring: var(--bc-focus);
+  --sidebar: var(--bc-surface);
+  --sidebar-foreground: var(--bc-ink);
+  --sidebar-primary: var(--bc-accent);
+  --sidebar-primary-foreground: var(--bc-on-accent);
+  --sidebar-accent: var(--bc-accent-soft);
+  --sidebar-accent-foreground: var(--bc-ink);
+  --sidebar-border: var(--bc-line);
+  --sidebar-ring: var(--bc-focus);
+  --chart-1: var(--bc-data-cat-1);
+  --chart-2: var(--bc-data-cat-2);
+  --chart-3: var(--bc-data-cat-3);
+  --chart-4: var(--bc-data-cat-4);
+  --chart-5: var(--bc-data-cat-5);
+  --radius: var(--bc-r-m);
+}
