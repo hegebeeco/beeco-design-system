@@ -63,5 +63,6 @@ mindig a **fájlnevet** írd, ne csak a számot. Új lap mindig egyedi számot k
 | 48 | [`48-jatek-meres.md`](48-jatek-meres.md) | Játékok mérése telefonon és weben: arculat-megfelelés és teljesítmény (`DS.meter`, `tools/game-audit.js`) | javaslat |
 | 49 | [`49-3d-kezdojatek.md`](49-3d-kezdojatek.md) | 3D kezdőjáték a sablonban (`tools/uj-jatek.js --3d`, `sablon-3d/`) és „Beállítások” a játék menüjében (`menu.onSettings`) | javaslat |
 | 51 | [`51-egyszinu-logo.md`](51-egyszinu-logo.md) | Egyszínű logó méz háttérre (`logo-egyszinu.svg`, `.webp`) – a harmadik logóváltozat | jóváhagyva (2026-12-14) |
+| 53 | [`53-shadcn-animate-ui.md`](53-shadcn-animate-ui.md) | shadcn-kompatibilis beeco (tokenhíd, `@beeco` registry, változat-aliasok) és Animate UI mozgás beeco-presettel | javaslat |
 
-Új lap: másold a `_sablon.md`-t `52-<rovid-nev>.md` néven, és vedd fel ebbe a táblázatba.
+Új lap: másold a `_sablon.md`-t `54-<rovid-nev>.md` (az 52 a `fewer-boxes` ágon) néven, és vedd fel ebbe a táblázatba.
