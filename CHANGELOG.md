@@ -11,7 +11,7 @@ A kit verziószáma a `VERSION` fájlban van, **szemantikus verziózással** (F�
 a játékokban `node ~/CLAUDE/beeco-jatek-kit/tools/kit-sync.js .` (ez beírja a projekt `KIT-VERZIO` fájljába az új verziót).
 Hol tart egy játék? `node ~/CLAUDE/beeco-jatek-kit/tools/kit-sync.js <projekt> --check` – kiírja a projekt és a kit verzióját.
 
-## Készül
+## 1.64.0 – 2026-12-21
 
 * **`@beeco` shadcn-registry: +3 elem** (Javaslat 53, 3. lépés, Kristóf, 2026-12-21; MELLÉK, csak bővítés): `tooltip` (`bc-tooltip`), `checkbox` (DS-atom kinézet, `IcOk` pipa, 44 px érintés), `alert-dialog` (`bc-scrim`, a gombok a registry `button` változatai – azt előbb telepítsd). Az őr import-listája engedi a `@/components/ui/button`-t. Összesen 8 elem.
 * **Kevesebb doboz** (Kristóf kérése, 2026-12-17; Javaslat 52, A változat jóváhagyva 2026-12-21; MELLÉK, a kinézet változik): a nem kattintható tartalmat alapból térköz és halvány vonal tagolja, nem keret. Új: `.bc-card.is-bare`, `.bc-section-head`, `.bc-stats.is-flat`; a `.bc-divided` vonala 1 px. A FormSection, InfoCard, ChartCard, DetailPage, Dashboard és ListPage alapból keret nélküli; a régi kinézet a `framed` prop (FormSection, InfoCard, ChartCard). Szabály: `docs/termek-arculat.md` 6/B. A keret nélküli grafikonban a „Hogyan olvasd?” és az „Adattábla” fölött nincs külön vonal. A munkafelület (AppShell) méhsejt- és évszakmintája halványabb, mert a szöveg most közvetlenül rajta áll. Mérés: új „Doboz” (P3) lelet. **Frissítéskor nézd át** azokat az oldalakat, ahol ezek a sablonok egymás mellett vagy kártyában állnak.
