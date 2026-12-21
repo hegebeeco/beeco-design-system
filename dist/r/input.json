@@ -1,0 +1,14 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "input",
+  "type": "registry:ui",
+  "title": "Input",
+  "description": "Egysoros beviteli mező a DS bc-input elemén (44 px, fókusz, aria-invalid hibaállapot).",
+  "files": [
+    {
+      "path": "registry/beeco/ui/input.tsx",
+      "type": "registry:ui",
+      "content": "import { type ComponentPropsWithoutRef, forwardRef } from 'react';\n\nimport { cn } from '@/lib/utils';\n\n/*\n * beeco registry – Input: a shadcn/ui API-ja (MIT, © shadcn) a beeco DS `bc-input` mezőjén.\n * 44 px magas, fókuszban kemény árnyék, hibánál (`aria-invalid`) piros keret és háttér – mind a DS-ből.\n * Címkét, súgót, számlálót a hívó ad (a DS TextField ezt egyben tudja).\n */\n\nconst Input = forwardRef<HTMLInputElement, ComponentPropsWithoutRef<'input'>>(\n  ({ className, type, ...props }, ref) => (\n    <input\n      ref={ref}\n      type={type}\n      data-slot=\"input\"\n      className={cn('bc-input', className)}\n      {...props}\n    />\n  )\n);\nInput.displayName = 'Input';\n\nexport { Input };\n"
+    }
+  ]
+}

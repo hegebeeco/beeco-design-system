@@ -1,6 +1,6 @@
 # Javaslat 53 – shadcn-kompatibilis beeco és Animate UI mozgás
 
-*Állapot: **A változat 1. lépése (próba) jóváhagyva** (Kristóf, 2026-12-21: „Mehet a próba”), a próba kész, a 2. lépés döntésre vár · készítette: Claude (partner-app munkamenet) · dátum: 2026-12-17, frissítve 2026-12-21*
+*Állapot: **1. lépés (próba) és 2. lépés (registry) kész helyben** (Kristóf, 2026-12-21: „Mehet a próba”, „Mehet a 2. lépés”); a 3. lépés és a DS-kiadás döntésre vár · készítette: Claude (partner-app munkamenet) · dátum: 2026-12-17, frissítve 2026-12-21*
 *Kérés: Kristóf, 2026-12-17 – a partner- és az admin-DS-hez használjuk és „beecosítsuk” a shadcn/ui-t, keressünk hasonló neobrutalista DS-t kapcsolódáshoz, inspirációhoz; az animációkhoz az Animate UI-t, szintén neobrutalista és beeco-alapra finomítva.*
 
 ## Röviden (döntéshez)
@@ -12,7 +12,7 @@
 6. **Neobrutalista rokonok:** mindegyik MIT; inspirációnak és mintának használjuk őket, futásidőben nem függünk tőlük (lásd a táblát).
 7. **Ami biztosan beeco marad:** 8 px sarok, Lalezar a címen, számon és gombon, méz fő gomb `on-accent` szöveggel, kemény árnyék csak kattinthatón, keret nélküli szakaszok (Javaslat 52), 44 px, ≤ 300 ms ease-out, magyar feliratok.
 
-**Kristóf dönt:** ~~A változat + az 1. lépés (próba)~~ – jóváhagyva 2026-12-21, kész (lásd „A próba eredménye”). Most: mehet-e a 2. lépés (`@beeco` registry 5 elemmel, egy partner-oldal átállítva)?
+**Kristóf dönt:** ~~1. lépés~~ és ~~2. lépés~~ kész (lásd lent). Most: mehet-e a DS-kiadás (a registry a következő verzióban), és utána a 3. lépés (a többi elem, az admin)?
 
 <details><summary>Változatok</summary>
 
@@ -78,6 +78,18 @@ Hol: partner `shadcn-animate-ui-trial` ág, `/proba/shadcn` (belépés nélkül,
 6. **Ellenőrizve:** tsc 0, lint 0, build, méretkorlát, konzolhiba 0, kilógás 0 (1280/390, világos/sötét), ablak: fókusz bent, Esc zár. **Nem futott:** e2e (a próba nem termékfunkció), független validátor/reviewer (a 2. lépésnél kötelező), valódi telefon.
 
 **Javaslat a 2. lépéshez:** registry-elemek a 3. pont alakjában (shadcn-hívás, DS-kinézet); Animate UI csak lusta oldalakon, a keretben a DS CSS-mozgása; a Radix-dedupe külön, gyors nyereségként.
+
+## A 2. lépés eredménye (2026-12-21)
+Hol: DS `shadcn-animate-ui` ág (`registry.json`, `registry/beeco/`, `dist/r/`, `tools/registry-build.js`, `tests/check-registry.js`); partner `shadcn-registry` ág. Csak helyben.
+
+1. **5 elem a registryben:** `button`, `input`, `dialog`, `select`, `tabs`. A partner meglévő, már beeco-kinézetű `components/ui` elemeiből készültek, shadcn-nevekkel bővítve (gomb: `default`, `outline`, `link` – tinta aláhúzás, 44 px –, `size="icon"`). Új kinézet nincs; az ikonok a DS-éi.
+2. **Eltérés a tervtől, szabály miatt:** „egy oldal átállítva” nem párhuzamos `components/beeco` réteg lett (a partner szabálya tiltja ugyanazon elem második változatát), hanem: a partner 5 eleme helyben, változatlan API-val a registryből jön, és a Beváltás oldal kézzel írt mezője az új `Input`-ot kapta (ugyanilyen kézzel írt mező még 30 van – a 3. lépés).
+3. **Telepítés hálózat nélkül:** `npx shadcn@4.24.1 add ./node_modules/@beeco/design-system/dist/r/<elem>.json` – a projektben rögzített DS-verzióból. A `components.json` `registries` sablonja helyi útvonalat nem fogad el (a shadcn saját címe elé fűzi).
+4. **Amit a shadcn parancs csinál, és kezeltük:** levágja a fájl eleji kommentet (a forrásmegjelölés ezért az importok után áll; az őr figyeli); `cssVariables: false` mellett saját színt ír a `border` mellé (ezért `true`); `@/` import-alias kell (a partnerben tsconfig + Vite). A `package.json`-hoz és a lockfile-hoz nem nyúlt.
+5. **Feliratok:** az ablak bezáró gombjának neve a projekt `lib/ui-labels.ts`-éből jön (a partnerben i18n). Az `add --overwrite` ezt visszaírja – a partner `CLAUDE.md`-je leírja.
+6. **Sorrend a beolvasztáshoz:** a partner a DS `v1.62.0`-t rögzíti, abban még nincs `dist/r`. Előbb a DS-kiadás (a registry benne), utána a partner verzióemelése (`package.json` + lockfile), és ekkor a bájtra egyezést a `node_modules`-ból újra kell ellenőrizni.
+7. **Licenc:** a shadcn/ui MIT-szövege a `registry/LICENSE-shadcn.md`-ben és a `dist/r/` mellett. Az őr (`check-registry`) csak szintaxist néz – típust a fogyasztó projekt `tsc`-je ellenőriz.
+8. **Ellenőrizve:** DS `check-registry` (import-lista, függőségek, Animate UI tilalom, ismert osztályok és ikonok, nincs beégetett felirat; elültetett hibákkal kipróbálva), partner unit, tsc, lint, build, méret (331/350 kB, változatlan), e2e – a számok a partner változásnaplójában és az átadásban.
 
 ## Szélső esetek (tesztlapon)
 sötét mód · 390 px · csökkentett mozgás · hosszú magyar felirat · tiltott és töltő gomb · billentyűzet (Esc, Tab) · lassú gép (mozgás nem akadhat)

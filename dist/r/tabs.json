@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "tabs",
+  "type": "registry:ui",
+  "title": "Tabs",
+  "description": "Radix-fülek a DS fülsorával (bc-tabs, bc-tab, bc-tab-panel).",
+  "dependencies": [
+    "@radix-ui/react-tabs"
+  ],
+  "files": [
+    {
+      "path": "registry/beeco/ui/tabs.tsx",
+      "type": "registry:ui",
+      "content": "import * as TabsPrimitive from '@radix-ui/react-tabs';\nimport {\n  type ComponentPropsWithoutRef,\n  type ElementRef,\n  forwardRef,\n} from 'react';\n\nimport { cn } from '@/lib/utils';\n\n/*\n * beeco registry – Tabs: a shadcn/ui API-ja (MIT, © shadcn) Radix-füleken, a beeco DS fülsorával\n * (`bc-tabs`, `bc-tab`, `bc-tab-panel`): a kijelölt fül mézes, fekete keretes; nyilakkal léptethető.\n */\n\nconst Tabs = forwardRef<\n  ElementRef<typeof TabsPrimitive.Root>,\n  ComponentPropsWithoutRef<typeof TabsPrimitive.Root>\n>(({ className, ...props }, ref) => (\n  <TabsPrimitive.Root\n    ref={ref}\n    className={cn('flex flex-col', className)}\n    {...props}\n  />\n));\nTabs.displayName = TabsPrimitive.Root.displayName;\n\nconst TabsList = forwardRef<\n  ElementRef<typeof TabsPrimitive.List>,\n  ComponentPropsWithoutRef<typeof TabsPrimitive.List>\n>(({ className, ...props }, ref) => (\n  <TabsPrimitive.List\n    ref={ref}\n    className={cn('bc-tabs', className)}\n    {...props}\n  />\n));\nTabsList.displayName = TabsPrimitive.List.displayName;\n\nconst TabsTrigger = forwardRef<\n  ElementRef<typeof TabsPrimitive.Trigger>,\n  ComponentPropsWithoutRef<typeof TabsPrimitive.Trigger>\n>(({ className, ...props }, ref) => (\n  <TabsPrimitive.Trigger\n    ref={ref}\n    // a kijelölt fül mézes, fekete keretes (a Radix aria-selected=\"true\"-t ad rá, a DS ehhez igazít)\n    className={cn('bc-tab', className)}\n    {...props}\n  />\n));\nTabsTrigger.displayName = TabsPrimitive.Trigger.displayName;\n\nconst TabsContent = forwardRef<\n  ElementRef<typeof TabsPrimitive.Content>,\n  ComponentPropsWithoutRef<typeof TabsPrimitive.Content>\n>(({ className, ...props }, ref) => (\n  <TabsPrimitive.Content\n    ref={ref}\n    className={cn('bc-tab-panel', className)}\n    {...props}\n  />\n));\nTabsContent.displayName = TabsPrimitive.Content.displayName;\n\nexport { Tabs, TabsList, TabsTrigger, TabsContent };\n"
+    }
+  ]
+}

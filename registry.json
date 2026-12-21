@@ -1,0 +1,49 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "name": "beeco",
+  "homepage": "https://github.com/hegebeeco/beeco-design-system",
+  "items": [
+    {
+      "name": "button",
+      "type": "registry:ui",
+      "title": "Button",
+      "description": "Gomb a DS bc-btn elemén; shadcn- és beeco-változatnevek (default/primary, destructive, outline/secondary, ghost, link; default/md, sm, lg, icon).",
+      "dependencies": ["@radix-ui/react-slot", "class-variance-authority"],
+      "files": [{ "path": "registry/beeco/ui/button.tsx", "type": "registry:ui" }]
+    },
+    {
+      "name": "input",
+      "type": "registry:ui",
+      "title": "Input",
+      "description": "Egysoros beviteli mező a DS bc-input elemén (44 px, fókusz, aria-invalid hibaállapot).",
+      "files": [{ "path": "registry/beeco/ui/input.tsx", "type": "registry:ui" }]
+    },
+    {
+      "name": "dialog",
+      "type": "registry:ui",
+      "title": "Dialog",
+      "description": "Radix-ablak a DS kinézetével; a bezáró gomb neve a @/lib/ui-labels fájlból (felülírható, pl. i18n-ből).",
+      "dependencies": ["@radix-ui/react-dialog"],
+      "files": [
+        { "path": "registry/beeco/ui/dialog.tsx", "type": "registry:ui" },
+        { "path": "registry/beeco/lib/ui-labels.ts", "type": "registry:lib" }
+      ]
+    },
+    {
+      "name": "select",
+      "type": "registry:ui",
+      "title": "Select",
+      "description": "Radix-legördülő a DS mező- és menükinézetével.",
+      "dependencies": ["@radix-ui/react-select"],
+      "files": [{ "path": "registry/beeco/ui/select.tsx", "type": "registry:ui" }]
+    },
+    {
+      "name": "tabs",
+      "type": "registry:ui",
+      "title": "Tabs",
+      "description": "Radix-fülek a DS fülsorával (bc-tabs, bc-tab, bc-tab-panel).",
+      "dependencies": ["@radix-ui/react-tabs"],
+      "files": [{ "path": "registry/beeco/ui/tabs.tsx", "type": "registry:ui" }]
+    }
+  ]
+}
