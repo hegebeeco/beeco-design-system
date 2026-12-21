@@ -3,7 +3,7 @@
    check-registry – a @beeco shadcn-registry őre (Javaslat 53, 2. lépés)
      · minden elem fájlja létezik, a registry/beeco/ alatt van, és lefordul (esbuild, tsx)
      · csak engedélyezett import: react, @radix-ui/react-*, class-variance-authority,
-       @beeco/design-system/react, @/lib/utils, @/lib/ui-labels
+       @beeco/design-system/react, @/lib/utils, @/lib/ui-labels, @/components/ui/button
      · minden külső csomag szerepel az elem dependencies listájában; a @beeco/design-system NEM
        (az npm-registryben ilyen nevű csomag nem a miénk – a shadcn add onnan telepítené)
      · Animate UI / Motion kód nem kerülhet ide (licenc: MIT + Commons Clause – a DS publikus)

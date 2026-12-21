@@ -12,7 +12,7 @@
 6. **Neobrutalista rokonok:** mindegyik MIT; inspirációnak és mintának használjuk őket, futásidőben nem függünk tőlük (lásd a táblát).
 7. **Ami biztosan beeco marad:** 8 px sarok, Lalezar a címen, számon és gombon, méz fő gomb `on-accent` szöveggel, kemény árnyék csak kattinthatón, keret nélküli szakaszok (Javaslat 52), 44 px, ≤ 300 ms ease-out, magyar feliratok.
 
-**Kristóf dönt:** ~~1. lépés~~ és ~~2. lépés~~ kész (lásd lent). Most: mehet-e a DS-kiadás (a registry a következő verzióban), és utána a 3. lépés (a többi elem, az admin)?
+**Kristóf döntött:** ~~1. lépés~~, ~~2. lépés~~, ~~DS-kiadás (1.63.0)~~ és a 3. lépés jóváhagyva (2026-12-21); az admin átállása külön munkamenetben.
 
 <details><summary>Változatok</summary>
 

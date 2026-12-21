@@ -4,7 +4,7 @@ import {
   type ElementRef,
   forwardRef,
 } from 'react';
-import { IcOk } from '@beeco/design-system/react';
+import { IcMinus, IcOk } from '@beeco/design-system/react';
 
 import { cn } from '@/lib/utils';
 
@@ -37,11 +37,20 @@ const Checkbox = forwardRef<
         'group-data-[state=checked]:bg-c-forest group-data-[state=checked]:shadow-s',
         'group-data-[state=indeterminate]:bg-c-forest group-data-[state=indeterminate]:shadow-s',
         'group-aria-[invalid=true]:border-danger-ink group-aria-[invalid=true]:bg-danger-bg',
-        'group-disabled:border-line-soft group-disabled:bg-surface-2 group-disabled:shadow-none'
+        'group-disabled:border-line-soft group-disabled:bg-surface-2 group-disabled:shadow-none',
+        // DS-atom: tiltva a bejelölt is halvány (ink-muted), árnyék nélkül – a két feltétel együtt erősebb a fentieknél
+        'group-disabled:group-data-[state=checked]:bg-ink-muted group-disabled:group-data-[state=checked]:shadow-none',
+        'group-disabled:group-data-[state=indeterminate]:bg-ink-muted group-disabled:group-data-[state=indeterminate]:shadow-none'
       )}
     >
-      <CheckboxPrimitive.Indicator className="flex items-center justify-center text-c-white [&>svg]:size-4">
-        <IcOk />
+      <CheckboxPrimitive.Indicator className="flex items-center justify-center text-c-white [&_svg]:size-4">
+        {/* Bejelölve pipa, félig jelölve vonal – mint a DS-atomnál */}
+        <span className="hidden group-data-[state=checked]:contents">
+          <IcOk />
+        </span>
+        <span className="hidden group-data-[state=indeterminate]:contents">
+          <IcMinus />
+        </span>
       </CheckboxPrimitive.Indicator>
     </span>
   </CheckboxPrimitive.Root>

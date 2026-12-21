@@ -1,6 +1,6 @@
 # @beeco shadcn-registry (Javaslat 53)
 
-A DS elemei shadcn/ui API-val, a projektbe másolható formában. A kinézet nagyrészt a `bc-` osztályokból jön, ezért egy DS-frissítés a már bemásolt elemeket is követi; kivétel az ablak tartalma és a legördülő gombja, amelyek ma Tailwind-szerepekből (keret, sarok, árnyék) rakják össze a kinézetet – ezeket újratelepítéssel kell frissíteni.
+A DS elemei shadcn/ui API-val, a projektbe másolható formában. A kinézet nagyrészt a `bc-` osztályokból jön, ezért egy DS-frissítés a már bemásolt elemeket is követi; kivétel az ablak és a megerősítő ablak tartalma, a legördülő gombja és a jelölőnégyzet, amelyek Tailwind-szerepekből (keret, sarok, árnyék) rakják össze a kinézetet – ezeket újratelepítéssel kell frissíteni.
 
 - **Forrás:** `registry/beeco/ui/*.tsx`, `registry/beeco/lib/ui-labels.ts`, az index: `registry.json`.
 - **Elemek (8):** `button`, `input`, `dialog`, `select`, `tabs` (1.63.0), `tooltip`, `checkbox`, `alert-dialog` (1.64.0). Az `alert-dialog` a `button` elemre épül: azt előbb telepítsd. A `badge` nincs benne, mert a projektek állapotnevei (pl. aktív, közelgő) eltérnek.
