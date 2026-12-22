@@ -11,6 +11,11 @@ A kit verziószáma a `VERSION` fájlban van, **szemantikus verziózással** (F�
 a játékokban `node ~/CLAUDE/beeco-jatek-kit/tools/kit-sync.js .` (ez beírja a projekt `KIT-VERZIO` fájljába az új verziót).
 Hol tart egy játék? `node ~/CLAUDE/beeco-jatek-kit/tools/kit-sync.js <projekt> --check` – kiírja a projekt és a kit verzióját.
 
+## Készül
+
+* **`tailwind-merge`: a keretvastagság nem vész el** (JAVÍTÁS): a `@beeco/design-system/tailwind-merge` ismeri a preset `hair` és `base` vastagságát a `border`, `border-x/y/s/e/t/r/b/l` és `divide-x/y` osztályokon. Eddig színnek vette, ezért a `cn('border-t-base border-accent')` eredménye `border-accent` volt. A nevek a tokenekből jönnek. Teszt: `tests/check-twmerge.js` (a valódi `tailwind-merge` csomaggal). A kerülőutak (`border-t-[length:var(--bc-bw-base)]`) visszacserélhetők.
+* Új fejlesztői függőségek a tesztekhez (a projektekbe nem települnek): `tailwind-merge`, `class-variance-authority`, `@radix-ui/react-alert-dialog`.
+
 ## 1.64.0 – 2026-12-21
 
 * **`@beeco` shadcn-registry: +3 elem** (Javaslat 53, 3. lépés, Kristóf, 2026-12-21; MELLÉK, csak bővítés): `tooltip` (`bc-tooltip`), `checkbox` (DS-atom kinézet, `IcOk` pipa, 44 px érintés), `alert-dialog` (`bc-scrim`, a gombok a registry `button` változatai – azt előbb telepítsd). Az őr import-listája engedi a `@/components/ui/button`-t. Összesen 8 elem.

@@ -198,9 +198,12 @@ function buildTailwind() {
    A tailwind-merge alapból nem ismeri a preset neveit (text-s, shadow-s, z-modal, min-h-tap…): a `text-s`-t színnek hiszi,
    így cn('text-s', 'text-ink')-ből csendben eltűnik egyik; a `z-modal z-[1200]`-ből mindkettő marad. Ez a kiegészítés
    ugyanabból a tokenforrásból adja a neveket. A `rounded-l` SZÁNDÉKOSAN kimarad: Tailwindben a bal oldali sarkok
-   osztálya is (kétértelmű a DS `l` sarok-nevével) – a nagy sarokhoz inkább `rounded-pill` / `rounded-m`. */
+   osztálya is (kétértelmű a DS `l` sarok-nevével) – a nagy sarokhoz inkább `rounded-pill` / `rounded-m`.
+   Keretvastagság (border-base, border-t-hair, divide-y-base…): enélkül színnek látszik, és a `border-accent` mellől eltűnik. */
 function buildTwMerge() {
   const kulcsok = o => Object.keys(o).filter(k => !k.startsWith('_'));
+  const borderWidths = kulcsok(termek.border);
+  const borderSides = ['x', 'y', 's', 'e', 't', 'r', 'b', 'l'];
   const cfg = {
     extend: {
       classGroups: {
@@ -218,6 +221,9 @@ function buildTwMerge() {
         'z': [{ z: kulcsok(core.z) }],
         'min-h': [{ 'min-h': ['tap'] }],
         'min-w': [{ 'min-w': ['tap'] }],
+        'border-w': [{ border: borderWidths }],
+        ...Object.fromEntries(borderSides.map(side => [`border-w-${side}`, [{ [`border-${side}`]: borderWidths }]])),
+        ...Object.fromEntries(['x', 'y'].map(axis => [`divide-${axis}`, [{ [`divide-${axis}`]: borderWidths }]])),
       },
     },
   };

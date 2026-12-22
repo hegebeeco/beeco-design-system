@@ -148,6 +148,94 @@ const beecoTwMerge = {
             "tap"
           ]
         }
+      ],
+      "border-w": [
+        {
+          "border": [
+            "hair",
+            "base"
+          ]
+        }
+      ],
+      "border-w-x": [
+        {
+          "border-x": [
+            "hair",
+            "base"
+          ]
+        }
+      ],
+      "border-w-y": [
+        {
+          "border-y": [
+            "hair",
+            "base"
+          ]
+        }
+      ],
+      "border-w-s": [
+        {
+          "border-s": [
+            "hair",
+            "base"
+          ]
+        }
+      ],
+      "border-w-e": [
+        {
+          "border-e": [
+            "hair",
+            "base"
+          ]
+        }
+      ],
+      "border-w-t": [
+        {
+          "border-t": [
+            "hair",
+            "base"
+          ]
+        }
+      ],
+      "border-w-r": [
+        {
+          "border-r": [
+            "hair",
+            "base"
+          ]
+        }
+      ],
+      "border-w-b": [
+        {
+          "border-b": [
+            "hair",
+            "base"
+          ]
+        }
+      ],
+      "border-w-l": [
+        {
+          "border-l": [
+            "hair",
+            "base"
+          ]
+        }
+      ],
+      "divide-x": [
+        {
+          "divide-x": [
+            "hair",
+            "base"
+          ]
+        }
+      ],
+      "divide-y": [
+        {
+          "divide-y": [
+            "hair",
+            "base"
+          ]
+        }
       ]
     }
   }
