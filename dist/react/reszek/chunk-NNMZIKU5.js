@@ -1,7 +1,7 @@
 /* beeco design system – GENERÁLT FÁJL (tools/react-build.js), forrás: react/ */
 import {
   Modal
-} from "./chunk-VG3FL4WD.js";
+} from "./chunk-32VLGXTV.js";
 import {
   SearchBox
 } from "./chunk-CZEMGI7F.js";

@@ -9,7 +9,7 @@ import "./reszek/chunk-WZGZGXI2.js";
 import {
   ListPage,
   useDetailParam
-} from "./reszek/chunk-VDWIA35U.js";
+} from "./reszek/chunk-B5DDTIJX.js";
 import {
   ShellAccount
 } from "./reszek/chunk-7AMNUEFH.js";
@@ -47,10 +47,10 @@ import {
 } from "./reszek/chunk-ZEHS7Q2G.js";
 import {
   DetailPage
-} from "./reszek/chunk-3RIIJ32D.js";
+} from "./reszek/chunk-YIKFFIF7.js";
 import {
   DetailActions
-} from "./reszek/chunk-BWP5ENVY.js";
+} from "./reszek/chunk-4HMUMBUP.js";
 import {
   EditPage
 } from "./reszek/chunk-CT67JHTU.js";
@@ -61,13 +61,13 @@ import {
   SablonFrame,
   useTemplateTitle
 } from "./reszek/chunk-E5UNLYGT.js";
-import "./reszek/chunk-322XWWNY.js";
+import "./reszek/chunk-HEKCBBWV.js";
 import {
   useQueryParam
 } from "./reszek/chunk-KIIEXD6O.js";
 import {
   TypeToConfirm
-} from "./reszek/chunk-4QGN2MXN.js";
+} from "./reszek/chunk-N2LH22YY.js";
 import {
   PageHeader,
   usePageTitle
@@ -81,7 +81,7 @@ import {
 } from "./reszek/chunk-32MFVAT3.js";
 import {
   StageDialog
-} from "./reszek/chunk-OBY3EI5B.js";
+} from "./reszek/chunk-O4EXD52P.js";
 import {
   Toaster
 } from "./reszek/chunk-L45ZKJFR.js";
@@ -94,7 +94,7 @@ import {
 import {
   APP_SHELL_LABELS_HU,
   AppShell
-} from "./reszek/chunk-UQX4BHLR.js";
+} from "./reszek/chunk-G67RQRMP.js";
 import {
   useShellNav
 } from "./reszek/chunk-EGYETTL4.js";
@@ -106,10 +106,10 @@ import {
   CommandPalette,
   commandHotkeyLabel,
   useCommandHotkey
-} from "./reszek/chunk-L7XEMVFY.js";
+} from "./reszek/chunk-NNMZIKU5.js";
 import {
   Drawer
-} from "./reszek/chunk-IDQQR2LJ.js";
+} from "./reszek/chunk-7FHODURY.js";
 import {
   DropdownMenu
 } from "./reszek/chunk-Y332IVBZ.js";
@@ -129,7 +129,7 @@ import {
 } from "./reszek/chunk-ONOPCTWL.js";
 import {
   ImageUploader
-} from "./reszek/chunk-T4XTYO7B.js";
+} from "./reszek/chunk-LYHYAET2.js";
 import "./reszek/chunk-XBV7WTXP.js";
 import "./reszek/chunk-RUOZZYLB.js";
 import {
@@ -174,18 +174,20 @@ import {
 import {
   CropDialog,
   cropToFile
-} from "./reszek/chunk-DBR63JDK.js";
+} from "./reszek/chunk-SFMQYQA4.js";
 import {
   Modal,
   ModalCancel
-} from "./reszek/chunk-VG3FL4WD.js";
+} from "./reszek/chunk-32VLGXTV.js";
 import {
   useLayerClose
-} from "./reszek/chunk-B4QYJ2CO.js";
+} from "./reszek/chunk-UDLECRDF.js";
 import {
   ConfirmDialog
-} from "./reszek/chunk-NKCUUFGK.js";
-import "./reszek/chunk-FJZZDQUQ.js";
+} from "./reszek/chunk-DPPE6RJH.js";
+import {
+  useDialogReturnFocus
+} from "./reszek/chunk-GLJGUX2K.js";
 import "./reszek/chunk-HOI6WE7L.js";
 import {
   FileImport
@@ -922,6 +924,7 @@ export {
   useCommandHotkey,
   useCountUp,
   useDetailParam,
+  useDialogReturnFocus,
   useDraft,
   useFieldContext,
   useGeolocation,

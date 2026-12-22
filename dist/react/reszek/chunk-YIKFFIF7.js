@@ -1,7 +1,7 @@
 /* beeco design system – GENERÁLT FÁJL (tools/react-build.js), forrás: react/ */
 import {
   DetailActions
-} from "./chunk-BWP5ENVY.js";
+} from "./chunk-4HMUMBUP.js";
 import {
   SablonFrame,
   useTemplateTitle

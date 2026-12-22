@@ -1,9 +1,9 @@
 /* beeco design system – GENERÁLT FÁJL (tools/react-build.js), forrás: react/ */
 import {
   TypeToConfirm
-} from "../reszek/chunk-4QGN2MXN.js";
-import "../reszek/chunk-NKCUUFGK.js";
-import "../reszek/chunk-FJZZDQUQ.js";
+} from "../reszek/chunk-N2LH22YY.js";
+import "../reszek/chunk-DPPE6RJH.js";
+import "../reszek/chunk-GLJGUX2K.js";
 import "../reszek/chunk-HOI6WE7L.js";
 import "../reszek/chunk-RTB453YE.js";
 import "../reszek/chunk-TRQYNXV6.js";

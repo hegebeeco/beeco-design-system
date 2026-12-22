@@ -1,7 +1,7 @@
 /* beeco design system – GENERÁLT FÁJL (tools/react-build.js), forrás: react/ */
 import {
   Modal
-} from "./chunk-VG3FL4WD.js";
+} from "./chunk-32VLGXTV.js";
 import {
   ImageCropper
 } from "./chunk-PY6NL464.js";

@@ -96,6 +96,12 @@ Hol: DS `shadcn-animate-ui` ág (`registry.json`, `registry/beeco/`, `dist/r/`, 
 2. **Partner:** a 28 kézzel írt `bc-input` mező és a `FormInput` is a közös `Input`-ot használja; a 3 új elem is a registryből jön.
 3. **Admin:** külön munkamenetben, ugyanebből a kiadásból (a partner-munkamenet felajánlja).
 
+## Javítások a 3. lépés után (2026-12-22, a CHANGELOG „Készül” szakaszában)
+1. **`tailwind-merge`:** a `border-*` és `divide-*` osztályok `hair` és `base` vastagsága a szín mellett is megmarad.
+2. **Fókusz:** a `dialog` és az `alert-dialog` bezárás után trigger nélkül is a nyitó elemre viszi vissza a fókuszt (`useDialogReturnFocus`). Kipróbálva a DS (react-dialog 1.1.23) és a partner (1.3.6) Radix-családjával.
+3. **`registryDependencies`:** az `alert-dialog`-nál szándékosan üres; az ok a `registry/README.md`-ben.
+4. A `button`, `dialog` és `alert-dialog` forrását a `registry-dialog` tesztlap már típusellenőrzi is; a többi 5 elemét továbbra is a fogyasztó projekt `tsc`-je.
+
 ## Szélső esetek (tesztlapon)
 sötét mód · 390 px · csökkentett mozgás · hosszú magyar felirat · tiltott és töltő gomb · billentyűzet (Esc, Tab) · lassú gép (mozgás nem akadhat)
 

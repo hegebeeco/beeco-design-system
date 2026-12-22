@@ -6,7 +6,7 @@ import {
   forwardRef,
 } from 'react';
 
-import { IcX } from '@beeco/design-system/react';
+import { IcX, useDialogReturnFocus } from '@beeco/design-system/react';
 
 import { useUiLabels } from '@/lib/ui-labels';
 import { cn } from '@/lib/utils';
@@ -14,7 +14,8 @@ import { cn } from '@/lib/utils';
 /*
  * beeco registry – Dialog: a shadcn/ui API-ja (MIT, © shadcn) a beeco DS ablakán (`bc-scrim`, 2 px keret, 12 px sarok,
  * kemény árnyék). Radix-alapú: fókuszcsapda, Esc zár, a cím a képernyőolvasónak. A bezáró gomb neve a
- * `@/lib/ui-labels`-ből jön (a projekt i18n-ből adhatja), vagy a `closeLabel` propból.
+ * `@/lib/ui-labels`-ből jön (a projekt i18n-ből adhatja), vagy a `closeLabel` propból. Bezárás után a fókusz oda tér
+ * vissza, ahonnan az ablak nyílt – `DialogTrigger` nélkül, állapotból nyitva is; más célhoz: `onCloseAutoFocus`.
  */
 
 const Dialog = DialogPrimitive.Root;
@@ -34,6 +35,22 @@ const DialogOverlay = forwardRef<
 ));
 DialogOverlay.displayName = DialogPrimitive.Overlay.displayName;
 
+// Csak nyitott ablaknál épül fel, ezért itt jegyezhető meg, honnan nyílt (lásd useDialogReturnFocus)
+const DialogSurface = forwardRef<
+  ElementRef<typeof DialogPrimitive.Content>,
+  ComponentPropsWithoutRef<typeof DialogPrimitive.Content>
+>(({ onCloseAutoFocus, ...props }, ref) => {
+  const returnFocus = useDialogReturnFocus(onCloseAutoFocus);
+  return (
+    <DialogPrimitive.Content
+      ref={ref}
+      onCloseAutoFocus={returnFocus}
+      {...props}
+    />
+  );
+});
+DialogSurface.displayName = 'DialogSurface';
+
 const DialogContent = forwardRef<
   ElementRef<typeof DialogPrimitive.Content>,
   ComponentPropsWithoutRef<typeof DialogPrimitive.Content> & {
@@ -50,7 +67,7 @@ const DialogContent = forwardRef<
     return (
       <DialogPortal>
         <DialogOverlay className={overlayClassName} />
-        <DialogPrimitive.Content
+        <DialogSurface
           ref={ref}
           className={cn(
             // DS-ablak (bc-modal kinézet): 2 px fekete keret, 12 px sarok, kemény árnyék; telefonon 16 px margó marad
@@ -72,7 +89,7 @@ const DialogContent = forwardRef<
           >
             <IcX />
           </DialogClose>
-        </DialogPrimitive.Content>
+        </DialogSurface>
       </DialogPortal>
     );
   }

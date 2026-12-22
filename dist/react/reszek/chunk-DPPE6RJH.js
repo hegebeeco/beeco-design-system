@@ -1,7 +1,7 @@
 /* beeco design system – GENERÁLT FÁJL (tools/react-build.js), forrás: react/ */
 import {
   useReturnFocus
-} from "./chunk-FJZZDQUQ.js";
+} from "./chunk-GLJGUX2K.js";
 import {
   keepToasts
 } from "./chunk-HOI6WE7L.js";

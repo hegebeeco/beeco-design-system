@@ -125,6 +125,11 @@
   "leiras": "Szöveges mező, többsoros mező, legördülő, jelölők, kapcsoló és kereső – minden állapot és szélső eset. Minden mezőnek van súgója (ⓘ), tartománya és számlálója."
  },
  {
+  "nev": "registry-dialog",
+  "cim": "Registry – ablakok fókusza",
+  "leiras": "A shadcn-registry dialog és alert-dialog eleme: bezárás után a fókusz visszatér oda, ahonnan az ablak nyílt – trigger nélkül is."
+ },
+ {
   "nev": "reteg-ablak",
   "cim": "Rétegek – ablakok",
   "leiras": "Felugró ablak, megerősítés, begépelős végleges törlés és oldalpanel: fókusz, Esc, mentetlen változás, folyamatban, hiba, ablak az ablakban."

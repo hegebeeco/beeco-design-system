@@ -5257,6 +5257,9 @@
   "useDetailParam": {
    "fajta": "hook"
   },
+  "useDialogReturnFocus": {
+   "fajta": "hook"
+  },
   "useDraft": {
    "fajta": "hook"
   },

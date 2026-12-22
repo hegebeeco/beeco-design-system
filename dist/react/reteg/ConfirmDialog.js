@@ -1,8 +1,8 @@
 /* beeco design system – GENERÁLT FÁJL (tools/react-build.js), forrás: react/ */
 import {
   ConfirmDialog
-} from "../reszek/chunk-NKCUUFGK.js";
-import "../reszek/chunk-FJZZDQUQ.js";
+} from "../reszek/chunk-DPPE6RJH.js";
+import "../reszek/chunk-GLJGUX2K.js";
 import "../reszek/chunk-HOI6WE7L.js";
 import "../reszek/chunk-2YVHXFJT.js";
 import "../reszek/chunk-LBNKNKCI.js";

@@ -19,6 +19,14 @@ const devMind = process.argv.includes('--dev-react');
 const csak = process.argv.includes('--csak') ? process.argv[process.argv.indexOf('--csak') + 1].split(',') : null;
 // Verzió/dátum SZÁNDÉKOSAN nincs a fejlécben: így egy verzióemelés nem írja át a dist/ több száz fájlját (docs/ai-munkamod.md 2.)
 const banner = `/* beeco design system – GENERÁLT FÁJL (tools/react-build.js), forrás: react/ */`;
+// A shadcn-registry forrása (registry/beeco) a projektek importneveit használja – a tesztlapokon ezek a DS forrására mutatnak
+const registryAlias = {
+  '@/components/ui': path.join(ROOT, 'registry/beeco/ui'),
+  '@/lib/ui-labels': path.join(ROOT, 'registry/beeco/lib/ui-labels.ts'),
+  '@/lib/utils': path.join(ROOT, 'react/tesztlapok/_registry-utils.ts'),
+  '@beeco/design-system/react': path.join(ROOT, 'react/src/index.ts'),
+  '@beeco/design-system/tailwind-merge': path.join(ROOT, 'dist/tailwind/twmerge.mjs'),
+};
 const common = { bundle: true, format: 'esm', jsx: 'automatic', target: 'es2020', write: false, legalComments: 'none', banner: { js: banner }, logLevel: 'silent' };
 
 async function main() {
@@ -46,7 +54,7 @@ async function main() {
     // --dev-react (kapcsoló): MINDEN tesztlapot fejlesztői React-tel épít – átvilágításhoz (StrictMode-hibák, fejlesztői figyelmeztetések); a kimenet nem a commitolt állapot.
     const devReact = devMind || /^\/\/ react-build: dev-react\b/m.test(fs.readFileSync(path.join(dir, p), 'utf8'));
     const r = await esbuild.build({ ...common, entryPoints: [path.join(dir, p)], outfile: path.join(ROOT, 'dist/tesztlapok', p.replace(/\.tsx$/, '.js')),
-      minify: true, define: { 'process.env.NODE_ENV': devReact ? '"development"' : '"production"' } });
+      minify: true, alias: registryAlias, define: { 'process.env.NODE_ENV': devReact ? '"development"' : '"production"' } });
     outputs.push(...r.outputFiles);
     const name = p.replace(/\.tsx$/, '');
     outputs.push({ path: path.join(ROOT, 'termek/tesztlapok', `${name}.html`), text:

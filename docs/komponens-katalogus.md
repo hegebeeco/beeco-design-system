@@ -3,7 +3,7 @@
 *GENERÁLT (`tools/katalogus.py`) a tényleges exportokból. Szabályok: `docs/komponensek.md`; élő tesztlapok: https://hegebeeco.github.io/beeco-design-system/*
 
 ## 01 – Űrlap (alap)
-**Komponensek:** Button, Calendar, Checkbox, CheckboxInput, Combobox, DatePicker, DateRangePicker, DraftNotice, Field, FieldInput, FormActions, FormSection, HelpButton, IcEdit, IcInfo, IcLeft, IcNew, IcOk, IcOpen, IcRight, IcSave, IcTrash, IcX, IconButton, NumberField, RadioGroup, ScheduleField, SearchBox, SegmentedControl, SelectField, Switch, SwitchInput, TagPicker, TextArea, TextField
+**Komponensek:** Button, Calendar, Checkbox, CheckboxInput, Combobox, DatePicker, DateRangePicker, DraftNotice, Field, FieldInput, FormActions, FormSection, HelpButton, IcArrowDown, IcArrowUp, IcBee, IcBell, IcBookmark, IcCalendar, IcCamera, IcChevronDown, IcChevronLeft, IcChevronRight, IcChevronUp, IcClear, IcClock, IcCompass, IcEdit, IcError, IcExternalLink, IcEyeOff, IcFavorite, IcFilter, IcFlag, IcHome, IcImage, IcInfo, IcLayers, IcLeft, IcLocate, IcLocation, IcLock, IcMail, IcMap, IcMenu, IcMinus, IcMore, IcNectar, IcNew, IcOk, IcOpen, IcPhone, IcRefresh, IcRight, IcSave, IcSearch, IcSettings, IcShare, IcSort, IcStar, IcStarFilled, IcTrash, IcUpload, IcUser, IcWarning, IcWeb, IcWifiOff, IcX, IconButton, NumberField, RadioGroup, ScheduleField, SearchBox, SegmentedControl, SelectField, Switch, SwitchInput, TagPicker, TextArea, TextField
 
 **Hookok:** useDraft, useFieldContext
 
@@ -17,7 +17,7 @@
 ## 03 – Rétegek és navigáció
 **Komponensek:** Accordion, AppShell, Breadcrumbs, CommandPalette, ConfirmDialog, Drawer, DropdownMenu, Modal, ModalCancel, MoreIcon, NavTabs, PageHeader, RowActions, SectionSwitch, StageDialog, TabCount, Tabs, Toaster, TooltipIconButton, TypeToConfirm
 
-**Hookok:** useCommandHotkey, useLayerClose, usePageTitle, useQueryParam, useShellNav
+**Hookok:** useCommandHotkey, useDialogReturnFocus, useLayerClose, usePageTitle, useQueryParam, useShellNav
 
 **Állandók:** APP_SHELL_LABELS_HU, COMMAND_PALETTE_LABELS_HU
 
@@ -74,5 +74,5 @@
 
 **Segédek:** cimkeIgazitas, cimkeTordeles, radarPoligon, radarPont, tengelySzog
 
-## Tesztlapok (45)
-`adat-grafikon`, `adat-grafikon-szelso`, `adat-mutato`, `adat-szuro`, `adat-tabla`, `datum`, `jelzo-kartya`, `kerek-radar`, `kieg-celcsoport`, `kieg-ellenorzes`, `kieg-elonezet`, `kieg-elozmenyek`, `kieg-mezok`, `kieg-oldalak`, `kieg-osszefesules`, `kieg2-hely`, `kieg2-sorsolas`, `kieg2-video`, `kieg3-mukodes`, `media-import`, `media-kepek`, `media-naptar`, `media-terkep`, `meh`, `mezok`, `reteg-ablak`, `reteg-ertesites`, `reteg-menu`, `reteg-nav`, `reteg-paletta`, `reteg-vaz`, `reteg-vaz-felirat`, `reteg-vaz-tomor`, `retro-vaszon`, `sablon-iranyitopult`, `sablon-lepesek`, `sablon-lista`, `sablon-reszletek`, `sablon-szerkeszto`, `szam`, `tema`, `utvonal`, `valaszto`, `vezerlok`, `vezerlok-tomor`
+## Tesztlapok (46)
+`adat-grafikon`, `adat-grafikon-szelso`, `adat-mutato`, `adat-szuro`, `adat-tabla`, `datum`, `jelzo-kartya`, `kerek-radar`, `kieg-celcsoport`, `kieg-ellenorzes`, `kieg-elonezet`, `kieg-elozmenyek`, `kieg-mezok`, `kieg-oldalak`, `kieg-osszefesules`, `kieg2-hely`, `kieg2-sorsolas`, `kieg2-video`, `kieg3-mukodes`, `media-import`, `media-kepek`, `media-naptar`, `media-terkep`, `meh`, `mezok`, `registry-dialog`, `reteg-ablak`, `reteg-ertesites`, `reteg-menu`, `reteg-nav`, `reteg-paletta`, `reteg-vaz`, `reteg-vaz-felirat`, `reteg-vaz-tomor`, `retro-vaszon`, `sablon-iranyitopult`, `sablon-lepesek`, `sablon-lista`, `sablon-reszletek`, `sablon-szerkeszto`, `szam`, `tema`, `utvonal`, `valaszto`, `vezerlok`, `vezerlok-tomor`

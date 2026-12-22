@@ -4,6 +4,8 @@ export { ConfirmDialog, type ConfirmDialogProps } from './ConfirmDialog';
 export { TypeToConfirm, type TypeToConfirmProps } from './TypeToConfirm';
 export { Drawer, type DrawerProps } from './Drawer';
 export { useLayerClose } from './guard';
+// Javaslat 53: a shadcn-registry ablakai – bezárás után a fókusz trigger nélkül is visszatér
+export { useDialogReturnFocus } from './focus';
 export { useQueryParam } from './useQueryParam';
 export { TooltipIconButton, type TooltipIconButtonProps } from './Tooltip';
 export { DropdownMenu, type DropdownMenuProps, type MenuItem, type MenuEntry } from './DropdownMenu';

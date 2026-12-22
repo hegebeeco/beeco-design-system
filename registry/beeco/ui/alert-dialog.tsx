@@ -6,13 +6,16 @@ import {
   forwardRef,
 } from 'react';
 
+import { useDialogReturnFocus } from '@beeco/design-system/react';
+
 import { cn } from '@/lib/utils';
 import { buttonVariants } from '@/components/ui/button';
 
 /*
  * beeco registry – AlertDialog: a shadcn/ui API-ja (MIT, © shadcn) Radix-megerősítő ablakon, a beeco DS takaróval
  * (`bc-scrim`) és felülettel. A gombok a registry `button` elemének változatai (megerősítés: `destructive`,
- * mégse: `secondary`) – a `button` elemet előbb telepítsd. A feliratokat a hívó adja.
+ * mégse: `secondary`) – a `button` elemet előbb telepítsd. A feliratokat a hívó adja. Bezárás után a fókusz oda tér
+ * vissza, ahonnan az ablak nyílt – `AlertDialogTrigger` nélkül, állapotból nyitva is; más célhoz: `onCloseAutoFocus`.
  */
 
 const AlertDialog = AlertDialogPrimitive.Root;
@@ -30,13 +33,29 @@ const AlertDialogOverlay = forwardRef<
 ));
 AlertDialogOverlay.displayName = AlertDialogPrimitive.Overlay.displayName;
 
+// Csak nyitott ablaknál épül fel, ezért itt jegyezhető meg, honnan nyílt (lásd useDialogReturnFocus)
+const AlertDialogSurface = forwardRef<
+  ElementRef<typeof AlertDialogPrimitive.Content>,
+  ComponentPropsWithoutRef<typeof AlertDialogPrimitive.Content>
+>(({ onCloseAutoFocus, ...props }, ref) => {
+  const returnFocus = useDialogReturnFocus(onCloseAutoFocus);
+  return (
+    <AlertDialogPrimitive.Content
+      ref={ref}
+      onCloseAutoFocus={returnFocus}
+      {...props}
+    />
+  );
+});
+AlertDialogSurface.displayName = 'AlertDialogSurface';
+
 const AlertDialogContent = forwardRef<
   ElementRef<typeof AlertDialogPrimitive.Content>,
   ComponentPropsWithoutRef<typeof AlertDialogPrimitive.Content>
 >(({ className, children, ...props }, ref) => (
   <AlertDialogPortal>
     <AlertDialogOverlay />
-    <AlertDialogPrimitive.Content
+    <AlertDialogSurface
       ref={ref}
       className={cn(
         // DS-ablak (bc-modal kinézet): 2 px fekete keret, 12 px sarok, kemény árnyék; telefonon 16 px margó marad
@@ -47,7 +66,7 @@ const AlertDialogContent = forwardRef<
       {...props}
     >
       {children}
-    </AlertDialogPrimitive.Content>
+    </AlertDialogSurface>
   </AlertDialogPortal>
 ));
 AlertDialogContent.displayName = AlertDialogPrimitive.Content.displayName;

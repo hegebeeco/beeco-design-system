@@ -2,7 +2,14 @@
   "extends": "./tsconfig.json",
   "compilerOptions": {
     "noEmit": true,
-    "rootDir": "."
+    "rootDir": "..",
+    "paths": {
+      "@/components/ui/*": ["../registry/beeco/ui/*"],
+      "@/lib/ui-labels": ["../registry/beeco/lib/ui-labels.ts"],
+      "@/lib/utils": ["./tesztlapok/_registry-utils.ts"],
+      "@beeco/design-system/react": ["./src/index.ts"],
+      "@beeco/design-system/tailwind-merge": ["../dist/tailwind/twmerge.d.ts"]
+    }
   },
   "include": [
     "src",

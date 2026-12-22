@@ -1,7 +1,7 @@
 /* beeco design system – GENERÁLT FÁJL (tools/react-build.js), forrás: react/ */
 import {
   ConfirmDialog
-} from "./chunk-NKCUUFGK.js";
+} from "./chunk-DPPE6RJH.js";
 
 // react/src/reteg/guard.tsx
 import { createContext, useContext, useState } from "react";

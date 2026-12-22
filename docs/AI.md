@@ -206,7 +206,7 @@ Sor: **Név** `forrás` — fő propok (`*` kötelező, `…attr` = natív attri
 
 ## Hookok, segédek, állandók
 
-- **Hookok:** `useCommandHotkey` `useCountUp` `useDetailParam` `useDraft` `useFieldContext` `useGeolocation` `useLayerClose` `useListState` `useOnline` `usePageTitle` `usePrintFrame` `useQueryParam` `useReducedMotion` `useShellNav` `useTemplateTitle` `useTheme` `useUnsavedChanges`
+- **Hookok:** `useCommandHotkey` `useCountUp` `useDetailParam` `useDialogReturnFocus` `useDraft` `useFieldContext` `useGeolocation` `useLayerClose` `useListState` `useOnline` `usePageTitle` `usePrintFrame` `useQueryParam` `useReducedMotion` `useShellNav` `useTemplateTitle` `useTheme` `useUnsavedChanges`
 - **Segédfüggvények:** `accuracyText` `applyTheme` `audienceProblems` `celebrate` `checkFiles` `cimkeIgazitas` `cimkeTordeles` `clampPage` `clusterHtml` `clusterIcon` `clusterTier` `commandHotkeyLabel` `copyText` `createColumnHelper` `cropToFile` `cryptoIndex` `cx` `describeAudience` `emptyWeek` `eventsByDay` `evszak` `fileKey` `fileSizeText` `formatBytes` `formatHu` `formatHuDate` `formatHuPhone` `formatLatLng` `formatNational` `formatNumberHu` `groupByDay` `hataridoSzoveg` `heatGradient` `inHungary` `initials` `isThemeMode` `issuesToCsv` `kindLabel` `kindTone` `lengthRange` `listStatus` `localToUtcIso` `looksSwapped` `markerHtml` `matchText` `mbText` `mergedValues` `newRule` `niceTicks` `parseHu` `parseHuDate` `parsePhone` `parseTime` `parseVideoUrl` `phoneInfo` `radarPoligon` `radarPont` `readThemeMode` `resolveTheme` `roundLatLng` `say` `scheduleIssues` `shake` `sizePair` `sniffType` `stepsFrom` `tengelySzog` `themeInitScript` `toE164` `todayIso` `typeNames` `utcToLocal` `validLatLng` `validateHours` `writeThemeMode`
 - **Állandók:** `APP_SHELL_LABELS_HU` `CAL_KINDS` `COMMAND_PALETTE_LABELS_HU` `HU_BOUNDS` `HU_CENTER` `IRANY_IKON` `JELZES_IKON` `JELZO_KARTYA_LABELS_HU` `JELZO_SZOVEG_MEZOK_HU` `KEREK_RADAR_LABELS_HU` `KIND_LABEL` `LAT_RANGE` `LNG_RANGE` `MARKER_ICON` `MARKER_ICON_SELECTED` `RETRO_KERETEK` `RETRO_VASZON_LABELS_HU` `REVEAL_STEPS` `REVEAL_TOTAL_MS` `THEME_LABELS_HU` `THEME_STORAGE_KEY` `UTVONAL_LABELS_HU` `VIDEO_URL_MSG` `WEEK` `notify` `pillanatok` `szerepek`
 - **Típusok:** 233 db (`<Komponens>Props`, `…Labels` stb.) – a `dist/react/index.d.ts` adja; nem kell megnyitni.
@@ -244,4 +244,4 @@ Fájlonként a `bc-` gyökérosztályok (a `bc-x-…` alosztályok a gyökér al
 
 - Nem ez a skill: töltsd be a `beeco-arculat`-ot. Közös fájlok a `tools/kit-sync.js`-sel (`KIT-FILES.json`); globális nevek (`DS`, `pic`, `ART`, `MODEL`…) és `ds-` osztályok: `api/api.json` → `jatekJs`, `css.jatek`.
 
-*194 komponens · 1 új · 17 hook. A verzió: `VERSION` (szándékosan nincs itt, hogy a verzióemelés ne írja át).*
+*194 komponens · 1 új · 18 hook. A verzió: `VERSION` (szándékosan nincs itt, hogy a verzióemelés ne írja át).*

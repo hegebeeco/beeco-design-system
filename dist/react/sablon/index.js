@@ -3,7 +3,7 @@ import "../reszek/chunk-WZGZGXI2.js";
 import {
   ListPage,
   useDetailParam
-} from "../reszek/chunk-VDWIA35U.js";
+} from "../reszek/chunk-B5DDTIJX.js";
 import {
   ShellAccount
 } from "../reszek/chunk-7AMNUEFH.js";
@@ -20,10 +20,10 @@ import {
 } from "../reszek/chunk-ZEHS7Q2G.js";
 import {
   DetailPage
-} from "../reszek/chunk-3RIIJ32D.js";
+} from "../reszek/chunk-YIKFFIF7.js";
 import {
   DetailActions
-} from "../reszek/chunk-BWP5ENVY.js";
+} from "../reszek/chunk-4HMUMBUP.js";
 import {
   EditPage
 } from "../reszek/chunk-CT67JHTU.js";
@@ -40,16 +40,16 @@ import "../reszek/chunk-SLGXBOGI.js";
 import "../reszek/chunk-SPSUWRBV.js";
 import "../reszek/chunk-EGYETTL4.js";
 import "../reszek/chunk-RNODAAJI.js";
-import "../reszek/chunk-IDQQR2LJ.js";
+import "../reszek/chunk-7FHODURY.js";
 import "../reszek/chunk-Y332IVBZ.js";
 import "../reszek/chunk-6FTTBX5L.js";
 import "../reszek/chunk-XELF2VC2.js";
 import "../reszek/chunk-CBDZNT5J.js";
 import "../reszek/chunk-URTGNVUF.js";
-import "../reszek/chunk-VG3FL4WD.js";
-import "../reszek/chunk-B4QYJ2CO.js";
-import "../reszek/chunk-NKCUUFGK.js";
-import "../reszek/chunk-FJZZDQUQ.js";
+import "../reszek/chunk-32VLGXTV.js";
+import "../reszek/chunk-UDLECRDF.js";
+import "../reszek/chunk-DPPE6RJH.js";
+import "../reszek/chunk-GLJGUX2K.js";
 import "../reszek/chunk-HOI6WE7L.js";
 import "../reszek/chunk-7RS46X7G.js";
 import "../reszek/chunk-YFTXXZ6K.js";

@@ -2,10 +2,12 @@
 import {
   firstField,
   firstTabbable,
+  useDialogReturnFocus,
   useReturnFocus
-} from "../reszek/chunk-FJZZDQUQ.js";
+} from "../reszek/chunk-GLJGUX2K.js";
 export {
   firstField,
   firstTabbable,
+  useDialogReturnFocus,
   useReturnFocus
 };

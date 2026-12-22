@@ -1,11 +1,11 @@
 /* beeco design system – GENERÁLT FÁJL (tools/react-build.js), forrás: react/ */
 import {
   Drawer
-} from "../reszek/chunk-IDQQR2LJ.js";
-import "../reszek/chunk-VG3FL4WD.js";
-import "../reszek/chunk-B4QYJ2CO.js";
-import "../reszek/chunk-NKCUUFGK.js";
-import "../reszek/chunk-FJZZDQUQ.js";
+} from "../reszek/chunk-7FHODURY.js";
+import "../reszek/chunk-32VLGXTV.js";
+import "../reszek/chunk-UDLECRDF.js";
+import "../reszek/chunk-DPPE6RJH.js";
+import "../reszek/chunk-GLJGUX2K.js";
 import "../reszek/chunk-HOI6WE7L.js";
 import "../reszek/chunk-2YVHXFJT.js";
 import "../reszek/chunk-LBNKNKCI.js";
