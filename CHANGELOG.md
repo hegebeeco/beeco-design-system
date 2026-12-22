@@ -11,7 +11,7 @@ A kit verziószáma a `VERSION` fájlban van, **szemantikus verziózással** (F�
 a játékokban `node ~/CLAUDE/beeco-jatek-kit/tools/kit-sync.js .` (ez beírja a projekt `KIT-VERZIO` fájljába az új verziót).
 Hol tart egy játék? `node ~/CLAUDE/beeco-jatek-kit/tools/kit-sync.js <projekt> --check` – kiírja a projekt és a kit verzióját.
 
-## Készül
+## 1.64.1 – 2026-12-22
 
 * **`tailwind-merge`: a keretvastagság nem vész el** (JAVÍTÁS): a `@beeco/design-system/tailwind-merge` ismeri a preset `hair` és `base` vastagságát a `border`, `border-x/y/s/e/t/r/b/l` és `divide-x/y` osztályokon. Eddig színnek vette, ezért a `cn('border-t-base border-accent')` eredménye `border-accent` volt. A nevek a tokenekből jönnek. Teszt: `tests/check-twmerge.js` (a valódi `tailwind-merge` csomaggal). A kerülőutak (`border-t-[length:var(--bc-bw-base)]`) visszacserélhetők.
 * **Registry `dialog` és `alert-dialog`: bezárás után visszatér a fókusz** (JAVÍTÁS): az állapotból, trigger nélkül nyitott ablak után a fókusz a lap elejére esett. Most a nyitó elemre tér vissza, `autoFocus` mezővel és menüpontból (almenüből is) nyitva is. A trigger, a hívó `onCloseAutoFocus`-a és az app saját fókusza elsőbbséget élvez. Korlát: a Safari egérkattintásra nem ad fókuszt a gombnak, ott az állapotból nyitott ablaknál a hívó adja meg a célt (`registry/README.md`). Új hook a DS-ben: `useDialogReturnFocus`. A projektekben a két elemet a DS-emelés után újra kell telepíteni. Almenüből nyitva a DS saját React-ablakai is a legkülső menü nyitógombjára térnek vissza. Teszt: `registry-dialog` tesztlap (14 forgatókönyv), amely a registry valódi forrását futtatja és típusellenőrzi.
