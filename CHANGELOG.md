@@ -11,7 +11,7 @@ A kit verziószáma a `VERSION` fájlban van, **szemantikus verziózással** (F�
 a játékokban `node ~/CLAUDE/beeco-jatek-kit/tools/kit-sync.js .` (ez beírja a projekt `KIT-VERZIO` fájljába az új verziót).
 Hol tart egy játék? `node ~/CLAUDE/beeco-jatek-kit/tools/kit-sync.js <projekt> --check` – kiírja a projekt és a kit verzióját.
 
-## Készül
+## 1.65.0 – 2026-12-23
 
 * **Telefonos menü, tömör listakártya, tömör oldalfej** (Javaslat 54, jóváhagyva 2026-12-23; MELLÉK, csak bővítés, alapból kikapcsolva): `AppShell drawer="full"` (teljes szélességű, kétoszlopos menü), `NavItem.count` / `countLabel` (számláló), `DataTable cards="compact"` + `meta.cardCell`, `meta.card: 'line' | 'footer'`, `PageHeader` / `ListPage phone="compact"` (a leírás ⓘ súgóban), `.bc-hide-phone`.
 
