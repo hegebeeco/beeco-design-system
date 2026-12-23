@@ -9,7 +9,7 @@ import {
 import {
   PageHeader,
   usePageTitle
-} from "../reszek/chunk-YZ47UMY2.js";
+} from "../reszek/chunk-VAZVRODO.js";
 import {
   MoreIcon,
   RowActions
@@ -32,7 +32,7 @@ import {
 import {
   APP_SHELL_LABELS_HU,
   AppShell
-} from "../reszek/chunk-G67RQRMP.js";
+} from "../reszek/chunk-DWTP3MW2.js";
 import {
   useShellNav
 } from "../reszek/chunk-EGYETTL4.js";

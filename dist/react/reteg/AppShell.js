@@ -2,7 +2,7 @@
 import {
   APP_SHELL_LABELS_HU,
   AppShell
-} from "../reszek/chunk-G67RQRMP.js";
+} from "../reszek/chunk-DWTP3MW2.js";
 import "../reszek/chunk-EGYETTL4.js";
 import "../reszek/chunk-6FTTBX5L.js";
 import "../reszek/chunk-XELF2VC2.js";

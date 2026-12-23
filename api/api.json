@@ -106,6 +106,9 @@
     "density": {
      "t": "\"default\" | \"compact\" | undefined"
     },
+    "drawer": {
+     "t": "\"side\" | \"full\" | undefined"
+    },
     "labels": {
      "t": "Partial<AppShellLabels> | undefined"
     },
@@ -1166,6 +1169,9 @@
     },
     "captionVisible": {
      "t": "boolean | undefined"
+    },
+    "cards": {
+     "t": "\"default\" | \"compact\" | undefined"
     },
     "columns": {
      "t": "ColumnDef<T, any>[]",
@@ -2959,6 +2965,9 @@
     "onRetry": {
      "t": "(() => void) | undefined"
     },
+    "phone": {
+     "t": "\"default\" | \"compact\" | undefined"
+    },
     "primaryAction": {
      "t": "ReactNode"
     },
@@ -3559,8 +3568,14 @@
     "description": {
      "t": "ReactNode"
     },
+    "helpLabel": {
+     "t": "string | undefined"
+    },
     "loading": {
      "t": "boolean | undefined"
+    },
+    "phone": {
+     "t": "\"default\" | \"compact\" | undefined"
     },
     "renderLink": {
      "t": "RenderLink | undefined"
@@ -5719,6 +5734,7 @@
    "bc-hero-media",
    "bc-hexload",
    "bc-hexpiece",
+   "bc-hide-phone",
    "bc-honeycomb",
    "bc-hours-closed",
    "bc-hours-day",
@@ -5889,6 +5905,7 @@
    "bc-moment-text",
    "bc-moment-title",
    "bc-muted",
+   "bc-nav-count",
    "bc-nav-group",
    "bc-nav-head",
    "bc-nav-icon",
@@ -5905,6 +5922,8 @@
    "bc-page-head",
    "bc-page-head-text",
    "bc-page-header",
+   "bc-page-help",
+   "bc-page-title",
    "bc-pager",
    "bc-pager-gap",
    "bc-pager-info",
@@ -6227,6 +6246,8 @@
    "is-block",
    "is-buzz",
    "is-card-badge",
+   "is-card-footer",
+   "is-card-line",
    "is-card-title",
    "is-cards",
    "is-cat",
@@ -6235,6 +6256,7 @@
    "is-clamped",
    "is-collapsed",
    "is-compact",
+   "is-compact-cards",
    "is-create",
    "is-current",
    "is-danger",
@@ -6305,6 +6327,7 @@
    "is-over",
    "is-parent",
    "is-paused",
+   "is-phone-compact",
    "is-pin",
    "is-pin-end",
    "is-piros",

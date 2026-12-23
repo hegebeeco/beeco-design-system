@@ -45,6 +45,11 @@ export type DataTableProps<T> = {
     bare?: boolean;
     /** Telefonon: 'scroll' (alap, rögzített első oszlop) vagy 'cards' (soronként kártya) */
     mobile?: 'scroll' | 'cards';
+    /**
+     * Javaslat 54 – kártyanézetben: 'compact' = név, állapot, egy adatsor, egy művelet; címkék és „Részletek” lenyitó nélkül.
+     * A `detail` oszlopok és a `renderExpanded` a kártyán NEM látszanak, ezért csak ott használd, ahol a cím a teljes adatlapra visz.
+     */
+    cards?: 'default' | 'compact';
     /** Extra elemek a táblázat fölötti sávban (jobbra) */
     toolbar?: ReactNode;
     /** A görgethető terület legnagyobb magassága (rögzített fejléc) – alap: 70vh */

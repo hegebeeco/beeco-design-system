@@ -3,7 +3,7 @@ import "../reszek/chunk-WZGZGXI2.js";
 import {
   ListPage,
   useDetailParam
-} from "../reszek/chunk-B5DDTIJX.js";
+} from "../reszek/chunk-H4SGNXOE.js";
 import {
   ShellAccount
 } from "../reszek/chunk-7AMNUEFH.js";
@@ -14,28 +14,28 @@ import {
 } from "../reszek/chunk-2MUBRA4U.js";
 import {
   Dashboard
-} from "../reszek/chunk-Y6GMNT26.js";
+} from "../reszek/chunk-B5BJS6OV.js";
 import {
   usePrintFrame
 } from "../reszek/chunk-ZEHS7Q2G.js";
 import {
   DetailPage
-} from "../reszek/chunk-YIKFFIF7.js";
+} from "../reszek/chunk-ZYNDWENL.js";
 import {
   DetailActions
 } from "../reszek/chunk-4HMUMBUP.js";
 import {
   EditPage
-} from "../reszek/chunk-CT67JHTU.js";
+} from "../reszek/chunk-PLUYKPLZ.js";
 import {
   ErrorSummary
 } from "../reszek/chunk-CHIPK335.js";
 import {
   SablonFrame,
   useTemplateTitle
-} from "../reszek/chunk-E5UNLYGT.js";
+} from "../reszek/chunk-IJ2DP3ZM.js";
 import "../reszek/chunk-KIIEXD6O.js";
-import "../reszek/chunk-YZ47UMY2.js";
+import "../reszek/chunk-VAZVRODO.js";
 import "../reszek/chunk-SLGXBOGI.js";
 import "../reszek/chunk-SPSUWRBV.js";
 import "../reszek/chunk-EGYETTL4.js";

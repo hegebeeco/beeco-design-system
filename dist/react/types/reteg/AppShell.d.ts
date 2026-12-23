@@ -6,6 +6,10 @@ export type NavItem = {
     label: string;
     icon?: ReactNode;
     current?: boolean;
+    /** Javaslat 54: számláló a menüpont végén (pl. nyitott hibajelentések); 99 fölött „99+” */
+    count?: number;
+    /** A számláló teljes szövege a képernyőolvasónak: „14 nyitott hibajelentés” */
+    countLabel?: string;
 };
 export type NavGroup = {
     label?: string;
@@ -47,6 +51,8 @@ export type AppShellProps = {
     season?: 'auto' | Evszak;
     /** Javaslat 17: 'compact' = tömör oldalsáv (keskenyebb, kisebb betű; egérrel 36 px-es sorok, érintésre 44 px marad) */
     density?: 'default' | 'compact';
+    /** Javaslat 54: 'full' = telefonon a menü a teljes képernyőt kitölti, a pontok két oszlopban – görgetés nélkül látszik mind */
+    drawer?: 'side' | 'full';
     children: ReactNode;
 };
 /**
@@ -55,4 +61,4 @@ export type AppShellProps = {
  * 900 px alatt a sáv behúzható fiók (☰): Radix Dialog – fókuszcsapda, Esc, háttér; linkre koppintva bezár, a fókusz visszaáll a ☰-re.
  * Az első Tab-ra „Ugrás a tartalomra” ugrólink jelenik meg. Az oldal címe a tartalom tetején van (PageHeader).
  */
-export declare function AppShell({ brand, brandCompact, nav, topbar, account, collapsible, collapseKey, renderLink, skipLabel, navLabel, labels, pattern, season, density, children }: AppShellProps): import("react").JSX.Element;
+export declare function AppShell({ brand, brandCompact, nav, topbar, account, collapsible, collapseKey, renderLink, skipLabel, navLabel, labels, pattern, season, density, drawer: drawerMode, children }: AppShellProps): import("react").JSX.Element;

@@ -65,5 +65,6 @@ mindig a **fájlnevet** írd, ne csak a számot. Új lap mindig egyedi számot k
 | 51 | [`51-egyszinu-logo.md`](51-egyszinu-logo.md) | Egyszínű logó méz háttérre (`logo-egyszinu.svg`, `.webp`) – a harmadik logóváltozat | jóváhagyva (2026-12-14) |
 | 52 | [`52-kevesebb-doboz.md`](52-kevesebb-doboz.md) | Kevesebb doboz: keret nélküli szakasz az alap, térközzel és halvány vonallal (`is-bare`, `bc-section-head`, `bc-stats is-flat`, `framed`) | jóváhagyva (2026-12-21, A változat) |
 | 53 | [`53-shadcn-animate-ui.md`](53-shadcn-animate-ui.md) | shadcn-kompatibilis beeco (tokenhíd, `@beeco` registry, változat-aliasok) és Animate UI mozgás beeco-presettel | 1–2. lépés kiadva (1.63.0), 3. lépés jóváhagyva (2026-12-21) |
+| 54 | [`54-telefonos-menu-es-listakartya.md`](54-telefonos-menu-es-listakartya.md) | Telefonos menü két oszlopban, tömör listakártya, tömör oldalfej, számláló a menüben (`drawer`, `cards`, `phone`, `NavItem.count`) | jóváhagyva (2026-12-23, A változat) |
 
-Új lap: másold a `_sablon.md`-t `54-<rovid-nev>.md` néven, és vedd fel ebbe a táblázatba.
+Új lap: másold a `_sablon.md`-t `55-<rovid-nev>.md` néven, és vedd fel ebbe a táblázatba.

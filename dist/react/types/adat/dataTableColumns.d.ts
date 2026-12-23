@@ -10,8 +10,13 @@ export type DataColumnMeta = {
     priority?: 1 | 2 | 3;
     /** Jobbra rögzített oszlop (pl. sorműveletek): széles táblán is mindig látszik, a DOM-sorrendben a sor végén marad */
     pinEnd?: boolean;
-    /** Szerep a telefonos kártyán (Javaslat 15, 3.2): title = fejléc, badge = a cím mellett, main = fő adat, detail = a „Részletek” lenyitóban */
-    card?: 'title' | 'badge' | 'main' | 'detail';
+    /**
+     * Szerep a telefonos kártyán (Javaslat 15, 3.2): title = fejléc, badge = a cím mellett, main = fő adat, detail = a „Részletek” lenyitóban.
+     * Javaslat 54 (`cards="compact"`): line = teljes szélességű sor, footer = műveletek a kártya alján (hosszú című kártyán).
+     */
+    card?: 'title' | 'badge' | 'main' | 'detail' | 'line' | 'footer';
+    /** Javaslat 54: más tartalom a tömör telefonos kártyán (pl. „84% kitöltött”); a táblázatban a cella változatlan. Címke nem kerül mellé, ezért a szöveg legyen önmagában érthető */
+    cardCell?: (row: any) => ReactNode;
     /**
      * Javaslat 21 – oszlopfejléc-súgó: mit mutat az oszlop, honnan jön (pl. sorbeli kapcsoló: mit csinál, visszavonható-e).
      * A fejlécben ⓘ súgógomb (HelpButton, 44 px; képernyőolvasónak „<oszlop> – súgó”); rendezhető oszlopnál a rendezés-gomb mellett,

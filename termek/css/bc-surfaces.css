@@ -35,6 +35,18 @@ a.bc-card, button.bc-card { display: block; width: 100%; text-align: left; font:
 .bc-page-header h1 { margin: 0; font-size: var(--bc-fs-2xl); }
 .bc-page-header p { margin: var(--bc-sp-1) 0 0; color: var(--bc-ink-soft); }
 .bc-page-header .bc-row { flex: none; }
+/* Tömör oldalfej telefonon (PageHeader phone="compact", Javaslat 54): cím + ⓘ + művelet egy sorban, a leírás a súgóban */
+.bc-page-title { display: flex; align-items: center; min-width: 0; }
+.bc-page-help { display: none; }
+@media (max-width: 640px) {
+  .bc-page-header.is-phone-compact { align-items: center; gap: var(--bc-sp-2); }
+  .bc-page-header.is-phone-compact .bc-page-head-text { flex: 1 1 auto; width: min-content; max-width: 100%; }
+  .bc-page-header.is-phone-compact h1 { overflow-wrap: break-word; }
+  .bc-page-header.is-phone-compact .bc-page-head-text > p, .bc-page-header.is-phone-compact .bc-hide-phone { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .bc-page-header.is-phone-compact .bc-page-head-text > p { display: none; }
+  .bc-page-header.is-phone-compact .bc-page-help { display: inline-flex; flex: none; }
+  .bc-page-header.is-phone-compact > .bc-row { flex: 0 1 auto; justify-content: flex-end; margin-left: auto; }
+}
 
 /* Fülek: <div role="tablist" class="bc-tabs"><button role="tab" aria-selected="true" class="bc-tab">… */
 .bc-tabs { position: relative; display: flex; gap: var(--bc-sp-1); overflow-x: auto; border-bottom: var(--bc-bw-base) solid var(--bc-line); scrollbar-width: none; }

@@ -9,7 +9,7 @@ import "./reszek/chunk-WZGZGXI2.js";
 import {
   ListPage,
   useDetailParam
-} from "./reszek/chunk-B5DDTIJX.js";
+} from "./reszek/chunk-H4SGNXOE.js";
 import {
   ShellAccount
 } from "./reszek/chunk-7AMNUEFH.js";
@@ -41,26 +41,26 @@ import {
 } from "./reszek/chunk-E5FC455R.js";
 import {
   Dashboard
-} from "./reszek/chunk-Y6GMNT26.js";
+} from "./reszek/chunk-B5BJS6OV.js";
 import {
   usePrintFrame
 } from "./reszek/chunk-ZEHS7Q2G.js";
 import {
   DetailPage
-} from "./reszek/chunk-YIKFFIF7.js";
+} from "./reszek/chunk-ZYNDWENL.js";
 import {
   DetailActions
 } from "./reszek/chunk-4HMUMBUP.js";
 import {
   EditPage
-} from "./reszek/chunk-CT67JHTU.js";
+} from "./reszek/chunk-PLUYKPLZ.js";
 import {
   ErrorSummary
 } from "./reszek/chunk-CHIPK335.js";
 import {
   SablonFrame,
   useTemplateTitle
-} from "./reszek/chunk-E5UNLYGT.js";
+} from "./reszek/chunk-IJ2DP3ZM.js";
 import "./reszek/chunk-HEKCBBWV.js";
 import {
   useQueryParam
@@ -71,7 +71,7 @@ import {
 import {
   PageHeader,
   usePageTitle
-} from "./reszek/chunk-YZ47UMY2.js";
+} from "./reszek/chunk-VAZVRODO.js";
 import {
   MoreIcon,
   RowActions
@@ -94,7 +94,7 @@ import {
 import {
   APP_SHELL_LABELS_HU,
   AppShell
-} from "./reszek/chunk-G67RQRMP.js";
+} from "./reszek/chunk-DWTP3MW2.js";
 import {
   useShellNav
 } from "./reszek/chunk-EGYETTL4.js";
@@ -501,7 +501,7 @@ import {
 } from "./reszek/chunk-HXBV5KMW.js";
 import {
   DataTable
-} from "./reszek/chunk-J53PSSKQ.js";
+} from "./reszek/chunk-E4E2CU6V.js";
 import "./reszek/chunk-DAIZZ6QY.js";
 import {
   SegmentedControl

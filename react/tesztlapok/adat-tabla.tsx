@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { Button, DataNote, DataState, DataTable, EmptyState, Pagination, SkeletonRows, type PaginationState, type SortingState, IcEdit, IcNew, IcTrash } from '../src';
+import { Button, DataNote, DataState, DataTable, EmptyState, Pagination, SkeletonRows, TooltipIconButton, type PaginationState, type SortingState, IcEdit, IcNew, IcTrash } from '../src';
 import { pois, type Poi } from './_adat-minta';
 import { PoiReszletek, poiOszlopok } from './_adat-oszlopok';
 import { Case, Grid, mount } from './_keret';
@@ -19,6 +19,16 @@ const PRIORITAS = [
   { id: '_muv', header: () => <span className="bc-sr">Műveletek</span>, enableSorting: false, size: 120, meta: { label: 'Műveletek', pinEnd: true },
     cell: ({ row }: { row: { original: Poi } }) => <Button size="sm" variant="secondary" icon={<IcEdit />} aria-label={`Szerkesztés: ${row.original.nev}`}>Szerkesztés</Button> },
 ] as typeof poiOszlopok;
+
+/** Javaslat 54: tömör kártya – egy adatsor, egy művelet, a cím az adatlapra visz */
+const TOMOR = [
+  { ...PRIORITAS[0], cell: ({ row }: { row: { original: Poi } }) => <a href={`#${row.original.id}`}>{row.original.nev}</a> },
+  PRIORITAS[1], PRIORITAS[2], PRIORITAS[3],
+  { ...PRIORITAS[4], meta: { num: true, label: 'Képek (db)', card: 'main', cardCell: (p: Poi) => `${p.kepek ?? 0} kép` } },
+  PRIORITAS[5],
+  { ...PRIORITAS[6], meta: { label: 'Műveletek', pinEnd: true, cardCell: (p: Poi) => <TooltipIconButton label={`Szerkesztés: ${p.nev}`} onClick={() => undefined}><IcEdit /></TooltipIconButton> } },
+] as typeof poiOszlopok;
+const TOMOR_ALUL = TOMOR.map((c, i) => (i === 6 ? { ...c, meta: { ...c.meta, card: 'footer' } } : c)) as typeof poiOszlopok;
 
 function TelefonosBulk() {
   const [uzenet, setUzenet] = useState('');
@@ -152,6 +162,19 @@ function Oldal() {
           <div style={{ maxWidth: 360 }}>
             <DataTable data={pois(3)} columns={PRIORITAS} caption="POI-k – kártya-szerepek" getRowId={ID} rowLabel={NEV} itemLabel="POI" mobile="cards" densityToggle={false} />
           </div>
+        </Case>
+        <Case id="tabla-kartya-tomor" title="Tömör kártya (cards=compact, Javaslat 54): név, állapot, egy adatsor, egy művelet">
+          <div style={{ maxWidth: 360 }}>
+            <DataTable data={pois(4)} columns={TOMOR} caption="POI-k – tömör kártya" getRowId={ID} rowLabel={NEV} itemLabel="POI" mobile="cards" cards="compact" selectable renderExpanded={(p) => <PoiReszletek p={p} />} />
+          </div>
+        </Case>
+        <Case id="tabla-kartya-tomor-alul" title="Tömör kártya hosszú címmel: a művelet a kártya alján">
+          <div style={{ maxWidth: 300 }}>
+            <DataTable data={pois(3)} columns={TOMOR_ALUL} caption="POI-k – tömör kártya, művelet alul" getRowId={ID} rowLabel={NEV} itemLabel="POI" mobile="cards" cards="compact" />
+          </div>
+        </Case>
+        <Case id="tabla-tomor-szeles" title="Ugyanez széles helyen: a táblázat változatlan" wide>
+          <DataTable data={pois(2)} columns={TOMOR} caption="POI-k – tömör, széles" getRowId={ID} rowLabel={NEV} itemLabel="POI" mobile="cards" cards="compact" />
         </Case>
         <Case id="tabla-telefonos-bulk" title="Telefonon a tömeges sáv alul rögzítve, egysoros (Javaslat 15, 3.3)"><TelefonosBulk /></Case>
         <Case id="tabla-nincs-rendezes" title="Kártyanézet rendezhető oszlop nélkül – nincs „Rendezés” választó, nincs üres sáv">

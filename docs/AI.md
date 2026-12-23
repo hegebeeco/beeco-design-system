@@ -79,7 +79,7 @@ Sor: **Név** `forrás` — fő propok (`*` kötelező, `…attr` = natív attri
 - **ColumnResizer** `adat/DataTableParts` — header*, label*:string · `.bc-dt-resizer` · atom · oszlopszélesség húzással (egér, érintés) ÉS billentyűzettel (← → 16 px, Home = alapméret).
 - **DataNote** `adat/DataState` — title:string, tone:'info'|'warning' · `.bc-alert` · molekula · oldalszintű adat-megjegyzés (mit számol az oldal, mi hiányzik) – `bc-alert is-info`.
 - **DataState** `adat/DataState` — status*:DataStatus, empty, error:string, onRetry:fn, retrying:bool, skeleton, what:string · `.bc-state` · molekula · töltés / üres / hiba (újrapróbálás) / nincs jogosultság / kész – egy kapcsoló.
-- **DataTable** `adat/DataTable` — caption*:string, columns*, data*:T[], getRowId*:fn, rowLabel*:fn, bare:bool, bulkActions:fn, canExpand:fn, captionVisible:bool, +25
+- **DataTable** `adat/DataTable` — caption*:string, columns*, data*:T[], getRowId*:fn, rowLabel*:fn, bare:bool, bulkActions:fn, canExpand:fn, captionVisible:bool, +26
 - **EmptyState** `adat/EmptyState` — title*:string, action, compact:bool, illustration · `.bc-empty` · molekula · kép-hely + egy mondat + magyarázat + egy teendő.
 - **ExpandToggle** `adat/DataTableParts` — controls*:string, expanded*:bool, label*:string, onToggle*:fn · `.bc-dt-expand` · atom · sor lenyitása – aria-expanded + aria-controls a részletek sorára.
 - **FilterBar** `adat/FilterBar` — filters*:FilterDef[], onChange*:fn, values*:FilterValues, extra, itemLabel:string, narrowBelow:number, resultCount:number | null, search · `.bc-fb-count` · organizmus · kereső + szűrők + aktív-szűrő címkék + „Szűrők törlése” + találatszám.
@@ -100,7 +100,7 @@ Sor: **Név** `forrás` — fő propok (`*` kötelező, `…attr` = natív attri
 
 ### 03 Rétegek és navigáció
 - **Accordion** `reteg/Accordion` — items*, defaultValue, headingLevel:2 | 3 | 4, onValueChange:fn, type:'single'|'multiple', value · `.bc-acc-item` · Accordion / lenyitható (molekula, Javaslat 03 – 10): pl. partner-adatlap szakaszai, „Hogyan olvasd?”.
-- **AppShell** `reteg/AppShell` — brand*, nav*:NavGroup[], account, brandCompact, collapseKey:string, collapsible:bool, density:'default'|'compact', labels, navLabel:string, +5 · `.bc-nav-group` · sablon · oldalsáv + tartalom, a bc-shell CSS-re építve.
+- **AppShell** `reteg/AppShell` — brand*, nav*:NavGroup[], account, brandCompact, collapseKey:string, collapsible:bool, density:'default'|'compact', drawer:'side'|'full', labels, +6 · `.bc-nav-group` · sablon · oldalsáv + tartalom, a bc-shell CSS-re építve.
 - **Breadcrumbs** `reteg/Breadcrumbs` — items*:Crumb[], label:string, maxVisible:number, renderLink:RenderLink · `.bc-crumbs` · Breadcrumbs / morzsamenü (molekula, Javaslat 03 – 7A): a cím fölött, nav + rendezett lista, a mostani oldal aria-current="page".
 - **CommandPalette** `reteg/CommandPalette` — groups*, onOpenChange*:fn, onQueryChange*:fn, onSelect*:fn, open*:bool, query*:string, description, emptyText:fn, error, +8 · `.bc-cmdk` · organizmus · ⌘K / Ctrl+K kereső-paletta – DS Modal (Radix Dialog: fókuszcsapda, Esc, visszatérő fókusz) + SearchBox + csoportosított…
 - **ConfirmDialog** `reteg/ConfirmDialog` — confirmLabel*:string, onConfirm*:fn, onOpenChange*:fn, open*:bool, title*:string, cancelLabel:string, confirmDisabled:bool, confirmIcon, danger:bool, +4 · `.bc-scrim` · organizmus · megerősítés csak visszafordíthatatlan vagy másokat érintő műveletnél.
@@ -110,7 +110,7 @@ Sor: **Név** `forrás` — fő propok (`*` kötelező, `…attr` = natív attri
 - **ModalCancel** `reteg/Modal` — disabled:bool · „Mégse” gomb ablakba és oldalpanelbe: a bezárás-őrön át zár (folyamatban tiltott, mentetlennél kérdez).
 - **MoreIcon** `reteg/RowActions` — –
 - **NavTabs** `reteg/NavTabs` — items*:NavTabItem[], label*:string, renderLink:RenderLink · `.bc-tabs-wrap` · molekula · ugyanaz a kinézet, mint a Tabs, de linkek – útvonalat váltanak.
-- **PageHeader** `reteg/PageHeader` — title*, actions, breadcrumbs:Crumb[], breadcrumbsLabel:string, description, loading:bool, renderLink:RenderLink · `.bc-page-head` · organizmus · cím, hely és fő művelet egy blokkban, a tartalom tetején (a fejléc vékony marad).
+- **PageHeader** 🆕 `reteg/PageHeader` — title*, actions, breadcrumbs:Crumb[], breadcrumbsLabel:string, description, helpLabel:string, loading:bool, phone:'default'|'compact', renderLink:RenderLink · `.bc-page-head` · organizmus · cím, hely és fő művelet egy blokkban, a tartalom tetején (a fejléc vékony marad).
 - **RowActions** `reteg/RowActions` — actions*:RowAction[], rowLabel*:string · `.bc-row-actions` · RowActions (molekula, Javaslat 03 – 5A) – a sorvégi műveletek szabálya egy helyen: ≤ 2 művelet → ikongombok (felirattal); 3+ →…
 - **SectionSwitch** `reteg/SectionSwitch` — items*, label*:string, renderLink:RenderLink · `.bc-secsw` · SectionSwitch – nagyválasztó (molekula): egy szakasz 2–5 fő nézete közti váltó az oldal tetején, középen, a cím fölött.
 - **StageDialog** `reteg/StageDialog` — onOpenChange*:fn, open*:bool, title*, announce:string, closable:bool, closeLabel:string, fullscreen:bool · `.bc-stage` · organizmus · teljes képernyős bemutató-réteg (pl. sorsolás kivetítőn, eredményhirdetés).
@@ -184,7 +184,7 @@ Sor: **Név** `forrás` — fő propok (`*` kötelező, `…attr` = natív attri
 - **DetailPage** `sablon/DetailPage` — title*, actions:DetailAction[], breadcrumbs:Crumb[], description, docTitle:string, docTitleSuffix:string, error:string, onRetry:fn, onTabChange:fn, +12 · `.bc-sablon-skel` · sablon · oldalfej műveletekkel · összegzés · fülek · oldalsó oszlop.
 - **EditPage** `sablon/EditPage` — dirty*:bool, onSubmit*:fn, title*, breadcrumbs:Crumb[], cancelHref:string, cancelLabel:string, description, docTitle:string, docTitleSuffix:string, +18 · sablon · oldalfej · hibaösszesítő · szakaszok · ragadós gombsor (Mégse / Mentés) · előnézet-oszlop.
 - **ErrorSummary** `sablon/ErrorSummary` — errors*:FormError[], form*, general:string, onJump:fn, …attr · `.bc-sablon-summary` · Hibaösszesítő (GOV.UK-minta): sikertelen beküldéskor az űrlap tetején, ide kerül a fókusz.
-- **ListPage** `sablon/ListPage` — title*, actions, breadcrumbs:Crumb[], description, detail:ListDetail, docTitle:string, docTitleSuffix:string, emptyAction, emptyText:string, +13 · `.bc-sablon-state` · sablon · oldalfej + szűrősáv + táblázat/kártyák + állapotok + részletek-panel.
+- **ListPage** `sablon/ListPage` — title*, actions, breadcrumbs:Crumb[], description, detail:ListDetail, docTitle:string, docTitleSuffix:string, emptyAction, emptyText:string, +14 · `.bc-sablon-state` · sablon · oldalfej + szűrősáv + táblázat/kártyák + állapotok + részletek-panel.
 - **SablonFrame** `sablon/Frame` — kind*:'lista'|'reszletek'|'szerkeszto'|'iranyitopult', busy:bool, skipLabel:string, standalone:bool · `.bc-sablon` · A sablonok közös burka: konténer-lekérdezéses rács (a szélességét méri, nem a képernyőét – oldalsávval is jól tördel).
 - **ShellAccount** `sablon/ShellAccount` — items*:MenuEntry[], name*:string | null, avatarSrc:string, detail, loadingLabel:string, menuLabel:fn · `.bc-muted` · molekula · a felhasználó az AppShell oldalsávjának alján – avatar, név, szerep, menü (kijelentkezés).
 
@@ -234,8 +234,8 @@ Fájlonként a `bc-` gyökérosztályok (a `bc-x-…` alosztályok a gyökér al
 - `bc-picker.css`: `bc-cal` `bc-chip` `bc-ck` `bc-combo` `bc-date` `bc-day` `bc-icon-btn` `bc-input` `bc-list-note` `bc-listbox` `bc-option` `bc-time`
 - `bc-reteg.css`: `bc-acc` `bc-alert` `bc-card` `bc-cmdk` `bc-crumb` `bc-crumbs` `bc-drawer` `bc-icon-btn` `bc-layer-desc` `bc-layer-titles` `bc-menu` `bc-modal` `bc-nav-head` `bc-nav-icon` `bc-nav-list` `bc-nav-text` `bc-page-head` `bc-row` `bc-scrim` `bc-search` `bc-secsw` `bc-sidebar` `bc-skip` `bc-spinner` `bc-stack` `bc-stage` `bc-tab` `bc-tabs` `bc-title-skeleton` `bc-toast` `bc-toaster` `bc-tooltip` `bc-topbar-end` `bc-topbar-thin`
 - `bc-sablon.css`: `bc-btn` `bc-card` `bc-chart-card` `bc-content` `bc-field` `bc-form-actions` `bc-form-section` `bc-help-btn` `bc-main` `bc-moment` `bc-page-header` `bc-print-hide` `bc-print-page` `bc-print-show` `bc-row` `bc-sablon` `bc-search` `bc-seg` `bc-shell` `bc-sidebar` `bc-skeleton` `bc-skip` `bc-stat` `bc-stats` `bc-switch` `bc-toaster` `bc-topbar`
-- `bc-shell.css`: `bc-account` `bc-brand` `bc-content` `bc-main` `bc-nav-group` `bc-nav-icon` `bc-nav-link` `bc-nav-list` `bc-nav-text` `bc-shell` `bc-sidebar` `bc-topbar`
-- `bc-surfaces.css`: `bc-btn` `bc-card` `bc-divided` `bc-divider`° `bc-lift`° `bc-modal` `bc-page-header` `bc-row` `bc-scrim` `bc-section-head`° `bc-section-title`° `bc-tab` `bc-tabs`
+- `bc-shell.css`: `bc-account` `bc-brand` `bc-content` `bc-main` `bc-nav-count` `bc-nav-group` `bc-nav-head` `bc-nav-icon` `bc-nav-link` `bc-nav-list` `bc-nav-text` `bc-shell` `bc-sidebar` `bc-topbar`
+- `bc-surfaces.css`: `bc-btn` `bc-card` `bc-divided` `bc-divider`° `bc-hide-phone` `bc-lift`° `bc-modal` `bc-page-head-text` `bc-page-header` `bc-page-help` `bc-page-title` `bc-row` `bc-scrim` `bc-section-head`° `bc-section-title`° `bc-tab` `bc-tabs`
 - `bc-utvonal.css`: `bc-badge` `bc-btn` `bc-steps` `bc-ut`
 - `bc-web.css`: `bc-bee` `bc-body`° `bc-card` `bc-display`° `bc-eyebrow`° `bc-figure`° `bc-grid-2`° `bc-grid-3`° `bc-hero`° `bc-howto` `bc-lead`° `bc-link`° `bc-logos`° `bc-panel`° `bc-price`° `bc-quote`° `bc-rating`° `bc-ruled`° `bc-sec`° `bc-source`° `bc-sticker`° `bc-store`° `bc-stores`° `bc-subtitle`° `bc-title`° `bc-web-erkezes`° `bc-web-in`° `bc-web-zum`° `bc-wrap`°
 - Módosítók: `is-*` (pl. `is-ghost`, `is-danger`, `is-flat`, `is-icon`); a teljes lista: `api/api.json` → `css.is`.
@@ -244,4 +244,4 @@ Fájlonként a `bc-` gyökérosztályok (a `bc-x-…` alosztályok a gyökér al
 
 - Nem ez a skill: töltsd be a `beeco-arculat`-ot. Közös fájlok a `tools/kit-sync.js`-sel (`KIT-FILES.json`); globális nevek (`DS`, `pic`, `ART`, `MODEL`…) és `ds-` osztályok: `api/api.json` → `jatekJs`, `css.jatek`.
 
-*194 komponens · 1 új · 18 hook. A verzió: `VERSION` (szándékosan nincs itt, hogy a verzióemelés ne írja át).*
+*194 komponens · 2 új · 18 hook. A verzió: `VERSION` (szándékosan nincs itt, hogy a verzióemelés ne írja át).*

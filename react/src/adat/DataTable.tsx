@@ -60,6 +60,11 @@ export type DataTableProps<T> = {
   bare?: boolean;
   /** Telefonon: 'scroll' (alap, rögzített első oszlop) vagy 'cards' (soronként kártya) */
   mobile?: 'scroll' | 'cards';
+  /**
+   * Javaslat 54 – kártyanézetben: 'compact' = név, állapot, egy adatsor, egy művelet; címkék és „Részletek” lenyitó nélkül.
+   * A `detail` oszlopok és a `renderExpanded` a kártyán NEM látszanak, ezért csak ott használd, ahol a cím a teljes adatlapra visz.
+   */
+  cards?: 'default' | 'compact';
   /** Extra elemek a táblázat fölötti sávban (jobbra) */
   toolbar?: ReactNode;
   /** A görgethető terület legnagyobb magassága (rögzített fejléc) – alap: 70vh */
@@ -121,7 +126,8 @@ export function DataTable<T>(p: DataTableProps<T>) {
     }),
     szelesseg, kartya, (selectable ? 1 : 0) + (renderExpanded ? 1 : 0),
   ), [p.columns, szelesseg, kartya, selectable, renderExpanded]);
-  const lenyito = Boolean(renderExpanded) || rejtett.length > 0;
+  const compactCards = kartya && p.cards === 'compact';
+  const lenyito = !compactCards && (Boolean(renderExpanded) || rejtett.length > 0);
   const lathatosag = useMemo<VisibilityState>(() => Object.fromEntries(rejtett.map((id) => [id, false])), [rejtett]);
 
   const columns = useMemo(() => [
@@ -166,7 +172,7 @@ export function DataTable<T>(p: DataTableProps<T>) {
   const body = status !== 'ready' || !data.length;
 
   return (
-    <div ref={gyoker} className={cx('bc-dt', p.bare && 'is-bare', density === 'dense' && 'is-dense', mobile === 'cards' && 'is-cards', rejtett.length > 0 && 'has-hidden')}>
+    <div ref={gyoker} className={cx('bc-dt', p.bare && 'is-bare', density === 'dense' && 'is-dense', mobile === 'cards' && 'is-cards', compactCards && 'is-compact-cards', rejtett.length > 0 && 'has-hidden')}>
       <p className="bc-sr" aria-live="polite">{selIds.length ? `${selIds.length} kijelölt ${itemLabel}` : ''}</p>
       {(selectable || p.densityToggle === true || p.toolbar || p.captionVisible || mobile === 'cards') && <div className="bc-dt-bar">
         {selIds.length ? (
@@ -214,12 +220,15 @@ export function DataTable<T>(p: DataTableProps<T>) {
             ) : rows.map((r) => (
               <Fragment key={r.id}>
                 <tr data-selected={r.getIsSelected() || undefined} data-expanded={r.getIsExpanded() || undefined}>
-                  {r.getVisibleCells().map((cell, i) => (
-                    <td key={cell.id} data-label={headerText(cell.column)} style={pinStyle(i)}
+                  {r.getVisibleCells().map((cell, i) => {
+                    const cardCell = compactCards ? metaOf(cell.column).cardCell : undefined;
+                    return (
+                    <td key={cell.id} data-label={headerText(cell.column)} data-card-cell={cardCell ? '' : undefined} style={pinStyle(i)}
                       className={cx(metaOf(cell.column).num && 'is-num', i < pinCount && 'is-pin', cell.column.id.startsWith('_') && 'is-util', metaOf(cell.column).wrap && 'is-wrap', cardCls(cell.column))}>
-                      {flexRender(cell.column.columnDef.cell, cell.getContext())}
+                      {cardCell ? cardCell(r.original) : flexRender(cell.column.columnDef.cell, cell.getContext())}
                     </td>
-                  ))}
+                    );
+                  })}
                 </tr>
                 {r.getIsExpanded() && lenyito && (
                   <tr className="bc-dt-detail" id={detailId(r.id)}><td colSpan={leafs.length}><div className="bc-dt-detail-body">

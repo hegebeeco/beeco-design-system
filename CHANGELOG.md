@@ -11,6 +11,10 @@ A kit verziószáma a `VERSION` fájlban van, **szemantikus verziózással** (F�
 a játékokban `node ~/CLAUDE/beeco-jatek-kit/tools/kit-sync.js .` (ez beírja a projekt `KIT-VERZIO` fájljába az új verziót).
 Hol tart egy játék? `node ~/CLAUDE/beeco-jatek-kit/tools/kit-sync.js <projekt> --check` – kiírja a projekt és a kit verzióját.
 
+## Készül
+
+* **Telefonos menü, tömör listakártya, tömör oldalfej** (Javaslat 54, jóváhagyva 2026-12-23; MELLÉK, csak bővítés, alapból kikapcsolva): `AppShell drawer="full"` (teljes szélességű, kétoszlopos menü), `NavItem.count` / `countLabel` (számláló), `DataTable cards="compact"` + `meta.cardCell`, `meta.card: 'line' | 'footer'`, `PageHeader` / `ListPage phone="compact"` (a leírás ⓘ súgóban), `.bc-hide-phone`.
+
 ## 1.64.1 – 2026-12-22
 
 * **`tailwind-merge`: a keretvastagság nem vész el** (JAVÍTÁS): a `@beeco/design-system/tailwind-merge` ismeri a preset `hair` és `base` vastagságát a `border`, `border-x/y/s/e/t/r/b/l` és `divide-x/y` osztályokon. Eddig színnek vette, ezért a `cn('border-t-base border-accent')` eredménye `border-accent` volt. A nevek a tokenekből jönnek. Teszt: `tests/check-twmerge.js` (a valódi `tailwind-merge` csomaggal). A kerülőutak (`border-t-[length:var(--bc-bw-base)]`) visszacserélhetők.

@@ -63,9 +63,11 @@ function AppShell({
   pattern,
   season,
   density = "default",
+  drawer: drawerMode = "side",
   children
 }) {
   const compact = density === "compact";
+  const full = drawerMode === "full";
   const ev = pattern === "honeycomb" && season ? season === "auto" ? evszak() : season : void 0;
   const l = { ...APP_SHELL_LABELS_HU, ...labels };
   const narrow = useMedia(NARROW);
@@ -109,7 +111,14 @@ function AppShell({
       onClick: onPick,
       children: /* @__PURE__ */ jsxs(Fragment2, { children: [
         it.icon && /* @__PURE__ */ jsx("span", { className: "bc-nav-icon", "aria-hidden": "true", children: it.icon }),
-        /* @__PURE__ */ jsx("span", { className: "bc-nav-text", children: it.label })
+        /* @__PURE__ */ jsx("span", { className: "bc-nav-text", children: it.label }),
+        it.count !== void 0 && /* @__PURE__ */ jsxs("span", { className: "bc-badge is-warning bc-nav-count", children: [
+          /* @__PURE__ */ jsx("span", { "aria-hidden": "true", children: it.count > 99 ? "99+" : it.count }),
+          /* @__PURE__ */ jsxs("span", { className: "bc-sr", children: [
+            " ",
+            it.countLabel ?? it.count
+          ] })
+        ] })
       ] })
     }) }, it.href)) })
   ] }, gi));
@@ -134,17 +143,18 @@ function AppShell({
         Dialog.Content,
         {
           ref: drawer,
-          className: cx("bc-sidebar is-open", compact && "is-compact"),
+          className: cx("bc-sidebar is-open", compact && "is-compact", full && "is-full"),
           "aria-describedby": void 0,
           onOpenAutoFocus: focus.remember,
           onCloseAutoFocus: focus.restore,
           children: [
             /* @__PURE__ */ jsxs("div", { className: "bc-nav-head", children: [
+              full && brand,
               /* @__PURE__ */ jsx(Dialog.Title, { className: "bc-sr", children: l.menuTitle }),
               /* @__PURE__ */ jsx(IconButton, { "aria-label": l.closeMenu, onClick: () => setOpen(false), children: /* @__PURE__ */ jsx(CloseIcon, {}) })
             ] }),
             /* @__PURE__ */ jsxs("nav", { "aria-label": navLabel, className: "bc-sidebar-links", children: [
-              brand,
+              !full && brand,
               links(() => setOpen(false))
             ] }),
             account && /* @__PURE__ */ jsx("div", { className: "bc-sidebar-foot", children: account })

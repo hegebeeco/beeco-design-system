@@ -9,7 +9,13 @@ import { CloseIcon } from './Modal';
 import { evszak, type Evszak } from '../marka/evszak';
 import { ShellNavContext, type ShellNavState } from './shellNav';
 
-export type NavItem = { href: string; label: string; icon?: ReactNode; current?: boolean };
+export type NavItem = {
+  href: string; label: string; icon?: ReactNode; current?: boolean;
+  /** Javaslat 54: számláló a menüpont végén (pl. nyitott hibajelentések); 99 fölött „99+” */
+  count?: number;
+  /** A számláló teljes szövege a képernyőolvasónak: „14 nyitott hibajelentés” */
+  countLabel?: string;
+};
 export type NavGroup = { label?: string; items: NavItem[] };
 
 /** A váz saját feliratai (képernyőolvasó és súgó-buborék). Alapból magyarul; kétnyelvű appban i18n-ből add meg. */
@@ -45,6 +51,8 @@ export type AppShellProps = {
   season?: 'auto' | Evszak;
   /** Javaslat 17: 'compact' = tömör oldalsáv (keskenyebb, kisebb betű; egérrel 36 px-es sorok, érintésre 44 px marad) */
   density?: 'default' | 'compact';
+  /** Javaslat 54: 'full' = telefonon a menü a teljes képernyőt kitölti, a pontok két oszlopban – görgetés nélkül látszik mind */
+  drawer?: 'side' | 'full';
   children: ReactNode;
 };
 
@@ -65,8 +73,9 @@ const Chevron = ({ left }: { left: boolean }) => (
  * Az első Tab-ra „Ugrás a tartalomra” ugrólink jelenik meg. Az oldal címe a tartalom tetején van (PageHeader).
  */
 export function AppShell({ brand, brandCompact, nav, topbar, account, collapsible = false, collapseKey = 'nav', renderLink = defaultLink,
-  skipLabel = 'Ugrás a tartalomra', navLabel = 'Fő navigáció', labels, pattern, season, density = 'default', children }: AppShellProps) {
+  skipLabel = 'Ugrás a tartalomra', navLabel = 'Fő navigáció', labels, pattern, season, density = 'default', drawer: drawerMode = 'side', children }: AppShellProps) {
   const compact = density === 'compact';
+  const full = drawerMode === 'full';
   const ev = pattern === 'honeycomb' && season ? (season === 'auto' ? evszak() : season) : undefined;
   const l = { ...APP_SHELL_LABELS_HU, ...labels };
   const narrow = useMedia(NARROW);
@@ -114,7 +123,12 @@ export function AppShell({ brand, brandCompact, nav, topbar, account, collapsibl
           {g.items.map((it) => (
             <li key={it.href} title={collapsed ? it.label : undefined}>
               {renderLink({ href: it.href, className: 'bc-nav-link', 'aria-current': it.current ? 'page' : undefined, onClick: onPick,
-                children: <>{it.icon && <span className="bc-nav-icon" aria-hidden="true">{it.icon}</span>}<span className="bc-nav-text">{it.label}</span></> })}
+                children: <>{it.icon && <span className="bc-nav-icon" aria-hidden="true">{it.icon}</span>}<span className="bc-nav-text">{it.label}</span>
+                  {it.count !== undefined && (
+                    <span className="bc-badge is-warning bc-nav-count">
+                      <span aria-hidden="true">{it.count > 99 ? '99+' : it.count}</span><span className="bc-sr"> {it.countLabel ?? it.count}</span>
+                    </span>
+                  )}</> })}
             </li>
           ))}
         </ul>
@@ -146,13 +160,14 @@ export function AppShell({ brand, brandCompact, nav, topbar, account, collapsibl
         <Dialog.Root open={open} onOpenChange={setOpen}>
           <Dialog.Portal>
             <Dialog.Overlay className="bc-scrim is-nav" />
-            <Dialog.Content ref={drawer} className={cx('bc-sidebar is-open', compact && 'is-compact')} aria-describedby={undefined}
+            <Dialog.Content ref={drawer} className={cx('bc-sidebar is-open', compact && 'is-compact', full && 'is-full')} aria-describedby={undefined}
               onOpenAutoFocus={focus.remember} onCloseAutoFocus={focus.restore}>
               <div className="bc-nav-head">
+                {full && brand}
                 <Dialog.Title className="bc-sr">{l.menuTitle}</Dialog.Title>
                 <IconButton aria-label={l.closeMenu} onClick={() => setOpen(false)}><CloseIcon /></IconButton>
               </div>
-              <nav aria-label={navLabel} className="bc-sidebar-links">{brand}{links(() => setOpen(false))}</nav>
+              <nav aria-label={navLabel} className="bc-sidebar-links">{!full && brand}{links(() => setOpen(false))}</nav>
               {account && <div className="bc-sidebar-foot">{account}</div>}
             </Dialog.Content>
           </Dialog.Portal>

@@ -1,7 +1,7 @@
 /* beeco design system – GENERÁLT FÁJL (tools/react-build.js), forrás: react/ */
 import {
   usePageTitle
-} from "./chunk-YZ47UMY2.js";
+} from "./chunk-VAZVRODO.js";
 import {
   cx
 } from "./chunk-PFNFGQD5.js";

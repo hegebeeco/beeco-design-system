@@ -66,6 +66,13 @@
 .bc-shell.is-collapsed .bc-nav-group + .bc-nav-list { margin-top: var(--bc-sp-3); padding-top: var(--bc-sp-3); border-top: var(--bc-bw-hair) solid var(--bc-line-soft); }
 .bc-shell.is-collapsed .bc-nav-link { justify-content: center; padding: 0; }
 .bc-shell.is-collapsed .bc-nav-text { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+/* Számláló a menüpont végén (Javaslat 54): a felirat helyett a szám rövid, így a hosszú név sem törik szó közben */
+.bc-nav-count { flex: none; margin-left: auto; padding-inline: var(--bc-sp-1); min-width: 24px; justify-content: center; }
+/* Ha a név és a szám együtt nem fér el, a szám kerül új sorba – a név nem törik szó közben */
+:is(.bc-shell:not(.is-collapsed), .bc-sidebar) .bc-nav-link:has(> .bc-nav-count) { flex-wrap: wrap; align-content: center; column-gap: var(--bc-sp-2); row-gap: 0; }
+.bc-nav-link:has(> .bc-nav-count) > .bc-nav-text { overflow-wrap: break-word; max-width: calc(100% - var(--bc-sp-7)); }
+.bc-shell.is-collapsed .bc-nav-link:has(> .bc-nav-count) { position: relative; }
+.bc-shell.is-collapsed .bc-nav-count { position: absolute; top: 0; right: 0; padding: 0 var(--bc-sp-1); }
 .bc-shell.is-collapsed .bc-account { justify-content: center; padding-inline: 0; }
 /* Fejléc nélkül (topbar nincs): a tartalom az oldal tetejéig ér */
 .bc-shell.no-topbar .bc-content { padding-top: var(--bc-sp-5); }
@@ -79,5 +86,11 @@
   .bc-shell, .bc-shell.is-compact { grid-template-columns: minmax(0, 1fr); }
   .bc-sidebar { position: fixed; inset: 0 auto 0 0; z-index: var(--bc-z-drawer); width: min(300px, 86vw); transform: translateX(-100%); transition: transform var(--bc-t-slow) var(--bc-ease-drawer); box-shadow: var(--bc-shadow-l); }
   .bc-sidebar.is-open { transform: none; }
+  /* Teljes szélességű telefonos menü két oszlopban (drawer="full", Javaslat 54); 360 px alatt és nagyított betűnél egy oszlop, hogy a hosszú név se törjön szó közben */
+  .bc-sidebar.is-full { width: 100%; padding-inline: var(--bc-sp-1); border-right: 0; box-shadow: none; }
+  .bc-sidebar.is-full .bc-nav-head { justify-content: space-between; align-items: center; margin: 0; }
+  .bc-sidebar.is-full .bc-nav-head .bc-brand { padding-block: 0; min-height: var(--bc-tap); }
+  .bc-sidebar.is-full .bc-nav-list { grid-template-columns: repeat(auto-fit, minmax(min(100%, 10.875rem), 1fr)); gap: var(--bc-sp-1); }
+  .bc-sidebar.is-full .bc-nav-link { gap: var(--bc-sp-2); min-height: 48px; padding: 0 var(--bc-sp-1) 0 var(--bc-sp-2); font-size: var(--bc-fs-s); }
   .bc-content { padding: var(--bc-sp-4); }
 }

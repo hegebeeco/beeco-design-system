@@ -2,13 +2,13 @@
 import {
   SablonFrame,
   useTemplateTitle
-} from "./chunk-E5UNLYGT.js";
+} from "./chunk-IJ2DP3ZM.js";
 import {
   useQueryParam
 } from "./chunk-KIIEXD6O.js";
 import {
   PageHeader
-} from "./chunk-YZ47UMY2.js";
+} from "./chunk-VAZVRODO.js";
 import {
   Drawer
 } from "./chunk-7FHODURY.js";
@@ -49,7 +49,7 @@ function ListPage(p) {
     body = /* @__PURE__ */ jsx(DataState, { status, what, error: p.error, onRetry: p.onRetry, retrying: p.retrying, skeleton: p.skeleton, children: p.children });
   }
   return /* @__PURE__ */ jsxs(SablonFrame, { kind: "lista", standalone: p.standalone, skipLabel: p.skipLabel, className: p.className, busy: status === "loading", children: [
-    /* @__PURE__ */ jsx(PageHeader, { title, description, breadcrumbs, renderLink, actions: head }),
+    /* @__PURE__ */ jsx(PageHeader, { title, description, breadcrumbs, renderLink, actions: head, phone: p.phone }),
     showFilters && /* @__PURE__ */ jsx("div", { className: "bc-sablon-filters", children: filters }),
     /* @__PURE__ */ jsx("div", { className: "bc-sablon-list", children: body }),
     detail && /* @__PURE__ */ jsx(

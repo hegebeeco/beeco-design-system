@@ -3,7 +3,7 @@ import { Button } from '../inputs/Button';
 import { DataState } from '../adat/DataState';
 import { BeeMoment } from '../meh/BeeMoment';
 import { Drawer } from '../reteg/Drawer';
-import { PageHeader } from '../reteg/PageHeader';
+import { PageHeader, type PageHeaderProps } from '../reteg/PageHeader';
 import { useQueryParam } from '../reteg/useQueryParam';
 import { SablonFrame, useTemplateTitle, type TemplateHeadProps } from './Frame';
 
@@ -30,6 +30,8 @@ export type ListPageProps = TemplateHeadProps & {
   primaryAction?: ReactNode;
   /** Másodlagos műveletek a fő előtt (Export, Importálás) – secondary gombok */
   actions?: ReactNode;
+  /** Javaslat 54: 'compact' = tömör oldalfej telefonon (a leírás súgóban) – PageHeader.phone */
+  phone?: PageHeaderProps['phone'];
   /** A szűrősáv (FilterBar) – „empty” és „forbidden” állapotban rejtve (nincs mit szűrni) */
   filters?: ReactNode;
   status?: ListStatus;
@@ -82,7 +84,7 @@ export function ListPage(p: ListPageProps) {
 
   return (
     <SablonFrame kind="lista" standalone={p.standalone} skipLabel={p.skipLabel} className={p.className} busy={status === 'loading'}>
-      <PageHeader title={title} description={description} breadcrumbs={breadcrumbs} renderLink={renderLink} actions={head} />
+      <PageHeader title={title} description={description} breadcrumbs={breadcrumbs} renderLink={renderLink} actions={head} phone={p.phone} />
       {showFilters && <div className="bc-sablon-filters">{filters}</div>}
       <div className="bc-sablon-list">{body}</div>
       {detail && (

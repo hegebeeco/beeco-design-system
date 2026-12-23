@@ -22,4 +22,51 @@ export default async function ({ page, t }) {
       await page.keyboard.press('Escape'); await d.waitFor({ state: 'detached' });
     } finally { await page.setViewportSize({ width: 1280, height: 800 }); }
   });
+  await t('Javaslat 54: a számláló egy sorban a név mellett, a képernyőolvasó a teljes szöveget kapja', async () => {
+    const l = page.getByRole('link', { name: /14 nyitott hibajelentés/ });
+    await l.waitFor(); // az előző eset telefonról vált vissza, az oldalsáv csak ezután rajzolódik ki
+    ok(await l.count() === 1, 'nincs számlálós menüpont');
+    ok((await l.locator('.bc-nav-count > [aria-hidden]').innerText()) === '14', 'nem a szám látszik');
+  });
+  await t('Javaslat 54: drawer="full" – 390×844-en teljes szélesség, két oszlop, minden pont görgetés nélkül; 320 px-en nem lóg ki', async () => {
+    const url = page.url();
+    try {
+      await page.setViewportSize({ width: 390, height: 844 });
+      await page.goto(url.split(/[?#]/)[0] + '?menu=full');
+      await page.getByRole('button', { name: 'Menü megnyitása' }).click(); const d = page.getByRole('dialog'); await d.waitFor();
+      ok(await d.evaluate((el) => Math.round(el.offsetWidth)) === 390, 'nem teljes szélességű');
+      ok(await d.locator('.bc-nav-list').first().evaluate((el) => getComputedStyle(el).gridTemplateColumns.split(' ').length) === 2, 'nem két oszlop');
+      ok(await d.locator('.bc-sidebar-links').evaluate((el) => el.scrollHeight <= el.clientHeight + 1), 'görgetni kell');
+      ok(await d.locator('.bc-nav-link').evaluateAll((e) => e.every((x) => x.offsetHeight >= 44)), 'kisebb érintési felület 44 px-nél');
+      await page.setViewportSize({ width: 320, height: 640 });
+      ok(await d.evaluate((el) => el.scrollWidth <= el.clientWidth + 1), '320 px-en vízszintesen kilóg');
+      await page.keyboard.press('Escape'); await d.waitFor({ state: 'detached' });
+    } finally { await page.setViewportSize({ width: 1280, height: 800 }); await page.goto(url); }
+  });
+  await t('Javaslat 54: 7, 14 és 120 tételnél egyik menüpont neve sem törik szó közben (340–1280 px)', async () => {
+    const url = page.url(), alap = url.split(/[?#]/)[0];
+    try {
+      for (const open of [7, 14, 120]) for (const width of [340, 350, 360, 375, 390, 412, 1280]) {
+        await page.setViewportSize({ width, height: 844 });
+        await page.goto(`${alap}?menu=full&open=${open}`);
+        if (width < 900) { await page.getByRole('button', { name: 'Menü megnyitása' }).click(); await page.getByRole('dialog').waitFor(); }
+        const l = page.getByRole('link', { name: new RegExp(`${open} nyitott hibajelentés`) }); await l.waitFor();
+        const m = await l.evaluate((a) => { const r = document.createRange(); r.selectNodeContents(a.querySelector('.bc-nav-text')); const n = a.querySelector('.bc-nav-count').getBoundingClientRect(), b = a.getBoundingClientRect(); return { sorok: new Set([...r.getClientRects()].map((x) => Math.round(x.top))).size, bent: n.right <= b.right && n.bottom <= b.bottom + 1 }; });
+        const tort = await page.locator('.bc-nav-text:visible').evaluateAll((e) => e.filter((x) => [...x.childNodes].some((n) => n.nodeType === 3 && [...n.data.matchAll(/\S+/g)].some((w) => { const r = document.createRange(); r.setStart(n, w.index); r.setEnd(n, w.index + w[0].length); return new Set([...r.getClientRects()].map((c) => Math.round(c.top))).size > 1; }))).map((x) => x.textContent));
+        ok(tort.length === 0, `${open} tétel, ${width} px: szó közben törik: ${tort.join(', ')}`);
+        ok(m.sorok === 1, `${open} tétel, ${width} px: a név ${m.sorok} sorban`);
+        ok(m.bent, `${open} tétel, ${width} px: a szám kilóg a menüpontból`);
+      }
+    } finally { await page.setViewportSize({ width: 1280, height: 800 }); await page.goto(url); }
+  });
+  await t('Javaslat 54: tömör oldalfej – sok műveletnél tördel, a cím egyben marad, semmi nem lóg ki', async () => {
+    try {
+      for (const width of [320, 390]) {
+        await page.setViewportSize({ width, height: 844 });
+        const f = page.locator('[data-case="fej-tomor"] .bc-page-header');
+        const m = await f.evaluate((e) => { const r = document.createRange(); r.selectNodeContents(e.querySelector('h1')); return { sorok: new Set([...r.getClientRects()].map((x) => Math.round(x.top))).size, jobb: Math.max(...[...e.querySelectorAll('button')].map((b) => b.getBoundingClientRect().right)), kilog: document.documentElement.scrollWidth - innerWidth }; });
+        ok(m.sorok === 1, `${width} px: a cím ${m.sorok} sorban`); ok(m.jobb <= width && m.kilog <= 0, `${width} px: kilóg (${m.jobb})`);
+      }
+    } finally { await page.setViewportSize({ width: 1280, height: 800 }); }
+  });
 }

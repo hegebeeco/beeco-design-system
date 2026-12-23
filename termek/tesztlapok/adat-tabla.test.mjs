@@ -105,6 +105,29 @@ export default async function ({ page, t }) {
     await k.locator('tbody .bc-dt-expand').first().click();
     ok((await k.locator('.bc-dt-hidden').first().innerText()).includes('Módosítva'), 'a detail oszlop nincs a Részletekben');
   });
+  await t('Javaslat 54: tömör kártya – nincs lenyitó, a cardCell látszik, egy 44 px-es művelet, nincs átfedés', async () => {
+    const k = c('tabla-kartya-tomor');
+    ok((await k.locator('.bc-dt-expand').count()) === 0, 'maradt a lenyitó');
+    ok((await k.locator('tbody td[data-label="Módosítva"]').count()) === 0, 'a detail oszlop a kártyán van');
+    ok(/^\d+ kép$/.test((await k.locator('tbody td[data-label="Képek (db)"]').first().innerText()).trim()), 'nem a cardCell látszik');
+    const sor = k.locator('tbody tr').first(), muv = sor.getByRole('button', { name: /^Szerkesztés/ });
+    const a = await muv.boundingBox(), n = await sor.locator('.is-card-title a').boundingBox(), j = await sor.locator('.bc-dt-check').boundingBox(), r = await sor.boundingBox();
+    ok(a.width >= 44 && a.height >= 44, `a művelet ${a.width}×${a.height}`);
+    ok(n.x + n.width <= a.x + 1 && j.x + j.width <= n.x + 1, 'a név átfed a gombbal vagy a jelölővel');
+    ok(a.x + a.width <= r.x + r.width, 'a művelet kilóg a kártyából');
+    const jelveny = await sor.locator('.is-card-badge').boundingBox();
+    ok(jelveny.y >= n.y + n.height - 1, 'az állapotjelvény nem a név alatt van');
+  });
+  await t('Javaslat 54: hosszú címnél a művelet alul; széles helyen a táblázat változatlan', async () => {
+    const sor = c('tabla-kartya-tomor-alul').locator('tbody tr').first();
+    const a = await sor.getByRole('button', { name: /^Szerkesztés/ }).boundingBox(), n = await sor.locator('.is-card-title').boundingBox();
+    ok(a.y >= n.y + n.height - 1, 'a művelet a cím mellett van');
+    if ((await page.viewportSize()).width >= 1100) {
+      const w = c('tabla-tomor-szeles');
+      ok((await w.locator('thead th').allInnerTexts()).join('|').includes('Módosítva'), 'széles helyen eltűnt egy oszlop');
+      ok((await w.getByText(/^\d+ kép$/).count()) === 0, 'széles helyen a kártyás tartalom látszik');
+    }
+  });
   await t('telefonos tömeges sáv: kijelöléskor alul, rögzítve; a műveletek működnek', async () => {
     const k = c('tabla-telefonos-bulk');
     await k.locator('tbody input[type=checkbox]').nth(0).check();

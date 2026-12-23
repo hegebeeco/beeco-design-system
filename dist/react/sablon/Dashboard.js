@@ -1,10 +1,10 @@
 /* beeco design system – GENERÁLT FÁJL (tools/react-build.js), forrás: react/ */
 import {
   Dashboard
-} from "../reszek/chunk-Y6GMNT26.js";
+} from "../reszek/chunk-B5BJS6OV.js";
 import "../reszek/chunk-ZEHS7Q2G.js";
-import "../reszek/chunk-E5UNLYGT.js";
-import "../reszek/chunk-YZ47UMY2.js";
+import "../reszek/chunk-IJ2DP3ZM.js";
+import "../reszek/chunk-VAZVRODO.js";
 import "../reszek/chunk-RNODAAJI.js";
 import "../reszek/chunk-6FTTBX5L.js";
 import "../reszek/chunk-XELF2VC2.js";

@@ -2,10 +2,10 @@
 import {
   ListPage,
   useDetailParam
-} from "../reszek/chunk-B5DDTIJX.js";
-import "../reszek/chunk-E5UNLYGT.js";
+} from "../reszek/chunk-H4SGNXOE.js";
+import "../reszek/chunk-IJ2DP3ZM.js";
 import "../reszek/chunk-KIIEXD6O.js";
-import "../reszek/chunk-YZ47UMY2.js";
+import "../reszek/chunk-VAZVRODO.js";
 import "../reszek/chunk-RNODAAJI.js";
 import "../reszek/chunk-7FHODURY.js";
 import "../reszek/chunk-6FTTBX5L.js";
@@ -22,6 +22,7 @@ import "../reszek/chunk-4TWKO3ZO.js";
 import "../reszek/chunk-5CMHQUNX.js";
 import "../reszek/chunk-BHDC3RQE.js";
 import "../reszek/chunk-FMQGC4VY.js";
+import "../reszek/chunk-VID7HW6L.js";
 import "../reszek/chunk-2YVHXFJT.js";
 import "../reszek/chunk-LBNKNKCI.js";
 import "../reszek/chunk-PFNFGQD5.js";

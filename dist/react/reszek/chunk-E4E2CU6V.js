@@ -90,7 +90,8 @@ function DataTable(p) {
     kartya,
     (selectable ? 1 : 0) + (renderExpanded ? 1 : 0)
   ), [p.columns, szelesseg, kartya, selectable, renderExpanded]);
-  const lenyito = Boolean(renderExpanded) || rejtett.length > 0;
+  const compactCards = kartya && p.cards === "compact";
+  const lenyito = !compactCards && (Boolean(renderExpanded) || rejtett.length > 0);
   const lathatosag = useMemo(() => Object.fromEntries(rejtett.map((id) => [id, false])), [rejtett]);
   const columns = useMemo(() => [
     ...selectable ? [selectColumn(rowLabel)] : [],
@@ -146,7 +147,7 @@ function DataTable(p) {
   };
   const rows = table.getRowModel().rows;
   const body = status !== "ready" || !data.length;
-  return /* @__PURE__ */ jsxs("div", { ref: gyoker, className: cx("bc-dt", p.bare && "is-bare", density === "dense" && "is-dense", mobile === "cards" && "is-cards", rejtett.length > 0 && "has-hidden"), children: [
+  return /* @__PURE__ */ jsxs("div", { ref: gyoker, className: cx("bc-dt", p.bare && "is-bare", density === "dense" && "is-dense", mobile === "cards" && "is-cards", compactCards && "is-compact-cards", rejtett.length > 0 && "has-hidden"), children: [
     /* @__PURE__ */ jsx("p", { className: "bc-sr", "aria-live": "polite", children: selIds.length ? `${selIds.length} kijel\xF6lt ${itemLabel}` : "" }),
     (selectable || p.densityToggle === true || p.toolbar || p.captionVisible || mobile === "cards") && /* @__PURE__ */ jsx("div", { className: "bc-dt-bar", children: selIds.length ? /* @__PURE__ */ jsx(BulkBar, { count: selIds.length, max: maxSelection, itemLabel, notice, onClear: clear, children: p.bulkActions?.(selIds, clear) }) : /* @__PURE__ */ jsxs("div", { className: "bc-dt-tools", children: [
       p.captionVisible && /* @__PURE__ */ jsx("h3", { className: "bc-dt-title", "aria-hidden": "true", children: caption }),
@@ -196,16 +197,20 @@ function DataTable(p) {
               empty: p.empty ?? /* @__PURE__ */ jsx(EmptyState, { compact: true, title: "M\xE9g nincs itt semmi", children: "Ha lesz, ebben a list\xE1ban l\xE1tod." })
             }
           ) }) }) : rows.map((r) => /* @__PURE__ */ jsxs(Fragment, { children: [
-            /* @__PURE__ */ jsx("tr", { "data-selected": r.getIsSelected() || void 0, "data-expanded": r.getIsExpanded() || void 0, children: r.getVisibleCells().map((cell, i) => /* @__PURE__ */ jsx(
-              "td",
-              {
-                "data-label": headerText(cell.column),
-                style: pinStyle(i),
-                className: cx(metaOf(cell.column).num && "is-num", i < pinCount && "is-pin", cell.column.id.startsWith("_") && "is-util", metaOf(cell.column).wrap && "is-wrap", cardCls(cell.column)),
-                children: flexRender(cell.column.columnDef.cell, cell.getContext())
-              },
-              cell.id
-            )) }),
+            /* @__PURE__ */ jsx("tr", { "data-selected": r.getIsSelected() || void 0, "data-expanded": r.getIsExpanded() || void 0, children: r.getVisibleCells().map((cell, i) => {
+              const cardCell = compactCards ? metaOf(cell.column).cardCell : void 0;
+              return /* @__PURE__ */ jsx(
+                "td",
+                {
+                  "data-label": headerText(cell.column),
+                  "data-card-cell": cardCell ? "" : void 0,
+                  style: pinStyle(i),
+                  className: cx(metaOf(cell.column).num && "is-num", i < pinCount && "is-pin", cell.column.id.startsWith("_") && "is-util", metaOf(cell.column).wrap && "is-wrap", cardCls(cell.column)),
+                  children: cardCell ? cardCell(r.original) : flexRender(cell.column.columnDef.cell, cell.getContext())
+                },
+                cell.id
+              );
+            }) }),
             r.getIsExpanded() && lenyito && /* @__PURE__ */ jsx("tr", { className: "bc-dt-detail", id: detailId(r.id), children: /* @__PURE__ */ jsx("td", { colSpan: leafs.length, children: /* @__PURE__ */ jsxs("div", { className: "bc-dt-detail-body", children: [
               rejtett.length > 0 && // a szűk hely miatt elrejtett oszlopok tartalma – billentyűzettel és képernyőolvasóval is elérhető (Javaslat 15, 7.)
               /* @__PURE__ */ jsx("dl", { className: "bc-dt-hidden", children: r.getAllCells().filter((cell) => rejtett.includes(cell.column.id)).map((cell) => /* @__PURE__ */ jsxs("div", { children: [

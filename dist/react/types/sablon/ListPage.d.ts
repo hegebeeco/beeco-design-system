@@ -1,4 +1,5 @@
 import { type ReactNode } from 'react';
+import { type PageHeaderProps } from '../reteg/PageHeader';
 import { type TemplateHeadProps } from './Frame';
 /** ready · loading · empty (még nincs egy elem sem) · no-results (a szűrésre nincs találat) · error · forbidden */
 export type ListStatus = 'ready' | 'loading' | 'empty' | 'no-results' | 'error' | 'forbidden';
@@ -21,6 +22,8 @@ export type ListPageProps = TemplateHeadProps & {
     primaryAction?: ReactNode;
     /** Másodlagos műveletek a fő előtt (Export, Importálás) – secondary gombok */
     actions?: ReactNode;
+    /** Javaslat 54: 'compact' = tömör oldalfej telefonon (a leírás súgóban) – PageHeader.phone */
+    phone?: PageHeaderProps['phone'];
     /** A szűrősáv (FilterBar) – „empty” és „forbidden” állapotban rejtve (nincs mit szűrni) */
     filters?: ReactNode;
     status?: ListStatus;
