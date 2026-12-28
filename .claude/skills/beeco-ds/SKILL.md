@@ -26,6 +26,7 @@ A DS-repó: `~/CLAUDE/beeco-jatek-kit` (GitHub: `hegebeeco/beeco-design-system`)
 
 ## 1/b. Mi van készen
 Index: **`docs/AI.md`** (először ezt); katalógus: `docs/komponens-katalogus.md` (űrlap, adat és grafikon, rétegek, média, méhecske és mozgás, kiegészítők, oldalsablonok). Méhecske-szereplők, szóviccek: `tokens/hangnem.json` + `docs/javaslatok/05-meh.md`; sprite-ok: `docs/meh-sprite.md`. Szöveg csak magyarul (angol csak kérésre).
+**Social- és irodai anyag** (poszt, story, LinkedIn, dia, plakát, névjegy): ne rögtönözz – `node tools/sablon.js mezok <id>` adja a vázat, a kitöltött JSON-ból `node tools/sablon.js <fájl>` rajzol pontos méretű PNG-t/PDF-et, és ellenőriz (kilógás, platform-sáv, kontraszt, engedett méh, maradt mintaszöveg). `-HIBAS` fájlt nem adunk ki. Példák: `brandbook/sablonok/peldak/`.
 
 ## 2. Szabályok (nem alkudható)
 - **Csak tokenek / szerepek:** CSS `var(--bc-ink)`, SCSS `bc.$bc-ink` / `bc.sp(4)`, Tailwind `text-ink bg-accent shadow-m rounded-m`,

@@ -11,6 +11,13 @@ A kit verziószáma a `VERSION` fájlban van, **szemantikus verziózással** (F�
 a játékokban `node ~/CLAUDE/beeco-jatek-kit/tools/kit-sync.js .` (ez beírja a projekt `KIT-VERZIO` fájljába az új verziót).
 Hol tart egy játék? `node ~/CLAUDE/beeco-jatek-kit/tools/kit-sync.js <projekt> --check` – kiírja a projekt és a kit verzióját.
 
+## Készül
+
+* **Sablon-építő és -őr a social- és irodai sablonokhoz** (MELLÉK, csak bővítés): `node tools/sablon.js` (`npm run sablon`) egy rövid tartalom-fájlból (JSON) kitölti a `brandbook/sablonok/` sablonját, és pontos méretű PNG-t (poszt, story, LinkedIn, dia, aláírás) vagy PDF-et (plakát, névjegy, matrica) rajzol, a `_sablon/` mappába (nincs a gitben). Közben mér: kilógás és levágás, egymásra csúszás, a story platform-sávjai, 12 px alatti betű, kontraszt (4,5:1 / nagy betűnél 3:1), csak katalógus-kép (tiltott és kivezetendő méh nélkül), kész anyagnál maradt mintaszöveg és üres fotó-/QR-/logóhely; hibás anyagot `-HIBAS` névvel ment, és 1-gyel lép ki. `lista` és `mezok <id>` a mezőket és a kitölthető vázat adja. Motor: `tools/sablon/motor.js`.
+* A sablonok szerkeszthető szövegei mezőnevet kaptak (`data-mezo`), a méh, a fotó-, QR- és partnerlogó-hely is (`data-mezo-kep`, `data-mezo-foto`) – csak új attribútum, a megjelenés és a kézi szerkesztés nem változik.
+* Új őr: `tests/check-sablonok.js` (`npm run test:sablonok`) – minden sablon a saját mintájával, 4 példa (`brandbook/sablonok/peldak/`) kész anyagként pontos kimeneti mérettel, és 9 önteszt, hogy az ellenőrző tényleg megfogja a hibát. Böngésző kell, ezért a `test:alap` kihagyja; a CI a komponens-job 1. részében futtatja.
+* Brand Book, *Sablonok* oldal: „Gépi kitöltés (sablon-építő)” szakasz; `docs/rendszer.md` csatornatábla; a `beeco-ds` skill „Mi van készen” része.
+
 ## 1.65.0 – 2026-12-23
 
 * **Telefonos menü, tömör listakártya, tömör oldalfej** (Javaslat 54, jóváhagyva 2026-12-23; MELLÉK, csak bővítés, alapból kikapcsolva): `AppShell drawer="full"` (teljes szélességű, kétoszlopos menü), `NavItem.count` / `countLabel` (számláló), `DataTable cards="compact"` + `meta.cardCell`, `meta.card: 'line' | 'footer'`, `PageHeader` / `ListPage phone="compact"` (a leírás ⓘ súgóban), `.bc-hide-phone`.

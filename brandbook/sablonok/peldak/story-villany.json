@@ -1,0 +1,12 @@
+{
+  "sablon": "story",
+  "nev": "pelda-story-villany",
+  "mezok": {
+    "felcim": "1 perc, 1 lépés",
+    "cim": "Ma: kapcsold le a villanyt",
+    "lepes": "Ha kimész a szobából, kattints egyet.",
+    "miert": "Kevesebb áram, kisebb számla.",
+    "cta": "Beezz a rajban!"
+  },
+  "meh": "bee-inbox-motivation"
+}

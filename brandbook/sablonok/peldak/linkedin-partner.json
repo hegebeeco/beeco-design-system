@@ -1,0 +1,13 @@
+{
+  "sablon": "linkedin",
+  "nev": "pelda-linkedin-partner",
+  "mezok": {
+    "felcim": "Partnereknek",
+    "cim": "Ökos vállalkozások a beeco térképén",
+    "szoveg": "Mutassa meg vállalkozását azoknak, akik tudatosan választanak.",
+    "link": "beeco.hu/szolgaltatas/partner",
+    "kartya-cim": "Partner",
+    "kartya-szoveg": "térkép · kupon · analitika"
+  },
+  "meh": "bee-red-phone"
+}

@@ -4,3 +4,6 @@ node_modules
 dist/meh/nezo.png
 
 _site/
+
+# a social-sablon építő kimenete (tools/sablon.js)
+_sablon/

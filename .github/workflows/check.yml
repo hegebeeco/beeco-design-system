@@ -47,3 +47,6 @@ jobs:
         run: npx playwright install --with-deps chromium
       - name: Komponens-önteszt (${{ matrix.resz }}/3)
         run: node tests/check-komponensek.js --shard=${{ matrix.resz }}/3
+      - name: Social- és irodai sablonok (építő és őr)
+        if: matrix.resz == 1
+        run: node tests/check-sablonok.js
