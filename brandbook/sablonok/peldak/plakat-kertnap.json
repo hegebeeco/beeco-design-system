@@ -1,0 +1,15 @@
+{
+  "sablon": "plakat-a4",
+  "nev": "pelda-plakat-kertnap",
+  "mezok": {
+    "felcim": "Esemény",
+    "cim": "Közösségi kertnap",
+    "szoveg": "Ültetünk, gyomlálunk, és közben megismerjük egymást. Gyere, ha szeretnél egy délelőttöt a szabadban.",
+    "mikor": "szombat, 10:00–13:00",
+    "hol": "a közösségi kertben",
+    "mit-hozz": "kesztyű, kulacs, jókedv",
+    "cta": "Beezz a rajban!",
+    "web": "beeco.hu"
+  },
+  "meh": "bee-watering-plants"
+}
