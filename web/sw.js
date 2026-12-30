@@ -7,8 +7,8 @@
 //  internet nélkül is indul – nem csak az, amelyiket megnyitották.
 //
 //  Stratégiák:
-//   • HTML és *.json (tartalom)   → hálózat előbb (4 mp türelem), ha nincs net: a tárolt példány
-//   • JS, CSS, képek, betűk, assets → tárból azonnal, a háttérben frissítve („stale-while-revalidate”)
+//   • HTML, *.json, *.js, *.css   → hálózat előbb (4 mp türelem), ha nincs net: a tárolt példány
+//   • képek, betűk, modellek, hang → tárból azonnal, a háttérben frissítve („stale-while-revalidate”)
 //   • Three.js és QR-könyvtár (cdnjs) → tárból (verziószámos URL, sosem változik)
 //   • Supabase (ranglista), POST és minden más külső kérés → SOSEM tároljuk, a SW nem nyúl hozzá
 //
@@ -109,7 +109,8 @@ self.addEventListener('fetch', event => {
   if(url.origin === self.location.origin){
     if(/\/(sw\.js|sw-files\.json)$/.test(url.pathname) || url.pathname.endsWith('/__beeco-meta')) return;
     const key = keyOf(url);
-    if(req.mode === 'navigate' || /\.(html|json)$/.test(key)) event.respondWith(networkFirst(req, key));
+    // kód és adat ugyanabból a kiadásból: a JS/CSS is „hálózat előbb” (különben az első betöltés kiadás után régi program + új adat)
+    if(req.mode === 'navigate' || /\.(html|json|js|css)$/.test(key)) event.respondWith(networkFirst(req, key));
     else event.respondWith(staleWhileRevalidate(event, req, key));
     return;
   }
@@ -120,7 +121,9 @@ self.addEventListener('fetch', event => {
 // hálózat előbb, türelmi idővel; ha nincs net (vagy lassú), a tárolt példány
 async function networkFirst(req, key){
   const cache = await caches.open(CACHE);
-  const net = fetch(req).then(async res => { if(cacheable(res)) await store(cache, key, res.clone()); return res; });
+  // no-cache = a böngésző saját tára sem adhat régit (a /js és /css fejléc egy hétig engedné); változatlan fájlra a válasz 304
+  const fresh = req.mode === 'navigate' ? req : new Request(req, { cache:'no-cache' });
+  const net = fetch(fresh).then(async res => { if(cacheable(res)) await store(cache, key, res.clone()); return res; });
   net.catch(() => {});                                                 // ha a tár nyer, a hálózati hiba ne legyen „kezeletlen”
   const timeout = new Promise(r => setTimeout(() => r(null), NET_TIMEOUT));
   try{

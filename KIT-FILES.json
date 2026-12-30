@@ -95,7 +95,8 @@
   "tools/game-audit.js",
   "web/meres.html",
   "docs/jatek-meres.md",
-  "tests/check-meter.js"
+  "tests/check-meter.js",
+  "tests/check-sw-release.js"
  ],
  "sablon": [
   "tests/check-arculat.js",
