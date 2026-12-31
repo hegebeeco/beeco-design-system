@@ -13,6 +13,8 @@ Hol tart egy játék? `node ~/CLAUDE/beeco-jatek-kit/tools/kit-sync.js <projekt>
 
 ## Készül
 
+* **Javítás:** a telefonos teljes menüben 375 px alatt kisebb az ikon melletti köz, így a hosszú menüpontnév (pl. „Nyereményjátékok”)
+  linuxos betűrajzzal sem törik szó közben.
 * **Játékok, `web/sw.js`:** a JS és a CSS is „hálózat előbb” (4 mp türelem, net nélkül a tárból), `cache:'no-cache'` kéréssel.
   Addig kiadás után az első megnyitás régi programot futtathatott az új adatokkal. A hatás a javítást követő kiadástól látszik,
   mert az első még a régi `sw.js`-sel indul. Nagyon lassú neten egy betöltés legfeljebb kb. 4 mp-cel később indulhat.
