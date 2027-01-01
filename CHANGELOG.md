@@ -19,6 +19,11 @@ Hol tart egy játék? `node ~/CLAUDE/beeco-jatek-kit/tools/kit-sync.js <projekt>
   Addig kiadás után az első megnyitás régi programot futtathatott az új adatokkal. A hatás a javítást követő kiadástól látszik,
   mert az első még a régi `sw.js`-sel indul. Nagyon lassú neten egy betöltés legfeljebb kb. 4 mp-cel később indulhat.
 * **Új őr:** `tests/check-sw-release.js` (közös fájl, a `kit-sync` viszi a játékokba).
+* **Offline mód: a Three.js helyi példánya** (`js/lib/three.min.js`) felkerül az offline-listára (`tools/sw-lista.js`); a cdnjs-es példányt csak az a játék tölti
+  le előre, amelynek nincs helyi példánya, és ahol van, ott a `web/sw.js` a külső helyett is azt adja (rendezvényen, ahol van Wi-Fi, de nincs internet, a játék
+  nem várhat a cdnjs-re). Az őr ezt is nézi. A gyorstár működése, ára és korlátai: `docs/offline-es-ci.md`.
+  * **Szinkron után a játékban:** `node tools/sw-lista.js`. Három játékban saját kihagyás áll a `tools/sw-lista.js`-ben, ezt a szinkron felülírja, vissza kell
+    tenni: Állatnézegető (`hd-galeria.html`), Népszínjáték (`dev/`, `js/nj/demo.js`), Ökos Advent (`data/local-rules.json`).
 
 ## 1.65.0 – 2026-12-23
 
