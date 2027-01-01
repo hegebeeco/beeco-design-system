@@ -13,6 +13,9 @@ Hol tart egy játék? `node ~/CLAUDE/beeco-jatek-kit/tools/kit-sync.js <projekt>
 
 ## Készül
 
+* **Új szabálylap: `docs/visszatero-hibak.md`** – a 3D játékvilág visszatérő hibái 21 szabályban (tér és tárgyak, kattintás és visszajelzés, felület és szöveg, feladatok),
+  mindegyikhez ellenőrzés és valódi példa (Kristóf próbája, 2026-12-30). Közös fájl, a `kit-sync` viszi a játékokba; a `beeco-jatek` és a `beeco-jatektervezes`
+  skill a rövid változatát tartalmazza.
 * **Javítás:** a telefonos teljes menüben 375 px alatt kisebb az ikon melletti köz, így a hosszú menüpontnév (pl. „Nyereményjátékok”)
   linuxos betűrajzzal sem törik szó közben.
 * **Játékok, `web/sw.js`:** a JS és a CSS is „hálózat előbb” (4 mp türelem, net nélkül a tárból), `cache:'no-cache'` kéréssel.
