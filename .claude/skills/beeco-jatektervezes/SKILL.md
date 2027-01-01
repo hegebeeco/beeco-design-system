@@ -71,6 +71,13 @@ Claude soha nem gyárt hiányzó dokumentumot csak azért, hogy átmenjen a kapu
 - Minden mechanikához írd oda: melyik tanulási célt szolgálja. Ami egyiket sem, az kérdéses.
 - A siker mérése: elő- és utókérdés (mit tudott előtte, mit utána), nem csak pontszám.
 
+## Visszatérő hibák – már a tervben (részletek: `~/CLAUDE/beeco-jatek-kit/docs/visszatero-hibak.md`)
+- **Feladat = döntés + látható következmény** (D1): minden feladatnál írd le, mit dönt el a játékos, és mit lát a jó, mit a rossz választás után. Egyetlen gombnyomás csak jóváhagyott, apróságnak jelölt meglepetés lehet, ahol rontani nem lehet.
+- **A díszlet nem mond ellent a helynek, és illik az épülethez** (A4–A5); azonos kellékből kevés, inkább egy összevont elem (A3).
+- **Szótár a tervben** (C1): egy fogalom, egy szó; a név csak a szótárral, az adattal és a teszttel együtt változhat.
+- **Felület** (C2): a fő gombok számáról és helyéről Kristóf dönt; addig a `docs/jatek-iranyelvek.md` kiosztása él.
+- **A tartalomtábla oszlopa:** minden feladat-tárgy kattintható (B1), és minden válasznak van visszajelzése (B4).
+
 ## Ahol a többi skill belép
 - **Kód, projektindítás, kit:** `beeco-jatek` (az 1. kapu után indítjuk a projektet a `tools/uj-jatek.js`-sel, lásd fent).
 - **Megjelenés:** `beeco-arculat` (tokenek, ds- elemek, B szintű rajz), 3D-nél `docs/3d-vilag.md`.
