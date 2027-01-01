@@ -38,7 +38,8 @@
   const OUTLINE = '#FFFFFF', SHADOW = '#2F371E', EDGE = 8, SHADOW_Y = 3.5, LINE_W = 1.6;
   // árnyék-stílus: 'soft' (eddigi, halvány, lefelé) · 'hard' (a beeco eredeti MI-matricáin mért tömör olíva árnyék jobbra-le –
   // docs/promptolas.md 1. pont). Matricánként (shadow:'hard'), hívásonként (svg(név, { shadow:'hard' })) vagy mindenhol: ART.style.shadow
-  const STYLE = { shadow:'hard' }, SHADOW_HARD = '#5A6337', HARD_DX = 2.7, HARD_DY = 2.3;   // 2026-09-17: tömör árnyék mindenhol (Kristóf)
+  // F bőr (Mozgókönyv, alapkő 2): STYLE.line = fekete külső kontúr színe, STYLE.edge = papírperem, STYLE.shadowColor = árnyék; alapból nincs megadva → a kép változatlan
+  const STYLE = { shadow:'hard' }, LINE_EDGE = 11, SHADOW_HARD = '#5A6337', HARD_DX = 2.7, HARD_DY = 2.3;   // 2026-09-17: tömör árnyék mindenhol (Kristóf)
   const LIB = {}, BY_EMOJI = {}, OVERRIDE = {};
   const f1 = n => Math.round(n * 10) / 10;
 
@@ -167,10 +168,11 @@
     const turn = inner => A.tilt ? `<g transform="rotate(${A.tilt} 50 50)">${inner}</g>` : inner;
     const hard = (opt.shadow || A.shadow || STYLE.shadow) === 'hard';
     const shadow = hard
-      ? `<g transform="translate(${HARD_DX} ${HARD_DY})" fill="${SHADOW_HARD}" stroke="${SHADOW_HARD}" stroke-width="${EDGE}" stroke-linejoin="round">${turn(sil)}</g>`
+      ? `<g transform="translate(${HARD_DX} ${HARD_DY})" fill="${STYLE.shadowColor || SHADOW_HARD}" stroke="${STYLE.shadowColor || SHADOW_HARD}" stroke-width="${STYLE.line ? LINE_EDGE : EDGE}" stroke-linejoin="round">${turn(sil)}</g>`
       : `<g transform="translate(0 ${SHADOW_Y})" fill="${SHADOW}" stroke="${SHADOW}" stroke-width="${EDGE}" stroke-linejoin="round" opacity=".22">${turn(sil)}</g>`;
     const body = (opt.flat ? '' : shadow)
-      + turn((opt.flat ? '' : `<g fill="${OUTLINE}" stroke="${OUTLINE}" stroke-width="${EDGE}" stroke-linejoin="round">${sil}</g>`)
+      + turn((opt.flat ? '' : (STYLE.line ? `<g fill="${STYLE.line}" stroke="${STYLE.line}" stroke-width="${LINE_EDGE}" stroke-linejoin="round">${sil}</g>` : '')
+        + `<g fill="${STYLE.edge || OUTLINE}" stroke="${STYLE.edge || OUTLINE}" stroke-width="${EDGE - (STYLE.line ? 1 : 0)}" stroke-linejoin="round">${sil}</g>`)
       + A.shapes.map((s, j) => shapeSVG(s, j, uid)).join(''));
     // scale: a teljes matrica kicsinyítése a közepe körül (ha a rajz a perem miatt kilógna a vászonról)
     return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="${size}" height="${size}">`

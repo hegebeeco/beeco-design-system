@@ -8,6 +8,8 @@
 //  Szabály: a projektben lévő, a kitben nem szereplő fájlokat SOHA nem törli; felülírás előtt kiírja, mi változik.
 //  Kit-verzió: a kit → projekt frissítés után a projekt gyökerébe kerül a KIT-VERZIO fájl (a kit VERSION-je, git-commitja,
 //  dátuma); a --check kiírja, melyik kit-verzión van a projekt, és melyik a mostani. Változások: CHANGELOG.md a kitben.
+//  Kivétel: ami egy játékban szándékosan eltér a kittől, a projekt KIT-KIVETEL.json fájlja sorolja fel
+//  ({ "web/css/tokens.css": "saját arculat" }) – azt a kit-sync egyik irányban sem írja felül, csak kiírja.
 //  A „sablon” fájlok (tesztek) csak az új projekt létrehozásakor kerülnek át (tools/uj-jatek.js).
 // ============================================================
 const fs = require('fs'), path = require('path'), crypto = require('crypto');
@@ -55,17 +57,22 @@ function writeVersion(){                                           // csak akkor
   console.log(`KIT-VERZIO: ${verLabel(kv)}${kv.kitNemCommitolt ? ' + nem commitolt kit-változások' : ''}`);
 }
 
+const KEEP_FILE = path.join(PROJ, 'KIT-KIVETEL.json');
+const KEEP = fs.existsSync(KEEP_FILE) ? JSON.parse(fs.readFileSync(KEEP_FILE, 'utf8')) : {};
+const kept = [];
 const [FROM, TO] = mode === '--vissza' ? [PROJ, KIT] : [KIT, PROJ];
 const changes = [];
 for(const f of files()){
   if(mode === '--vissza' && f === 'KIT-FILES.json') continue;      // a leltár gazdája a kit: projektből nem írjuk vissza (egy régi másolat fájlokat ejtene ki)
   const a = path.join(FROM, f), b = path.join(TO, f), ha = hash(a), hb = hash(b);
   if(!ha || ha === hb) continue;                                    // a forrásban nincs meg, vagy egyforma
+  if(Object.prototype.hasOwnProperty.call(KEEP, f)){ kept.push(f); continue; }   // a projekt szándékos eltérése
   changes.push([f, hb ? 'módosul' : 'új']);
   if(mode !== '--check'){ fs.mkdirSync(path.dirname(b), { recursive:true }); fs.copyFileSync(a, b); }
 }
 const dir = mode === '--vissza' ? 'projekt → kit' : 'kit → projekt';
 const syncMode = mode !== '--check' && mode !== '--vissza';
+for(const f of kept) console.log(`  = ${f} (kivétel, nem írom felül: ${KEEP[f] || 'nincs indok'})`);
 if(!changes.length){ console.log(`✓ ${dir}: minden közös fájl egyforma (${files().length} fájl)`);
   if(mode === '--check') console.log(versionLine()); else if(syncMode) writeVersion(); process.exit(0); }
 console.log(`${mode === '--check' ? 'Eltérés' : 'Frissítve'} (${dir}): ${changes.length} fájl`);

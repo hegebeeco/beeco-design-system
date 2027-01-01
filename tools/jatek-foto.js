@@ -27,8 +27,13 @@ srv.listen(0, async () => {
   const [w, h] = cfg.size || [1280, 800];
   const prof = fs.mkdtempSync(path.join(os.tmpdir(), 'cdp-'));
   const ch = spawn(findChrome(), ['--headless', '--mute-audio', `--remote-debugging-port=${dbg}`, `--user-data-dir=${prof}`, ...(cfg.gpu ? ['--use-angle=metal', '--enable-gpu', '--ignore-gpu-blocklist'] : ['--use-angle=swiftshader', '--enable-unsafe-swiftshader']),
-    '--hide-scrollbars', `--window-size=${w},${h}`, '--autoplay-policy=no-user-gesture-required', 'about:blank'], { stdio:'ignore' });
-  let targets; for(let i = 0; i < 50; i++){ try{ targets = await (await fetch(`http://127.0.0.1:${dbg}/json`)).json(); if(targets.find(t => t.type === 'page')) break; }catch(e){} await sleep(100); }
+    '--hide-scrollbars', `--window-size=${w},${h}`, '--autoplay-policy=no-user-gesture-required',
+    ...(process.platform === 'linux' ? ['--no-sandbox', '--disable-dev-shm-usage'] : []),   // CI (ubuntu): mint a tools/smoke.js
+    ...(process.env.ONELLENORZES_JEL ? [`--beeco-jel=${process.env.ONELLENORZES_JEL}`] : []), 'about:blank'], { stdio:'ignore' });
+  // Ha a hívó időkorláttal leállítja ezt a szkriptet (SIGTERM), a Chrome ne maradjon árván: kilépéskor mindig bezárjuk.
+  process.on('exit', () => { try{ ch.kill('SIGKILL'); }catch(e){} try{ fs.rmSync(prof, { recursive:true, force:true }); }catch(e){} });
+  for(const jel of ['SIGTERM', 'SIGINT', 'SIGHUP']) process.on(jel, () => process.exit(1));
+  let targets; for(let i = 0; i < 300; i++){ try{ targets = await (await fetch(`http://127.0.0.1:${dbg}/json`)).json(); if(targets.find(t => t.type === 'page')) break; }catch(e){} await sleep(100); }
   const ws = new WebSocket(targets.find(t => t.type === 'page').webSocketDebuggerUrl);
   await new Promise(r => ws.onopen = r);
   let id = 0; const pend = new Map(), logs = [];

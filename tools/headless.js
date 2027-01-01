@@ -9,6 +9,9 @@ function findChrome(){
   const pw = path.join(os.homedir(), 'Library/Caches/ms-playwright');
   if(fs.existsSync(pw)) for(const d of fs.readdirSync(pw).filter(d => /^chromium/.test(d)).sort().reverse())
     list.push(path.join(pw, d, 'chrome-headless-shell-mac-arm64/chrome-headless-shell'), path.join(pw, d, 'chrome-mac/Chromium.app/Contents/MacOS/Chromium'));
+  // Linux / CI (pl. GitHub Actions ubuntu-latest): a PATH-on lévő Chrome/Chromium – ugyanúgy, mint a tools/smoke.js
+  for(const name of ['google-chrome', 'google-chrome-stable', 'chromium', 'chromium-browser'])
+    try{ list.push(execFileSync('which', [name], { encoding:'utf8', stdio:['ignore', 'pipe', 'ignore'] }).trim()); }catch(e){}
   const found = list.find(p => p && fs.existsSync(p));
   if(!found){ console.log('Nem találok Chrome-ot/Chromiumot. Add meg: CHROME=/út/a/chrome node …'); process.exit(1); }
   return found;
