@@ -94,3 +94,7 @@
   .bc-sidebar.is-full .bc-nav-link { gap: var(--bc-sp-2); min-height: 48px; padding: 0 var(--bc-sp-1) 0 var(--bc-sp-2); font-size: var(--bc-fs-s); }
   .bc-content { padding: var(--bc-sp-4); }
 }
+/* 375 px alatt a két hasáb a legszűkebb: kisebb köz és belső margó, hogy a hosszú név szélesebb betűrajzzal (Linux) se törjön szó közben */
+@media (max-width: 374px) {
+  .bc-sidebar.is-full .bc-nav-link { gap: var(--bc-sp-1); padding-left: var(--bc-sp-1); }
+}

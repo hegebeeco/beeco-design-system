@@ -56,6 +56,12 @@ export default async function ({ page, t }) {
         ok(tort.length === 0, `${open} tétel, ${width} px: szó közben törik: ${tort.join(', ')}`);
         ok(m.sorok === 1, `${open} tétel, ${width} px: a név ${m.sorok} sorban`);
         ok(m.bent, `${open} tétel, ${width} px: a szám kilóg a menüpontból`);
+        if (open === 7 && width === 360) { // tartalék: más rendszer szélesebb betűrajza (a CI Linuxa) se törje ketté a nevet
+          const t2 = await page.addStyleTag({ content: '.bc-nav-text { letter-spacing: .3px }' });
+          const szuk = await page.locator('.bc-nav-text:visible').evaluateAll((e) => e.filter((x) => [...x.childNodes].some((n) => n.nodeType === 3 && [...n.data.matchAll(/\S+/g)].some((w) => { const r = document.createRange(); r.setStart(n, w.index); r.setEnd(n, w.index + w[0].length); return new Set([...r.getClientRects()].map((c) => Math.round(c.top))).size > 1; }))).map((x) => x.textContent));
+          await t2.evaluate((s) => s.remove());
+          ok(szuk.length === 0, `360 px, szélesebb betűrajz: nincs tartalék, szó közben törik: ${szuk.join(', ')}`);
+        }
       }
     } finally { await page.setViewportSize({ width: 1280, height: 800 }); await page.goto(url); }
   });
