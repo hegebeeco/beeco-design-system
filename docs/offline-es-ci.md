@@ -48,6 +48,18 @@ is csak a következő kézi élesítéssel kerülnek ki.
 
 Helyben is futtatható: `node tools/smoke.js` (~1,5 perc) vagy `node tools/smoke.js --offline` (~3,5 perc).
 
+### A service worker és a szemétgyűjtés (`node tools/sw-gc-check.js`, ~1 perc)
+
+A Chrome a tárból (Cache Storage) vett választ „élő csőként” adja át az oldalnak. Ha a service worker szemétgyűjtője (a böngésző
+memória-takarítása) épp akkor fut le, amikor az oldal még nem olvasta végig a fájlt, a kérés megszakad (`net::ERR_ABORTED`):
+a `<script>` csendben kimarad, és a rá épülő játék „… is not defined” hibával nem indul el. Ez ritka és véletlenszerű, főleg a
+service worker telepítése (frissítése) utáni **első** betöltést érinti – a smoke-tesztben a kioszk-oldal volt ilyen.
+
+Ezért a `web/sw.js` a tárból vett választ nem adja tovább közvetlenül: a `blobBacked()` a törzsét blobként kiolvassa, és abból
+épít új választ, amit már a böngésző tart életben. **Ezt ne egyszerűsítsd vissza `return hit`-re.** A `tools/sw-gc-check.js`
+szándékosan kiváltja a helyzetet (betöltés közben ~10 ms-onként szemétgyűjtést kényszerít a service workerben): ha a `web/sw.js`
+kérés-kezelését módosítod, futtasd le – a javítás nélkül pirosat ad.
+
 ## Ha a CI piros
 
 1. GitHub → **Actions** fül → a piros futás → a piros lépés naplója.

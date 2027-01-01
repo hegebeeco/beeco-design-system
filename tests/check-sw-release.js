@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 // Offline mód (web/sw.js, tools/sw-lista.js) – böngésző nélkül, a valódi service workerrel és hamis tárral:
 //  1. egy betöltés = egy kiadás: kiadás után a visszatérő játékos kódja és adata is az új; net nélkül mindkettő a tárból
+//  3. szerverhibánál (5xx) a tárolt példány jön; a tárból vett válasz blobból épül; a projekt saját kihagyása él
 //  2. a 3D-motor: ha a játéknak van helyi példánya, az van a tárban, és a külsőt nem tölti le előre; ha nincs, a külsőt tölti le
 // Futtatás: node tests/check-sw-release.js [játék-mappa]
 const fs = require('fs'), os = require('os'), path = require('path'), vm = require('vm'), { execFileSync } = require('child_process');
@@ -11,18 +12,18 @@ let fails = 0; const check = (name, ok, got) => { console.log(`  ${ok ? '✓' : 
 
 // egy service worker hamis böngészővel; server(url, request) → a válasz szövege, vagy hiba, ha nincs net
 function worker(server, stored = {}){
-  const flags = { skipped:0, claimed:0 }, timers = [], caches = new Map(Object.entries(stored).map(([name, files]) => [name, new Map(Object.entries(files))])), handlers = {}, asked = [];
-  const response = (body, type = 'basic') => ({ body, ok:true, type, redirected:false, clone(){ return response(body, type); }, json:async () => JSON.parse(body) });
+  const flags = { skipped:0, claimed:0 }, timers = [], caches = new Map(Object.entries(stored).map(([name, files]) => [name, new Map(Object.entries(files))])), handlers = {}, asked = [], blobs = [];
+  const response = (body, type = 'basic', status = 200) => ({ body, status, ok:status < 300, type, redirected:false, clone(){ return response(body, type, status); }, json:async () => JSON.parse(body), blob:async () => { blobs.push(body); return body; } });
   class Req{ constructor(input, init){ const src = typeof input === 'string' ? { url:input, method:'GET', mode:'no-cors', cache:'default', headers:new Map() } : input;
     Object.assign(this, { url:new URL(src.url, ORIGIN).href, method:src.method, mode:src.mode, cache:src.cache, headers:src.headers }, init || {}); } }
   const wrap = m => ({ match:async k => { const v = m.get(String(k.url || k)); return v === undefined ? undefined : response(v); }, put:async (k, r) => { m.set(String(k.url || k), r.body); } });
   const context = { URL, Request:Req, Response:function(body){ return response(body); }, Promise, JSON, Date, setTimeout:(f, ms) => { timers.push([ms, f]); }, console,
-    fetch:async (input, init) => { const r = new Req(input, init); asked.push(r.url); return response(await server(r.url, r)); },
+    fetch:async (input, init) => { const r = new Req(input, init); asked.push(r.url); const b = await server(r.url, r); return typeof b === 'number' ? response('hiba ' + b, 'basic', b) : response(b); },
     caches:{ open:async n => { if(!caches.has(n)) caches.set(n, new Map()); return wrap(caches.get(n)); }, keys:async () => [...caches.keys()], delete:async n => caches.delete(n) },
     self:{ location:new URL(ORIGIN + 'sw.js'), addEventListener:(t, f) => { handlers[t] = f; }, skipWaiting(){ flags.skipped++; }, clients:{ claim:async () => { flags.claimed++; } } } };
   vm.runInNewContext(SW, context);
   const settle = async type => { let p; handlers[type]({ waitUntil:x => { p = x; } }); await p; };
-  return { asked, caches, flags, fire:() => timers.splice(0).forEach(([, f]) => f()), waits:() => timers.map(t => t[0]), activate:() => settle('activate'),
+  return { asked, blobs, caches, flags, fire:() => timers.splice(0).forEach(([, f]) => f()), waits:() => timers.map(t => t[0]), activate:() => settle('activate'),
     install:async () => { await settle('install'); return caches.get(CACHE); },
     get:async (url, init) => { let p; const r = new Req(url, init); handlers.fetch({ request:r, respondWith:x => { p = x; }, waitUntil:() => {} }); return p ? (await p).body : 'nem nyúl hozzá'; } };
 }
@@ -38,6 +39,13 @@ const FILES = ['js/game.js', 'css/game.css', 'data/game.json', 'index.html'], ti
   check('net nélkül: mind a tárolt (egy kiadás)', FILES.every(f => away[f] === 'régi'), away);
   check('kép: a tárból azonnal', await worker(online, { [CACHE]:{ [ORIGIN + 'assets/bee.webp']:'tárolt' } }).get(ORIGIN + 'assets/bee.webp') === 'tárolt', '');
   check('a ranglistához (Supabase) nem nyúl', await worker(online).get('https://x.supabase.co/rest/v1/rpc/y') === 'nem nyúl hozzá', '');
+
+  // szerverhiba és a tárból vett válasz
+  check('szerverhiba (503): a tárolt példány jön, nem a hibaoldal', await worker(async () => 503, { [CACHE]:old }).get(ORIGIN + 'js/game.js') === 'régi', '');
+  check('szerverhiba, tárolt példány nélkül: a kiszolgáló válasza marad', await worker(async () => 503).get(ORIGIN + 'js/game.js') === 'hiba 503', '');
+  check('404-nél nem a tárból ad', await worker(async () => 404, { [CACHE]:old }).get(ORIGIN + 'js/game.js') === 'hiba 404', '');
+  { const w = worker(offline, { [CACHE]:{ ...old, [ORIGIN + 'assets/bee.webp']:'tárolt' } }); await w.get(ORIGIN + 'js/game.js'); await w.get(ORIGIN + 'assets/bee.webp').catch(() => {});
+    check('a tárból vett választ blobként kiolvasva adja tovább (szemétgyűjtésnél se szakadjon meg)', w.blobs.includes('régi') && w.blobs.includes('tárolt'), w.blobs); }
 
   // a 3D-motor a két fajta játékban
   const site = files => async url => url.endsWith('/sw-files.json') ? JSON.stringify({ files }) : 'fájl: ' + url;
@@ -75,6 +83,9 @@ const FILES = ['js/game.js', 'css/game.css', 'data/game.json', 'index.html'], ti
       fs.copyFileSync(path.join(ROOT, 'tools/sw-lista.js'), path.join(dir, 'tools/sw-lista.js')); fs.writeFileSync(path.join(dir, 'web/sw.js'), SW); fs.writeFileSync(path.join(dir, 'web', LOCAL), '// motor'); fs.writeFileSync(path.join(dir, 'web/kit.html'), 'kalauz'); fs.writeFileSync(path.join(dir, 'web/index.html'), 'lap');
       execFileSync(process.execPath, [path.join(dir, 'tools/sw-lista.js')], { stdio:'pipe' }); const files = Object.keys(JSON.parse(fs.readFileSync(path.join(dir, 'web/sw-files.json'), 'utf8')).files);
       check('az sw-lista a helyi motort felveszi, a kit kalauz-oldalát nem', files.includes(LOCAL) && !files.includes('kit.html'), files);
+      fs.mkdirSync(path.join(dir, 'web/dev')); fs.writeFileSync(path.join(dir, 'web/dev/proba.html'), 'próba'); fs.writeFileSync(path.join(dir, 'tools/sw-lista.config.json'), '{ "skipPrefix": ["dev/"] }');
+      execFileSync(process.execPath, [path.join(dir, 'tools/sw-lista.js')], { stdio:'pipe' }); const own = Object.keys(JSON.parse(fs.readFileSync(path.join(dir, 'web/sw-files.json'), 'utf8')).files);
+      check('a projekt saját kihagyása (sw-lista.config.json) él, a többi megmarad', !own.includes('dev/proba.html') && own.includes('index.html'), own);
     }finally{ fs.rmSync(dir, { recursive:true, force:true }); } }
   console.log(fails ? `check-sw-release: ${fails} hiba` : 'check-sw-release: rendben'); process.exit(fails ? 1 : 0);
 })();

@@ -70,6 +70,9 @@ srv.listen(0, '127.0.0.1', async () => {
     '--hide-scrollbars', '--window-size=1280,800', '--autoplay-policy=no-user-gesture-required', '--no-first-run', '--no-default-browser-check', '--mute-audio'];
   if(process.platform === 'linux') args.push('--no-sandbox', '--disable-dev-shm-usage');
   chrome = spawn(findChrome(), [...args, 'about:blank'], { stdio:'ignore' });
+  // Időkorlátos leállításnál (SIGTERM) se maradjon árva Chrome: kilépéskor mindig bezárjuk.
+  process.on('exit', () => { try{ chrome.kill('SIGKILL'); }catch(e){} });
+  for(const jel of ['SIGTERM', 'SIGINT', 'SIGHUP']) process.on(jel, () => process.exit(1));
 
   // ---------- DevTools-kapcsolat ----------
   let targets;
@@ -94,9 +97,12 @@ srv.listen(0, '127.0.0.1', async () => {
   const report = [];   // [oldal, lépés, hibák[]]
   async function load(label, url){
     errors = [];
+    // A régi dokumentumra jelzést teszünk: a Page.navigate azonnal visszatér, de az új oldal csak később váltja le a régit
+    // (service workerrel lassabban). Jelzés nélkül a régi, kész oldalt „betöltöttnek” vennénk, és a navigáció a játékindítás közben szakítaná meg.
+    try{ await run('window.__smokeRegi = 1'); }catch(e){}
     await send('Page.navigate', { url });
     let ok = false;
-    for(let i = 0; i < 200 && !ok; i++){ await sleep(100); try{ ok = await run(`document.readyState === 'complete' && (${READY})`); }catch(e){} }
+    for(let i = 0; i < 200 && !ok; i++){ await sleep(100); try{ ok = await run(`!window.__smokeRegi && document.readyState === 'complete' && (${READY})`); }catch(e){} }
     await sleep(1500);
     report.push([label, 'betöltés', ok ? errors : [...errors, 'az oldal 20 mp alatt sem töltött be (' + READY + ')']]);
     return ok;

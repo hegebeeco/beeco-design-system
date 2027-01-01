@@ -22,8 +22,15 @@ Hol tart egy játék? `node ~/CLAUDE/beeco-jatek-kit/tools/kit-sync.js <projekt>
 * **Offline mód: a Three.js helyi példánya** (`js/lib/three.min.js`) felkerül az offline-listára (`tools/sw-lista.js`); a cdnjs-es példányt csak az a játék tölti
   le előre, amelynek nincs helyi példánya, és ahol van, ott a `web/sw.js` a külső helyett is azt adja (rendezvényen, ahol van Wi-Fi, de nincs internet, a játék
   nem várhat a cdnjs-re). Az őr ezt is nézi. A gyorstár működése, ára és korlátai: `docs/offline-es-ci.md`.
-  * **Szinkron után a játékban:** `node tools/sw-lista.js`. Három játékban saját kihagyás áll a `tools/sw-lista.js`-ben, ezt a szinkron felülírja, vissza kell
-    tenni: Állatnézegető (`hd-galeria.html`), Népszínjáték (`dev/`, `js/nj/demo.js`), Ökos Advent (`data/local-rules.json`).
+  * **Szinkron után a játékban:** `node tools/sw-lista.js`. Több játékban saját kihagyás állt a `tools/sw-lista.js`-ben: szinkron előtt át kell tenni a projekt
+    `tools/sw-lista.config.json` fájljába (`skipPrefix`).
+* **Játékokban született javítások visszahozva a közösbe** (a játékok viselkedése nem változik, csak a szinkron nem írja felül őket):
+  * `web/sw.js`: a tárból vett válasz blobból épül (szemétgyűjtéskor nem szakad meg a betöltés), és 5xx szerverhibánál a tárolt példány jön. Új próba: `tools/sw-gc-check.js`.
+  * `web/js/bevezeto.js`: a bevezető csak bezárás után számít látottnak.
+  * `web/js/art/art.js`: `ART.style.line / edge / shadowColor` (F bőr), megadás nélkül a kép változatlan. `web/js/3d/f-stilus.js`: `opts.known`, `isGlass`.
+  * `tools/smoke.js`, `tools/jatek-foto.js`, `tools/headless.js`: nem marad árva Chrome, az új oldalt várja meg, Linux/CI-n is elindul.
+  * `tests/check-i18n.js`: a játékfelület (`ds-hud.js`) `T('…')` kulcsait is nézi.
+* **`kit-sync`: projekt-kivételek.** A projekt `KIT-KIVETEL.json` fájljában felsorolt közös fájlt a szinkron nem írja felül.
 
 ## 1.65.0 – 2026-12-23
 

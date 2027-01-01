@@ -35,6 +35,8 @@ for(const f of walk(path.join(WEB, 'js'), /\.js$/).filter(f => !f.includes(`${pa
   for(const m of s.matchAll(/\btr\(\s*`[^`]*\$\{/g)) errors.push(`${rel(f)}: tr(\`…\${…}\`) – változó helyett {név} + tr(szöveg, { név })`);
 }
 for(const [k, f] of miss) errors.push(`fordítás hiányzik (${f}): ${JSON.stringify(k).slice(0, 110)}`);
+// a kit játékfelülete (js/ds-hud.js) T('…') burkolón át fordít: azok a kulcsok is kellenek
+for(const m of fs.readFileSync(path.join(WEB, 'js/ds-hud.js'), 'utf8').matchAll(/\bT\(\s*'((?:[^'\\]|\\.)*)'/g)) if(EN[m[1]] == null) errors.push(`fordítás hiányzik (web/js/ds-hud.js): ${JSON.stringify(m[1])}`);
 // ---- 2. HTML data-i18n ----
 for(const f of walk(WEB, /\.html$/)){
   const s = fs.readFileSync(f, 'utf8');

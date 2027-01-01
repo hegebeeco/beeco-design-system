@@ -15,16 +15,19 @@ const bevEl = document.createElement('div');
 bevEl.id = 'bevezeto'; bevEl.className = 'hidden';
 bevEl.innerHTML = `<div class="ds-panel bevBox" role="dialog" aria-modal="true" aria-labelledby="bevCim"></div>`;
 document.body.appendChild(bevEl);
-let bevUtana = null;
+let bevUtana = null, bevJatek = null;
 
 const bevKulcs = jatek => 'bev_' + jatek;
 const bevLatta = jatek => typeof DS !== 'undefined' && DS.coach && DS.coach.seen(bevKulcs(jatek));
-function bevJelol(jatek){ try{ localStorage.setItem('beeco_coach_' + bevKulcs(jatek), '1'); localStorage.setItem('beeco_sugo_' + jatek, '1'); }catch(e){} }
+// megjelenéskor csak az indító súgót némítjuk (két magyarázat ne jöjjön egymás után); a „látta” jelzés CSAK a „Kezdjük!” / bezárás után íródik
+// (2026-10-12, önkéntes visszajelzés: ha a lapot a betöltés vagy egy véletlen koppintás elvitte, a játékos soha nem kapta meg újra)
+function bevJelol(jatek){ try{ localStorage.setItem('beeco_sugo_' + jatek, '1'); }catch(e){} }
+function bevLattaJelol(jatek){ try{ localStorage.setItem('beeco_coach_' + bevKulcs(jatek), '1'); }catch(e){} }
 
 // true: megjelent (a hívó ilyenkor ne mutasson mellé más tippet – az utana() fut a bezárás után)
 function bevezetoMutat(o){
   if(!o || (!o.kenyszer && bevLatta(o.jatek)) || (typeof KIOSZK !== 'undefined' && KIOSZK && !o.kenyszer)) return false;
-  bevJelol(o.jatek); bevUtana = o.utana || null;
+  bevJelol(o.jatek); bevJatek = o.jatek; bevUtana = o.utana || null;
   const box = bevEl.querySelector('.bevBox');
   box.innerHTML = `<button class="ds-icon-btn bevZar" type="button" data-ds-close data-bev="zar" aria-label="${tr('Bezárás')}">${pic('close')}</button>
     <div class="ds-say bevSay"><span class="ds-avatar is-bee" aria-hidden="true"><img src="${typeof dsMood === 'function' ? dsMood('help') : ''}" alt=""></span>
@@ -39,7 +42,7 @@ function bevezetoMutat(o){
 }
 function bevezetoZar(){
   if(bevEl.classList.contains('hidden')) return;
-  bevEl.classList.add('hidden'); const f = bevUtana; bevUtana = null; if(f) f();
+  bevEl.classList.add('hidden'); if(bevJatek) bevLattaJelol(bevJatek); bevJatek = null; const f = bevUtana; bevUtana = null; if(f) f();
 }
 const bevezetoNyitva = () => !bevEl.classList.contains('hidden');
 // a játék fejlécébe tehető „?” gomb (a játék saját kattintás-kezelője hívja a bevezetoMutat-ot kenyszer:true-val)

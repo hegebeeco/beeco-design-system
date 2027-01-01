@@ -106,7 +106,7 @@
   function makeK(opts){
     opts = opts || {};
     const B = base(), season = SEASONS[opts.season] ? opts.season : '', pal = palette(season), cap = (n, max) => Math.max(3, Math.min(n || max, max));
-    const made = new Set();   // amit ez a készlet már kiadott, az kész F szín: merge-nél és hexOf → add útján nem színezzük át még egyszer
+    const made = opts.known || new Set();   // opts.known: a hívó több átszínezésen át őrzött, kész F színei · amit ez a készlet már kiadott, az kész F szín: merge-nél és hexOf → add útján nem színezzük át még egyszer
     const colorOf = c => {
       if(typeof c === 'number' || /^\d+$/.test(c)){ const n = +c; if(made.has(n) || !opts.reskin) return n; const r = remap(n, season, pal); made.add(r); return r; }
       const h = named(c, pal, opts.reskin ? RESKIN_TONE : 1); if(String(c).startsWith('glass')) glass.add(h); made.add(h); return h;
@@ -131,7 +131,7 @@
     try{ return build(root.MODEL); } finally { if(had) root.MODEL = old; else delete root.MODEL; held = before; }
   }
 
-  const F_STYLE = { BASE, SEASONS, RULES, LIGHT, CREAM, INK, mix, tone, palette, icosphere, material, lights, reskin, withSeason:season => makeK({ season }),
+  const F_STYLE = { BASE, SEASONS, RULES, LIGHT, CREAM, INK, mix, tone, palette, icosphere, material, lights, reskin, isGlass:hex => glass.has(hex), withSeason:season => makeK({ season }),
     get K(){ return K0 || (K0 = makeK()); } };
   if(node){ module.exports = F_STYLE; return; }
   root.F_STYLE = F_STYLE;

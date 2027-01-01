@@ -7,6 +7,8 @@
 //  Mi kerül a listába: minden fájl a web/ alatt, amire a játéknak szüksége lehet (html, js, css, json, képek,
 //  betűk, 3D modellek). Kimarad: rejtett fájlok (.DS_Store, .gitkeep), maga a sw.js és sw-files.json,
 //  a fejlesztői arculat.html és a csak megosztáshoz használt og-kep.png.
+//  Saját kihagyás (a projekté, a kit-sync nem nyúl hozzá): tools/sw-lista.config.json → { "skipPrefix": ["dev/", "data/nagy.json"] }
+//  – a web/-hez képesti útvonal-előtagok; amit kihagysz, nem töltődik le előre, csak használatkor kerül a tárba.
 //  Verzió: az összes listázott fájl (+ a sw.js) tartalmának hash-éből – bármely fájl változik → új verzió,
 //  a böngésző új service workert telepít, és csak a ténylegesen változott fájlokat tölti le újra.
 // ============================================================
@@ -16,6 +18,8 @@ const OUT = path.join(WEB, 'sw-files.json'), SW = path.join(WEB, 'sw.js');
 const EXT = new Set(['.html', '.js', '.css', '.json', '.webp', '.png', '.jpg', '.jpeg', '.svg', '.gif', '.woff2', '.woff', '.glb', '.mp3', '.m4a', '.ogg', '.wav', '.ico', '.txt']);
 const SKIP = new Set(['sw.js', 'sw-files.json', 'arculat.html', 'assets/brand/og-kep.png',
   'kit.html', 'keret.html', 'modellek.html', 'vilag.html', 'mechanikak.html', 'hatterek.html', 'kit-tartalom.json']);   // a kit kalauz-oldalai (a Three.js helyi példánya, ha van, a listán marad: net nélkül e nélkül egy 3D-s játék sem indul)
+const CFG_FILE = path.join(__dirname, 'sw-lista.config.json');
+const SKIP_PREFIX = fs.existsSync(CFG_FILE) ? (JSON.parse(fs.readFileSync(CFG_FILE, 'utf8')).skipPrefix || []) : [];
 const VERSION_RE = /^const VERSION = '[^']*';.*$/m;
 
 function walk(dir, rel = ''){
@@ -24,7 +28,7 @@ function walk(dir, rel = ''){
     if(name.startsWith('.')) continue;                                   // .DS_Store, .gitkeep, rejtett mappák
     const abs = path.join(dir, name), r = rel ? rel + '/' + name : name;
     if(fs.statSync(abs).isDirectory()) out = out.concat(walk(abs, r));
-    else if(EXT.has(path.extname(name).toLowerCase()) && !SKIP.has(r)) out.push(r);
+    else if(EXT.has(path.extname(name).toLowerCase()) && !SKIP.has(r) && !SKIP_PREFIX.some(p => r.startsWith(p))) out.push(r);
   }
   return out;
 }

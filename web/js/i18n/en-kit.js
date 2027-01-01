@@ -46,4 +46,7 @@ I18N.add('en', {
   // 1.39.0: ügyességi próba (mech/proba-ui.js) és „Hogyan játssz?” bevezető (bevezeto.js)
   'Most!':'Now!', 'Sikerült!':'You did it!', 'Most nem jött össze.':'Not this time.',
   'Hogyan játssz?':'How to play', 'A cél:':'Goal:', 'Kezdjük!':'Let’s go!',
+  // játékfelület (ds-hud.js)
+  'Beállítások':'Settings', 'Folytatás':'Carry on', 'Fordítsd el a telefont: a játék fektetve fut.':'Turn your phone: the game runs in landscape.', 'Hang: be':'Sound: on', 'Hang: ki':'Sound: off', 'Idő: {t}':'Time: {t}',
+  'Majdnem!':'Almost!', 'Menü':'Menu', 'Még egy kör':'One more round', 'Pont: {n}':'Score: {n}', 'Szünet':'Paused', 'Súgó':'Help',
 });

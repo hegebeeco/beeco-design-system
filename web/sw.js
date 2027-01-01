@@ -10,6 +10,7 @@
 //   • HTML, *.json, *.js, *.css   → hálózat előbb (4 mp türelem), ha nincs net: a tárolt példány
 //   • képek, betűk, modellek, hang → tárból azonnal, a háttérben frissítve („stale-while-revalidate”)
 //   • Three.js és QR-könyvtár (cdnjs) → tárból (verziószámos URL, sosem változik)
+//   • 5xx szerverhiba a hálózattól → a tárolt példány, ha van
 //   • Supabase (ranglista), POST és minden más külső kérés → SOSEM tároljuk, a SW nem nyúl hozzá
 //
 //  A VERSION sort a tools/sw-lista.js írja (ne kézzel!) – bármely fájl változásakor új verzió = új tár;
@@ -42,6 +43,16 @@ async function store(cache, key, res){
   return cache.put(key, res);
 }
 const cacheable = res => res && res.ok && (res.type === 'basic' || res.type === 'cors' || res.type === 'default');
+
+// A tárból vett választ nem adjuk tovább közvetlenül, hanem a törzsét előbb blobként kiolvassuk, és abból új választ
+// építünk. Ok: a Chrome a tár válaszát „élő csőként” (stream) adja át az oldalnak, és ha a service worker
+// szemétgyűjtője épp akkor fut le, amikor az oldal még nem olvasta végig, a kérés net::ERR_ABORTED-del megszakad –
+// a <script> csendben kimarad, a rá épülő játék „… is not defined” hibával nem indul el. A blobból épített választ a
+// böngésző maga tartja életben. Ellenőrzés: node tools/sw-gc-check.js · leírás: docs/offline-es-ci.md
+async function blobBacked(res){
+  if(!res || !res.body) return res;                                   // törzs nélküli válasz (pl. 204): marad, ahogy van
+  return new Response(await res.blob(), { status:res.status, statusText:res.statusText, headers:res.headers });
+}
 
 // ---------- Telepítés: a teljes lista letöltése ----------
 self.addEventListener('install', event => {
@@ -127,12 +138,14 @@ async function networkFirst(req, key){
   const net = fetch(fresh).then(async res => { if(cacheable(res)) await store(cache, key, res.clone()); return res; });
   net.catch(() => {});                                                 // ha a tár nyer, a hálózati hiba ne legyen „kezeletlen”
   const timeout = new Promise(r => setTimeout(() => r(null), NET_TIMEOUT));
+  const stored = async () => await cache.match(key, { ignoreVary:true }) || (req.mode === 'navigate' ? await cache.match(keyOf('./'), { ignoreVary:true }) : null);
   try{
     const res = await Promise.race([net, timeout]);
-    if(res) return res;
+    if(res && !(res.status >= 500)) return res;
+    if(res){ const saved = await stored(); return saved ? blobBacked(saved).catch(() => res) : res; }   // szerverhiba: a tárolt példány jobb, ha van
   }catch(e){}
-  const hit = await cache.match(key, { ignoreVary:true }) || (req.mode === 'navigate' ? await cache.match(keyOf('./'), { ignoreVary:true }) : null);
-  return hit || net;                                                   // nincs tárolt példány: marad a (lassú vagy hibás) hálózat
+  const hit = await stored();
+  return hit ? blobBacked(hit).catch(() => net) : net;                 // nincs tárolt példány: marad a (lassú vagy hibás) hálózat
 }
 
 // tárból azonnal, a háttérben frissítve
@@ -140,7 +153,7 @@ async function staleWhileRevalidate(event, req, key){
   const cache = await caches.open(CACHE);
   const hit = await cache.match(key, { ignoreVary:true });
   const net = fetch(req).then(async res => { if(cacheable(res)) await store(cache, key, res.clone()); return res; });
-  if(hit){ event.waitUntil(net.catch(() => {})); return hit; }
+  if(hit){ event.waitUntil(net.catch(() => {})); return blobBacked(hit).catch(() => net); }
   return net;
 }
 
@@ -150,7 +163,7 @@ async function fromCdn(req, url){
   const cache = await caches.open(CACHE);
   // a külső 3D-motor helyett jó a játék saját példánya is (ugyanaz az r128): rendezvényen, ahol van Wi-Fi, de nincs internet, a játék nem várhat a cdnjs-re
   const hit = await cache.match(url, { ignoreVary:true }) || (url === CDN_ENGINE ? await cache.match(keyOf(LOCAL_ENGINE), { ignoreVary:true }) : null);
-  if(hit) return hit;
+  if(hit){ try{ return await blobBacked(hit); }catch(e){} }            // ha a tár olvasása hibázik: tovább a hálózatra
   let res;
   try{ res = await fetch(url, { mode:'cors', credentials:'omit' }); }catch(e){ return fetch(req); }   // CORS gond: az eredeti kérés, tárolás nélkül
   if(res.ok) await cache.put(url, res.clone());
