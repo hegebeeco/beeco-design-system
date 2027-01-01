@@ -4,11 +4,13 @@
 
 Rendezvényen (Brain Bar stand, kioszk: `?kioszk=rezsi`) leeshet a Wi-Fi. Ezért a játék egy **service workert** használ: ez egy háttérben futó szkript, ami a böngésző és a hálózat közé áll, és a letöltött fájlokat eltárolja a böngészőben.
 
-* **Első betöltéskor** a háttérben letöltődik a **teljes** játékgyűjtemény (kb. 4 MB, mind a hat játék + a Three.js és a QR-könyvtár a cdnjs-ről). Ezután internet nélkül is minden játék indul, nem csak az, amelyiket megnyitották.
-* **Tartalom (HTML, `data/*.json`)**: mindig a hálózatról próbálja (max. 4 mp), ha nincs net, a tárolt példányt adja → a friss tartalom azonnal látszik.
-* **Kód, képek, betűk**: a tárból jönnek azonnal, a háttérben frissülnek.
+* **Első betöltéskor** a háttérben letöltődik a **teljes** játékgyűjtemény (kb. 4 MB, mind a hat játék + a QR-könyvtár a cdnjs-ről; a Three.js a játék helyi példányából, vagy ha nincs neki, a cdnjs-ről). Ezután internet nélkül is minden játék indul, nem csak az, amelyiket megnyitották.
+* **Tartalom és kód (HTML, `*.json`, `*.js`, `*.css`)**: mindig a hálózatról próbálja (fájlonként max. 4 mp), ha nincs net, a tárolt példányt adja → kiadás után a program és az adat ugyanabból a változatból jön.
+  * **Az ára:** visszatérő játékosnál minden JS- és CSS-fájlra megy egy rövid kérdés a kiszolgálóhoz (a legnagyobb játékban kb. 500; változatlan fájlra nincs letöltés). A `netlify.toml` `/js/*` és `/css/*` gyorstár-szabálya így csak az első látogatásnál számít.
+  * **Amit nem véd ki:** (1) azt a kiadást, amelyik ezt a javítást először viszi ki: akkor még a régi háttértár van szolgálatban; (2) nagyon lassú netet, ahol egyes fájlok 4 mp-nél tovább jönnek, ezért a régi tárból érkeznek. Mindkettőre a kiadás-egyeztetés való (`index.html`, `releaseCheck` – a Szelektálj! városához készült csomag).
+* **Képek, betűk, modellek, hang**: a tárból jönnek azonnal, a háttérben frissülnek.
 * **Ranglista (Supabase) és minden beküldés (POST)**: soha nincs tárolva.
-* **Új verzió**: a háttérben települ, és csak a megváltozott fájlokat tölti le. A futó játékot **nem** tölti újra, az új kód a következő oldalbetöltéskor lép életbe.
+* **Új verzió**: a háttérben települ, és csak a megváltozott fájlokat tölti le. A futó játékot **nem** tölti újra, az új háttértár a következő oldalbetöltéstől szolgál ki.
 * A játékos semmit nem lát belőle. Állapot a konzolban: `beecoOffline.cached` (true = minden a tárban).
 
 Fájlok: `web/sw.js` (service worker), `web/js/offline.js` (regisztrálás), `web/sw-files.json` (fájllista, **generált**).

@@ -21,9 +21,10 @@ const PREFIX = 'beeco-';
 const CACHE = PREFIX + VERSION;
 const META = new URL('__beeco-meta', self.location).href;          // a tár „adatlapja”: melyik fájl milyen hash-sel van benne
 const CDN = [
-  'https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js',
   'https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js',
 ];
+// A Three.js külső példánya: csak annak a játéknak töltjük le előre, amelynek nincs helyi példánya (js/lib/three.min.js a fájllistában); használatkor mindenhol tárba kerül
+const CDN_ENGINE = 'https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js', LOCAL_ENGINE = 'js/lib/three.min.js';
 const NET_TIMEOUT = 4000;   // ms – „van Wi-Fi, de nincs internet” esetén se várjon a végtelenségig
 const PARALLEL = 6;         // egyszerre ennyi fájlt tölt le telepítéskor
 
@@ -69,7 +70,7 @@ async function precache(){
     for(const o of olds){ const hit = await o.c.match(key, { ignoreVary:true }); if(hit){ await cache.put(key, hit); break; } }  // inkább régi, mint semmi
     return false;
   });
-  for(const url of CDN) jobs.push(async () => {
+  for(const url of man.files[LOCAL_ENGINE] ? CDN : [CDN_ENGINE, ...CDN]) jobs.push(async () => {
     for(const o of olds){ const hit = await o.c.match(url, { ignoreVary:true }); if(hit){ await cache.put(url, hit); return true; } }
     try{ const res = await fetch(url, { mode:'cors', credentials:'omit' }); if(res.ok){ await cache.put(url, res); return true; } }catch(e){}
     return false;
@@ -96,7 +97,7 @@ self.addEventListener('message', event => {
   event.waitUntil((async () => {
     const m = await (await caches.open(CACHE)).match(META);
     const meta = m ? await m.json() : {};
-    event.ports[0].postMessage({ version:VERSION, complete:!!meta.complete, failed:meta.failed ?? null });
+    event.ports[0].postMessage({ version:VERSION, complete:!!meta.complete, failed:meta.failed == null ? null : meta.failed });
   })());
 });
 
@@ -114,7 +115,7 @@ self.addEventListener('fetch', event => {
     else event.respondWith(staleWhileRevalidate(event, req, key));
     return;
   }
-  if(CDN.includes(url.href)) event.respondWith(fromCdn(req, url.href));
+  if(url.href === CDN_ENGINE || CDN.includes(url.href)) event.respondWith(fromCdn(req, url.href));
   // minden más külső kérés: a böngészőre bízzuk
 });
 
@@ -147,7 +148,8 @@ async function staleWhileRevalidate(event, req, key){
 // integrity + crossOrigin='anonymous' betöltésnek (QR-könyvtár) is megfelel
 async function fromCdn(req, url){
   const cache = await caches.open(CACHE);
-  const hit = await cache.match(url, { ignoreVary:true });
+  // a külső 3D-motor helyett jó a játék saját példánya is (ugyanaz az r128): rendezvényen, ahol van Wi-Fi, de nincs internet, a játék nem várhat a cdnjs-re
+  const hit = await cache.match(url, { ignoreVary:true }) || (url === CDN_ENGINE ? await cache.match(keyOf(LOCAL_ENGINE), { ignoreVary:true }) : null);
   if(hit) return hit;
   let res;
   try{ res = await fetch(url, { mode:'cors', credentials:'omit' }); }catch(e){ return fetch(req); }   // CORS gond: az eredeti kérés, tárolás nélkül
